@@ -17,7 +17,7 @@ contacts:
   - {name: "Priojit", role: "TOT hire working closer with Compass (Jan 2026)", confidence: low}
   - {name: "Todd Hodges", role: "TOT internal contact; Compass product training Jan 2026", confidence: low}
   - {name: "Arjie", role: "MatchTrader operations contact at TOT", confidence: low}
-last_catchup: 2026-11-27T08:17:42Z
+last_catchup: 2026-11-30T08:15:00Z
 status: active
 ---
 
@@ -27,23 +27,29 @@ Open: TOT plans a perps offering in January (Mahi to ask instruments and funding
 
 ## Streams
 
+### holiday-schedule — TOT asks for Mahi holiday schedule
+status: open · since: 2026-11-28 · last: 2026-11-28
+State: On 2026-11-28 Daniel forwarded a request from Christy D. (TOT) for Mahi's holiday schedule so she can proceed with something on their side. Noel S acknowledged and will share it once available.
+Next: Noel S to send the holiday schedule to Daniel.
+Refs: https://mahifx.slack.com/archives/C08U853T684/p1795842493640569 https://mahifx.slack.com/archives/C08U853T684/p1795843476224899
+
 ### gold-spike-down — Gold sharp spike down on MT5 accounts
 status: open · since: 2026-11-27 · last: 2026-11-27
 State: On 2026-11-27 ~03:35 UTC Daniel forwarded a TOT complaint (from David) that gold spiked sharply down to $3513 across several MT5 accounts, with one account (98972042) as reference and a chart. Daria Horton replied that Mahi will look. No root cause yet.
 Next: Daria Horton to investigate the XAUUSD price spike and revert to Daniel.
 Refs: https://mahifx.slack.com/archives/C08U853T684/p1795750537166289 https://mahifx.slack.com/archives/C08U853T684/p1795752390514109
 
+### prop-perps — Prop perps request
+status: open · since: 2026-09-30 · last: 2026-11-27
+State: Matt first asked about prop perps (Vest Markets, MyFundedPerps) in Oct; Cameron Hughes sees a growing area. On 2026-11-24 Matt forwarded that TOT plans to roll out a perps offering in January and asked if Mahi has put energy into perpetuals. Isaac Dann said Mahi should have enough pricing around and asked which instruments; Andrew Morgan asked whether TOT plans to do funding on it. Logged on the wiki Client requests section. On 2026-11-25 Cameron Hughes posted the instrument list Matt hopes to offer (modelled on Tradeify perps): about 40 symbols across crypto (BTC, ETH, SOL, XRP, BNB, HYPE, ZEC), metals and energy (GOLD, SILVER, CL, COPPER, BRENTOIL, NATGAS, PLATINUM), indices (SP500, XYZ100) and US/Asia single-stock perps (NVDA, TSLA, AAPL, COIN, MSTR and others). On 2026-11-27 Cameron Hughes relayed Matt: TOT would model Tradeify perps, Vest and myfundingperpetuals.com, with the same eval to sim-funded or instant sim-funded. Andrew Morgan asked whether TOT plans its own funding on top; still unanswered.
+Next: Mahi to check pricing coverage for the list and confirm whether TOT will run funding, then reply to Matt (Andrew Morgan chasing the funding question).
+Refs: https://mahifx.slack.com/archives/C08TG143F4L/p1790787110596799 https://mahifx.slack.com/archives/C08TG143F4L/p1795509913481269 https://mahifx.slack.com/archives/C08TG143F4L/p1795773265943579
+
 ### psm-w-stop-signal-fix — PSM-W queue overflow crashing stop signals
 status: open · since: 2026-11-26 · last: 2026-11-26
 State: Liam Cordelle self-approved change CHG-2611-MY3W (Infra, Servers, 2026-11-26 16:45-17:45Z) to stop stop-signals crashing when the PSM-W queue overflows; Cameron Hughes informed. Implemented 17:09Z, 3 of 3 verification checks pending, Liam to verify by 2026-12-07. Likely related to the PSM widening issues on this client.
 Next: Liam Cordelle to verify by 2026-12-07.
 Refs: https://mahifx.slack.com/archives/C08TG143F4L/p1795711037084959 https://mahifx.slack.com/archives/C08TG143F4L/p1795712946592629
-
-### prop-perps — Prop perps request
-status: open · since: 2026-09-30 · last: 2026-11-25
-State: Matt first asked about prop perps (Vest Markets, MyFundedPerps) in Oct; Cameron Hughes sees a growing area. On 2026-11-24 Matt forwarded that TOT plans to roll out a perps offering in January and asked if Mahi has put energy into perpetuals. Isaac Dann said Mahi should have enough pricing around and asked which instruments; Andrew Morgan asked whether TOT plans to do funding on it. Logged on the wiki Client requests section. On 2026-11-25 Cameron Hughes posted the instrument list Matt hopes to offer (modelled on Tradeify perps): about 40 symbols across crypto (BTC, ETH, SOL, XRP, BNB, HYPE, ZEC), metals and energy (GOLD, SILVER, CL, COPPER, BRENTOIL, NATGAS, PLATINUM), indices (SP500, XYZ100) and US/Asia single-stock perps (NVDA, TSLA, AAPL, COIN, MSTR and others). Funding question not yet answered in channel.
-Next: Mahi to check pricing coverage for the list and confirm whether TOT will run funding, then reply to Matt.
-Refs: https://mahifx.slack.com/archives/C08TG143F4L/p1790787110596799 https://mahifx.slack.com/archives/C08TG143F4L/p1795509913481269 https://mahifx.slack.com/archives/C08TG143F4L/p1795615285128109
 
 ### psm-eurusd-widening — EURUSD PSM widening stuck on
 status: open · since: 2026-11-13 · last: 2026-11-17
@@ -63,9 +69,9 @@ State: Cameron Hughes posted to TOT on 2026-11-09 about Friday's US payrolls: $3
 Refs: https://mahifx.slack.com/archives/C08U853T684/p1794239357111729
 
 ### single-price-source — No second price source if Mahi Central eu-west-2 drops
-status: open · since: 2026-10-30 · last: 2026-10-30
+status: watching · since: 2026-10-30 · last: 2026-10-30
 State: Cameron Hughes flagged TOT as the one client with no fallback price source: all FX, CFD and metal reference prices come via the Mahi Central eu-west-2 proxy (XAUUSD and RTYUSD each on a single LP); only a small crypto set would survive. This is by design (TOT was told in 2025 it needed no LP alongside MT5; Match feed dropped Dec 2025; BTC/ETH failover FIX sessions sent Sep 2025 never configured). Options: TOT re-enables a platform-side LP, or Mahi adds a second Mahi Central region to TOT's reference panel. Liam Cordelle said it is on his list to think about.
-Next: Liam Cordelle to decide between the two options.
+Next: Liam Cordelle to decide between the two options. Watching: no follow-up seen since 2026-10-30.
 Refs: https://mahifx.slack.com/archives/C08TG143F4L/p1793359672712069 https://mahifx.slack.com/archives/C08TG143F4L/p1793359694612209
 
 ### matchtrader-ip-allow — MatchTrader asks Mahi to whitelist an IP
