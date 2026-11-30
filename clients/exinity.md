@@ -21,7 +21,7 @@ contacts:
   - {name: "Keshav Woottum", role: "ops — yield simulations, reporting", confidence: low}
   - {name: "George Moore", role: "ops — LP/UBS test-trade liaison, sim data", confidence: low}
   - {name: "Justin", role: "Exinity exec — CFD licence / commercial decisions", confidence: low}
-last_catchup: 2026-11-27T08:14:57Z
+last_catchup: 2026-11-30T08:13:10Z
 status: active
 ---
 
@@ -34,9 +34,15 @@ Exinity is migrating LPs from Hidden Road to Wedbush. Open on Mahi: STRDPARTNER 
 
 ### signal-process-alerts — Alerts on signal processes, no execution impact
 status: open · since: 2026-11-05 · last: 2026-11-27
-State: On 2026-11-27 ~01:30Z Samuel reported an error on signalProcessFI1; Daria restarted it by 01:33Z and called it resolved. On 2026-11-26 ~04:31Z Mukhammad asked Mahi to check an error; Shyam confirmed signalProcessCFD1 was all good by 04:35Z. Same pattern 2026-11-12, 11-13 and 11-19: Nathan restored the processes each time and said on 11-12 that dev is working on a fix. Daria said earlier alerts had no trading impact (signal processes are outside execution). May relate to the 2026-10-26 signalProcessFI1 overflow.
+State: On 2026-11-27 ~01:30Z Samuel reported an error on signalProcessFI1; Daria restarted it by 01:33Z and called it resolved. On 2026-11-26 ~04:31Z Mukhammad asked Mahi to check an error; Shyam confirmed signalProcessCFD1 was all good by 04:35Z. Same on 2026-11-12, 11-13, 11-19 (Nathan restored each; dev working on a fix). No trading impact (signal processes are outside execution); may relate to the 2026-10-26 FI1 overflow.
 Next: Mahi dev to deliver the fix for the recurring signal-process errors and tell Exinity the cause.
 Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1793854172360089 https://mahifx.slack.com/archives/C0456LSHQQK/p1795059543591619 https://mahifx.slack.com/archives/C0456LSHQQK/p1795667468587179 https://mahifx.slack.com/archives/C0456LSHQQK/p1795743027323379
+
+### eurnok-false-position — False EURNOK position in B Insti Brokered Client Wash
+status: open · since: 2026-11-27 · last: 2026-11-27
+State: On 2026-11-27 ~13:49Z Christian asked how to close out a false EURNOK position in B_INSTI_BROKERED_CLIENT_WASH without causing further breaks. No reply seen.
+Next: Mahi to advise on closing the position (likely a position adjustment import).
+Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1795787366203189
 
 ### lp-client-tags-448 — LPs want client tags in tag 448 (party ID)
 status: open · since: 2026-11-26 · last: 2026-11-26
@@ -58,7 +64,7 @@ Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1794926506147159 https://ma
 
 ### centroid-fok-conformance — Centroid conformance: FOK brokered orders expire
 status: open · since: 2026-10-29 · last: 2026-11-25
-State: During Centroid/Mahi conformance testing on 2026-10-28 Matt saw an A-Book XAU/USD FOK market order cancelled (EXPIRED) on the Centroid connection while a PrimeXM FOK filled. Kate: the liquidity pool has no FOK-capable gold market, so the brokered order expired; the PXM order was internalised. On 2026-10-30 Kate explained rules are picked by trading account: Centroid (001) hits the Chuck profile with top-up off, while STP FOKs that fill (65280, A-BOOK rule) have Allow Top Up on; Daniel asked whether Centroid can be set up like STP. On 2026-11-13 Matt reported Centroid test trades reach Mahi but the Counterparty column lacks the MT5 login tag (MT5_3056_tem); Rory gave the party-ID block to send (453=1, 448=MT5_3056_tem, 447=D, 452=3); Matt's 2026-11-16 retest result not seen. On 2026-11-25 Louie reported API_111000012 market FOKs on the Chuck session rejected with "Internalisation Disabled IoC expired"; Rory explained Chuck routes every order straight to the liquidity pool, whose LPs do not accept FOK, so they expire; sent as IoC they would fill. No answer yet on whether the client can send IoC.
+State: During Centroid/Mahi conformance testing on 2026-10-28 Matt saw an A-Book XAU/USD FOK on Centroid expire while a PrimeXM FOK filled: the liquidity pool has no FOK-capable gold market. On 2026-10-30 Kate explained Centroid (001) hits the Chuck profile with top-up off while STP FOKs (65280, A-BOOK rule) have Allow Top Up on; Daniel asked whether Centroid can be set up like STP. On 2026-11-13 Matt reported Centroid test trades reach Mahi but the Counterparty column lacks the MT5 login tag (MT5_3056_tem); Rory gave the party-ID block to send (453=1, 448=MT5_3056_tem, 447=D, 452=3). On 2026-11-25 Louie reported API_111000012 market FOKs on the Chuck session rejected with "Internalisation Disabled IoC expired"; Rory explained Chuck routes every order straight to the liquidity pool, whose LPs do not accept FOK, so they expire; sent as IoC they would fill. No answer yet on whether the client can send IoC.
 Next: Louie to say whether API_111000012 can send IoC instead of FOK; Matt to retest the party-ID tags and report back; Mahi (Kate) offered on 2026-10-30 to configure Allow Top Up on the Chuck profile; Exinity (Daniel/Matt) to say yes or change Centroid-side config so FOK is not brokered to WB.
 Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1793264343496069 https://mahifx.slack.com/archives/C0456LSHQQK/p1794594865097469 https://mahifx.slack.com/archives/C0456LSHQQK/p1795611498839669 https://mahifx.slack.com/archives/C0456LSHQQK/p1795613644357589
 
@@ -76,7 +82,7 @@ Refs: https://mahifx.slack.com/archives/C040V9LNKT5/p1795601758993329 https://ma
 
 ### tickstore-disk-full — trading-2 tickstore filled, tick data lost
 status: open · since: 2026-11-20 · last: 2026-11-20
-State: Internal only. The S3 tick uploader on trading-2 hung 2026-11-19 12:17Z and the tickstore hit 100% at ~01:15Z on 2026-11-20, so tick data from ~01:15Z to ~02:16Z is lost or truncated and the cleaner deleted some un-uploaded files from 2026-11-19 afternoon. Lee killed the hung upload, restored space and put the Puppet and cleaner crons back at 04:32Z; ~260k files were still uploading at 04:34Z. Fix (upload timeout, skip vanished files, cleaner lock) is merged in MfxCompassInfrastructure PR 1101 but not yet deployed to trading-2.
+State: Internal only. The trading-2 S3 tick uploader hung 2026-11-19 and the tickstore hit 100% at ~01:15Z on 2026-11-20, so tick data ~01:15-02:16Z is lost or truncated and some un-uploaded 2026-11-19 files were deleted. Lee restored space and crons by 04:32Z; ~260k files were still uploading. Fix (upload timeout, skip vanished files, cleaner lock) is merged in MfxCompassInfrastructure PR 1101 but not yet deployed to trading-2.
 Next: Infra-Deploy of PR 1101 to trading-2 with a change record; backlog upload to finish.
 Refs: https://mahifx.slack.com/archives/C040V9LNKT5/p1795142350003819 https://mahifx.slack.com/archives/C040V9LNKT5/p1795149262039629
 
@@ -94,7 +100,7 @@ Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1794938681074289 https://ma
 
 ### weekend-ops-reliability — Weekend restarts, FIX session windows, hedger recovery
 status: open · since: 2026-08-17 · last: 2026-11-15
-State: Sat 2026-11-14 clientDistributionGateway1 on trading-1 failed to start after the weekly reboot (duplicate consumer registration on CLIENT_PRICE_VIP_LDN, no auto-restart); James restarted it by hand, which is what Siddig saw missing at 10:55Z. An OS patch on trading-2 (CHG-2611-DA9T) left two riskPathSI down until 09:59Z,. The gateway error may recur at the next reboot. 2026-10-17 reboot left hybrid hedgers down ~2.5h (duplicate Hazelcast shard ID, 2 GB heap; P2 RCA open).
+State: Sat 2026-11-14 clientDistributionGateway1 on trading-1 failed to start after the weekly reboot (duplicate consumer registration on CLIENT_PRICE_VIP_LDN, no auto-restart); James restarted it by hand. A trading-2 OS patch (CHG-2611-DA9T) left two riskPathSI down until 09:59Z. May recur at the next reboot. 2026-10-17 reboot left hybrid hedgers down ~2.5h (duplicate Hazelcast shard ID, 2 GB heap; P2 RCA open).
 Next: Mahi to find why the gateway fails to start after reboot, raise the trading-2 hazelcastNode heap above 2 GB and break down trading-1 MySQL connections; Daniel/Kate to revisit weekend support when weekend crypto starts.
 Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1786976101361259 https://mahifx.slack.com/archives/C0456LSHQQK/https://mahifx.slack.com/archives/C040V9LNKT5/p1792424073139469 https://mahifx.slack.com/archives/C040V9LNKT5/p1794777515302229 https://mahifx.slack.com/archives/C040V9LNKT5/p1794780190721359
 
@@ -106,7 +112,7 @@ Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1794492374298919 https://ma
 
 ### insti-500ms-expiry — Institutional client sees ~500ms before orders expire
 status: open · since: 2026-11-11 · last: 2026-11-11
-State: Louie relayed an institutional client's complaint of a 500ms delay on almost all orders (XAUUSD limit orders via FIX, three examples 2026-11-11 14:37-15:08Z). Rory found nothing on Mahi's side adding 500ms: the first order arrived 14:37:26.633 and was cancelled at .635 (limit through price, 20ms last look), so the 'expired' the client saw came ~500ms later; the other two never appear in Mahi logs. Louie will check them on Exinity's side.
+State: Louie relayed an institutional client's complaint of a 500ms delay on almost all orders (XAUUSD limit orders via FIX, three examples 2026-11-11 14:37-15:08Z). Rory found nothing on Mahi's side adding 500ms: the first order was cancelled 2ms after arrival (limit through price), so the client's 'expired' came later; the other two never appear in Mahi logs. Louie will check them on Exinity's side.
 Next: Louie to check the 14:40 and 15:08 orders on Exinity's side.
 Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1794419081666329 https://mahifx.slack.com/archives/C0456LSHQQK/p1794422570877219
 
@@ -118,13 +124,13 @@ Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1794292235121349 https://ma
 
 ### strd-partner-logon-gap — STRDPARTNER session disabled after sequence reset
 status: open · since: 2026-11-09 · last: 2026-11-09
-State: Samuel reported 2026-11-09 ~02:17Z that orders were not going through on ExinitySTRDPARTNER. Nathan re-enabled the session (~03:01Z) and explained at 06:20Z: the session's sequence numbers reset to 1 at the weekly start (Saturday 10:00 UTC); Exinity's side rejected the reply as MsgSeqNum too low and dropped within 4ms; Mahi's gateway treated the half-open logon as faulty and disabled the session, which nothing re-enables automatically. Exinity got "session is disabled" from the 2026-11-07 open until Monday, so orders were down ~two days. Mahi is reviewing the missing alert.
+State: Samuel reported 2026-11-09 ~02:17Z that orders were not going through on ExinitySTRDPARTNER. Nathan re-enabled the session (~03:01Z) and explained at 06:20Z: the session's sequence numbers reset to 1 at the weekly start (Saturday 10:00 UTC); Exinity's side rejected the reply as MsgSeqNum too low and dropped within 4ms; Mahi's gateway treated the half-open logon as faulty and disabled the session; nothing re-enables it automatically. Orders were down ~two days from the 2026-11-07 open. Mahi is reviewing the missing alert.
 Next: Nathan to report back on the review and the missing alert; fix so a fast disconnect cannot leave the session disabled.
 Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1794190632412229 https://mahifx.slack.com/archives/C0456LSHQQK/p1794205214970219
 
 ### nfp-lr-skew-review — NFP skew and missing LR on B_CLIENTS (internal)
 status: open · since: 2026-11-06 · last: 2026-11-06
-State: Internal only. Will Carter found that over 13:30-13:33 UTC on NFP (2026-11-06) B_CLIENTS booked about $2.1k skew (~$10/M on $203M, corrected from an initial $609M figure) and no LR, well below comparators, and asked whether LR is off by design or a gap and for an owner for an adaptive-skew sim replay of the release to take to the client. Will is catching up with Exinity's lead (Nick) separately. No owner named for the sim yet.
+State: Internal only. Will Carter found that over 13:30-13:33 UTC on NFP (2026-11-06) B_CLIENTS booked about $2.1k skew (~$10/M on $203M) and no LR, well below comparators, and asked whether LR is off by design or a gap and for an owner for an adaptive-skew sim replay of the release to take to the client. Will is catching up with Exinity's lead (Nick) separately. No owner named for the sim yet.
 Next: Someone to confirm LR config on B_CLIENTS and own the adaptive-skew sim; Will to catch up with Exinity next week.
 Refs: https://mahifx.slack.com/archives/C040V9LNKT5/p1793975304979759 https://mahifx.slack.com/archives/C040V9LNKT5/p1793980122754249
 
@@ -142,7 +148,7 @@ Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1793222374723979 https://ma
 
 ### pricing-spikes-widening — Spiky and wide pricing complaints
 status: open · since: 2026-09-01 · last: 2026-11-06
-State: On 2026-11-06 ~20:35Z Christian reported USDTHB not ticking for almost 10 min with poor pricing; Cameron Hughes added USDTHB to the referencePriceMarketSelectors override and asked Christian to recheck, no reply seen. Exinity is backtesting Wedbush LPs in MWMS after Sep 1 Wagyu spikes traced to Nomura; 2026-10-07 EURUSD spikes were skew plus Invast's bid crossing Wedbush offers; 2026-10-26 poor pricing was market width at rollover.
+State: On 2026-11-06 ~20:35Z Christian reported USDTHB not ticking for almost 10 min with poor pricing; Cameron Hughes added USDTHB to the referencePriceMarketSelectors override and asked Christian to recheck, no reply seen. Exinity is backtesting Wedbush LPs in MWMS after Sep 1 Wagyu spikes traced to Nomura; 2026-10-07 EURUSD spikes were skew plus Invast's bid crossing Wedbush offers.
 Next: Christian to confirm USDTHB now ticks; Exinity to say whether spikiness persists or send a timestamp; Wedbush-in-MWMS backtest result unconfirmed.
 Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1788299416706969 https://mahifx.slack.com/archives/C0456LSHQQK/p1793100609912989 https://mahifx.slack.com/archives/C0456LSHQQK/p1793127985564209 https://mahifx.slack.com/archives/C0456LSHQQK/p1793997336044029
 
@@ -158,29 +164,29 @@ State: Saturday 2026-10-31's multicast change broke the admin feeds; Liam posted
 Next: Confirm admin feeds restored after the 22:00Z window.
 Refs: https://mahifx.slack.com/archives/C040V9LNKT5/p1793646965293749
 
-### wedbush-lp-migration — Hidden Road to Wedbush LPs, IOC/top-up mechanics
-status: open · since: 2026-08-05 · last: 2026-10-30
-State: Wedbush LPs do not take FOK/market orders, so STP clients top up with high-slippage IOC Limits (live 2026-08-20). A 2026-09-17 top-up left a 200oz residual on LIQUIDITY_POOL_LDN; Rory set Allow Top-Up to No on EXINITY_CONNECT_CHUCK; residual unresolved.
-Next: Exinity to book/move the 200oz residual; confirm where top-up should be on versus off (Kate offered 2026-10-30 to enable it on Chuck, see centroid-fok-conformance).
-Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1787146976800389 https://mahifx.slack.com/archives/C0456LSHQQK/p1789637820930659 https://mahifx.slack.com/archives/C0456LSHQQK/p1793365009754819
-
-### pnl-drop-alerts — Per-book PnL-drop alerts and alert email restoration
-status: open · since: 2026-09-18 · last: 2026-10-29
-State: Matt chased on 2026-10-29 for an update on the "emergency alerts" (no reply seen). He asked for per-book loss alerts (thresholds $1K-$5K/day given 2026-10-06), an alert when LIQUIDITY_POOL_LDN exposure is above zero, and restoration of old email alerts (hedger throttle, VaR, FIX connection, A/B-book rejections). Alerts froze systemStateMonitor on 2026-10-08 (fixed 2026-10-14). Mukhammad's 2026-10-22 question on execution impact of a systemStateMonitor restart is unanswered.
-Next: Mahi to reply to Matt's chase and Mukhammad's question, confirm the other books' PnL alerts and the LP-exposure alert are live, and restore email alerts.
-Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1789753758017939 https://mahifx.slack.com/archives/C0456LSHQQK/p1792511678868259 https://mahifx.slack.com/archives/C0456LSHQQK/p1792683656578339 https://mahifx.slack.com/archives/C0456LSHQQK/p1793265485080539
-
-### yield-sims-giraffe — Yield simulations on Exinity trade datasets
-status: watching · since: 2026-10-05 · last: 2026-10-20
-State: [watching: no activity since 2026-10-20] On 2026-10-20 Matt sent another UTC+3 sim request (TRAD-2510); Rory to confirm when run (benchmark is the LP-feed aggregate in referencePriceMarketSelectors). Rory ran Matt's 2026-10-19 workbook. Keshav's GMT+3 datasets had ~half the trades 20-40 pips off the retail mid; not run.
-Next: Rory to run and report the 2026-10-20 sim; Matt to review the 2026-10-19 sim; Exinity (George/Keshav) to decide on excluding or correcting off-market trades in the earlier datasets.
-Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1791216865711639 https://mahifx.slack.com/archives/C0456LSHQQK/p1791893099757919 https://mahifx.slack.com/archives/C0456LSHQQK/p1792509715236449
-
 ### compass-config-questions — Config and UI how-it-works questions
 status: watching · since: 2026-09-09 · last: 2026-11-11
 State: On 2026-11-11 Matt asked how to view order books at a timestamp for a pricing stream; Rory pointed to Compass price forensics (better than Echo TOB; full depth needs Pulse), Matt found the trade-detail widget sufficient, and Rory confirmed price-forensics spreads are per unit (e.g. $60.80 x 900oz); Matt's extra Compass IP was whitelisted. Daniel's 2026-10-06 ask to check AEXEUR/HISKHKD/S30SGD are enabled has no reply.
 Next: Mahi to confirm AEXEUR/HISKHKD/S30SGD enablement.
 Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1790076650019729 https://mahifx.slack.com/archives/C0456LSHQQK/p1791263973364079 https://mahifx.slack.com/archives/C0456LSHQQK/p1792005318722349 https://mahifx.slack.com/archives/C0456LSHQQK/p1794394501162529
+
+### wedbush-lp-migration — Hidden Road to Wedbush LPs, IOC/top-up mechanics
+status: watching · since: 2026-08-05 · last: 2026-10-30
+State: [watching: no activity since 2026-10-30] Wedbush LPs take no FOK/market orders, so STP clients top up with IOC Limits (live 2026-08-20). A 2026-09-17 top-up left a 200oz residual on LIQUIDITY_POOL_LDN; Allow Top-Up is No on EXINITY_CONNECT_CHUCK; residual unresolved.
+Next: Exinity to book/move the 200oz residual; confirm where top-up should be on versus off (Kate offered 2026-10-30 to enable it on Chuck, see centroid-fok-conformance).
+Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1787146976800389 https://mahifx.slack.com/archives/C0456LSHQQK/p1789637820930659 https://mahifx.slack.com/archives/C0456LSHQQK/p1793365009754819
+
+### pnl-drop-alerts — Per-book PnL-drop alerts and alert email restoration
+status: watching · since: 2026-09-18 · last: 2026-10-29
+State: [watching: no reply seen since 2026-10-29] Matt chased on 2026-10-29 for an update on the "emergency alerts" (no reply seen). He asked for per-book loss alerts (thresholds $1K-$5K/day given 2026-10-06), an alert when LIQUIDITY_POOL_LDN exposure is above zero, and restoration of old email alerts (hedger throttle, VaR, FIX connection, A/B-book rejections). Alerts froze systemStateMonitor on 2026-10-08 (fixed 2026-10-14). Mukhammad's 2026-10-22 question on execution impact of a systemStateMonitor restart is unanswered.
+Next: Mahi to reply to Matt's chase and Mukhammad's question, confirm the other books' PnL alerts and the LP-exposure alert are live, and restore email alerts.
+Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1789753758017939 https://mahifx.slack.com/archives/C0456LSHQQK/p1792511678868259 https://mahifx.slack.com/archives/C0456LSHQQK/p1792683656578339 https://mahifx.slack.com/archives/C0456LSHQQK/p1793265485080539
+
+### yield-sims-giraffe — Yield simulations on Exinity trade datasets
+status: watching · since: 2026-10-05 · last: 2026-10-20
+State: [watching: no activity since 2026-10-20] On 2026-10-20 Matt sent another UTC+3 sim request (TRAD-2510); Rory to confirm when run (benchmark is the LP-feed aggregate in referencePriceMarketSelectors). Rory ran Matt's 2026-10-19 workbook. Keshav's GMT+3 datasets had ~half the trades 20-40 pips off mid; not run.
+Next: Rory to run and report the 2026-10-20 sim; Matt to review the 2026-10-19 sim; Exinity (George/Keshav) to decide on excluding or correcting off-market trades in the earlier datasets.
+Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1791216865711639 https://mahifx.slack.com/archives/C0456LSHQQK/p1791893099757919 https://mahifx.slack.com/archives/C0456LSHQQK/p1792509715236449
 
 ### insti-exotics-pricing — Exotic pairs unpriced on Distribution_Insti_LDN
 status: watching · since: 2026-10-15 · last: 2026-10-16
@@ -212,15 +218,20 @@ State: Invast copper 5dp-vs-4dp rejects (2026-08-21) got a temporary internalise
 Next: Exinity to decide the XCUUSD TOB spread on CLIENT_PRICE_RETAIL_LDN.
 Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1787324960613979 https://mahifx.slack.com/archives/C0456LSHQQK/p1789964680045919 https://mahifx.slack.com/archives/C0456LSHQQK/p1791218263170469
 
-### compass-26-4-upgrade — Compass 26.4 upgrade and post-upgrade signal overflow
-status: closed · since: 2026-10-23 · last: 2026-10-26 · closed: 2026-11-26
-State: Compass 26.4 went live the weekend of 2026-10-24 (CHG-2610-VSHM). On 2026-10-26 signalProcessFI1 on trading-1 went down on an IFMSslidWndwCbackStream overflow (07:18Z); The overflow recurred 16:18Z; Cameron bounced it and rolled out the fix ~17:23Z. No further FI1 overflow since; later signal-process alerts are tracked in signal-process-alerts.
-Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1792760362955399 https://mahifx.slack.com/archives/C040V9LNKT5/p1793035385218119
+### futures-rule-32896 — Rule 32896 force-internalised futures instead of hedging 1:1
+status: closed · since: 2026-11-27 · last: 2026-11-27 · closed: 2026-11-30
+State: Rule 32896 force-internalised futures; Kate added the "Futures B external Wash" rule to it on 2026-11-27 so futures hedge like rule 0; Louie confirmed.
+Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1795787460625069 https://mahifx.slack.com/archives/C0456LSHQQK/p1795792285904739
 
 ### xau-cpi-slippage — XAUUSD 900oz fill slippage at CPI
 status: closed · since: 2026-11-10 · last: 2026-11-10 · closed: 2026-11-16
 State: 900oz fill after CPI (2026-11-10) was as expected; Louie accepted.
 Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1794324361585969 https://mahifx.slack.com/archives/C0456LSHQQK/p1794330199036949
+
+### compass-26-4-upgrade — Compass 26.4 upgrade and post-upgrade signal overflow
+status: closed · since: 2026-10-23 · last: 2026-10-26 · closed: 2026-11-26
+State: Compass 26.4 live 2026-10-24; signalProcessFI1 overflow on 2026-10-26 fixed ~17:23Z, no recurrence. Later alerts are in signal-process-alerts.
+Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1792760362955399 https://mahifx.slack.com/archives/C040V9LNKT5/p1793035385218119
 
 ## Arc
 - 2026-04-29 — Exinity / Jane Street test-trade meeting
