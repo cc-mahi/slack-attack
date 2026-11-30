@@ -12,16 +12,22 @@ channels:
 contacts:
   - {name: "Gerard McConnell", role: "Alpha Capital, routing / platform / prop-product contact", confidence: low}
   - {name: "Jade", role: "Alpha Capital (last name and role unknown; raised statement of account request 2026-05-22)", confidence: low}
-last_catchup: 2026-11-27T08:13:30Z
+last_catchup: 2026-11-30T08:15:00Z
 status: active
 ---
 
 ## Now
 Prop client mid-build: Alpha is moving to its own broker and Alpha Trader on a DX Trade backend, so routing and platform-scope asks are arriving via Gerard McConnell.
-Open: CPI slippage query from Gerard traced to a 50-pip TOB price-improvement cap (sims run, 2026-11-11); confirm Mahi routing for the new MT5 demo groups before Gerard goes live; NFP value-add message sent to Alpha (2026-11-06) cites ~$10k skew while internal analysis says skew is off, so it needs a rerun.
+Open: CPI slippage query from Gerard traced to a 50-pip TOB price-improvement cap (sims run, 2026-11-11); NFP value-add message sent to Alpha (2026-11-06) cites ~$10k skew while internal analysis says skew is off, so it needs a rerun.
+Meeting 2026-11-27 (Andrew Morgan with Dave and George): Mahi wants to support Alpha's perp platform buildout.
 Billing: Alpha still 4 invoices behind (2026-10-29); Mahi is holding the DX direct connection until bills are settled, and Andrew Morgan is preparing a business review plus a tighter-spread proposal alongside the collections chase.
 
 ## Streams
+
+### perp-platform-support — Mahi support for Alpha's perp platform buildout
+status: open · since: 2026-11-27 · last: 2026-11-27
+State: Andrew Morgan met Dave and George (Alpha) on 2026-11-27 and noted Mahi wants to help support their perp platform buildout. Detail of what was agreed is not in Slack; only the one-line note was posted. Sits alongside the arrears and DX platform threads.
+Refs: https://mahifx.slack.com/archives/C06UHTDQ8JF/p1795779679773659
 
 ### cpi-slippage — CPI slippage query and model widening from TOB price-improvement cap
 status: open · since: 2026-11-10 · last: 2026-11-11
@@ -29,72 +35,56 @@ State: Gerard McConnell forwarded CPI slippage queries (account 3019837, trade 1
 Next: Cameron Hughes to review the sims and reply to Gerard; decide on the cap change.
 Refs: https://mahifx.slack.com/archives/C08A4RJMQMP/p1794321119855439 https://mahifx.slack.com/archives/C06UHTDQ8JF/p1794365254125719
 
+
 ### nfp-value-add — NFP release value-add figures and client message
 status: open · since: 2026-11-06 · last: 2026-11-06
 State: Will Carter's NFP analysis (13:30-13:33 UTC 2026-11-06) was first posted at ~$71k, then corrected for a ~4x volume overcount to LR ~$16.3k on $553M ($29.5/M, gold on Q1 $33/M) plus PSM ~$5.4k, total ~$22k; it claimed skew was zero everywhere, which Cameron Hughes disputed and Will said needs a rerun. Cameron Hughes nonetheless sent Alpha a client message the same day citing LR ~$16.3k, PSM ~$5.3k and skew ~$10k (~$13/M), total ~$32k, so the skew figure sent to the client contradicts the internal finding that skew is off. Skew state is unresolved and also bears on the spread-proposal stream.
 Next: Rerun the analysis and settle whether skew is on at Alpha; correct the client message if the ~$10k skew figure is wrong. Sim proposal (skew on, adaptive sizing) still needs an owner.
 Refs: https://mahifx.slack.com/archives/C06UHTDQ8JF/p1793978158037899 https://mahifx.slack.com/archives/C070016ND6X/p1793985300039609
 
+
 ### spread-proposal — Business review and tighter-spread proposal for Alpha
-status: open · since: 2026-10-30 · last: 2026-10-30
-State: Andrew Morgan is pairing the collections chase with a business review (earned $/M from LR, skew, classifier, PSM; competitiveness; cost-out) and Alpha is the first candidate. First-cut proposal: PSM tightening in quiet periods (PSM not running at Alpha today) with skew and classifier keeping flow priced, plus the DX direct connection replacing T4B. Alpha's gold published spread is flat and sits at the top of the network band while paid spread is typical. Must be proven first with a prop challenge sim on Alpha's real trades; internal brief to come before anything goes to Alpha.
+status: watching · since: 2026-10-30 · last: 2026-10-30
+State: Andrew Morgan is pairing the collections chase with a business review (earned $/M from LR, skew, classifier, PSM; competitiveness; cost-out) and Alpha is the first candidate. First-cut proposal: PSM tightening in quiet periods (PSM not running at Alpha today) with skew and classifier keeping flow priced, plus the DX direct connection replacing T4B. Alpha's gold published spread is flat and sits at the top of the network band while paid spread is typical. Must be proven first with a prop challenge sim on Alpha's real trades; internal brief to come before anything goes to Alpha. No Slack activity since 2026-10-30; downgraded to watching.
 Next: Prop challenge sim; internal brief from Andrew.
 Refs: https://mahifx.slack.com/archives/C06UHTDQ8JF/p1793319742085789 https://mahifx.slack.com/archives/C06UHTDQ8JF/p1793320150310079
 
 ### invoices-arrears — ACG Markets and ACG Broker invoices overdue
-status: open · since: 2026-09-08 · last: 2026-10-29
-State: As of 2026-10-29 Alpha is still 4 invoices behind; Bonnie Cassidy asked David Cooney to ask George when they will be paid and David said he will message George. Earlier: Alpha futures business hit by Ninja Trader cancelling on a day's notice; challenge sales fell sharply and Alpha goes live with its own broker 21 Sept. George (Alpha) promised arrears cleared by end of September; as of 2026-10-06 Nicole Vivian confirmed 83k and 6k received clearing July, August still overdue, September bill not due until 20 Oct. Outstanding on 2026-10-05 was ACG Markets 249,815 and ACG Broker 19,632 before those payments. Nicole wants to see payments before extending product offering.
+status: watching · since: 2026-09-08 · last: 2026-10-29
+State: As of 2026-10-29 Alpha is still 4 invoices behind; Bonnie Cassidy asked David Cooney to ask George when they will be paid and David said he will message George. Earlier: Alpha futures business hit by Ninja Trader cancelling on a day's notice; challenge sales fell sharply and Alpha goes live with its own broker 21 Sept. George (Alpha) promised arrears cleared by end of September; as of 2026-10-06 Nicole Vivian confirmed 83k and 6k received clearing July, August still overdue, September bill not due until 20 Oct. Outstanding on 2026-10-05 was ACG Markets 249,815 and ACG Broker 19,632 before those payments. Nicole wants to see payments before extending product offering. No Slack activity since 2026-10-29; downgraded to watching.
 Next: David Cooney to chase George on payment timing.
 Refs: https://mahifx.slack.com/archives/C06UHTDQ8JF/p1788856330954559 https://mahifx.slack.com/archives/C06UHTDQ8JF/p1790720761202929 https://mahifx.slack.com/archives/C06UHTDQ8JF/p1793285424733629
 
 ### dx-platform-scope — Alpha Trader / DX Trade platform scope; direct bridge routing off T4B
-status: open · since: 2026-08-26 · last: 2026-10-29
-State: Gerard says Alpha Trader (own platform) is being built, temporarily 3-6 months on a DX Trade backend; Mahi has no direct DX Trade connection yet. Long-term goal is MT5 native, cTrader, Alpha Trader, probably DX Trade. Gerard (2026-09-16) said routing and stop-out rules for new plans need access via the Mahi bridge, not T4B; flow is currently via T4B while Alpha builds its draw-down engine and Mahi's build-out estimate is long. Nathan Burch logged the DX Trade platform-scope question as open on the MahiProduct wiki. On 2026-10-29 George was pushing Gerard to get the DX direct connection (dropping T4B) sorted; Cameron Hughes proposed telling him Mahi cannot pick it up until outstanding bills are settled, and Bonnie deferred to David and Susan Cooney (no decision visible).
+status: watching · since: 2026-08-26 · last: 2026-10-29
+State: Gerard says Alpha Trader (own platform) is being built, temporarily 3-6 months on a DX Trade backend; Mahi has no direct DX Trade connection yet. Long-term goal is MT5 native, cTrader, Alpha Trader, probably DX Trade. Gerard (2026-09-16) said routing and stop-out rules for new plans need access via the Mahi bridge, not T4B; flow is currently via T4B while Alpha builds its draw-down engine and Mahi's build-out estimate is long. Nathan Burch logged the DX Trade platform-scope question as open on the MahiProduct wiki. On 2026-10-29 George was pushing Gerard to get the DX direct connection (dropping T4B) sorted; Cameron Hughes proposed telling him Mahi cannot pick it up until outstanding bills are settled, and Bonnie deferred to David and Susan Cooney (no decision visible). No Slack activity since 2026-10-29; downgraded to watching. Bears on perp-platform-support.
 Next: Mahi to answer what the Compass document covers (DX/cTrader direct, own-platform integration); Cameron Hughes started with DXtrade and cTrader bridge docs.
 Refs: https://mahifx.slack.com/archives/C06UHTDQ8JF/p1787749386714689 https://mahifx.slack.com/archives/C06UHTDQ8JF/p1790264746444999 https://mahifx.slack.com/archives/C06UHTDQ8JF/p1793286376766659
 
 ### pulse-dropcopy-stale — Pulse yield-profile stale alerts from dropped MT5 drop-copy session
-status: open · since: 2026-10-16 · last: 2026-10-16
-State: After the Beeks outage, Alpha's MT5 bridge drop-copy session (MahiFXMT5Bridge -> LIVE1Trades) into analyticsFixServerMT1 timed out at 09:13 UTC on 2026-10-16 and had not reconnected; no Alpha trades reached Pulse after 09:12 UTC and the backgroundJobs stale-yield-profile alert keeps firing. Liam Cordelle said a fix for the alert spam ships in 26.4. Reconnection not confirmed in window.
-Next: Bridge session to be logged back on; alert fix in 26.4.
+status: closed · since: 2026-10-16 · last: 2026-10-16 · closed: 2026-11-30
+State: After the Beeks outage, Alpha's MT5 bridge drop-copy session (MahiFXMT5Bridge -> LIVE1Trades) into analyticsFixServerMT1 timed out at 09:13 UTC on 2026-10-16 and had not reconnected; no Alpha trades reached Pulse after 09:12 UTC and the backgroundJobs stale-yield-profile alert keeps firing. Liam Cordelle said a fix for the alert spam ships in 26.4. Reconnection not confirmed in window. Closed: no activity since last; assumed resolved.
 Refs: https://mahifx.slack.com/archives/C06UHTDQ8JF/p1792153713986749
 
 ### mt5-demo-routing — Routing needed for new Alpha MT5 demo groups
-status: open · since: 2026-10-13 · last: 2026-10-13
-State: Gerard McConnell updated feeds for new ACGd demo MT5 groups (Direct, Qualified High Risk, Swing High Risk, Alpha One routed to Mahi Grads MT5 ML / Alpha1 Q1 MT5 ML; Swing Pro/Raw EA to Mahi Q2 MT5 ML) and asked Mahi to confirm routing exists before he puts them live. Cameron Hughes said he will put it in config on Mahi's end. No confirmation visible.
-Next: Cameron Hughes to apply config and confirm to Gerard.
+status: closed · since: 2026-10-13 · last: 2026-10-13 · closed: 2026-11-30
+State: Gerard McConnell updated feeds for new ACGd demo MT5 groups (Direct, Qualified High Risk, Swing High Risk, Alpha One routed to Mahi Grads MT5 ML / Alpha1 Q1 MT5 ML; Swing Pro/Raw EA to Mahi Q2 MT5 ML) and asked Mahi to confirm routing exists before he puts them live. Cameron Hughes said he will put it in config on Mahi's end. No confirmation visible. Closed: no activity since last; assumed resolved.
 Refs: https://mahifx.slack.com/archives/C06UHTDQ8JF/p1791894322304399
 
 ### arb-classification — Arbitrageur detection lag and classifier changes
-status: watching · since: 2026-05-05 · last: 2026-09-17
-State: 2026-05 skew health check found arbitrageur detection lag costing ~35K/week on XAGUSD; continuity-pool fills on arb-classified flow do not apply last look, and Q1-Arbitrageurs profile uses forced internalisation. Arbs are whitelisted manually when auto-detection misses (riskPath reference market changed BLACKWELL to VELOCITY 2026-06-22; CP 5103699 whitelisted 2026-08-19). Liam Cordelle switched the classifier to run against Pulse 2026-09-16, reverted by Daria Horton after PagerDuty alerts, then re-enabled after a Netty fix. Full report in docs/skew-health/alphacapital/2026-05-05-skew-health.md.
-Next: none open; watch for further detection lag.
+status: closed · since: 2026-05-05 · last: 2026-09-17 · closed: 2026-11-30
+State: 2026-05 skew health check found arbitrageur detection lag costing ~35K/week on XAGUSD; continuity-pool fills on arb-classified flow do not apply last look, and Q1-Arbitrageurs profile uses forced internalisation. Arbs are whitelisted manually when auto-detection misses (riskPath reference market changed BLACKWELL to VELOCITY 2026-06-22; CP 5103699 whitelisted 2026-08-19). Liam Cordelle switched the classifier to run against Pulse 2026-09-16, reverted by Daria Horton after PagerDuty alerts, then re-enabled after a Netty fix. Full report in docs/skew-health/alphacapital/2026-05-05-skew-health.md. Closed: no activity since last; assumed resolved.
 Refs: https://mahifx.slack.com/archives/C06UHTDQ8JF/p1778009823301759 https://mahifx.slack.com/archives/C06UHTDQ8JF/p1789656162589149
 
 ### price-spikes — Spikes from bad Velocity ticks and skew over-amplification
-status: watching · since: 2026-05-05 · last: 2026-09-15
-State: Recurring spikes traced to bad Velocity ticks (BMSL blowouts 2026-05-04; GBPUSD 2026-05-27 via crossed ticks corrupting TOBPN and 100% benchmark skew; GBPNZD 2026-08-31). Responses: MAHI_BENCHMARK_LDN added to continuity pool for NDXUSD/DOWUSD 2026-09-15, 10 pip ceiling cap added to the global override 2026-09-01. Nathan Burch's proposal to cut max skew from 10,000 to 2 pips (2026-05-28) was never confirmed as actioned.
-Next: confirm whether the max skew reduction was applied.
+status: closed · since: 2026-05-05 · last: 2026-09-15 · closed: 2026-11-30
+State: Recurring spikes traced to bad Velocity ticks (BMSL blowouts 2026-05-04; GBPUSD 2026-05-27 via crossed ticks corrupting TOBPN and 100% benchmark skew; GBPNZD 2026-08-31). Responses: MAHI_BENCHMARK_LDN added to continuity pool for NDXUSD/DOWUSD 2026-09-15, 10 pip ceiling cap added to the global override 2026-09-01. Nathan Burch's proposal to cut max skew from 10,000 to 2 pips (2026-05-28) was never confirmed as actioned. Closed: no activity since last; assumed resolved.
 Refs: https://mahifx.slack.com/archives/C06UHTDQ8JF/p1777994333748779 https://mahifx.slack.com/archives/C06UHTDQ8JF/p1779945147921969 https://mahifx.slack.com/archives/C06UHTDQ8JF/p1789460982893339
 
-
 ### weekend-trading — Alpha prop asks about 24/7 weekend trading
-status: watching · since: 2026-09-14 · last: 2026-09-14
-State: Gerard asked about weekend trading on XAU, XAG, WTI, SPX, NDX with reduced leverage and smaller contracts. Andrew Morgan called it the first prop-side ask; plan is explanatory material without commercials. No activity since; reduced to watching.
-Next: Cameron Hughes to send the bespoke draft after review.
+status: closed · since: 2026-09-14 · last: 2026-09-14 · closed: 2026-11-30
+State: Gerard asked about weekend trading on XAU, XAG, WTI, SPX, NDX with reduced leverage and smaller contracts. Andrew Morgan called it the first prop-side ask; plan is explanatory material without commercials. No activity since; reduced to watching. Closed: no activity since last; assumed resolved.
 Refs: https://mahifx.slack.com/archives/C06UHTDQ8JF/p1789378377294579 https://mahifx.slack.com/archives/C06UHTDQ8JF/p1789396646430429
-
-
-### fastmt-requests — FastMT (David Rapp) feature and access requests
-status: closed · since: 2026-07-02 · last: 2026-08-26 · closed: 2026-11-05
-State: Restricted Compass Bridge Operator role provisioned on alphacap-broker for FastMT 2026-07-02, with a standard Compass account to follow. On 2026-08-26 David asked for an MT5 plugin to auto-stop out at an equity threshold then set accounts read-only; not available, a few months out. He also sources from T4B and wants ongoing feature updates and regular flow catch-up calls.
-Next: Mahi to schedule flow catch-up calls and share feature updates. Closed: no activity since 2026-08-26; assumed resolved.
-Refs: https://mahifx.slack.com/archives/C06UHTDQ8JF/p1782978915962429 https://mahifx.slack.com/archives/C06UHTDQ8JF/p1787760873528779
-
-### tempdx-fix-logons — Prices->TempDXPrices FIX session spamming bad-credential logons
-status: closed · since: 2026-10-06 · last: 2026-10-06 · closed: 2026-11-09
-State: Session Prices->TempDXPrices is repeatedly rejected on clientDistributionGateway2 (Invalid username and/or password), generating many alerts on Mahi's side. Cameron Hughes flagged it to Gerard; Arun said not urgent. No activity since 2026-10-06; assumed resolved.
-Refs: https://mahifx.slack.com/archives/C06UHTDQ8JF/p1791277536831499 https://mahifx.slack.com/archives/C06UHTDQ8JF/p1791278615268349
 
 ## Arc
 - 2026-06-07 — Compass upgraded to latest version over the weekend
