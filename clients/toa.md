@@ -10,7 +10,7 @@ channels:
   internal-toa-ops: C035H1VNCAD
   toa-nado-shared: C09RGU1T1GE
 contacts: []
-last_catchup: 2026-11-27T08:14:57Z
+last_catchup: 2026-11-30T08:15:35Z
 status: active
 ---
 
@@ -22,10 +22,10 @@ Several Argamon-raised issues arrive as forwards from `mahi-argamon-operations`,
 ## Streams
 
 ### infra-releases — releases, new gateways and box changes on Argamon/Toa
-status: open · since: 2026-08-17 · last: 2026-11-26
-State: On 11-26 Shyam switched the Toa CHI pricing subscription proxied in from Args NY4 from XTXM_RCTV_HRP_2 to XTXM_RCTV_NWPB_1 (the HRP_2 stream is no longer received; CHG-2611-52WA), picked up on weekend reboots. James self-approved change CHG-2611-Z81H on 11-20 for Sat 11-21 08:00-09:00Z: Compass 26.4 with in-band Aeron metadata on every market (extends the APN KRAKEN-only test from 09-26). On 11-12 traderBinance on Argamon APN1 came down on a BINANCE_FUTURES_UM cancel timeout (order breaches limit 0); Arun was starting it back up. On 11-04 marketDataNado1 on Toa APN1 OOMed again (Inald); James (Toa Labs) disabled PagerDuty for Toa APN1 and Isaac Dann agreed it is fine to stop the box, so the leftover Nado process is being retired. Kraken Futures market data on Argamon APN1 has been down since about 02:20 UTC on 10-30 (Kraken-side incident, PagerDuty open, no resolution seen). Licence renewed 2026-08-17. 26.4 deployed to Argamon LDN/CHI on 09-26, then APN with `connectivity.aeron.metadata.inband` enabled for KRAKEN as a low-risk test. FX contracts were rolled by restart on 09-11. Lee set up new gateways on CHI (09-22), removed the natwest channel from LDN clientDist (restart planned EOD 09-24), and began setting up a new LP in TKY on 10-14. The secondary APN1 box was decommissioned but its multi-region infra was not unwound, so config updates queue up (09-07). hazelcastNode OOMs recurred (08-18, 09-07) and marketDataNado1 OOMed on 10-28 (Shyam restarted it, PagerDuty incident; a Nado process still running despite the wind-down) and CENTROID_NY4_A-MD sessions dropped for about 2 minutes on 09-16, flowing through to Argamon's TOA_CRYPTO-ORDER.
-Next: confirm the weekend reboot picks up the XTXM_RCTV_NWPB_1 change; confirm the 11-21 in-band Aeron change went through; stop the Toa APN1 box (approved 11-04); Lee to finish the TKY LP; unwind the multi-region infra left from the sec-1 decommission.
-Refs: https://mahifx.slack.com/archives/C035H1VNCAD/p1787001242923619 https://mahifx.slack.com/archives/C035H1VNCAD/p1793148848983029 https://mahifx.slack.com/archives/C035H1VNCAD/p1794474981996009 https://mahifx.slack.com/archives/C035H1VNCAD/p1795734257936159
+status: open · since: 2026-08-17 · last: 2026-11-29
+State: On 11-29 Shyam made the same switch for GTSX_RCTV_NYC (GTSX_RCTV_HRP_1 to GTSX_RCTV_NWPB_1, CHG-2611-9CS8) since GTS no longer comes over HRP; GTS data arrives over NWPB once GTS enable it. On 11-26 Shyam switched the Toa CHI pricing subscription proxied in from Args NY4 from XTXM_RCTV_HRP_2 to XTXM_RCTV_NWPB_1 (the HRP_2 stream is no longer received; CHG-2611-52WA), picked up on weekend reboots. James self-approved change CHG-2611-Z81H on 11-20 for Sat 11-21 08:00-09:00Z: Compass 26.4 with in-band Aeron metadata on every market (extends the APN KRAKEN-only test from 09-26). On 11-12 traderBinance on Argamon APN1 came down on a BINANCE_FUTURES_UM cancel timeout (order breaches limit 0); Arun was starting it back up. On 11-04 marketDataNado1 on Toa APN1 OOMed again (Inald); James (Toa Labs) disabled PagerDuty for Toa APN1 and Isaac Dann agreed it is fine to stop the box, so the leftover Nado process is being retired. Kraken Futures market data on Argamon APN1 has been down since about 02:20 UTC on 10-30 (Kraken-side incident, PagerDuty open, no resolution seen). Licence renewed 2026-08-17. 26.4 deployed to Argamon LDN/CHI on 09-26, then APN with `connectivity.aeron.metadata.inband` enabled for KRAKEN as a low-risk test. FX contracts were rolled by restart on 09-11. Lee set up new gateways on CHI (09-22), removed the natwest channel from LDN clientDist (restart planned EOD 09-24), and began setting up a new LP in TKY on 10-14. The secondary APN1 box was decommissioned but its multi-region infra was not unwound, so config updates queue up (09-07). hazelcastNode OOMs recurred (08-18, 09-07) and marketDataNado1 OOMed on 10-28 (Shyam restarted it, PagerDuty incident; a Nado process still running despite the wind-down) and CENTROID_NY4_A-MD sessions dropped for about 2 minutes on 09-16, flowing through to Argamon's TOA_CRYPTO-ORDER.
+Next: confirm the weekend reboot picks up the XTXM_RCTV_NWPB_1 change; GTS to enable NWPB feed; confirm the 11-21 in-band Aeron change went through; stop the Toa APN1 box (approved 11-04); Lee to finish the TKY LP; unwind the multi-region infra left from the sec-1 decommission.
+Refs: https://mahifx.slack.com/archives/C035H1VNCAD/p1787001242923619 https://mahifx.slack.com/archives/C035H1VNCAD/p1793148848983029 https://mahifx.slack.com/archives/C035H1VNCAD/p1794474981996009 https://mahifx.slack.com/archives/C035H1VNCAD/p1795985862606579
 
 ### dropcopy-no-fwd-route — hrpFxDropCopy1 rejects on Toa-Argamon LDN
 status: open · since: 2026-11-26 · last: 2026-11-26
@@ -68,12 +68,6 @@ status: watching · since: 2026-10-05 · last: 2026-10-11
 State: Disk alert on 2026-10-05. Most space is model weights under `common/var`, plus EBS data that James said can be deleted. On 10-11 Nathan extended the volume by 50GB (422GB of 470GB, about 90%, down to about 80%) rather than the 200GB first proposed. Watching because EBS data deletion and model-weight growth are not confirmed.
 Next: someone to delete the EBS data.
 Refs: https://mahifx.slack.com/archives/C035H1VNCAD/p1791220309661789 https://mahifx.slack.com/archives/C035H1VNCAD/p1791711442423979
-
-### config-breakage — bad config writes stopping processes
-status: closed · since: 2026-08-23 · last: 2026-09-13 · closed: 2026-11-13
-State: A recurring failure mode is a config write that live processes tolerate but that breaks them at the next restart. On 2026-08-20 a "B2Prime FX" profile with GBPUSD as a Currency asset sat in the store, then took down four distribution/state-monitor processes on LDN and CHI until Sam Hewitt removed it on 08-23. 2026-09-01 pricerInstiLight2 on LDN went down while Elan was changing config. 2026-09-13 Argamon APN1 pricers would not start ("DefaultIndex OMX is not in the name factory"); Daria could not find OMX in config, Lee said he was looking, and Argamon flagged it too. No resolution is visible in-channel.
-No activity since 2026-09-13; assumed resolved.
-Refs: https://mahifx.slack.com/archives/C035H1VNCAD/p1787462723096659 https://mahifx.slack.com/archives/C035H1VNCAD/p1788223120406549 https://mahifx.slack.com/archives/C035H1VNCAD/p1789286572338989
 
 ## Arc
 - 2025-09 — CVEX wound down (rebranded Pascal/Jetstream).
