@@ -21,7 +21,7 @@ contacts:
   - {name: "Jem", role: "Argamon exec (also 'Jeremy'); on weekly strategy calls with Elan, Daria and Shyam; surname unknown", confidence: low}
   - {name: "Joanna Theofanous", role: "Argamon ops; no activity seen in window", confidence: low}
   - {name: "Alexander Karnadi", role: "Argamon analytics/reconciliation; no activity seen in window", confidence: low}
-last_catchup: 2026-11-27T08:14:59Z
+last_catchup: 2026-11-30T08:15:35Z
 status: active
 ---
 
@@ -34,10 +34,10 @@ GTS HRP sessions were retired on 10-27 (no GTS via NWM market in Compass yet). T
 ## Streams
 
 ### gts-hrp-nwm — HRP LP sessions wound down in favour of NWM/NWPB
-status: open · since: 2026-10-27 · last: 2026-11-27
-State: Cleanup continues: on 11-26 Shyam switched the Toa CHI pricing subscription proxied from Args NY4 from XTXM_RCTV_HRP_2 to XTXM_RCTV_NWPB_1 because HRP_2 no longer arrives (CHG-2611-52WA, live at the weekend reboots), and CHG-2611-9CS8 (Fri 11-27 01:30Z to Sun 11-29 21:00Z) renames the GTS markets to NatWest and adds Jane to the wide lists. Earlier, CHG-2611-PA7W (Shyam, 11-12) planned the GTS LP remap to NatWest PB for Sun 15 Nov (ZD 23769 window; outcome never confirmed), and Levi's 11-11 pool change list replaced HRP PB markets with NWPB for HSBC, UBS, NWM (and JLQD on crypto/FX hybrid), excluding Jane St (awaiting NWM sessions), keeping HSBC on HRP for metals and HSBC+UBS on HRP for XPT/XPD, with NWPB minimums dropped (FX 250k to 1k, XAUUSD 50 to 1, XAGUSD 15k to 50); Daria applies via EOD restarts. On 10-27 13 trades went to GTS via NWM after NY Compass kept sending to the retired GTS_HRP; Argamon booked them manually and Compass keeps them under GTSX_RCTV_HRP_1, so per-LP reconciliation needs a mapping. There is no GTS via NWM market in Compass. On 10-28 JPM and HSBC moved to NWPB feeds (Levi to decomm unused _2 and HRP feeds); HSBC market data is to be restarted at EOD.
-Next: Mahi to confirm the 11-27 to 11-29 weekend changes took effect and the NY pool changes were applied; Argamon to say whether they want a GTS via NWM market in Compass; Mahi to restart HSBC market data at EOD and confirm prices stream.
-Refs: https://mahifx.slack.com/archives/C06TW3D8NMV/p1793062310809789 https://mahifx.slack.com/archives/C083GP5F1CL/p1793166381823569 https://mahifx.slack.com/archives/C083GP5F1CL/p1794365783062669 https://mahifx.slack.com/archives/C06U76A7ZJR/p1795742597884209
+status: open · since: 2026-10-27 · last: 2026-11-29
+State: Cleanup continues: on 11-29 (20:57Z) Shyam did the same for GTSX_RCTV_NYC, switching GTSX_RCTV_HRP_1 to GTSX_RCTV_NWPB_1 under CHG-2611-9CS8 as GTS no longer arrives over HRP; GTS will flow over NWPB once GTS enable it. On 11-26 Shyam switched the Toa CHI pricing subscription proxied from Args NY4 from XTXM_RCTV_HRP_2 to XTXM_RCTV_NWPB_1 because HRP_2 no longer arrives (CHG-2611-52WA, live at the weekend reboots), and CHG-2611-9CS8 (Fri 11-27 01:30Z to Sun 11-29 21:00Z) renames the GTS markets to NatWest and adds Jane to the wide lists. Levi's 11-11 pool change list replaced HRP PB markets with NWPB for HSBC, UBS, NWM (and JLQD on crypto/FX hybrid), excluding Jane St (awaiting NWM sessions), keeping HSBC/UBS on HRP for some metals, with NWPB minimums dropped; Daria applies via EOD restarts. On 10-27 13 trades went to GTS via NWM after NY Compass kept sending to the retired GTS_HRP; Argamon booked them manually and Compass keeps them under GTSX_RCTV_HRP_1, so per-LP reconciliation needs a mapping. There is no GTS via NWM market in Compass. On 10-28 JPM and HSBC moved to NWPB feeds (Levi to decomm unused _2 and HRP feeds); HSBC market data is to be restarted at EOD.
+Next: GTS to enable NWPB so GTS prices arrive; Mahi to confirm the NY pool changes were applied; Argamon to say whether they want a GTS via NWM market in Compass; Mahi to restart HSBC market data at EOD and confirm prices stream.
+Refs: https://mahifx.slack.com/archives/C06TW3D8NMV/p1793062310809789 https://mahifx.slack.com/archives/C083GP5F1CL/p1793166381823569 https://mahifx.slack.com/archives/C083GP5F1CL/p1794365783062669 https://mahifx.slack.com/archives/C035H1VNCAD/p1795985862606579
 
 ### fast-hedge-whitelist — Retail book fast-hedge whitelist pruning
 status: open · since: 2026-11-27 · last: 2026-11-27
