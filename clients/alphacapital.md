@@ -12,7 +12,7 @@ channels:
 contacts:
   - {name: "Gerard McConnell", role: "Alpha Capital, routing / platform / prop-product contact", confidence: low}
   - {name: "Jade", role: "Alpha Capital (last name and role unknown; raised statement of account request 2026-05-22)", confidence: low}
-last_catchup: 2026-11-30T08:15:00Z
+last_catchup: 2026-12-01T08:12:53Z
 status: active
 ---
 
@@ -23,6 +23,12 @@ Meeting 2026-11-27 (Andrew Morgan with Dave and George): Mahi wants to support A
 Billing: Alpha still 4 invoices behind (2026-10-29); Mahi is holding the DX direct connection until bills are settled, and Andrew Morgan is preparing a business review plus a tighter-spread proposal alongside the collections chase.
 
 ## Streams
+
+### ops-trial-plans — Alpha OPS limited-time trial plans on alpha cap prop
+status: open · since: 2026-11-30 · last: 2026-11-30
+State: George (Alpha) told Cameron Hughes on 2026-11-30 that Alpha is setting up limited-time evaluation trial plans, called OPS plans, on alpha cap prop; Cameron Hughes reads it as similar to BrightFunded's trials. No detail yet on flow, routing or config needs.
+Next: Watch for routing / config asks for the OPS plans.
+Refs: https://mahifx.slack.com/archives/C06UHTDQ8JF/p1796058106036789
 
 ### perp-platform-support — Mahi support for Alpha's perp platform buildout
 status: open · since: 2026-11-27 · last: 2026-11-27
