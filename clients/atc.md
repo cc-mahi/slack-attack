@@ -13,7 +13,7 @@ channels:
 contacts:
   - {name: David Manoukian, role: "ATC trading/sales lead (Dave M); raises execution and depth issues in #mahi-atc"}
   - {name: Malik Khan, role: "ATC ops/back office; LP and connectivity contact, owns UAT and whitelisting requests"}
-last_catchup: 2026-11-30T08:12:56Z
+last_catchup: 2026-12-01T08:12:52Z
 status: active
 ---
 ## Now
@@ -25,16 +25,16 @@ Top risk: Mahi-held LP cross positions dwarfed client trades; auditors escalated
 ## Streams
 
 ### seychelles-uat — Seychelles entity, dev connections and UAT feed
-status: open · since: 2026-05-19 · last: 2026-11-24
-State: On 2026-11-12 Dave reported no prices for index and energy CFDs on SC production; Nathan Burch found none of the instruments in LIQUIDITY_POOL_SC and added them with an EOD restart, but Dave still saw no prices on 11-13. Nathan had missed scheduling the clientDistributionGateway restart; after a weekend restart by 11-16 all index and energy CFDs price except F40EUR and JPXUSD, which Britannia rejects as invalid symbols (requested as FRA40 and JPXUSD); Mahi asked ATC to check Britannia's names for France 40 and Japan 225. Seychelles (SC) infrastructure is live (SC channel, books, hedgers) with BVI-only LP routing; on the 2026-09-16 call Malik said ATC wants to move from UK plus SC connections to SC only, and ATC's dev team needs connections to both servers (two new sessions for ATC Broker). UAT feed/server restarts are a recurring weekly ask from Malik and Dave (since 09-02, latest 11-24 evening when Malik asked for UAT prices to be started and Nathan brought the UAT server and Compass UAT online by 21:11 UTC; earlier 11-09/11-10, actioned by Rory/Daria); the UAT gateway moved to 9012/9013 on 09-14, needing re-whitelisting. On 11-02 the MT5 SC orders session (orders_mt5_sc) could not log on: MT5 resets FIX sequence numbers at 00:00 while Mahi's session runs Sun 20:00 to Fri 21:00 UTC; ATC asked to align.
+status: open · since: 2026-05-19 · last: 2026-11-30
+State: On 2026-11-12 Dave reported no prices for index and energy CFDs on SC production; Nathan Burch found none of the instruments in LIQUIDITY_POOL_SC and added them with an EOD restart, but Dave still saw no prices on 11-13. Nathan had missed scheduling the clientDistributionGateway restart; after a weekend restart by 11-16 all index and energy CFDs price except F40EUR and JPXUSD, which Britannia rejects as invalid symbols (requested as FRA40 and JPXUSD); Mahi asked ATC to check Britannia's names for France 40 and Japan 225. Seychelles (SC) infrastructure is live (SC channel, books, hedgers) with BVI-only LP routing; on the 2026-09-16 call Malik said ATC wants to move from UK plus SC connections to SC only, and ATC's dev team needs connections to both servers (two new sessions for ATC Broker). UAT feed/server restarts are a recurring weekly ask from Malik and Dave (since 09-02, latest 11-30 when Dave asked for the UAT feed to be activated and Rory confirmed access by 16:41 UTC, and 11-24 evening when Nathan brought the UAT server and Compass UAT online; earlier 11-09/11-10, actioned by Rory/Daria); the UAT gateway moved to 9012/9013 on 09-14, needing re-whitelisting. On 11-02 the MT5 SC orders session (orders_mt5_sc) could not log on: MT5 resets FIX sequence numbers at 00:00 while Mahi's session runs Sun 20:00 to Fri 21:00 UTC; ATC asked to align.
 Next: ATC (Dave/Malik) to get Britannia's symbol names for France 40 and Japan 225; Nathan to confirm pricing at market open; ATC to align orders_mt5_sc MT5 reset schedule with Sun 20:00-Fri 21:00 UTC; Mahi to create the two dev connections; re-enable SC monitoring when connections are expected.
-Refs: https://mahifx.slack.com/archives/C046RNF64VD/p1782992990487589 https://mahifx.slack.com/archives/C04AZM0LPMH/p1794790970454859 https://mahifx.slack.com/archives/C04AZM0LPMH/p1795552449593369
+Refs: https://mahifx.slack.com/archives/C046RNF64VD/p1782992990487589 https://mahifx.slack.com/archives/C04AZM0LPMH/p1794790970454859 https://mahifx.slack.com/archives/C04AZM0LPMH/p1796054054565739
 
-### velocity-ny-position-id — hybrid hedger built EURUSD/AUDUSD positions after NY-ID miss
-status: open · since: 2026-11-20 · last: 2026-11-20
-State: On 2026-11-20 ~02:06 UTC Velocity put ATC under margin call; Dave found 53M short EURUSD at Finalto and 20M long at Velocity (plus ~17M AUDUSD), the hedger sending orders to one LP without checking the opposite position at the other. Dave said "we can not have position buildups" and was disappointed. Daria stopped flow there and Nathan flattened EURUSD at Velocity (33.25M short at Finalto, flat Velocity) and AUDUSD (1M short Finalto, flat Velocity) by 03:13. Cause (Daria): after the NY-to-LDN migration older positions are stored under NY market IDs; the hybrid looks up positions by position ID, so with the hedger pointed at A_HOUSE it missed ~120m long EURUSD held under NY IDs, saw ATC short at Velocity and bought EURUSD there through the LPR rules. Daria switched the market position party back to HOUSE; the biggest remaining NY position is 4.2m AUDUSD and smaller ones are left to close via the hybrid. Zendesk 23880 raised for dev to fix how these positions are stored. The same pattern left GBPUSD 2.51M short at Velocity and long at Finalto on 11-20; with Malik's OK Rory turned hybridHedger1 and arbHedger1 off, bought 2,505,748 at Velocity and sold the same at Finalto at TOB, confirmed Velocity flat under HOUSE ~16:26 UTC and turned the hedgers back on; Malik confirmed plenty of margin at Velocity (Dave said it had been -20K the day before).
-Next: Dev to fix NY-ID position storage (Zendesk 23880); confirm no remaining NY-ID positions; ATC to confirm NOP; Dave expects an LP-with-opposite-position routing rule.
-Refs: https://mahifx.slack.com/archives/C04AZM0LPMH/p1795140403241519 https://mahifx.slack.com/archives/C04AZM0LPMH/p1795143064229409 https://mahifx.slack.com/archives/C04AZM0LPMH/p1795192248961379
+### spx-hedger-flatten — CFD hedger bought SPX at Velocity during flatten
+status: open · since: 2026-11-10 · last: 2026-11-30
+State: On 2026-11-10 ~15:30 UTC, while Cameron Hughes was flattening the CFD book via the GUI with the CFD hedger unexpectedly on, Compass CFD Praxis bought 3,168 SPX at Velocity against fake client positions (real exposure 137); Malik had Velocity undo them and it was sold back by 16:20 for a realised -$80.5k. The hedger was switched off at 16:37 and stays off overnight (residual ~-138 SPX and a few index lots unhedged unless Malik asks for a hand hedge before the roll). RCA and client report drafted for Will's sign-off; one RCA question on the 15:14 book switch is open. housePositionServer1 tradePositionInconsistent alerts fired every 5 min after the GUI flatten; CFD side resolved by Isaac, SI books still alert (Isaac, 11-11). Position corrections now go only through /position-adjustment-import with hedgers confirmed off; change records for the flattens, unwind and rule edits are owed retrospectively. On 2026-11-17 ~15:49 UTC Rory bounced hybridHedgerPraxis1 (trades to Velocity) after DOW risk would not clear: the hedger had dynamic speed scaling left at 0.001, reverted to 1; midStyle was switched from adaptive to execution markets and scaling raised to 100, and the DOW then hedged with a profit (Will: "we can say it was hedging", but another FCA headache); which change allowed it is still unclear. On 2026-11-30 Cameron Hughes imported 11 new A_CFD books plus B_CFD_CLIENTS and created hybridHedgerCFD1 (rules copied from hybridHedgerPraxisCFD1, new books/parties, still Velocity execution), deployed by infra and left OFF by default; it has nothing to hedge until the cutover moves positions into the A books. Will wants the CFD structure cleaned up (separate book per LP dates from before trade position tracking; rename hedging procs to hybridCFD1) as a long-term plan alongside running risk.
+Next: Cutover of CFD positions into the A_CFD books, then enable hybridHedgerCFD1; Rory to establish whether midStyle or speed scaling cleared the DOW; Will to plan the CFD book/hedger rename; Will to sign off and send the client report to Malik by 09:00 11-11; Isaac to clear the SI-book alerts; CFD hedger back on only after the rebase; retrospective change records.
+Refs: https://mahifx.slack.com/archives/C046RNF64VD/p1794325120967939 https://mahifx.slack.com/archives/C046RNF64VD/p1794332098551479 https://mahifx.slack.com/archives/C046RNF64VD/p1794930550849329 https://mahifx.slack.com/archives/C046RNF64VD/p1796039850050139
 
 ### britannia-triangle-arb — Britannia prime connectivity and triangulation arb flow
 status: open · since: 2026-09-15 · last: 2026-11-25
@@ -42,17 +42,17 @@ State: Re-opened: live Britannia testing started 2026-11-09; on 11-10 Dave confi
 Next: Dave to retest US500 at qty 1 (was due 11-23; no result seen); Dave to confirm the 28050002 test trades (11-11 19:51 and 19:54 UTC) so Nathan can add it to the Britannia rule; Dave to confirm the test fill appears on the Britannia GUI; Cameron Hughes to model ATC's proposed spreads by volume tier with Britannia costs; Britannia WL; arb trade data and write-up for Dave and compliance.
 Refs: https://mahifx.slack.com/archives/C046RNF64VD/p1789485221018859 https://mahifx.slack.com/archives/C046RNF64VD/p1791214089857239 https://mahifx.slack.com/archives/C04AZM0LPMH/p1794340074134389 https://mahifx.slack.com/archives/C04AZM0LPMH/p1795643649870269
 
+### velocity-ny-position-id — hybrid hedger built EURUSD/AUDUSD positions after NY-ID miss
+status: open · since: 2026-11-20 · last: 2026-11-20
+State: On 2026-11-20 ~02:06 UTC Velocity put ATC under margin call; Dave found 53M short EURUSD at Finalto and 20M long at Velocity (plus ~17M AUDUSD), the hedger sending orders to one LP without checking the opposite position at the other. Dave said "we can not have position buildups" and was disappointed. Daria stopped flow there and Nathan flattened EURUSD at Velocity (33.25M short at Finalto, flat Velocity) and AUDUSD (1M short Finalto, flat Velocity) by 03:13. Cause (Daria): after the NY-to-LDN migration older positions are stored under NY market IDs; the hybrid looks up positions by position ID, so with the hedger pointed at A_HOUSE it missed ~120m long EURUSD held under NY IDs, saw ATC short at Velocity and bought EURUSD there through the LPR rules. Daria switched the market position party back to HOUSE; the biggest remaining NY position is 4.2m AUDUSD and smaller ones are left to close via the hybrid. Zendesk 23880 raised for dev to fix how these positions are stored. The same pattern left GBPUSD 2.51M short at Velocity and long at Finalto on 11-20; with Malik's OK Rory turned hybridHedger1 and arbHedger1 off, bought 2,505,748 at Velocity and sold the same at Finalto at TOB, confirmed Velocity flat under HOUSE ~16:26 UTC and turned the hedgers back on; Malik confirmed plenty of margin at Velocity (Dave said it had been -20K the day before).
+Next: Dev to fix NY-ID position storage (Zendesk 23880); confirm no remaining NY-ID positions; ATC to confirm NOP; Dave expects an LP-with-opposite-position routing rule.
+Refs: https://mahifx.slack.com/archives/C04AZM0LPMH/p1795140403241519 https://mahifx.slack.com/archives/C04AZM0LPMH/p1795143064229409 https://mahifx.slack.com/archives/C04AZM0LPMH/p1795192248961379
+
 ### beeks-firewall-reboot — Beeks firewall reboot maintenance window for ATC
 status: open · since: 2026-11-19 · last: 2026-11-19
 State: On 2026-11-19 Malik forwarded Beeks NOCINT-861756 (firewall reboot maintenance window, 15/11/2026 as stated) pending Beeks' CAB approval, and assumed Mahi handles ATC servers in the ecosystem except the MT5 server that ATC IT manages. Will told him that should be fine and asked Liam to confirm; Liam will speak to Will on 11-20.
 Next: Liam/Will to confirm Mahi covers the window and Beeks CAB outcome.
 Refs: https://mahifx.slack.com/archives/C046RNF64VD/p1795110016057249 https://mahifx.slack.com/archives/C046RNF64VD/p1795110234856299
-
-### spx-hedger-flatten — CFD hedger bought SPX at Velocity during flatten
-status: open · since: 2026-11-10 · last: 2026-11-17
-State: On 2026-11-10 ~15:30 UTC, while Cameron Hughes was flattening the CFD book via the GUI with the CFD hedger unexpectedly on, Compass CFD Praxis bought 3,168 SPX at Velocity against fake client positions (real exposure 137); Malik had Velocity undo them and it was sold back by 16:20 for a realised -$80.5k. The hedger was switched off at 16:37 and stays off overnight (residual ~-138 SPX and a few index lots unhedged unless Malik asks for a hand hedge before the roll). RCA and client report drafted for Will's sign-off; one RCA question on the 15:14 book switch is open. housePositionServer1 tradePositionInconsistent alerts fired every 5 min after the GUI flatten; CFD side resolved by Isaac, SI books still alert (Isaac, 11-11). Position corrections now go only through /position-adjustment-import with hedgers confirmed off; change records for the flattens, unwind and rule edits are owed retrospectively. On 2026-11-17 ~15:49 UTC Rory bounced hybridHedgerPraxis1 (trades to Velocity) after DOW risk would not clear: the hedger had dynamic speed scaling left at 0.001, reverted to 1; midStyle was switched from adaptive to execution markets and scaling raised to 100, and the DOW then hedged with a profit (Will: "we can say it was hedging", but another FCA headache); which change allowed it is still unclear. Will wants the CFD structure cleaned up (separate book per LP dates from before trade position tracking; rename hedging procs to hybridCFD1) as a long-term plan alongside running risk.
-Next: Rory to establish whether midStyle or speed scaling cleared the DOW; Will to plan the CFD book/hedger rename; Will to sign off and send the client report to Malik by 09:00 11-11; Isaac to clear the SI-book alerts; CFD hedger back on only after the rebase; retrospective change records.
-Refs: https://mahifx.slack.com/archives/C046RNF64VD/p1794325120967939 https://mahifx.slack.com/archives/C046RNF64VD/p1794332098551479 https://mahifx.slack.com/archives/C046RNF64VD/p1794930550849329
 
 ### pnl-currency-rec — non-USD P&L legs and LP position reconciliation
 status: open · since: 2026-07-09 · last: 2026-11-17
@@ -86,12 +86,6 @@ State: On 2026-11-03 Will flagged a P&L drop at ~07:10 UTC and traced it to an a
 Next: Watch whether EURCHF arbing recurs after the markup.
 Refs: https://mahifx.slack.com/archives/C046RNF64VD/p1793696634409629 https://mahifx.slack.com/archives/C046RNF64VD/p1793697495114959
 
-### gold-position-mismatch — Compass vs ATC gold positions disagree
-status: open · since: 2026-10-29 · last: 2026-10-29
-State: On 10-29 Dave said ATC's gold positions do not match Compass, and that FAU shows zero open positions at ATC, Spotex and Finalto (no SHI at Finalto either). Compass shows net client positions XAU -280.9 and SHI 309.4; Cameron Hughes suspected client and LP positions diverged during a failover and said he is looking into it. Likely related to the xbt-phantom-position pattern of Compass holding positions that do not exist at the LP.
-Next: Cameron Hughes to reconcile Compass XAU/FAU/SHI positions against ATC and Finalto and adjust Compass.
-Refs: https://mahifx.slack.com/archives/C04AZM0LPMH/p1793286377179559 https://mahifx.slack.com/archives/C04AZM0LPMH/p1793293226695989
-
 ### monthly-pnl-report — monthly P&L report for Jack
 status: watching · since: 2026-06-07 · last: 2026-11-10
 State: Jack Manoukian wants the P&L report alongside each invoice; August was requested 2026-09-12 (Bonnie asked if it could be sent proactively), September was posted unprompted by Cameron Hughes on 10-01, and October was requested by Jack and delivered by Cameron Hughes on 11-10. April trade CSVs were delivered 09-17.
@@ -120,6 +114,11 @@ State: No activity since 2026-10-05; downgraded to watching. Velocity complained
 Next: Malik to relay Velocity's response and any symbols to drop; Cameron Hughes to confirm the cap is live.
 Refs: https://mahifx.slack.com/archives/C04AZM0LPMH/p1791190471362809 https://mahifx.slack.com/archives/C04AZM0LPMH/p1791215001177869
 
+### gold-position-mismatch — Compass vs ATC gold positions disagree
+status: closed · since: 2026-10-29 · last: 2026-10-29 · closed: 2026-12-01
+State: No activity since 2026-10-29; assumed resolved. On 10-29 Dave said ATC's gold positions do not match Compass, and that FAU shows zero open positions at ATC, Spotex and Finalto (no SHI at Finalto either). Compass shows net client positions XAU -280.9 and SHI 309.4; Cameron Hughes suspected client and LP positions diverged during a failover and said he is looking into it. Likely related to the xbt-phantom-position pattern of Compass holding positions that do not exist at the LP.
+Refs: https://mahifx.slack.com/archives/C04AZM0LPMH/p1793286377179559 https://mahifx.slack.com/archives/C04AZM0LPMH/p1793293226695989
+
 ### xbt-phantom-position — XBTUSD and DOW CFD positions differ from ATC's own rec
 status: closed · since: 2026-10-26 · last: 2026-10-26 · closed: 2026-11-26
 State: No activity since 2026-10-26; assumed resolved (position rec work continues under lp-cross-positions and gold-position-mismatch). ATC's own rec flagged CFD differences on 2026-10-26: XBTUSD is flat on ATC's side and at Finalto while Compass shows 64 client and LP side, and DOW is about 0.5 on the client side versus 1.77 in Compass (not netted to Velocity correctly). Dave asked why Compass shows a position that does not exist at Finalto; Cameron Hughes said it is likely trading outside Compass (manual close-outs or failover routing) and Compass needs position updates, being worked with Malik. CFDs hedge 1-1 with the inbound instrument.
@@ -130,11 +129,6 @@ Refs: https://mahifx.slack.com/archives/C04AZM0LPMH/p1793023106101569 https://ma
 status: closed · since: 2026-10-13 · last: 2026-10-21 · closed: 2026-11-23
 State: No activity since 2026-10-21; assumed resolved. XAUUSD ladder is floored at the LP spread (~3k oz firm depth behind 12.6k published); Dave relied on the numbers.
 Refs: https://mahifx.slack.com/archives/C04AZM0LPMH/p1791902732632709 https://mahifx.slack.com/archives/C04AZM0LPMH/p1791907572332459 https://mahifx.slack.com/archives/C04AZM0LPMH/p1792590024121469
-
-### beeks-ld-incident — Beeks LD networking incident, ATC failover
-status: closed · since: 2026-10-16 · last: 2026-10-16 · closed: 2026-11-16
-State: No activity since 2026-10-16; assumed resolved. A Beeks LD networking incident hit ATC's spotex MT5 sessions; ATC failed over and Liam said it was safe to switch back around 12:07 BST.
-Refs: https://mahifx.slack.com/archives/C04AZM0LPMH/p1792143086471619 https://mahifx.slack.com/archives/C04AZM0LPMH/p1792150199815879
 
 ### fxcm-connection — FXCM logon rejects and failed auto-restarts
 status: closed · since: 2026-06-04 · last: 2026-09-23 · closed: 2026-11-23
