@@ -15,7 +15,7 @@ contacts:
   - {name: Layan, role: "GCC ops; posts daily Finalto gold fills asking Compass adjustment", confidence: low}
   - {name: Carl Tannous, role: "GCC ops; closes positions, escalates Finalto unresponsiveness", confidence: low}
   - {name: Khalil, role: "senior GCC contact above Youssef; pushed $70k compensation demand after 2026-05-15 XAGUSD incident", confidence: low}
-last_catchup: 2026-11-30T08:13:10Z
+last_catchup: 2026-12-01T08:13:44Z
 status: active
 ---
 ## Now
@@ -31,6 +31,18 @@ State: On the 11-27 call (Rory's notes) GCC named the first two insto tags to tu
 Next: GCC to answer Daria on the stricter LR; Daria to apply LR change if agreed; Rory/Nathan to watch Inst book flow and treat 4004581 as 4004571 once confirmed; GCC to finish tag concatenation with FXCubic.
 Refs: https://mahifx.slack.com/archives/C09QS1NUA80/p1791287464442599 https://mahifx.slack.com/archives/C09QS1NUA80/p1795780920591389 https://mahifx.slack.com/archives/C09QS1NUA80/p1796003293031029
 
+### layan-adjustments — Daily Finalto gold fill reports, Compass adjustment
+status: open · since: 2026-04-30 · last: 2026-11-30
+State: Almost every weekday ~15:00 UTC GCC ops (Layan, lately Nael) posts a gold long (occasionally short, sometimes silver) filled on Finalto (from 11-20 also Amana) and asks Mahi to adjust Compass; Rory, Cameron Hughes, William or Isaac Dann acknowledges and confirms. Since 11-04 Rory answers "will do" within minutes and confirms done same day, though confirmation sometimes lags 1-3 hours (11-20 to 11-25: confirmed within 11 min to 2h; 11-30: Nael's 5,718 oz long at 11:10 and Layan's 202 oz short at 15:12 both acknowledged within minutes, no done-confirmation visible yet; 11-26: 1,219 oz at 10:39 acknowledged in 30 min and 2,648 oz at 15:09 confirmed done in 9 min). Earlier gaps: GCC chased on 09-22, 10-07, 10-09, 10-13; no done-confirmation on 10-21, 10-27, 10-29. Late on 10-27 Carl posted GCC's LP exposure and Daria found Compass showed 4,081 XAU vs the client's 6,404; positions aligned and Carl confirmed.
+Next: Rory/ops to confirm the 10-21 gold and silver adjustment and the 10-09 2,572 oz Finalto gold adjustment to Layan; confirm each adjustment in thread same day.
+Refs: https://mahifx.slack.com/archives/C09PNC1MFAA/p1786976522444999 https://mahifx.slack.com/archives/C09PNC1MFAA/p1793117803222009 https://mahifx.slack.com/archives/C09PNC1MFAA/p1796051555740389
+
+### amana-lp — Amana as hedging venue and taker
+status: open · since: 2026-09-14 · last: 2026-11-30
+State: On 11-30 13:51 UTC Nael noticed Amana had disconnected; Isaac Dann saw Mahi's logons rejected (END_OF_STREAM) and asked GCC to raise it with Amana, and it was reconnected by 13:56. Amana was set up from 09-14 (XAUUSD and EURUSD mapped, in the beta pricer since late Sep); Nael approved test trades 09-23 and they looked good. GCC hesitated on 10-20, but on 11-06 Rory said he had confirmed with Youssef that Amana comes into the mix the week of 11-09 to help hedging costs overall. On 11-10 Youssef confirmed Amana is funded and flow can start; Rory added Amana to the RPMS, BMSL and MWMS pricers and the arb and hybrid hedgers, and the first hedge trade (XAUUSD) went to Amana at 13:03 UTC. On 11-11 Rory set a 40M USD Amana NOP limit (Nael's ask) in risk.nop.perMarket. Daria set up hybridHedgerManualAmana1 for position moving (11-12, tested). Amana mapping covers only XAUUSD, XAGUSD and EURUSD; other instruments to be scoped once Youssef supplies Amana's symbol list. Youssef is thinking of pressuring LMAX and Finalto on TOB and execution; Rory to bring Amana-vs-LP numbers (due 11-13). The Amana tag solution shipped in the 11-14 Compass upgrade. On 11-17 Will Carter noted the Amana side shows GCC's flow in its own Compass yield profiles and that Amana's contact is struggling to read it; Will said Mahi optimises each Compass treating LPs as an anonymous random panel, so Amana's pricing will be optimised on the same basis. On 11-23 Nael asked for the Amana NOP limit to go from 40M to 80M USD and Rory applied it and bounced the hedgers.
+Next: Rory to send Amana vs LMAX/Finalto performance numbers (11-13) and hand manual-hedger details to GCC; Youssef to supply Amana symbol list; Rory to map remaining instruments.
+Refs: https://mahifx.slack.com/archives/C09QS1NUA80/p1789388024317479 https://mahifx.slack.com/archives/C09PNC1MFAA/p1794504876996289 https://mahifx.slack.com/archives/C09QS1NUA80/p1795446740713619 https://mahifx.slack.com/archives/C09PNC1MFAA/p1796046660164329
+
 ### xau-sunday-open — Wider XAUUSD size pricing at the Sunday open
 status: open · since: 2026-11-27 · last: 2026-11-27
 State: Rory's change (11-27, change record and change-set linked in his post): from Sunday 11-29 23:00-23:15 UTC only, XAUUSD orders above 1,000 oz price off a wider ladder (2,000 oz $3.00, 3,000 oz $4.00 vs $1.37 / $1.69 today), because 700154's large clips at the open were priced well inside LP full-size prices (22 Nov 2,373 oz clip got $1.33 vs Finalto $3.75, LMAX $6.70). Live via a gold-only timetable override plus a wider SINGAPORE_MONDAY ladder on the two LDN client pricers; pricers restarted one at a time on 11-27. Not discussed with the client in Slack.
@@ -43,12 +55,6 @@ State: GCC is the first install writing per-trade billed skew rows (billedskewpr
 Next: explain the 11-25 difference; roll out the writer to other installs on the fixed 26.4 build.
 Refs: https://mahifx.slack.com/archives/C09QS1NUA80/p1795699496411099
 
-### layan-adjustments — Daily Finalto gold fill reports, Compass adjustment
-status: open · since: 2026-04-30 · last: 2026-11-26
-State: Almost every weekday ~15:00 UTC GCC ops (Layan, lately Nael) posts a gold long (occasionally short, sometimes silver) filled on Finalto (from 11-20 also Amana) and asks Mahi to adjust Compass; Rory, Cameron Hughes, William or Isaac Dann acknowledges and confirms. Since 11-04 Rory answers "will do" within minutes and confirms done same day, though confirmation sometimes lags 1-3 hours (11-20 to 11-25: confirmed within 11 min to 2h; 11-26: 1,219 oz at 10:39 acknowledged in 30 min and 2,648 oz at 15:09 confirmed done in 9 min). Earlier gaps: GCC chased on 09-22, 10-07, 10-09, 10-13; no done-confirmation on 10-21, 10-27, 10-29. Late on 10-27 Carl posted GCC's LP exposure and Daria found Compass showed 4,081 XAU vs the client's 6,404; positions aligned and Carl confirmed.
-Next: Rory/ops to confirm the 10-21 gold and silver adjustment and the 10-09 2,572 oz Finalto gold adjustment to Layan; confirm each adjustment in thread same day.
-Refs: https://mahifx.slack.com/archives/C09PNC1MFAA/p1786976522444999 https://mahifx.slack.com/archives/C09PNC1MFAA/p1793117803222009 https://mahifx.slack.com/archives/C09PNC1MFAA/p1795706293670079
-
 ### futures-contract-roll — UKOFUT-F price gap and futures month mappings
 status: open · since: 2026-10-23 · last: 2026-11-26
 State: On 11-26 01:22 UTC Carl reported UKOIL rejected: Finalto mapping UKOILH7 is LCOH7, which Finalto enabled that day but sends no prices on the Mahi session; Shyam Hari scheduled a resubscribe at the next EOD restart (a manual resubscribe would briefly drop all FINALTO pricing). Same pattern on 11-17: USOIL rejected because Finalto mapping USOILG7 (CLG7, Compass USOFUT-G) was subscribed before Finalto enabled it; Nathan Burch scheduled a resubscribe at the EOD restart and agreed GCC gives advance notice of intra-week contract openings (subscriptions only go out when the Finalto session logs on, normally the weekend restart). On 11-18 Carl flagged new silver contract SIH7, mapped to XAGFUT-H and resubscribed with CLG7. Earlier (10-23): UKOFUT-F had no price because Mahi was subscribed to expired LCOF6; Isaac Dann switched it to LCOF7 and proposed rolling all futures mappings (Brent, WTI, gas, metals, indices; still on 2026 contracts) so the two nearest contracts always price together; Nael agreed; needs a short Finalto gateway restart.
@@ -60,12 +66,6 @@ status: open · since: 2026-11-20 · last: 2026-11-24
 State: On 11-24 Rory bounced the futs hedgers, left them off intentionally while aligning expiries, then set futs to broker temporarily while he reviews the existing config. On 11-20 Will Carter saw GCC's LP positions split Finalto +85k oz XAUUSD, LMAX -80.24k, clients (Dist) -9.96k, called it inefficient and worth getting ahead of; Rory said the only positions GCC trades outside Compass are Finalto fix requests (the daily adjustments) plus a manual trading book used to move positions between LPs; Will then confirmed the HOUSE book is in good shape (he had been looking at the parent book). On 11-23 Daria set expected book status to match actual for the Futs hybrids and asked Rory to check.
 Next: Rory to finish the futs config review and restore hedging; check the Futs hybrid expected book status change.
 Refs: https://mahifx.slack.com/archives/C09QS1NUA80/p1795173233350249 https://mahifx.slack.com/archives/C09QS1NUA80/p1795523722700339
-
-### amana-lp — Amana as hedging venue and taker
-status: open · since: 2026-09-14 · last: 2026-11-23
-State: Amana was set up from 09-14 (XAUUSD and EURUSD mapped, in the beta pricer since late Sep); Nael approved test trades 09-23 and they looked good. GCC hesitated on 10-20, but on 11-06 Rory said he had confirmed with Youssef that Amana comes into the mix the week of 11-09 to help hedging costs overall. On 11-10 Youssef confirmed Amana is funded and flow can start; Rory added Amana to the RPMS, BMSL and MWMS pricers and the arb and hybrid hedgers, and the first hedge trade (XAUUSD) went to Amana at 13:03 UTC. On 11-11 Rory set a 40M USD Amana NOP limit (Nael's ask) in risk.nop.perMarket. Daria set up hybridHedgerManualAmana1 for position moving (11-12, tested). Amana mapping covers only XAUUSD, XAGUSD and EURUSD; other instruments to be scoped once Youssef supplies Amana's symbol list. Youssef is thinking of pressuring LMAX and Finalto on TOB and execution; Rory to bring Amana-vs-LP numbers (due 11-13). The Amana tag solution shipped in the 11-14 Compass upgrade. On 11-17 Will Carter noted the Amana side shows GCC's flow in its own Compass yield profiles and that Amana's contact is struggling to read it; Will said Mahi optimises each Compass treating LPs as an anonymous random panel, so Amana's pricing will be optimised on the same basis. On 11-23 Nael asked for the Amana NOP limit to go from 40M to 80M USD and Rory applied it and bounced the hedgers.
-Next: Rory to send Amana vs LMAX/Finalto performance numbers (11-13) and hand manual-hedger details to GCC; Youssef to supply Amana symbol list; Rory to map remaining instruments.
-Refs: https://mahifx.slack.com/archives/C09QS1NUA80/p1789388024317479 https://mahifx.slack.com/archives/C09PNC1MFAA/p1794504876996289 https://mahifx.slack.com/archives/C09QS1NUA80/p1795446740713619
 
 ### sharp-flow-hedging — Youssef: GCC flow "sharp" at LPs, order slicing
 status: open · since: 2026-11-19 · last: 2026-11-19
@@ -160,16 +160,6 @@ Refs: https://mahifx.slack.com/archives/C09PNC1MFAA/p1793285629414699 https://ma
 status: closed · since: 2026-10-26 · last: 2026-10-26 · closed: 2026-11-20
 State: GCC raised its LMAX XAUUSD limit 10-26; no further rejects.
 Refs: https://mahifx.slack.com/archives/C09PNC1MFAA/p1792985886827929 https://mahifx.slack.com/archives/C09PNC1MFAA/p1792990642060759
-
-### si-book — Systematic internaliser book
-status: closed · since: 2026-07-03 · last: 2026-09-15 · closed: 2026-11-16
-State: No activity since 09-15; assumed resolved. SI live from 07-24 (200oz XAUUSD cap, thin flow); 09-15 moved to inclusion-tagged.
-Refs: https://mahifx.slack.com/archives/C09QS1NUA80/p1784780445088809 https://mahifx.slack.com/archives/C09QS1NUA80/p1789491725123129
-
-### flow-toxicity — Large-order tags 700106 / 700154
-status: closed · since: 2026-08-06 · last: 2026-09-14 · closed: 2026-11-16
-State: No activity since 09-14; assumed resolved. 700106 ($6k, 08-18) got a large-order hedger rule and LR profile; 700154 ($4k, 09-14) relabelled brokered.
-Refs: https://mahifx.slack.com/archives/C09QS1NUA80/p1786023089729289 https://mahifx.slack.com/archives/C09QS1NUA80/p1787674237025029 https://mahifx.slack.com/archives/C09QS1NUA80/p1789347578163429
 
 ## Arc
 - 2026-04-23 — CFD internalisation go-live list proposed; live 2026-05-07
