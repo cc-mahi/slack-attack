@@ -17,7 +17,7 @@ contacts:
   - {name: "Umar Bin Aziz", role: "client ops; execution/pricing incident reporting, needs execution-rule-editor write access", confidence: low}
   - {name: "Clarice Frost", role: "overnight ops (startrader.com)", confidence: low}
   - {name: "Allan Maira", role: "overnight ops (startrader.com)", confidence: low}
-last_catchup: 2026-11-30T08:15:00Z
+last_catchup: 2026-12-01T08:14:49Z
 status: active
 ---
 
@@ -36,10 +36,10 @@ Refs: https://mahifx.slack.com/archives/C096422RPKK/p1785477517683469 https://ma
 
 
 ### si-hedging — SI model, hedger NOP restarts and LP position reconciliation
-status: open · since: 2026-08-17 · last: 2026-11-26
-State: Samin updates NOP limits and execution markets most days (FINIOR/FINALTO most recently, 26 Nov) and asks Mahi to restart the SI and ARB hedgers by hand; Mahi (Isaac, Shyam Hari, Rory King) restarts within minutes. The XAUUSD ISPRIME limit is hedging.rules.execution.maximumMarketPosition (not dynamic). The arb hedger honours NOP limits, and since 29 Oct Isaac's fix makes it enforce maximumMarketPosition; the XAU arb gates were loosened 30 Oct as an A/B test (rollback if edge below -3 $/M). A 27 Oct hybridHedgerSI1 crash came from a backstop buy at a venue at its position cap. XAG went live on SI 19 Oct; on 10 Nov ISPRIME was removed from the XAGUSD SI/ARB markets and Nathan Burch removed two ISPRIME_VIP LP-reducing rules and emptied the EOW/EOD Cannon whitelists to bring hybridHedgerSI back. LP positions are realigned through paired maker/distribution adjustments after Alison Koay sends StarPrime snapshots: 4, 12, 20 Nov done; 23 Nov XAUUSD ISPRIME_VIP +712 unconfirmed; 25 Nov ISPRIME_VIP +835 agreed by Shyam, not confirmed done; 26 Nov EDGEWATER +1,500, KAMA_RETAIL +4,492, FINALTO -6,000 actioned by Shyam within 10 min. On 23 Nov Isaac said arbHedgerSI1 being off was unintended and he would switch it on; Samin wants EURUSD turned on for SI (ready).
-Next: Mahi to confirm Alison's 23 Nov ISPRIME_VIP +712 and 25 Nov +835 adjustments (maker and distribution) are done; Isaac Dann to confirm arbHedgerSI1 is back on and the FINIOR/FINALTO hedger restart done; enable EURUSD on SI; Isaac Dann to keep monitoring the arb A/B test and roll back if edge drops below -3 $/M; Samin to decide whether to switch the arb hedger back on now it respects position limits; Will Carter owes Samin an answer on SI revenue-share mechanics; dev fix so the backstop skips a venue at its position cap; arb LP position reduction still wanted.
-Refs: https://mahifx.slack.com/archives/C096422RPKK/p1786973579898989 https://mahifx.slack.com/archives/C096422RPKK/p1794463691867519 https://mahifx.slack.com/archives/C096422RPKK/p1794980132234459 https://mahifx.slack.com/archives/C096422RPKK/p1795687553950859
+status: open · since: 2026-08-17 · last: 2026-11-30
+State: Samin updates NOP limits and execution markets most days (FINIOR/FINALTO most recently; FINALTO again 30 Nov, restart actioned by Isaac Dann within 6 min) and asks Mahi to restart the SI and ARB hedgers by hand; Mahi (Isaac, Shyam Hari, Rory King) restarts within minutes. The XAUUSD ISPRIME limit is hedging.rules.execution.maximumMarketPosition (not dynamic). The arb hedger honours NOP limits, and since 29 Oct Isaac's fix makes it enforce maximumMarketPosition; the XAU arb gates were loosened 30 Oct as an A/B test (rollback if edge below -3 $/M). A 27 Oct hybridHedgerSI1 crash came from a backstop buy at a venue at its position cap. XAG went live on SI 19 Oct; on 10 Nov ISPRIME was removed from the XAGUSD SI/ARB markets and Nathan Burch removed two ISPRIME_VIP LP-reducing rules and emptied the EOW/EOD Cannon whitelists to bring hybridHedgerSI back. LP positions are realigned through paired maker/distribution adjustments after Alison Koay sends StarPrime snapshots: 4, 12, 20 Nov done; 23 Nov XAUUSD ISPRIME_VIP +712 unconfirmed; 25 Nov ISPRIME_VIP +835 agreed by Shyam, not confirmed done; 26 Nov EDGEWATER +1,500, KAMA_RETAIL +4,492, FINALTO -6,000 actioned by Shyam within 10 min. On 23 Nov Isaac said arbHedgerSI1 being off was unintended and he would switch it on; Samin wants EURUSD turned on for SI (ready).
+Next: Mahi to confirm Alison's 23 Nov ISPRIME_VIP +712 and 25 Nov +835 adjustments (maker and distribution) are done; Isaac Dann to confirm arbHedgerSI1 is back on; enable EURUSD on SI; Isaac Dann to keep monitoring the arb A/B test and roll back if edge drops below -3 $/M; Samin to decide whether to switch the arb hedger back on now it respects position limits; Will Carter owes Samin an answer on SI revenue-share mechanics; dev fix so the backstop skips a venue at its position cap; arb LP position reduction still wanted.
+Refs: https://mahifx.slack.com/archives/C096422RPKK/p1786973579898989 https://mahifx.slack.com/archives/C096422RPKK/p1794463691867519 https://mahifx.slack.com/archives/C096422RPKK/p1794980132234459 https://mahifx.slack.com/archives/C096422RPKK/p1796029911258879
 
 ### access-data-requests — Access provisioning and ad-hoc data/report requests
 status: open · since: 2026-08-18 · last: 2026-11-25
@@ -140,11 +140,6 @@ Refs: https://mahifx.slack.com/archives/C096422RPKK/p1794889229907999 https://ma
 status: closed · since: 2026-10-16 · last: 2026-10-18 · closed: 2026-11-18
 State: 26.4 live 17-18 Oct; hedger pre-check failure fixed by splitting Metals profiles; its tag-list validation broke blacklists (see tag-blacklist-ux). Assumed resolved.
 Refs: https://mahifx.slack.com/archives/C095MJHC68J/p1792157236841079 https://mahifx.slack.com/archives/C095MJHC68J/p1792353921178369
-
-### lp-connections-ttl — LP connectors, TTLs and order linking
-status: closed · since: 2026-08-19 · last: 2026-09-15 · closed: 2026-11-16
-State: assumed resolved; hedger TTLs set to 30 ms; FIX tag 527 order-linking request never got an outcome.
-Refs: https://mahifx.slack.com/archives/C096422RPKK/p1787149002785969 https://mahifx.slack.com/archives/C096422RPKK/p1789468762100799
 
 ### price-tick-query — Jay's 29 Oct price tick screenshot query
 status: closed · since: 2026-10-29 · last: 2026-10-30 · closed: 2026-11-25
