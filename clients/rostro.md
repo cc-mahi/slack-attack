@@ -20,25 +20,31 @@ contacts:
   - {name: "Manuel de Cara", role: "Rostro: Pulse/Athena data access", confidence: low}
   - {name: "Sam Steele", role: "Group Chief Strategy Officer at Rostro; commercial counterpart"}
   - {name: "Michael Ayres", role: "senior Rostro contact; named replacement after Lochlan left", confidence: low}
-last_catchup: 2026-11-30T08:12:58Z
+last_catchup: 2026-12-01T08:14:49Z
 status: active
 ---
 
 ## Now
 Relationship under strain: the 14 Oct CMC futures freeze cost ~178k; five pricing-integrity roadmap outcomes still lack owners and dates. New commercials signed 11 Nov (Mahi fees discounted by a $150K repayment settlement over 15 months); Sam Steele meeting (crypto and equities tools) postponed to the week of 16 Nov. Rostro keeps adding IC sub-account books and now sends all futures to IC.
-Recent: 26 Nov C-book fill vs streamed price gap traced to a separate execution channel (Mahi investigating); SI hedger trialling 100 oz gold clips on IC; 23 Nov NDX widening-with-CMC rules; tag 150_0_1102181_100076 gold-futures latency arb.
+Recent: 30 Nov FX PnL reconciliation (USD short); C-book channel price gap under investigation; SI hedger 100 oz gold clips trial on IC.
 
 ## Streams
 
+### fx-usd-short-pnl — 30 Nov FX loss ~17k on SI from USD short, PnL comparison
+status: open · since: 2026-11-30 · last: 2026-11-30
+State: Alexandre reported a ~17k FX loss on 30 Nov on small volume (110M EURUSD) that looks like holding a short USD position rather than trading, and asked for an FX PnL decomposition page and a way to cut that exposure. Kate: Mahi's FX book PnLs include XAUUSD and show a much smaller move; she is checking hedger max VaR and whether positions were held through the day, and asked which books Rostro reads. Alexandre posted his coverage table (per-symbol daily PnL, GBPUSD -126k, USDCHF +95k, CHFJPY +53k) covering all SI flow, MTM from 22:00 UTC to 22:00 UTC plus the day's trades. Kate asked him to confirm it matches CLIENTS_NET, SI_BOOK_NET, NON_REV_SHARE_CLIENTS_NET, C_CLIENTS_NET and the SUB books; no Mahi reply after his 20:36 UTC answer.
+Next: Kate to reconcile Mahi book PnL with Rostro's 22:00 UTC-based coverage figure and check hedger max VaR.
+Refs: https://mahifx.slack.com/archives/C08AQKRU953/p1796062020624779 https://mahifx.slack.com/archives/C08AQKRU953/p1796070999057969
+
 ### si-hedger-clips — SI hedger XAUUSD: trial of 100 oz clips on IC (26 Nov)
 status: open · since: 2026-11-26 · last: 2026-11-26
-State: Kate's analysis: over 4 weeks SI hedger gold trades of 100 oz or less cost about $15/M on IC vs about $73/M above 100 oz (IC shows ~100 oz at top of book). From 26 Nov hybridHedgerSI1 (XAUUSD only) sends waves of up to 100 oz 100ms apart when VaR is below ~30k; above that a new high VaR rule clears as before (up to 1,000 oz, 500ms). Expected cost ~$37/M down to ~$33-34/M, about 1s slower clearing, lower fill rate on small clips. SI1 bounced 10:52 UTC; judged on the next full days (US Thanksgiving 26 Nov). More LPs would let big clips split across top of books.
+State: Kate's analysis: over 4 weeks SI hedger gold trades of 100 oz or less cost about $15/M on IC vs about $73/M above 100 oz (IC shows ~100 oz at top of book). From 26 Nov hybridHedgerSI1 (XAUUSD only) sends waves of up to 100 oz 100ms apart when VaR is below ~30k; above that a new high VaR rule clears as before (up to 1,000 oz, 500ms). Expected cost ~$37/M to ~$33-34/M, ~1s slower clearing. SI1 bounced 10:52 UTC; judged on the next full days (US Thanksgiving 26 Nov). More LPs would let big clips split across top of books.
 Next: Kate to review cost and clearance speed, then try 50ms and a ~50k VaR switch; revert if clearance slows too much.
 Refs: https://mahifx.slack.com/archives/C08ALS66EDC/p1795689120574719 https://mahifx.slack.com/archives/C08ALS66EDC/p1795690375425759
 
 ### c-book-lr-price — C book slippage: execution channel price differs from streamed price
 status: open · since: 2026-10-16 · last: 2026-11-26
-State: C book client complained of slippage on 15 Oct gold. Isaac: on the multi-channel SCOPE_X_FA session, XAUUSD orders from 122_0_* and 117_27* execute on C_CLIENTS and take its LR, but the streamed price carries only SCOPE_X_FA's LR. Options: XAUUSD.c instrument with extra bridge routing, or a global per-process LR. Isaac disabled LR on C_CLIENTS meanwhile (3 Nov: open to global LR capped at $5/M).
+State: C book client complained of slippage on 15 Oct gold. Isaac: on the multi-channel SCOPE_X_FA session, XAUUSD orders from 122_0_* and 117_27* execute on C_CLIENTS and take its LR, but the streamed price carries only SCOPE_X_FA's LR. Options: XAUUSD.c instrument with extra bridge routing, or a global per-process LR. Isaac disabled LR on C_CLIENTS meanwhile.
 26 Nov: Alexandre asked why a 122_0_3518 XAUUSD market order filled at 3534.22 when PXM showed an ask of 3534.04 (published 316ms, 3534.22 at 318ms). Rory first said the fill was the published offer, then corrected: the order executes on a separate channel from the one prices stream on, and that channel's offer was already 3534.22 on arrival; price improvement is off on the SI_REV_SHARE Catch-All profile, so the fill is the worse of that price and the post-hold 3534.13. Mahi is looking into why the two channels differed. Alexandre: LR was disabled to avoid exactly this and wants to know what else affects the price.
 Next: Rory/Mahi to explain the channel price gap and come back to Alexandre; Rostro to decide between XAUUSD.c routing and global LR.
 Refs: https://mahifx.slack.com/archives/C08AQKRU953/p1792138607035239 https://mahifx.slack.com/archives/C08AQKRU953/p1795697422179069 https://mahifx.slack.com/archives/C08AQKRU953/p1795708841519419
@@ -65,7 +71,7 @@ Refs: https://mahifx.slack.com/archives/C08AQKRU953/p1795189621971919 https://ma
 
 ### ndxfut-quote-pulls — NDXFUT-Z/NDXUSD quotes withdrawn ~5s at US data releases (6-12 Nov)
 status: open · since: 2026-11-17 · last: 2026-11-23
-State: Rahul (Scope) reported a client complaint of NDXFUT-Z rejections; FIX logs show bid and ask withdrawn for about 5s on 6, 10 and 12 Nov (13:30 UTC data releases). Daria showed in Price Forensics that quotes stopped on all LP feeds, so upstream, likely an exchange-level pause. Daria said Scope should confirm with IC Markets directly as its feed forms their price. Recurred 23 Nov 14:27-14:30 UTC (NDXUSD stopped across LPs, Kate saw it elsewhere); see index-widen-cmc. Not clearly closed: the 6 and 10 Nov events coincide with the CMC to IC futures switch in cmc-futs-dropouts.
+State: Rahul (Scope) reported a client complaint of NDXFUT-Z rejections; FIX logs show bid and ask withdrawn for about 5s on 6, 10 and 12 Nov (13:30 UTC data releases). Daria showed in Price Forensics that quotes stopped on all LP feeds, so upstream, likely an exchange-level pause. Daria said Scope should confirm with IC Markets directly as its feed forms their price. Recurred 23 Nov 14:27-14:30 UTC (NDXUSD stopped across LPs, Kate saw it elsewhere); see index-widen-cmc.
 Next: Scope to take the exchange-pause question to IC Markets; Mahi to say if any quote-pull protection applies.
 Refs: https://mahifx.slack.com/archives/C08AQKRU953/p1794947379209009 https://mahifx.slack.com/archives/C08AQKRU953/p1794951936819419 https://mahifx.slack.com/archives/C08AQKRU953/p1795444054347649
 
@@ -89,7 +95,7 @@ Refs: https://mahifx.slack.com/archives/C08AQKRU953/p1795018184572319 https://ma
 
 ### invast-hedge-cancels — Invast cancelling hedge limit orders and tag 163_0_900235
 status: open · since: 2026-11-18 · last: 2026-11-19
-State: Scope (Abdullah) saw Mahi hedge limit orders on MAHI_INVAST_RETAIL for XAU and EUR blocked; the LP returns PROVIDER_CANCEL ("Failed to fill any volume") despite showing liquidity, Mahi orders carry 10ms TTL and repeated cancels raise rejectCount and block further attempts. Owen: Invast confirmed tag 163_0_900235 executes against a different defensive feed; Kate blacklisted it from the hedger (18 Nov). 19 Nov: Abdullah said quote blocking at Invast is unchanged; Alexandre asked to blacklist four high-reject tags (163_0_900636, 163_0_900644, 138_1_950003, 68_0_100020) from Invast and Kate did it (12:42 UTC).
+State: Scope (Abdullah) saw Mahi hedge limit orders on MAHI_INVAST_RETAIL for XAU and EUR blocked; the LP returns PROVIDER_CANCEL ("Failed to fill any volume") despite showing liquidity, Mahi orders carry 10ms TTL and repeated cancels raise rejectCount and block further attempts. Owen: Invast confirmed tag 163_0_900235 executes against a different defensive feed; Kate blacklisted it from the hedger (18 Nov). 19 Nov: Abdullah said quote blocking at Invast is unchanged; Kate blacklisted four high-reject tags (163_0_900636, 163_0_900644, 138_1_950003, 68_0_100020) from Invast at Alexandre's request.
 Next: Scope to ask Invast why it does not fill against liquidity it shows; Kate to watch whether blocking persists.
 Refs: https://mahifx.slack.com/archives/C08AQKRU953/p1794998625174079 https://mahifx.slack.com/archives/C08AQKRU953/p1795091861719799 https://mahifx.slack.com/archives/C08AQKRU953/p1795092176898129
 
@@ -101,33 +107,32 @@ Refs: https://mahifx.slack.com/archives/C08AQKRU953/p1793361779461789 https://ma
 
 ### si-xau-sim — Internal sim: XAUUSD SI book loses money on classified flow (18 Nov)
 status: open · since: 2026-11-18 · last: 2026-11-18
-State: Kate's sim of today's rules over 28 Jul to 16 Nov: the SI book would lose $316k to $522k at every off-book setting; off-book alone makes money at short holds (5m: +$234k to +$352k at $2-5M caps). The problem is classified flow ($25.8/M spread vs $35.3/M hedge cost), arb and signal-follow negative within seconds. Lever: broker arb ($10.3B) and signal-follow ($8.1B) flow, mostly internalised today via the Force Internalise: VIP profiles.
+State: Kate's sim over 28 Jul to 16 Nov: the SI book would lose $316k to $522k at every off-book setting. The problem is classified flow ($25.8/M spread vs $35.3/M hedge cost), arb and signal-follow negative within seconds. Lever: broker arb ($10.3B) and signal-follow ($8.1B) flow, mostly internalised today via the Force Internalise: VIP profiles.
 Next: Kate to continue the hedging-cost analysis; check the VIP price-improvement commitment before changing the VIP internalise profiles.
 Refs: https://mahifx.slack.com/archives/C08ALS66EDC/p1795008610871149 https://mahifx.slack.com/archives/C08ALS66EDC/p1795008638687359
 
 ### latency-edge-143 — Client 143_0_9963 latency-edge trades and slower Mahi price update
 status: open · since: 2026-11-17 · last: 2026-11-17
-State: Alexandre asked Mahi to check two XAUUSD orders from 143_0_9963 on 17 Nov and said the client trades a latency edge and Mahi pricing moves a few ms after other LPs. Kate: the client chased stale prices on fast moves and neither paid off (last look re-priced the sell; the buy filled at the current price), and offered a longer last look on this account. Alexandre wants pricing updated faster.
+State: Alexandre asked Mahi to check two XAUUSD orders from 143_0_9963 on 17 Nov and said the client trades a latency edge and Mahi pricing moves a few ms after other LPs. Kate: the client chased stale prices and neither paid off (last look re-priced the sell); she offered a longer last look on this account. Alexandre wants pricing updated faster.
 Next: Kate to come back on whether pricing updates can be faster; Rostro to ask if it wants longer last look for 143_0_9963.
 Refs: https://mahifx.slack.com/archives/C08AQKRU953/p1794919372167019 https://mahifx.slack.com/archives/C08AQKRU953/p1794929593046499
 
 ### ic-sub-books — IC sub-account rev-share books (SUB 5/9/10/11, C House, Sub SI House)
 status: open · since: 2026-08-24 · last: 2026-11-17
-State: Rostro flow from specific counterparty tags is split into separate Compass books, each hedged via a dedicated hybridHedgerSub* to an IC_SUBS_* market through Scope's PXM Mahi_3 connection. Tag 251_* has FX, CFD, futures and "Sub SI House" books (rev share signed 13 Oct); sub 8 (XAU) funded 30 Oct. Sub 11 live 2 Nov (indices direct to IC; XAU, XAG, G7 FX and futures via Mahi, hedged to IC_SUBS_11); Sub 11 is going into the 15 min SI cycle (FX and metals done, futures pending). 17 Nov Kate bounced the non rev share hedger to add SAXO back.
+State: Rostro flow from specific counterparty tags is split into separate Compass books, each hedged via a dedicated hybridHedgerSub* to an IC_SUBS_* market through Scope's PXM Mahi_3 connection. Tag 251_* has FX, CFD, futures and "Sub SI House" books (rev share signed 13 Oct); sub 8 (XAU) funded 30 Oct. Sub 11 live 2 Nov (indices direct to IC; XAU, XAG, G7 FX and futures via Mahi, hedged to IC_SUBS_11); Sub 11 is going into the 15 min SI cycle (FX and metals done, futures pending). 17 Nov non rev share hedger bounced to add SAXO back.
 Next: Kate: sub 11 futures 15 min SI cycle, sub 11 XAG risk splitting to IC_SUBS_11, confirm HRP_Saxo after the 17 Nov bounce, sub 8 go-live, MAHI_IC_SUBS_12 funded, send Sub SI House holding-period page.
 Refs: https://mahifx.slack.com/archives/C08AQKRU953/p1787569899244609 https://mahifx.slack.com/archives/C08AQKRU953/p1793968140238289 https://mahifx.slack.com/archives/C08ALS66EDC/p1794916235045669
 
 ### commercials-reneg — Commercial renegotiation, value-add and relationship
 status: open · since: 2026-08-19 · last: 2026-11-13
-State: New Rostro terms signed (Bonnie, 11 Nov); fees discounted by a $150K repayment settlement over 15 months. Sam Steele wants two sessions (crypto tool, equities portfolio tool; Andrew thinks single stocks are the bulk of Rostro's business, a possible gap); the 13 Nov meeting was postponed by Oliver. 3 Nov call: Rostro open to global LR capped at $5/M; considering pricing into Integral, Kate's early read (-$60/M on inception) is poor.
-Kilo gold: Mahi can do it, charge where possible.
+State: New Rostro terms signed (Bonnie, 11 Nov); fees discounted by a $150K repayment settlement over 15 months. Sam Steele wants two sessions (crypto tool, equities portfolio tool); the 13 Nov meeting was postponed by Oliver. 3 Nov call: Rostro open to global LR capped at $5/M; considering pricing into Integral, Kate's early read (-$60/M inception) is poor.
 Next: Rostro to send Integral flow dataset; set up global LR (max $5/M); rebook and prepare the Sam Steele meeting for the week of 16 Nov (crypto tool, then equities).
 Refs: https://mahifx.slack.com/archives/C08ALS66EDC/p1787135711511859 https://mahifx.slack.com/archives/C08ALS66EDC/p1794388096504289 https://mahifx.slack.com/archives/C08ALS66EDC/p1794560201354309
 
 ### gbpnzd-roll-price — GBPNZD continuity-pool fallback at roll and continuity markup
 status: open · since: 2026-11-10 · last: 2026-11-13
 State: GBPNZD fell back to the continuity pool at 22:01 UTC on 2 Nov, and on the 11 Nov roll the INV model dropped out under 0.5s: the pool priced about 42 pips wide vs about 90 for the model, six 127_ accounts bought 1.8M within 30ms and Mahi hedged at roll spreads, hitting non-rev-share PnL. Kate proposed raising the continuity markup (now $50/M) in roll (21:59-23:00 UTC: $1,000/M NZD/CHF crosses, $500/M other crosses, $300/M majors) and twilight ($150/$100/$50 per M) windows on A_CLIENTS and SCOPE_X_RETAIL/INSTI/VIP. Alexandre agreed; Riz asked to apply it 13 Nov.
-Next: Kate to apply the continuity markups (Riz asked for today, ahead of roll); Rostro may go indicative if spreads cause complaints.
+Next: Kate to apply the continuity markups (Riz asked for today, ahead of roll);
 Refs: https://mahifx.slack.com/archives/C08AQKRU953/p1794306214114219 https://mahifx.slack.com/archives/C08AQKRU953/p1794507216428059 https://mahifx.slack.com/archives/C08AQKRU953/p1794545552790469
 
 ### fx-pnl-drop — SI/non-rev-share FX PnL drops (10-12 Nov) and exposure query
@@ -139,7 +144,7 @@ Refs: https://mahifx.slack.com/archives/C08AQKRU953/p1794393610189339 https://ma
 
 ### hedger-cp-tag — Hybrid hedger orders to IC lost the HybridHedger counterparty tag
 status: open · since: 2026-11-11 · last: 2026-11-11
-State: Alexandre saw no HybridHedger-tagged trades since 9 Nov and reads a client tag on IC hedges as brokered hedging. Kate: since the post-maintenance restart the SI-book hybrid hedger sends the counterparty of the most recent client trade (skipping tags the LP disallows) instead of HybridHedger. Mahi can add config to always send HybridHedger; reverting needs a hedger restart. No decision seen.
+State: Alexandre saw no HybridHedger-tagged trades since 9 Nov and reads a client tag on IC hedges as brokered hedging. Kate: since the post-maintenance restart the SI-book hybrid hedger sends the most recent client trade's counterparty instead of HybridHedger; config can restore it (needs a hedger restart). No decision seen.
 Next: Alexandre to decide whether he wants the fixed HybridHedger tag restored.
 Refs: https://mahifx.slack.com/archives/C08AQKRU953/p1794393367585939 https://mahifx.slack.com/archives/C08AQKRU953/p1794415781616949
 
@@ -164,8 +169,8 @@ Next: Alexandre to confirm the new INSTI VIP rule gives the intended price impro
 Refs: https://mahifx.slack.com/archives/C08AQKRU953/p1787068816321309 https://mahifx.slack.com/archives/C08AQKRU953/p1793640528566759 https://mahifx.slack.com/archives/C08AQKRU953/p1793806802597919
 
 ### pxm-order-handling — PXM order splitting, boost, latency and tick throttle
-status: open · since: 2026-09-30 · last: 2026-10-30
-State: PXM splits large FA/VIP orders into tier-sized clips so fills land near TOB not VWAP. PXM boost off suits limit orders but market orders then sweep; LR is ruled out by the no-slippage agreement; Kate proposes per-order-type boost from PXM. Client latency traced to tick throttles (Mahi VIP 2 per 10ms, PXM 1 per ms). 30 Oct the VIP end client still saw 12ms tick latency; Alexandre will lower the PXM sampling interval (5 to 3) and Mahi ticks per 10ms at 7; Kate wants a fresh dataset (none available).
+status: watching · since: 2026-09-30 · last: 2026-10-30
+State: Watching: no Slack activity since 30 Oct. PXM splits large FA/VIP orders into tier-sized clips so fills land near TOB not VWAP. PXM boost off suits limit orders but market orders then sweep; LR is ruled out by the no-slippage agreement; Kate proposes per-order-type boost from PXM. Client latency traced to tick throttles (Mahi VIP 2 per 10ms, PXM 1 per ms). 30 Oct the VIP end client still saw 12ms tick latency; Alexandre will lower the PXM sampling interval (5 to 3) and Mahi ticks per 10ms at 7; Kate wants a fresh dataset (none available).
 Next: PXM/Alex on pass-through or per-order-type boost; Kate to review tick publishing next week after the PXM sampling change (no dataset from the end client); Kate to check protective throttling on Mahi side before Rostro changes the PXM throttle.
 Refs: https://mahifx.slack.com/archives/C08AQKRU953/p1790776376391349 https://mahifx.slack.com/archives/C08ALS66EDC/p1791883456395629 https://mahifx.slack.com/archives/C08AQKRU953/p1793361779461789
 
@@ -189,12 +194,12 @@ Refs: https://mahifx.slack.com/archives/C08AQKRU953/p1795527839720459 https://ma
 
 ### fill-queries — Client execution, slippage and rejection queries
 status: closed · since: 2026-08-27 · last: 2026-11-19 · closed: 2026-11-27
-State: 19 Nov XAUUSD limit rejected as off market vs the 1ms-old internal book; Alexandre accepted. Resolved.
+State: Resolved (off-market limit reject accepted 19 Nov).
 Refs: https://mahifx.slack.com/archives/C08AQKRU953/p1795090566237569
 
 ### hedger-ew-ic-split — Temporary hedger bias: sell at EW, buy at IC (20 Nov)
 status: closed · since: 2026-11-20 · last: 2026-11-20 · closed: 2026-11-23
-State: Alexandre asked about biasing the hedger to sell at EW and buy at IC briefly; Kate: needs fake positions plus hedging rules. Dropped.
+State: Dropped (needs fake positions plus hedging rules).
 Refs: https://mahifx.slack.com/archives/C08AQKRU953/p1795170989628879
 
 ### xau-offbook-148 — 12 Nov XAUUSD off-book long, 148_ risk split
@@ -236,11 +241,6 @@ Refs: https://mahifx.slack.com/archives/C08AQKRU953/p1791971029551609
 status: closed · since: 2026-10-08 · last: 2026-10-09 · closed: 2026-11-23
 State: 26.4 live at the 10-11 Oct restart; assumed resolved.
 Refs: https://mahifx.slack.com/archives/C08AQKRU953/p1791543772435149
-
-### xau-bad-print — 11 Sep XAUUSD bad print (CPI)
-status: closed · since: 2026-09-11 · last: 2026-09-15 · closed: 2026-11-16
-State: Bad print at CPI; sanity check enabled 15 Sep.
-Refs: https://mahifx.slack.com/archives/C08AQKRU953/p1789463134083049
 
 ## Arc
 - 2025 — Rostro live on Compass (per Kate, 2026-09-14, sanity check disabled before go-live)
