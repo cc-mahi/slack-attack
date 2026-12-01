@@ -21,28 +21,28 @@ contacts:
   - {name: "Keshav Woottum", role: "ops — yield simulations, reporting", confidence: low}
   - {name: "George Moore", role: "ops — LP/UBS test-trade liaison, sim data", confidence: low}
   - {name: "Justin", role: "Exinity exec — CFD licence / commercial decisions", confidence: low}
-last_catchup: 2026-11-30T08:13:10Z
+last_catchup: 2026-12-01T08:12:54Z
 status: active
 ---
 
 ## Now
-Thanksgiving: off-market reval quotes again caused PnL spikes at the 2026-11-26 open; signalProcessFI1 errored and was restarted 2026-11-27. Exinity halved the retail skew ceiling (2026-11-25) and chased Mahi for the EOD restart; no completion seen. Market FOKs on the Chuck session expire (no FOK-capable LP; send IoC). XAUFUT-Z expiry flattened 2026-11-25; futures books now in yield profiles. Will Carter wants an in-person QBR in early December (Andrew to pick a date).
+Thanksgiving: off-market reval quotes again caused PnL spikes at the 2026-11-26 open; signalProcessFI1 errored and was restarted 2026-11-27. Retail skew ceiling halving (2026-11-25) was applied 2026-11-26, reverted, and the retail pricers restarted 2026-11-30. Market FOKs on the Chuck session expire (no FOK-capable LP; send IoC). XAUFUT-Z expiry flattened 2026-11-25; futures books now in yield profiles. Will Carter wants an in-person QBR in early December (Andrew to pick a date).
 Recurring signal-process errors (latest 2026-11-26, signalProcessCFD1, restored) await a dev fix; trading-2 tickstore filled 2026-11-20 (fix PR 1101 awaits deploy); trading-1 gateway may fail to start again after a reboot; Centroid tag fix awaits retest.
 Exinity is migrating LPs from Hidden Road to Wedbush. Open on Mahi: STRDPARTNER disable RCA and alert, per-book PnL-drop alerts, XAU position realignment, TradersHub A-book move, XCUUSD spread decision, adaptive-skew sim owner, oil/silver futures scoping.
 
 ## Streams
+
+### eurnok-false-position — Disputed false position in Insti books (EURNOK, then USDNOK)
+status: open · since: 2026-11-27 · last: 2026-11-30
+State: On 2026-11-27 Christian asked how to close a false EURNOK position in B_INSTI_BROKERED_CLIENT_WASH. On 2026-11-30 Isaac explained the -1,000 EURNOK is the wash for an open client short (111000023, sold 1,000 on 27 Nov, brokered to UBS) and clears when the client closes. Christian then said the wrong position is USDNOK, and at 17:29Z pointed to USDNOK in A_INSTI_HOUSE (DISTRIBUTION_INSTI_LDN). No reply yet.
+Next: Mahi (Isaac) to investigate the USDNOK position in A_INSTI_HOUSE and advise or adjust.
+Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1795787366203189 https://mahifx.slack.com/archives/C0456LSHQQK/p1796059788034529
 
 ### signal-process-alerts — Alerts on signal processes, no execution impact
 status: open · since: 2026-11-05 · last: 2026-11-27
 State: On 2026-11-27 ~01:30Z Samuel reported an error on signalProcessFI1; Daria restarted it by 01:33Z and called it resolved. On 2026-11-26 ~04:31Z Mukhammad asked Mahi to check an error; Shyam confirmed signalProcessCFD1 was all good by 04:35Z. Same on 2026-11-12, 11-13, 11-19 (Nathan restored each; dev working on a fix). No trading impact (signal processes are outside execution); may relate to the 2026-10-26 FI1 overflow.
 Next: Mahi dev to deliver the fix for the recurring signal-process errors and tell Exinity the cause.
 Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1793854172360089 https://mahifx.slack.com/archives/C0456LSHQQK/p1795059543591619 https://mahifx.slack.com/archives/C0456LSHQQK/p1795667468587179 https://mahifx.slack.com/archives/C0456LSHQQK/p1795743027323379
-
-### eurnok-false-position — False EURNOK position in B Insti Brokered Client Wash
-status: open · since: 2026-11-27 · last: 2026-11-27
-State: On 2026-11-27 ~13:49Z Christian asked how to close out a false EURNOK position in B_INSTI_BROKERED_CLIENT_WASH without causing further breaks. No reply seen.
-Next: Mahi to advise on closing the position (likely a position adjustment import).
-Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1795787366203189
 
 ### lp-client-tags-448 — LPs want client tags in tag 448 (party ID)
 status: open · since: 2026-11-26 · last: 2026-11-26
@@ -67,12 +67,6 @@ status: open · since: 2026-10-29 · last: 2026-11-25
 State: During Centroid/Mahi conformance testing on 2026-10-28 Matt saw an A-Book XAU/USD FOK on Centroid expire while a PrimeXM FOK filled: the liquidity pool has no FOK-capable gold market. On 2026-10-30 Kate explained Centroid (001) hits the Chuck profile with top-up off while STP FOKs (65280, A-BOOK rule) have Allow Top Up on; Daniel asked whether Centroid can be set up like STP. On 2026-11-13 Matt reported Centroid test trades reach Mahi but the Counterparty column lacks the MT5 login tag (MT5_3056_tem); Rory gave the party-ID block to send (453=1, 448=MT5_3056_tem, 447=D, 452=3). On 2026-11-25 Louie reported API_111000012 market FOKs on the Chuck session rejected with "Internalisation Disabled IoC expired"; Rory explained Chuck routes every order straight to the liquidity pool, whose LPs do not accept FOK, so they expire; sent as IoC they would fill. No answer yet on whether the client can send IoC.
 Next: Louie to say whether API_111000012 can send IoC instead of FOK; Matt to retest the party-ID tags and report back; Mahi (Kate) offered on 2026-10-30 to configure Allow Top Up on the Chuck profile; Exinity (Daniel/Matt) to say yes or change Centroid-side config so FOK is not brokered to WB.
 Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1793264343496069 https://mahifx.slack.com/archives/C0456LSHQQK/p1794594865097469 https://mahifx.slack.com/archives/C0456LSHQQK/p1795611498839669 https://mahifx.slack.com/archives/C0456LSHQQK/p1795613644357589
-
-### skew-ceiling-halved — Exinity halved retail skew ceiling for Thanksgiving
-status: open · since: 2026-11-25 · last: 2026-11-25
-State: On 2026-11-25 Daniel asked for CLIENT_PRICE_RETAIL processes to be restarted at EOD, then posted that the adjustmentSignalParameters Price Adjustment Ceiling Pips is temporarily halved across ~47 instruments (FX majors/crosses, metals, indices, crypto) to cut skew magnitude and stay defensive over Thanksgiving liquidity. Kate asked for the reasoning and offered alternative config options; Kate said it was scheduled for EOD. Christian and Samuel chased for confirmation (latest 22:08Z); no completion reply seen.
-Next: Mahi to restart CLIENT_PRICE_RETAIL, confirm to Exinity, and agree when the ceiling is restored.
-Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1795620680347519 https://mahifx.slack.com/archives/C0456LSHQQK/p1795644530429979
 
 ### qbr-planning — In-person Exinity QBR in early December
 status: open · since: 2026-11-25 · last: 2026-11-25
@@ -218,15 +212,15 @@ State: Invast copper 5dp-vs-4dp rejects (2026-08-21) got a temporary internalise
 Next: Exinity to decide the XCUUSD TOB spread on CLIENT_PRICE_RETAIL_LDN.
 Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1787324960613979 https://mahifx.slack.com/archives/C0456LSHQQK/p1789964680045919 https://mahifx.slack.com/archives/C0456LSHQQK/p1791218263170469
 
+### skew-ceiling-halved — Exinity halved retail skew ceiling for Thanksgiving
+status: closed · since: 2026-11-25 · last: 2026-11-30 · closed: 2026-12-01
+State: Ceiling halving on CLIENT_PRICE_RETAIL (~47 instruments) was applied with the 2026-11-26 EOD restarts and has since been reverted. On 2026-11-30 Kate confirmed this, and Daniel asked for an immediate restart; both pricers were restarted one at a time by 17:47Z.
+Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1795620680347519 https://mahifx.slack.com/archives/C0456LSHQQK/p1796060874653779
+
 ### futures-rule-32896 — Rule 32896 force-internalised futures instead of hedging 1:1
 status: closed · since: 2026-11-27 · last: 2026-11-27 · closed: 2026-11-30
 State: Rule 32896 force-internalised futures; Kate added the "Futures B external Wash" rule to it on 2026-11-27 so futures hedge like rule 0; Louie confirmed.
 Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1795787460625069 https://mahifx.slack.com/archives/C0456LSHQQK/p1795792285904739
-
-### xau-cpi-slippage — XAUUSD 900oz fill slippage at CPI
-status: closed · since: 2026-11-10 · last: 2026-11-10 · closed: 2026-11-16
-State: 900oz fill after CPI (2026-11-10) was as expected; Louie accepted.
-Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1794324361585969 https://mahifx.slack.com/archives/C0456LSHQQK/p1794330199036949
 
 ### compass-26-4-upgrade — Compass 26.4 upgrade and post-upgrade signal overflow
 status: closed · since: 2026-10-23 · last: 2026-10-26 · closed: 2026-11-26
