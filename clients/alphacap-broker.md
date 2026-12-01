@@ -11,14 +11,20 @@ channels:
   mahi-alpha-cap-broker: C09F15FRTAB
 contacts:
   - {name: "Gerard McConnell", role: "ACG Markets — sign-off / Prop side ops contact; queried abnormal rollover prints", confidence: low}
-last_catchup: 2026-11-30T08:15:00Z
+last_catchup: 2026-12-01T08:12:52Z
 status: active
 ---
 
 ## Now
-Alpha is live (first trades 2026-11-09). David Rapp's in-person risk session happened 2026-11-12; Will Carter posted the written summary 2026-11-16 and awaits David's reply (prop-to-broker account list, logins, training call). Cameron Hughes is back (2026-11-25) and relaying a DDoS worry from Rapp. Other follow-ups: Compass reset and walkthrough for George, and a backup hedging LP scope. Hedger activation, re-enabling expectedBookStatusOnTimezones and Softs/XNG/XAGEUR spikes remain open. Aug/Sep invoices still a soft overhang.
+Alpha is live (first trades 2026-11-09). David Rapp's in-person risk session happened 2026-11-12; Will Carter posted the written summary 2026-11-16 and awaits David's reply (prop-to-broker account list, logins, training call). George (Alpha) got a Compass login and a walkthrough call on 2026-11-30, pending IP whitelist. Cameron Hughes is back (2026-11-25) and relaying a DDoS worry from Rapp. Other follow-up: a backup hedging LP scope. Hedger activation, re-enabling expectedBookStatusOnTimezones and Softs/XNG/XAGEUR spikes remain open. Aug/Sep invoices still a soft overhang.
 
 ## Streams
+
+### inperson-risk-session — In-person risk management session
+status: open · since: 2026-11-09 · last: 2026-11-30
+State: The 2026-11-12 session with ACG went very well (Will Carter's 2026-11-13 readout). On 2026-11-16 Will posted the written summary in the client channel: ACG is close to fully hedged to Argamon by design, LR/skew/PSM/news widening already run on every price, and over 4-6 weeks Mahi reads each account then proposes what to keep via SI, replayed on ACG's own trades first. He also offered prop Compass logins/resets and a walkthrough (George has not logged in for a while), quoted October prop-book skew and LR value-add, and asked for a list of prop accounts likely to move to the broker so their trades can be simulated through the broker setup. David Rapp said he will revert ASAP and joked he would like a figure to stay at 153.4$/m; Will said the yield profiles now look fixed and flagged "George the sniper?". Will offered another product training call. Not covered in session: tiered margin and prop-book payrolls value-add numbers. On 2026-11-30 Bonnie Cassidy asked for Compass details to be sent to George; Cameron Hughes created his login, requested his IP be whitelisted (needed before he can log in), and later held a call covering Compass basics, internal and external yield profiles, how they tie to classification and live individual trades. George will play around and ask for another call.
+Next: David to revert with prop-to-broker account list and a time for more training; Mahi to complete George's IP whitelist and send credentials; George to request a follow-up call; backtest SI and classification on prop accounts; follow up on tiered margin and payrolls value-add; Cameron Hughes still owes Gerard's open items (3 Nov quoting gap, 15 Oct stop-loss follow-ups) on return.
+Refs: https://mahifx.slack.com/archives/C09FFSWHZ8W/p1794236304666409 https://mahifx.slack.com/archives/C09F15FRTAB/p1794826877947969 https://mahifx.slack.com/archives/C09F15FRTAB/p1794829419514859 https://mahifx.slack.com/archives/C09FFSWHZ8W/p1796051771281719
 
 ### redundancy-swaps — Redundancy, backup Compass and MT5 resilience
 status: open · since: 2026-10-27 · last: 2026-11-27
@@ -31,12 +37,6 @@ status: open · since: 2026-11-25 · last: 2026-11-25
 State: On 2026-11-25 Cameron Hughes (back from leave) forwarded into the internal channel a message from David Rapp saying he does not want to be discussing it "after the DDOS attack happens and we have a million complaints", and said he is discussing it with Maten. The topic Rapp is pressing is not visible in the window (screenshot only); likely a resilience or exposure concern, possibly tied to redundancy-swaps (the 2026-11-27 backup push suggests it is). Older context not searched.
 Next: Cameron Hughes and Maten to settle a response for Rapp; read the thread context before assuming the subject.
 Refs: https://mahifx.slack.com/archives/C09FFSWHZ8W/p1795624880214399 https://mahifx.slack.com/archives/C09FFSWHZ8W/p1795624918081259
-
-### inperson-risk-session — In-person risk management session
-status: open · since: 2026-11-09 · last: 2026-11-16
-State: The 2026-11-12 session with ACG went very well (Will Carter's 2026-11-13 readout). On 2026-11-16 Will posted the written summary in the client channel: ACG is close to fully hedged to Argamon by design, LR/skew/PSM/news widening already run on every price, and over 4-6 weeks Mahi reads each account then proposes what to keep via SI, replayed on ACG's own trades first. He also offered prop Compass logins/resets and a walkthrough (George has not logged in for a while), quoted October prop-book skew and LR value-add, and asked for a list of prop accounts likely to move to the broker so their trades can be simulated through the broker setup. David Rapp said he will revert ASAP and joked he would like a figure to stay at 153.4$/m; Will said the yield profiles now look fixed and flagged "George the sniper?". Will offered another product training call. Not covered in session: tiered margin and prop-book payrolls value-add numbers. Cameron Hughes is out this week; Will is covering the channel.
-Next: David to revert with prop-to-broker account list, logins needing reset and a time for more training; Mahi to reset George's Compass access and walk the team through it; backtest SI and classification on prop accounts; follow up on tiered margin and payrolls value-add; Cameron Hughes still owes Gerard's open items (3 Nov quoting gap, 15 Oct stop-loss follow-ups) on return.
-Refs: https://mahifx.slack.com/archives/C09FFSWHZ8W/p1794236304666409 https://mahifx.slack.com/archives/C09F15FRTAB/p1794826877947969 https://mahifx.slack.com/archives/C09F15FRTAB/p1794829419514859
 
 ### go-live-testing — Live test trading and go-live readiness
 status: open · since: 2026-04-29 · last: 2026-11-09
@@ -56,22 +56,22 @@ State: Rapp asked how Mahi will risk manage prop-based accounts that are given t
 Next: Rapp to create the group; Cameron Hughes to tailor execution for it.
 Refs: https://mahifx.slack.com/archives/C09FFSWHZ8W/p1793708733600729 https://mahifx.slack.com/archives/C09FFSWHZ8W/p1793708760060049
 
-### acg-mt5-sessions — Saturday gateway session hours
-status: open · since: 2026-10-31 · last: 2026-10-31
-State: The AlphacapBroker* MT5 bridge sessions on clientDistributionGateway* run Sat 17:00 to Sat 08:00 UTC, so they are closed 08:00-17:00 every Saturday. FastMT reported the gateway offline when it closed at 08:00 on 2026-10-31. Justin Young asked Maten Rehimi what hours they should run and told FastMT Mahi is checking whether Saturday sessions should run longer. No reply seen yet.
-Next: Maten Rehimi to confirm intended session hours; reply to FastMT.
-Refs: https://mahifx.slack.com/archives/C09FFSWHZ8W/p1793438994201189
-
 ### alert-suppression — Monitoring noise before hedgers go on
 status: open · since: 2026-08-17 · last: 2026-09-10
 State: expectedBookStatusOnTimezones was set empty on 2026-08-17 to stop false alerts while hedgers are off and must be switched back on at go-live. On 2026-09-10 a PagerDuty alert for the SYNAPSE_MT5_B and backup sessions was a stopped Windows service on the backup MT5 trade server; Maten restarted it.
-Next: (re-opened: stale 78d, reviewed 2026-11-27; Alpha is live so action is due) Cameron Hughes to re-enable expectedBookStatusOnTimezones now Alpha is live and hedgers go on.
+Next: (open: stale 82d, reviewed 2026-12-01, kept open; Alpha is live so action is due) Cameron Hughes to re-enable expectedBookStatusOnTimezones now Alpha is live and hedgers go on.
 Refs: https://mahifx.slack.com/archives/C09FFSWHZ8W/p1786998729725629 https://mahifx.slack.com/archives/C09FFSWHZ8W/p1789031144504449
 
 ### dashboard-access — Client dashboard access restored
 status: watching · since: 2026-11-11 · last: 2026-11-11
 State: Client dashboard access was restored 2026-11-11 via a firewall rule (CHG-2611-X6GK, green change) after the host's deny-all required a rule for the outside address; David confirmed it works and will be logged in during the in-person meeting. A paired Beeks SSH request (CHG-2611-MDV9) was aborted after Beeks withdrew it (the address was likely their engineer's remote IP).
 Refs: https://mahifx.slack.com/archives/C09FFSWHZ8W/p1794388590395709 https://mahifx.slack.com/archives/C09FFSWHZ8W/p1794427016536779
+
+### acg-mt5-sessions — Saturday gateway session hours
+status: watching · since: 2026-10-31 · last: 2026-10-31
+State: The AlphacapBroker* MT5 bridge sessions on clientDistributionGateway* run Sat 17:00 to Sat 08:00 UTC, so they are closed 08:00-17:00 every Saturday. FastMT reported the gateway offline when it closed at 08:00 on 2026-10-31. Justin Young asked Maten Rehimi what hours they should run and told FastMT Mahi is checking whether Saturday sessions should run longer. No reply seen yet; downgraded to watching 2026-12-01 (no activity in 31d).
+Next: Maten Rehimi to confirm intended session hours; reply to FastMT.
+Refs: https://mahifx.slack.com/archives/C09FFSWHZ8W/p1793438994201189
 
 ### pricing-spikes — Open and rollover price spikiness
 status: watching · since: 2026-09-21 · last: 2026-10-30
