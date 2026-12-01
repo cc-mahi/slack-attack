@@ -19,7 +19,7 @@ contacts:
   - {name: "Orpheas Paphitis", role: "client — acknowledged channel/book changes 2026-08", confidence: low}
   - {name: "Regina", role: "client ops — Centroid bridge / FIX session incidents (older context)", confidence: low}
   - {name: "David", role: "client ops — execution-rule / pricing-model questions (older context)", confidence: low}
-last_catchup: 2026-11-30T08:12:57Z
+last_catchup: 2026-12-01T08:13:44Z
 status: active
 ---
 
@@ -29,10 +29,10 @@ Active, metals-heavy broker client (XAUUSD) on a NYC Compass stack, hands-on and
 ## Streams
 
 ### au-lp-migration — LP migration to Go's Australian entity via *_HOLDING markets
-status: open · since: 2026-09-08 · last: 2026-11-26
-State: Cutover happened at the 2026-11-02 open: Go switched ISPRIME, 26DEGREES, LMAX_LDN (and IG available) to its AU entity and re-pointed FIX sessions; Nathan reports it went smoothly. In Compass the plain market names are now the AU entity and *_HOLDING are the old MU entity. Go has not set up an AU Finalto entity, so all Finalto trading is disabled in config (FINALTO_HOLDING cleared and reopened with other LPs). Unwinding MU positions uses hybridHedgerSubTrading1 (close at _HOLDING) and hybridHedgerTrading1 (reopen at AU LPs), with small residuals closed manually. Will finds this manual (manual adjustments plus hedger restart per symbol/market), asked for a more automated risk upload, and asked how residual currency amounts in the trading book work and whether they need clearing; Go wants ISPRIME_HOLDING, 26DEGREES_HOLDING and LMAX_LDN_HOLDING closed by EOD 11-02. Daria offered the LDN team and Isaac to run instruments in parallel and sweep residual P&L positions into another book so they do not net with hedger risk; Will accepted and asked Erik and Orpheas to coordinate. Isaac confirmed at 12:00 UTC that all positions were moved MU to AU; by 17:20 Erik reported MU LP accounts and HOLDING connections flat and exposure matching Tapaas, with only the AU LP account cross-check left; Will thanked Isaac. On 2026-11-26 Erik asked Mahi to remove the _HOLDING markets from visibility across Mahi now that the LPs have moved; Shyam agreed.
+status: open · since: 2026-09-08 · last: 2026-12-01
+State: Cutover happened at the 2026-11-02 open: Go switched ISPRIME, 26DEGREES, LMAX_LDN (and IG available) to its AU entity and re-pointed FIX sessions; Nathan reports it went smoothly. In Compass the plain market names are now the AU entity and *_HOLDING are the old MU entity. Go has not set up an AU Finalto entity, so all Finalto trading is disabled in config (FINALTO_HOLDING cleared and reopened with other LPs). Unwinding MU positions uses hybridHedgerSubTrading1 (close at _HOLDING) and hybridHedgerTrading1 (reopen at AU LPs), with small residuals closed manually. Will finds this manual (manual adjustments plus hedger restart per symbol/market), asked for a more automated risk upload, and asked how residual currency amounts in the trading book work and whether they need clearing; Go wants ISPRIME_HOLDING, 26DEGREES_HOLDING and LMAX_LDN_HOLDING closed by EOD 11-02. Daria offered the LDN team and Isaac to run instruments in parallel and sweep residual P&L positions into another book so they do not net with hedger risk; Will accepted and asked Erik and Orpheas to coordinate. Isaac confirmed at 12:00 UTC that all positions were moved MU to AU; by 17:20 Erik reported MU LP accounts and HOLDING connections flat and exposure matching Tapaas, with only the AU LP account cross-check left; Will thanked Isaac. On 2026-11-26 Erik asked Mahi to remove the _HOLDING markets from visibility across Mahi now that the LPs have moved; Shyam agreed. On 2026-12-01 Nathan stopped the fixMarketDataHolding1 and fixOrdersHolding1 processes, removed all references from config and both processes from the infra repo (infra deploy CHG-2612-5ETR successful), i.e. the old MU HOLDING FIX connections are decommissioned.
 Next: Shyam to remove _HOLDING markets from visibility (not yet confirmed done); Go (Erik) to flag any AU LP cross-check issue; answer Will's question on residual currency amounts if still open; Go to set up AU Finalto (no date).
-Refs: https://mahifx.slack.com/archives/C09J1DP2QQH/p1788907409824289 https://mahifx.slack.com/archives/C09J1DP2QQH/p1793598060430539 https://mahifx.slack.com/archives/C09J1DP2QQH/p1793640007212149 https://mahifx.slack.com/archives/C09J1DP2QQH/p1795719539704819
+Refs: https://mahifx.slack.com/archives/C09J1DP2QQH/p1788907409824289 https://mahifx.slack.com/archives/C09J1DP2QQH/p1793640007212149 https://mahifx.slack.com/archives/C09J1DP2QQH/p1795719539704819 https://mahifx.slack.com/archives/CNF3WPNSK/p1796091050380239
 
 ### counterparty-blacklist — Blacklist / exclude counterparties on hedge cancels and rejections
 status: open · since: 2026-10-12 · last: 2026-11-26
@@ -126,17 +126,6 @@ status: closed · since: 2026-06-01 · last: 2026-09-17 · closed: 2026-11-17
 State: No activity since 2026-09-17; closed as stale (flicker root cause and no-failover change never confirmed, re-raise if it recurs). Earlier: 2026-08-18 call: Kieran happy with skew sizes and slippage complaints down but wants smoother price; Go publishes to MetaQuotes every ~80ms while fills use live Compass price, which flickers; Daria suggested throttling publishing, Nathan investigating flicker before skew goes up again. 08-19 Isaac cut benchmark spread skew weight on FX after Mac's AUDCAD jumps (flow-price-thresh). 09-15 call: client price went offline and failover to the continuity pool published huge spikes; Kieran wants no price unless the client-price LPs are online; Isaac removed MAHI_CONTINUITY_NYC from the continuity pool meanwhile. 09-17: USDJPY indicative for ~8 min at open was Wide Spread Suppression (max 0.25 vs 0.267). Downgraded to watching: no activity since 09-17.
 Next: Nathan to follow up on throttle/flicker root cause and the no-failover pricing change; no outcome seen.
 Refs: https://mahifx.slack.com/archives/CNF3WPNSK/p1787014679025069 https://mahifx.slack.com/archives/CNF3WPNSK/p1789447371722669 https://mahifx.slack.com/archives/C09J1DP2QQH/p1789626541976419
-
-### brokered-xau-markup — GO XAU brokering: internalisation trial and execution-rule markup
-status: closed · since: 2026-10-15 · last: 2026-10-15 · closed: 2026-11-16
-State: No activity since 10-15; no trial pursued, assumed resolved. Isaac corrected an earlier internalisation-trial uplift, which had kept the client's slipped brokered fill price. Re-priced at book VWAP with a 200ms last look, internalising Large XAU, Fast Hedge and Don't B Book shows no significant gain at 30s or 1m; Signal Follow clearly belongs brokered. No trial for now. Use case for the roadmapped execution-rule markup: brokered market orders slip at every venue while limit-order hedging is cheap, so markup would allow internalising toxic profiles and hedging via H1/arb.
-Refs: https://mahifx.slack.com/archives/CNF3WPNSK/p1792069620138069
-
-### lr-attribution — LR not attributed on liquidity-reduced fill
-status: closed · since: 2026-09-15 · last: 2026-09-15 · closed: 2026-11-16
-State: No answer in 62d; closed as stale (question can be re-raised if it recurs). Isaac saw an A-book PnL bump from brokered trades where published price differed one-sidedly from client model price (confirmed LR via binlogs) yet Compass and yield profiles show no LR attribution; question logged on the wiki, no answer seen in 31d, downgraded to watching.
-Next: Mahi dev answer on whether LR attribution is expected to be missing.
-Refs: https://mahifx.slack.com/archives/CNF3WPNSK/p1789461866412159
 
 ## Arc
 - 2026-04-23 — All Books tenant profile migration; execution rules use All Books
