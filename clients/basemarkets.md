@@ -14,12 +14,12 @@ contacts:
   - {name: "Kate B", role: "Base Markets - client contact (A book hedger, LMAX/Scope accounts, group codes)", confidence: low}
   - {name: "Aytugan Khafizov", role: "FastMT/Tegis - integration contact (Centroid setup, TEM config)", confidence: low}
   - {name: "Anatoly", role: "Base Markets / Tegis - sign-off contact for TEM switch", confidence: low}
-last_catchup: 2026-12-01T08:12:39Z
+last_catchup: 2026-12-02T08:13:37Z
 status: active
 ---
 
 ## Now
-Margin call on Base 2026-11-12: Mahi is adjusting positions to clear risk, moving some LP positions SCOPE to LMAX, and the hedger must stay off until Kate Stagg says otherwise. 26Degrees is cancelling XAUUSD hedger orders sent at 2dp (1dp suspected limit). Tegis (Base's main flow) is paused for algo testing: hybridHedgerC1 is off and being removed from hiera, and Tegis now wants only a FIX 4.4 price feed from Mahi while trading through MT5's own API (agreed 2026-10-20; Mahi sent pricing connection details 2026-10-21, whitelisted Base's IPs 2026-10-28; swapping one IP at Base's 2026-11-02 request, still pending after Alex chased 2026-11-06). Base has decommissioned MT4; Mahi has asked to remove the MT4 bridge connections. Two LMAX_2 fills Base placed outside Compass (AUDUSD, XAGUSD) need Compass positions corrected. XAU hedging on the A book was retuned 2026-10-08 after repeated overnight PnL drops from account 111125, and brokered-XAU slippage is being monitored after the $20/M markup was removed.
+Margin call on Base 2026-11-12: Mahi is adjusting positions to clear risk, moving some LP positions SCOPE to LMAX, and the hedger must stay off until Kate Stagg says otherwise. 26Degrees is cancelling XAUUSD hedger orders sent at 2dp (1dp suspected limit). Tegis (Base's main flow) is paused for algo testing: hybridHedgerC1 is off and being removed from hiera (Tegis recoding its algo, expects to trade again in January), and Tegis now wants only a FIX 4.4 price feed from Mahi while trading through MT5's own API (agreed 2026-10-20; Mahi sent pricing connection details 2026-10-21, whitelisted Base's IPs 2026-10-28; swapping one IP at Base's 2026-11-02 request, still pending after Alex chased 2026-11-06). Base has decommissioned MT4; Mahi has asked to remove the MT4 bridge connections. Two LMAX_2 fills Base placed outside Compass (AUDUSD, XAGUSD) need Compass positions corrected. XAU hedging on the A book was retuned 2026-10-08 after repeated overnight PnL drops from account 111125, and brokered-XAU slippage is being monitored after the $20/M markup was removed.
 
 ## Streams
 
@@ -58,9 +58,16 @@ Next: Mahi (Kate Stagg) to configure the 25/75 risk split for those tags and con
 Refs: https://mahifx.slack.com/archives/C09D05EPCTV/p1793286795594799 https://mahifx.slack.com/archives/C09D05EPCTV/p1793623127357889
 
 
+### tegis-book-pause — Tegis C book warehoused while Tegis tests algo/API
+status: watching · since: 2026-05-18 · last: 2026-12-01
+State: Pause stands while Tegis recodes its algo; on 2026-12-01 Kate Stagg relayed from Base's Kate that Tegis expects to start trading again in January. Tegis flow runs through the Compass-managed C book hedged to LMAX (positions migrated 2026-06-29; VIP zero-spread prices via CLIENT_PRICE_VIP_LDN routed to C_CLIENTS). Tegis closed out positions around 2026-10-02 to change algos, and on 2026-10-13 asked for the book to be warehoused while they test. Kate Stagg turned off hybridHedgerC1 with startInOffState=TRUE, then said she is stopping it and removing it from hiera; it must not be turned on until testing is done and positions are flat.
+Next: Tegis to confirm go-live in January; re-add hybridHedgerC1 to hiera then.
+Refs: https://mahifx.slack.com/archives/C09D05EPCTV/p1782780254069969 https://mahifx.slack.com/archives/C09D05EPCTV/p1791885596379839 https://mahifx.slack.com/archives/C09D05EPCTV/p1791886158813629 https://mahifx.slack.com/archives/C09D05EPCTV/p1796121144906819
+
+
 ### xbtusd-cancels-1030 — XBTUSD orders cancelled: continuity pool missing for crypto
-status: open · since: 2026-10-30 · last: 2026-10-30
-State: Kate (Base) asked 2026-10-30 why an XBTUSD order was cancelled. Kate Stagg found the trades were being force-internalised, i.e. filled on the continuity pool, which had not been set up for crypto; she has now set it up so these cancels should stop. Kate (Base) then asked whether the order was also classified as a dynamic arbitrageur; no answer seen yet. Related to the earlier XBTUSD cancels in brokered-xau-slippage.
+status: watching · since: 2026-10-30 · last: 2026-10-30
+State: Downgraded to watching (no activity since 2026-10-30). Kate (Base) asked 2026-10-30 why an XBTUSD order was cancelled. Kate Stagg found the trades were being force-internalised, i.e. filled on the continuity pool, which had not been set up for crypto; she has now set it up so these cancels should stop. Kate (Base) then asked whether the order was also classified as a dynamic arbitrageur; no answer seen yet. Related to the earlier XBTUSD cancels in brokered-xau-slippage.
 Next: Kate Stagg to answer whether dynamic-arb classification contributed.
 Refs: https://mahifx.slack.com/archives/C09D8V41JAG/p1793349196856979 https://mahifx.slack.com/archives/C09D8V41JAG/p1793376640811379
 
@@ -83,13 +90,6 @@ Refs: https://mahifx.slack.com/archives/C09D05EPCTV/p1791886072967149 https://ma
 status: watching · since: 2026-09-04 · last: 2026-10-15
 State: Kate (Base) repeatedly turns the A book hedger off to net LP positions manually (2026-09-14, 09-22, 10-09, 10-15; back on within ~20 minutes on 10-15). Manual hedge trades through LP GUIs bypass Compass, so positions then need correcting in Compass (SCOPE_B buy 510 / LMAX_2 sell 407 XAU on 09-22). On 2026-09-22 Base asked to route all A book hedging to LMAX_2.
 Refs: https://mahifx.slack.com/archives/C09D8V41JAG/p1790055333398639 https://mahifx.slack.com/archives/C09D8V41JAG/p1792073335429129
-
-
-### tegis-book-pause — Tegis C book warehoused while Tegis tests algo/API
-status: watching · since: 2026-05-18 · last: 2026-10-13
-State: Downgraded to watching (no activity since 2026-10-13; pause stands while Tegis tests the MT5 API route). Tegis flow runs through the Compass-managed C book hedged to LMAX (positions migrated 2026-06-29; VIP zero-spread prices via CLIENT_PRICE_VIP_LDN routed to C_CLIENTS). Tegis closed out positions around 2026-10-02 to change algos, and on 2026-10-13 asked for the book to be warehoused while they test. Kate Stagg turned off hybridHedgerC1 with startInOffState=TRUE, then said she is stopping it and removing it from hiera; it must not be turned on until testing is done and positions are flat.
-Next: Tegis to say when they go live again; re-add hybridHedgerC1 to hiera then.
-Refs: https://mahifx.slack.com/archives/C09D05EPCTV/p1782780254069969 https://mahifx.slack.com/archives/C09D05EPCTV/p1791885596379839 https://mahifx.slack.com/archives/C09D05EPCTV/p1791886158813629
 
 
 ### mt4-decom — Base decommissioned MT4; Mahi removing MT4 bridge connections
