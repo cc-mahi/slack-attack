@@ -17,7 +17,7 @@ contacts:
   - {name: "Umar Bin Aziz", role: "client ops; execution/pricing incident reporting, needs execution-rule-editor write access", confidence: low}
   - {name: "Clarice Frost", role: "overnight ops (startrader.com)", confidence: low}
   - {name: "Allan Maira", role: "overnight ops (startrader.com)", confidence: low}
-last_catchup: 2026-12-01T08:14:49Z
+last_catchup: 2026-12-02T08:15:30Z
 status: active
 ---
 
@@ -36,10 +36,10 @@ Refs: https://mahifx.slack.com/archives/C096422RPKK/p1785477517683469 https://ma
 
 
 ### si-hedging — SI model, hedger NOP restarts and LP position reconciliation
-status: open · since: 2026-08-17 · last: 2026-11-30
-State: Samin updates NOP limits and execution markets most days (FINIOR/FINALTO most recently; FINALTO again 30 Nov, restart actioned by Isaac Dann within 6 min) and asks Mahi to restart the SI and ARB hedgers by hand; Mahi (Isaac, Shyam Hari, Rory King) restarts within minutes. The XAUUSD ISPRIME limit is hedging.rules.execution.maximumMarketPosition (not dynamic). The arb hedger honours NOP limits, and since 29 Oct Isaac's fix makes it enforce maximumMarketPosition; the XAU arb gates were loosened 30 Oct as an A/B test (rollback if edge below -3 $/M). A 27 Oct hybridHedgerSI1 crash came from a backstop buy at a venue at its position cap. XAG went live on SI 19 Oct; on 10 Nov ISPRIME was removed from the XAGUSD SI/ARB markets and Nathan Burch removed two ISPRIME_VIP LP-reducing rules and emptied the EOW/EOD Cannon whitelists to bring hybridHedgerSI back. LP positions are realigned through paired maker/distribution adjustments after Alison Koay sends StarPrime snapshots: 4, 12, 20 Nov done; 23 Nov XAUUSD ISPRIME_VIP +712 unconfirmed; 25 Nov ISPRIME_VIP +835 agreed by Shyam, not confirmed done; 26 Nov EDGEWATER +1,500, KAMA_RETAIL +4,492, FINALTO -6,000 actioned by Shyam within 10 min. On 23 Nov Isaac said arbHedgerSI1 being off was unintended and he would switch it on; Samin wants EURUSD turned on for SI (ready).
+status: open · since: 2026-08-17 · last: 2026-12-02
+State: Samin updates NOP limits and execution markets most days (FINIOR/FINALTO most recently; FINALTO again 30 Nov, restart actioned by Isaac Dann within 6 min) and asks Mahi to restart the SI and ARB hedgers by hand; Mahi (Isaac, Shyam Hari, Rory King) restarts within minutes. The XAUUSD ISPRIME limit is hedging.rules.execution.maximumMarketPosition (not dynamic). The arb hedger honours NOP limits, and since 29 Oct Isaac's fix makes it enforce maximumMarketPosition; the XAU arb gates were loosened 30 Oct as an A/B test (rollback if edge below -3 $/M). A 27 Oct hybridHedgerSI1 crash came from a backstop buy at a venue at its position cap. XAG went live on SI 19 Oct; on 10 Nov ISPRIME was removed from the XAGUSD SI/ARB markets and Nathan Burch removed two ISPRIME_VIP LP-reducing rules and emptied the EOW/EOD Cannon whitelists to bring hybridHedgerSI back. LP positions are realigned through paired maker/distribution adjustments after Alison Koay sends StarPrime snapshots: 4, 12, 20 Nov done; 23 Nov XAUUSD ISPRIME_VIP +712 unconfirmed; 25 Nov ISPRIME_VIP +835 agreed by Shyam, not confirmed done; 26 Nov EDGEWATER +1,500, KAMA_RETAIL +4,492, FINALTO -6,000 actioned by Shyam within 10 min; 2 Dec XAUUSD ISPRIME_VIP +570 done by Shyam within 45 min. On 23 Nov Isaac said arbHedgerSI1 being off was unintended and he would switch it on; Samin wants EURUSD turned on for SI (ready).
 Next: Mahi to confirm Alison's 23 Nov ISPRIME_VIP +712 and 25 Nov +835 adjustments (maker and distribution) are done; Isaac Dann to confirm arbHedgerSI1 is back on; enable EURUSD on SI; Isaac Dann to keep monitoring the arb A/B test and roll back if edge drops below -3 $/M; Samin to decide whether to switch the arb hedger back on now it respects position limits; Will Carter owes Samin an answer on SI revenue-share mechanics; dev fix so the backstop skips a venue at its position cap; arb LP position reduction still wanted.
-Refs: https://mahifx.slack.com/archives/C096422RPKK/p1786973579898989 https://mahifx.slack.com/archives/C096422RPKK/p1794463691867519 https://mahifx.slack.com/archives/C096422RPKK/p1794980132234459 https://mahifx.slack.com/archives/C096422RPKK/p1796029911258879
+Refs: https://mahifx.slack.com/archives/C096422RPKK/p1786973579898989 https://mahifx.slack.com/archives/C096422RPKK/p1794463691867519 https://mahifx.slack.com/archives/C096422RPKK/p1794980132234459 https://mahifx.slack.com/archives/C096422RPKK/p1796191916193149
 
 ### access-data-requests — Access provisioning and ad-hoc data/report requests
 status: open · since: 2026-08-18 · last: 2026-11-25
@@ -119,18 +119,6 @@ State: No Slack activity since 2026-10-12; downgraded to watching, RFO/RCA relay
 Next: Mahi to forward the Beeks RFO and RCA to Samin; re-enable monitoring on the RBF stream sessions now RBF is live; PXM and Mahi hosting call; fix the cross-connect asymmetry.
 Refs: https://mahifx.slack.com/archives/C096422RPKK/p1788398257009819 https://mahifx.slack.com/archives/C095MJHC68J/p1788407799564089 https://mahifx.slack.com/archives/C096422RPKK/p1789042170691379 https://mahifx.slack.com/archives/C095MJHC68J/p1791788060698099
 
-### stability-reviews — Client confidence, incident follow-up and improvement review
-status: watching · since: 2026-09-18 · last: 2026-10-02
-State: No activity since 2026-10-02; downgraded to watching, review outcome unconfirmed. Jay and Samin felt let down after four incidents in a month; at the 21 Sep Dubai meeting no reparations were sought, they want better service and reliability with auto-routing around Mahi outages, and Andrew Morgan promised a review of improvements. A review was booked for Wednesday 7 Oct; no record of it happening is in these channels. Mahi made service restoration pre-approved (PR 76); Arun's 2 Oct deep dive found both reject incidents had 7-20 minutes of warning (restarted Insti pricer pegged at a core, after five weeks at 85-98% load); the Beeks outages had none. Mitigations: session and reject alerts, NUMA/hedger moves, Tuesday pricing-lag sweep.
-Next: Andrew Morgan to present the operational changes; confirm the 7 Oct review took place and its outcome; decide on Arun's proposed alerts (pricer pegged after restart, load check five minutes after every restart, running the weekly review on schedule).
-Refs: https://mahifx.slack.com/archives/C095MJHC68J/p1789745037600429 https://mahifx.slack.com/archives/C095MJHC68J/p1789906351811219 https://mahifx.slack.com/archives/C096422RPKK/p1790932610630419 https://mahifx.slack.com/archives/C095MJHC68J/p1790950414093199
-
-### weekend-boot-race — Saturday reboot leaves trading-2 processes down until fixed by hand
-status: watching · since: 2026-09-20 · last: 2026-10-02
-State: No activity since 2026-10-02; downgraded to watching. After the Saturday reboot trading-2 sat at 0/16 processes for 19.5-25.9 h on five weekends between 22 Aug and 27 Sep and was fixed by hand before the Sunday open. On 20 Sep two causes were unbuildable config: USDPLN missing from CLIENT_PRICE_LDN stopped the hybrid hedgers (Sam Hewitt removed it from the EM profile group as a workaround) and a catch-all LR profile not placed last stopped the distribution gateways (reordered, which first activated BIGG LR). Arun's 2 Oct review lists the fixes still proposed: wrapper retry on start-up dependencies and a Saturday-evening dead-host check.
-Next: Mahi to add the start-up retry and Saturday check; decide whether USDPLN should be added to CLIENT_PRICE_LDN and the profile workaround reverted.
-Refs: https://mahifx.slack.com/archives/C095MJHC68J/p1789882511519159 https://mahifx.slack.com/archives/C095MJHC68J/p1790945628947149 https://mahifx.slack.com/archives/C095MJHC68J/p1790950414093199
-
 ### b-clients-tier3 — New B_CLIENTS_TIER3 distribution channel
 status: closed · since: 2026-11-17 · last: 2026-11-19 · closed: 2026-11-19
 State: set up by Shyam Hari 17 Nov; Shahid's 19 Nov test trade filled.
@@ -152,6 +140,15 @@ State: No activity since 28 Oct; assumed resolved. On 27 Oct Samin said a top cl
 Next: Samin to say whether the client accepts it or supplies symbol and session for an end-to-end price trace.
 Refs: https://mahifx.slack.com/archives/C096422RPKK/p1793121509152879 https://mahifx.slack.com/archives/C096422RPKK/p1793169436410739
 
+### stability-reviews — Client confidence, incident follow-up and improvement review
+status: closed · since: 2026-09-18 · last: 2026-10-02 · closed: 2026-12-02
+State: no activity since 2026-10-02; assumed resolved, review outcome never confirmed in channel.
+Refs: https://mahifx.slack.com/archives/C095MJHC68J/p1789745037600429 https://mahifx.slack.com/archives/C095MJHC68J/p1789906351811219 https://mahifx.slack.com/archives/C096422RPKK/p1790932610630419 https://mahifx.slack.com/archives/C095MJHC68J/p1790950414093199
+
+### weekend-boot-race — Saturday reboot leaves trading-2 processes down until fixed by hand
+status: closed · since: 2026-09-20 · last: 2026-10-02 · closed: 2026-12-02
+State: no activity since 2026-10-02; assumed resolved, start-up retry fix never confirmed.
+Refs: https://mahifx.slack.com/archives/C095MJHC68J/p1789882511519159 https://mahifx.slack.com/archives/C095MJHC68J/p1790945628947149 https://mahifx.slack.com/archives/C095MJHC68J/p1790950414093199
 
 ## Arc
 - 2026-05-13 — Internal: StarPrime is owned by Vantage (David Cooney confirmed).
