@@ -12,7 +12,7 @@ channels:
 contacts:
   - {name: "Gerard McConnell", role: "Alpha Capital, routing / platform / prop-product contact", confidence: low}
   - {name: "Jade", role: "Alpha Capital (last name and role unknown; raised statement of account request 2026-05-22)", confidence: low}
-last_catchup: 2026-12-01T08:12:53Z
+last_catchup: 2026-12-02T08:12:47Z
 status: active
 ---
 
@@ -23,6 +23,12 @@ Meeting 2026-11-27 (Andrew Morgan with Dave and George): Mahi wants to support A
 Billing: Alpha still 4 invoices behind (2026-10-29); Mahi is holding the DX direct connection until bills are settled, and Andrew Morgan is preparing a business review plus a tighter-spread proposal alongside the collections chase.
 
 ## Streams
+
+### gw-latency-config-264 — Distribution gateways fail to start on 26.4 (old latencyMonitoring key)
+status: open · since: 2026-12-01 · last: 2026-12-01
+State: Core is staged on 26.4 (change CHG-2612-J25F). The two distribution gateways fail to start on it because `distribution.node.latencyMonitoring` is still in the old array shape; Justin Young warned (2026-12-01) not to restart them before Saturday's weekly reboot (~08:50Z 2026-12-05). If one is restarted and will not come up, delete the rule on that key and start it again (default monitoring applies). After a gateway runs 26.4 the key can be re-set in the new LatencyMonitoringJSON shape (500 ms critical, 10 s page, same 10 instruments as the old rule, all channels).
+Next: Justin Young / on-call to re-apply the new-schema monitoring once gateways run 26.4; log any restart in the change thread.
+Refs: https://mahifx.slack.com/archives/C0540PPA5ND/p1796127073970159 https://mahifx.slack.com/archives/C06UHTDQ8JF/p1796127348370299
 
 ### ops-trial-plans — Alpha OPS limited-time trial plans on alpha cap prop
 status: open · since: 2026-11-30 · last: 2026-11-30
