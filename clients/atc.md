@@ -13,7 +13,7 @@ channels:
 contacts:
   - {name: David Manoukian, role: "ATC trading/sales lead (Dave M); raises execution and depth issues in #mahi-atc"}
   - {name: Malik Khan, role: "ATC ops/back office; LP and connectivity contact, owns UAT and whitelisting requests"}
-last_catchup: 2026-12-01T08:12:52Z
+last_catchup: 2026-12-02T08:13:37Z
 status: active
 ---
 ## Now
@@ -23,6 +23,18 @@ ATC is a matched-principal broker in a build phase (prop launch, Britannia prime
 Top risk: Mahi-held LP cross positions dwarfed client trades; auditors escalated 11-02, ATC self-reported to the FCA (~11-09/10), the ~USD 10m gap was explained as accumulated hedging P&L, and ~1m CHF stays unexplained. CFD hedgers stay off after the 11-10 SPX mishap (-$80.5k) pending the Compass rebase; 11-17 a DOW hedger was bounced and reconfigured to clear risk (made P&L, FCA concern).
 
 ## Streams
+
+### finalto-pb — Finalto now offering prime brokerage to ATC
+status: open · since: 2026-12-01 · last: 2026-12-01
+State: On the 11-30 call (notes posted 12-01) Finalto was reported to be offering PB services to ATC despite rejecting them before: PrimeXM flow routes to Mahi, Mahi chooses which LPs to send it to, and Britannia runs the give-up on its end for now. The Finalto CFD line and CME are to be cancelled (a fairly big bill with no flow sent there).
+Next: Mahi to choose LPs for PrimeXM flow; ATC to cancel Finalto CFD and CME.
+Refs: https://mahifx.slack.com/archives/C046RNF64VD/p1796122391390119
+
+### prop-launch — ATC Prop firm: servers, rules, go-live
+status: open · since: 2026-08-05 · last: 2026-12-01
+State: Re-opened 2026-12-01. On the 11-30 call ATC said the prop server goes live on 12-01 once the instrument list is agreed (ATC wants Mahi to choose the instruments, copied from another prop client), with a confirming call later that day. Go-live plan of record and programme rules are filed in MahiProduct (agreed 2026-08-19); ATC runs its own prop bridge and MT5 install, Mahi supplies the Beeks server and Compass (atc-prop-ln). Conformance passed 2026-09-11, prop FIX creds sent, and prod IPs whitelisting asked 2026-09-30. Open commercial item: ATC's in-house prop CRM resale as a white-label bundled with Mahi liquidity needs a written sub-licence agreement and a pricing steer (Andrew/Will, alongside the Seychelles addendum). Jack's 2026-10-08 email on API data for anti-predatory safeguards had no recorded reply.
+Next: Mahi to agree the instrument list (copy from another prop client) and confirm go-live on the follow-up call; Cameron Hughes to send Jack the API data list; Andrew/Will to give commercial steer on CRM sub-licensing; confirm drawdown calc mechanics with ATC.
+Refs: https://mahifx.slack.com/archives/C0AQ3PVTX6D/p1787125125063369 https://mahifx.slack.com/archives/C046RNF64VD/p1796122391390119
 
 ### seychelles-uat — Seychelles entity, dev connections and UAT feed
 status: open · since: 2026-05-19 · last: 2026-11-30
@@ -38,7 +50,7 @@ Refs: https://mahifx.slack.com/archives/C046RNF64VD/p1794325120967939 https://ma
 
 ### britannia-triangle-arb — Britannia prime connectivity and triangulation arb flow
 status: open · since: 2026-09-15 · last: 2026-11-25
-State: Re-opened: live Britannia testing started 2026-11-09; on 11-10 Dave confirmed test account 28050001 (Seychelles side only) is mapped to Britannia, then saw Mahi apparently take the opposite side (open at the PB, flat on MT5): Daria found the counterparty on the orders was not in the broker execution rule so the trades were internalised and hedged, and added it so he can retry; Dave will test this week and next. Cameron Hughes also noted unexpected arb flow and put a broker rule above it. Dave's clients may send high-volume triangular-arb flow, to be distributed across LPs under ATC's Britannia PB setup; preferred design is a separate FIX session per LP, with Spotex possibly supplying an LP panel. Britannia approved ATC's account 2026-10-01, Malik supplied creds and product mappings, and fixOrders4/fixMarketData4 were bounced on 10-05; waiting on Britannia whitelisting. On the 10-08 call Malik worried that competitor spreads and commission (about 15c and $7/lot) are too low to compete once Britannia costs are included. On 11-09 Dave asked to test live trades on Britannia production; Cameron Hughes pointed the SC hedger at Britannia (stripping old FINALTO_BVI config), tested EURUSD and GBPUSD 1000 buy/sell via Compass, and Dave tested from MT5 on account 28050001: the first GTC order was rejected ("MFX does not accept GTC", only IOC/FOK, Rory said the rejection was not from Mahi), an IOC test filled but Dave saw no fill on the Britannia GUI. Dave then asked for that account to be brokered through to Britannia; Nathan created LIQUIDITY_POOL_BRITANNIA and a "Britannia broker test" execution profile on the SC and CATCHALL rules (11-10 02:34 UTC). Mahi still needs representative arb trade data and proof of arb for account 27072550. On 11-12 Dave asked for second PAMM test account 28050002 to be pointed at Britannia for all execution; Nathan Burch could not match it to a Compass counterparty ID (28050001 maps correctly, orders going straight to Britannia) and by 23:12 UTC inferred it is the new tag that traded 2 EURUSD 1,000 lots down the SC connection on 11-11, asking Dave to confirm before adding it to the SC execution rule. On 11-20 Dave started index tests in production on the new setup: a 0.1 US500 order on 28050001 got no fill because the Britannia SPXUSD quantity definition has min qty 1, so it was rejected internally (William Denny); Dave will retest with 1 on Monday 11-23, and the config needs changing if 0.1 is wanted. On 11-25 Dave tested US100 on 28050001 and got fills (25,141.52 entry, 25,146.36 exit) that differed from Britannia's GUI prices (25,140.77 and 25,148.02); Nathan found the SC/Britannia broker test execution profile had price improvement off, so favourable LP moves were kept by Mahi while worse ones passed through, and turned it on so client fills now equal Britannia's. Dave said this helps his testing before filters are added.
+State: Live Britannia testing began 2026-11-09 on SC test account 28050001, mapped to Britannia via LIQUIDITY_POOL_BRITANNIA and a "Britannia broker test" execution profile on the SC and CATCHALL rules (11-10). First GTC order rejected (Mahi accepts only IOC/FOK); an early test was internalised because the counterparty was missing from the broker execution rule (Daria fixed). Dave's clients may send high-volume triangular-arb flow to be spread across LPs under ATC's Britannia PB, preferably one FIX session per LP. Britannia approved ATC's account 2026-10-01; on the 10-08 call Malik worried competitor spreads and commission are too low to compete after Britannia costs. Second PAMM test account 28050002 could not be matched to a Compass counterparty (11-12); Nathan inferred the tag and asked Dave to confirm. 11-20 US500 0.1 test got no fill (Britannia min qty 1). 11-25 US100 fills differed from Britannia's GUI because price improvement was off in the test profile; Nathan turned it on so fills now equal Britannia's. Mahi still needs representative arb trade data and proof of arb for account 27072550.
 Next: Dave to retest US500 at qty 1 (was due 11-23; no result seen); Dave to confirm the 28050002 test trades (11-11 19:51 and 19:54 UTC) so Nathan can add it to the Britannia rule; Dave to confirm the test fill appears on the Britannia GUI; Cameron Hughes to model ATC's proposed spreads by volume tier with Britannia costs; Britannia WL; arb trade data and write-up for Dave and compliance.
 Refs: https://mahifx.slack.com/archives/C046RNF64VD/p1789485221018859 https://mahifx.slack.com/archives/C046RNF64VD/p1791214089857239 https://mahifx.slack.com/archives/C04AZM0LPMH/p1794340074134389 https://mahifx.slack.com/archives/C04AZM0LPMH/p1795643649870269
 
@@ -87,32 +99,16 @@ Next: Watch whether EURCHF arbing recurs after the markup.
 Refs: https://mahifx.slack.com/archives/C046RNF64VD/p1793696634409629 https://mahifx.slack.com/archives/C046RNF64VD/p1793697495114959
 
 ### monthly-pnl-report — monthly P&L report for Jack
-status: watching · since: 2026-06-07 · last: 2026-11-10
-State: Jack Manoukian wants the P&L report alongside each invoice; August was requested 2026-09-12 (Bonnie asked if it could be sent proactively), September was posted unprompted by Cameron Hughes on 10-01, and October was requested by Jack and delivered by Cameron Hughes on 11-10. April trade CSVs were delivered 09-17.
-Next: November report due start of December.
-Refs: https://mahifx.slack.com/archives/C046RNF64VD/p1780865571965479 https://mahifx.slack.com/archives/C04AZM0LPMH/p1789217003836759 https://mahifx.slack.com/archives/C04AZM0LPMH/p1794322207441799
+status: watching · since: 2026-06-07 · last: 2026-12-01
+State: Will posted the November ATC value-add report and email draft on 2026-12-01 for Cameron Hughes to review and sign off, then send to ATC's senior contacts in the first week of the month; the October draft is still awaiting his review. Jack Manoukian wants the P&L report alongside each invoice; August was requested 2026-09-12 (Bonnie asked if it could be sent proactively), September was posted unprompted by Cameron Hughes on 10-01, and October was requested by Jack and delivered by Cameron Hughes on 11-10. April trade CSVs were delivered 09-17.
+Next: Cameron Hughes to review/sign off the November report (and October draft) and send it in the first week of December.
+Refs: https://mahifx.slack.com/archives/C046RNF64VD/p1780865571965479 https://mahifx.slack.com/archives/C04AZM0LPMH/p1789217003836759 https://mahifx.slack.com/archives/C04AZM0LPMH/p1794322207441799 https://mahifx.slack.com/archives/C046RNF64VD/p1796117417325439
 
-### prop-launch — ATC Prop firm: servers, rules, go-live
-status: watching · since: 2026-08-05 · last: 2026-10-14
-State: Downgraded to watching 2026-11-16: no prop-channel activity since 2026-10-14, Jack's API-data email reply status unknown. Go-live plan of record and programme rules are filed in MahiProduct (agreed at the 2026-08-19 meeting); ATC runs its own prop bridge and MT5 install, Mahi supplies the Beeks server and Compass (atc-prop-ln). Conformance passed 2026-09-11, prop FIX creds (qualifying and funded) sent, and Malik asked for prod IPs to be whitelisted on 2026-09-30 (proptrading and brokerage). Open commercial item: ATC's in-house prop CRM resale as a white-label bundled with Mahi liquidity needs written sub-licence agreement and a pricing steer (Andrew/Will, alongside the Seychelles addendum). Jack's 2026-10-08 email asking what API data Mahi wants for anti-predatory safeguards has had no reply for 6 days.
-Next: Cameron Hughes to send Jack a holding reply and then the API data list; Andrew/Will to give commercial steer on CRM sub-licensing; confirm drawdown calc mechanics with ATC.
-Refs: https://mahifx.slack.com/archives/C0AQ3PVTX6D/p1787125125063369 https://mahifx.slack.com/archives/C0AQ3PVTX6D/p1787210584953589 https://mahifx.slack.com/archives/C0AQ3PVTX6D/p1791963840973209
-
-### compass-26-4 — Compass 26.3 to 26.4 upgrade
-status: watching · since: 2026-10-08 · last: 2026-10-13
-State: ATC staged 26.4 on 10-09 and went live at the weekend restart (client notified in #mahi-atc). Because ATC sets neither `adjustmentSignalParametersForWidening` nor `...ForTightening`, prices now widen/tighten one increment on PSM-W/PSM-T signals (Liam decided to let it go ahead). `arbHedger1` failed to start on the first RC and was fixed (precheck success). A dashboard-component deploy also hit ATC on 10-13. No client-reported regression yet.
-Refs: https://mahifx.slack.com/archives/C046RNF64VD/p1791483329972859 https://mahifx.slack.com/archives/C04AZM0LPMH/p1791543785439449 https://mahifx.slack.com/archives/C046RNF64VD/p1791866234975939
 
 ### xau-hedging — gold hedging and P&L bleed
 status: watching · since: 2026-05-27 · last: 2026-10-08
 State: SHI/FAU hedging was merged into XAUUSD at Finalto (June) with covariance fixes, and XAU spread/BMSL/hedger tuning continued through the summer. Recent P&L drops were mostly false or transient: -$1k on 09-14 when Finalto rejects slowed risk clearing after $10M XAU trades; a ~$4k drop on 10-08 from bad final Velocity ticks into the roll that recovered. Malik wants to cut dependence on Finalto, and Velocity usage is deliberately limited to avoid large opposite positions.
 Refs: https://mahifx.slack.com/archives/C046RNF64VD/p1779890363013439 https://mahifx.slack.com/archives/C046RNF64VD/p1789360531094629 https://mahifx.slack.com/archives/C046RNF64VD/p1791499053655529
-
-### velocity-depth-cap — Velocity data load
-status: watching · since: 2026-10-05 · last: 2026-10-05
-State: No activity since 2026-10-05; downgraded to watching. Velocity complained about ATC's market-data consumption (up to 30 layers per instrument). Cameron Hughes agreed to cap the depth request at 10 on both Velocity logins (main and BVI; Velocity only sends 5 levels so pricing is unaffected) after an EOD restart, and noted that roughly 935 symbols per login is likely the bigger load. Malik will contact Velocity; no confirmation the cap or any symbol trim was applied.
-Next: Malik to relay Velocity's response and any symbols to drop; Cameron Hughes to confirm the cap is live.
-Refs: https://mahifx.slack.com/archives/C04AZM0LPMH/p1791190471362809 https://mahifx.slack.com/archives/C04AZM0LPMH/p1791215001177869
 
 ### gold-position-mismatch — Compass vs ATC gold positions disagree
 status: closed · since: 2026-10-29 · last: 2026-10-29 · closed: 2026-12-01
@@ -139,6 +135,17 @@ Refs: https://mahifx.slack.com/archives/C04AZM0LPMH/p1786947960799679 https://ma
 status: closed · since: 2026-09-21 · last: 2026-09-23 · closed: 2026-11-23
 State: No activity since 2026-09-23; assumed resolved. CFD arb rules restored 09-22 with 10 $/M extra slippage; benchmarkNormalised override fixed false arb classifications.
 Refs: https://mahifx.slack.com/archives/C046RNF64VD/p1790005631153139 https://mahifx.slack.com/archives/C046RNF64VD/p1790088439159019 https://mahifx.slack.com/archives/C046RNF64VD/p1790154076347849
+
+### compass-26-4 — Compass 26.3 to 26.4 upgrade
+status: closed · since: 2026-10-08 · last: 2026-10-13 · closed: 2026-12-02
+State: No activity since 2026-10-13; assumed resolved. ATC staged 26.4 on 10-09 and went live at the weekend restart (client notified in #mahi-atc). Because ATC sets neither `adjustmentSignalParametersForWidening` nor `...ForTightening`, prices now widen/tighten one increment on PSM-W/PSM-T signals (Liam decided to let it go ahead). `arbHedger1` failed to start on the first RC and was fixed (precheck success). A dashboard-component deploy also hit ATC on 10-13. No client-reported regression yet.
+Refs: https://mahifx.slack.com/archives/C046RNF64VD/p1791483329972859 https://mahifx.slack.com/archives/C04AZM0LPMH/p1791543785439449 https://mahifx.slack.com/archives/C046RNF64VD/p1791866234975939
+
+### velocity-depth-cap — Velocity data load
+status: closed · since: 2026-10-05 · last: 2026-10-05 · closed: 2026-12-02
+State: No activity since 2026-10-05; assumed resolved. Velocity complained about ATC's market-data consumption (up to 30 layers per instrument). Cameron Hughes agreed to cap the depth request at 10 on both Velocity logins (main and BVI; Velocity only sends 5 levels so pricing is unaffected) after an EOD restart, and noted that roughly 935 symbols per login is likely the bigger load. Malik will contact Velocity; no confirmation the cap or any symbol trim was applied.
+Next: Malik to relay Velocity's response and any symbols to drop; Cameron Hughes to confirm the cap is live.
+Refs: https://mahifx.slack.com/archives/C04AZM0LPMH/p1791190471362809 https://mahifx.slack.com/archives/C04AZM0LPMH/p1791215001177869
 
 ## Arc
 - 2026-05-13 — SI disabled after losing every month Feb-May; volumes down sharply, ATC under financial stress
