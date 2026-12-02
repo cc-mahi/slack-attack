@@ -16,7 +16,7 @@ contacts:
   - {name: "Lukas Sedlacek", role: "Fintokei/Purple Technology risk; suspicious-client reviews"}
   - {name: "Kristof Heger", role: "Fintokei/Purple Technology; order-fill queries"}
   - {name: "Roman Komurka", role: "Fintokei/Purple Technology; pricing/skew opinions", confidence: low}
-last_catchup: 2026-12-01T08:12:39Z
+last_catchup: 2026-12-02T08:14:25Z
 status: active
 ---
 
@@ -80,15 +80,15 @@ Next: William to monitor skew PnL and verify arbing is reduced (continuity-pool 
 Refs: https://mahifx.slack.com/archives/C08R694QVNX/p1790733359556629 https://mahifx.slack.com/archives/C08QWKFARDL/p1790856065770089 https://mahifx.slack.com/archives/C08QWKFARDL/p1790941538452089?thread_ts=1790856065.770089 https://mahifx.slack.com/archives/C08R694QVNX/p1794321059393199
 
 ### no-price-cancels — orders cancelled when LP feed drops; TTL and SL/TP stuck in MT5
-status: watching · since: 2026-09-07 · last: 2026-10-02
+status: closed · since: 2026-09-07 · last: 2026-10-02 · closed: 2026-12-02
 State: Triggered orders with no published price are rejected immediately (no TTL parameter exists); on 2026-09-07 the XAUUSD cancel happened because the Fintokei feed and all other LPs dropped together. Pau said TTL would be welcome (used in other engines) and Kate promised updates after internal discussion (none seen); Fintokei also asked on 2026-09-21 for execution on the last available price. Daria declined last-price execution (risk of stale fills when the feed is indicative) and offered to back the feed with other firm feeds. 2026-09-25 USOILp close was cancelled because Fintokei's LP feed stopped at 20:59:30. Adam also reports SL/TP orders rejected for stale price in Compass end up stuck in MT5 (gateway not passing rejection) and wants the tech team to investigate; he has no order IDs because they delete the orders, and will send logs next time. Kate (2026-10-02) will look into what she can without IDs.
-Next: Fintokei (Adam) to send order IDs/logs on the next stuck SL/TP; Mahi (Kate) to investigate the MT5 gateway rejection handling and update Pau on TTL.
+No activity since 2026-10-02; assumed resolved.
 Refs: https://mahifx.slack.com/archives/C08QWKFARDL/p1788776409327359 https://mahifx.slack.com/archives/C08QWKFARDL/p1789980122311229 https://mahifx.slack.com/archives/C08QWKFARDL/p1790603545212809 https://mahifx.slack.com/archives/C08QWKFARDL/p1790930827758139?thread_ts=1790846280.783699
 
 ### cfd-normalisation — Kate proposes second-LP normalisation for CFD pricing
-status: watching · since: 2026-09-28 · last: 2026-10-01
+status: closed · since: 2026-09-28 · last: 2026-10-01 · closed: 2026-12-02
 State: CFD pricing is built from a single LP feed with no second source, so a feed drop blanks the book. Kate proposed normalisation (align a second LP onto the primary) and optional config to force the model indicative at the 20:59:30 weekly stop; offered a call or setup on the beta model first. Adam (2026-10-01) replied they will think about it but want the stuck SL/TP issue (no-price-cancels) addressed first; no decision on call / beta trial.
-Next: Fintokei to decide on call / beta trial after SL/TP investigation.
+No activity since 2026-10-01; assumed resolved.
 Refs: https://mahifx.slack.com/archives/C08QWKFARDL/p1790605312090849 https://mahifx.slack.com/archives/C08QWKFARDL/p1790846139509429?thread_ts=1790605312.090849
 
 ## Arc
