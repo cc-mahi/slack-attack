@@ -18,7 +18,7 @@ contacts:
   - {name: "Andreas Lykotrafitis", role: "Infinox trading desk (night shift) — Echo training attendee", confidence: low}
   - {name: "Andreas Kazelas", role: "Infinox trading ops — Heavy/No LR and Toxic XAUUSD requests", confidence: low}
   - {name: "Aditya", role: "Infinox product/strategy head — Mahi bridge-deal advocate; reported leaving for RCX 2026-10", confidence: low}
-last_catchup: 2026-12-01T08:12:39Z
+last_catchup: 2026-12-02T08:14:25Z
 status: active
 ---
 
@@ -47,11 +47,11 @@ State: On 11-22 at 23:07 UTC Andreas Kazelas asked Mahi to check GOLD3X pricing 
 Next: CH to confirm whether Gold3x is unfrozen in PXM; Mahi to ship the engine fix before the US clock change and tell Infinox the cause; unskewed source fix and jitter re-introduction still unconfirmed.
 Refs: https://mahifx.slack.com/archives/C022S6NL82D/p1784673730662679 https://mahifx.slack.com/archives/C022S6NL82D/p1793003403134579 https://mahifx.slack.com/archives/C022S6NL82D/p1795388869668559
 
-### oct-value-add-report — October 2026 value-add report and email
-status: open · since: 2026-11-17 · last: 2026-11-17
-State: On 11-17 Will posted the October value-add report (PDF) and a client email draft in #internal-infinox, asking Kate to reply "signed off" or "hold" with a reason in-thread; no reply yet. Once signed off Kate sends the email herself to the senior contacts on the wiki page in the first week of the month, after the page-2 reviewer notes are removed.
+### oct-value-add-report — Monthly value-add report and email (Oct, now Nov)
+status: open · since: 2026-11-17 · last: 2026-12-01
+State: On 12-01 Will posted the November value-add report (PDF) and email draft in #internal-infinox, rolled forward from the reviewed October draft; it replaces the unsigned October report, so one email goes out, not two. Kate is asked to reply "signed off" or "hold" with a reason in-thread; no reply yet. Once signed off Kate sends the email herself to the senior contacts on the wiki page in the first week of the month, after the page-2 reviewer notes are removed.
 Next: Kate to review and sign off or hold; send the email in the first week of December.
-Refs: https://mahifx.slack.com/archives/C01QGUXPKEY/p1794917703589099
+Refs: https://mahifx.slack.com/archives/C01QGUXPKEY/p1794917703589099 https://mahifx.slack.com/archives/C01QGUXPKEY/p1796117450479409
 
 ### fill-tick-queries — Execution, slippage and raw-tick requests
 status: open · since: 2026-07-08 · last: 2026-11-16
@@ -103,11 +103,6 @@ Refs: https://mahifx.slack.com/archives/C022S6NL82D/p1792999339513029 https://ma
 status: closed · since: 2026-05-20 · last: 2026-09-18 · closed: 2026-11-18
 State: No activity since 09-18; assumed resolved. Recurring client complaints about spikes and wide spreads on US30, NAS100, SPX500, JPN225 and BTCUSD, traced to Vantage and B2Broker feed quality; Mahi mitigates via benchmarking and pricing tweaks, most recently lower-quantity rungs (500/1k/2k/4k) for JPN225, implemented 09-18. Vantage's off-market opening ticks (07-13) led Shyam to offer a ~1s indicative suppression, which Infinox never decided on; the BTCUSD B2B/Vantage identical-feed question (07-02) was left unresolved.
 Refs: https://mahifx.slack.com/archives/C022S6NL82D/p1779259961824069 https://mahifx.slack.com/archives/C022S6NL82D/p1789687354550679
-
-### billing-invoices — Unpaid invoices, discounts and volume fee
-status: closed · since: 2026-07-02 · last: 2026-09-11 · closed: 2026-11-16
-State: After the 07-01 SPX500 feedback-loop incident CH asked for a ~$350k three-bill discount, which Mahi declined (offering a walkthrough and divergence alerting). In August David gave a one-off $40k discount and waived the $25k volume-threshold fee (volume 179/194/191bn May-Jul). Infinox was two invoices behind; on 09-11 their finance asked for patience pending a payment plan, with David expecting settlement the next payment run. Whether the 10% bridge discount still applies is unanswered. No activity since 09-11; assumed resolved.
-Refs: https://mahifx.slack.com/archives/C01QGUXPKEY/p1782992001195759 https://mahifx.slack.com/archives/C01QGUXPKEY/p1789118720343269
 
 ## Arc
 - 2026-05-15 — Lazaros Zografopoulos (trading desk, arb classification oversight) left Infinox
