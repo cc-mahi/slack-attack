@@ -17,7 +17,7 @@ contacts:
   - {name: "Andri Zamroni", role: "client trading ops — algo settings/limits, yield profiles", confidence: low}
   - {name: "Mohamad Richard", role: "client — Compass/Echo user requests", confidence: low}
   - {name: "Neil Whitehead", role: "client data/tech — backtesting, MySQL/Pulse queries (older lead)", confidence: low}
-last_catchup: 2026-12-01T08:12:39Z
+last_catchup: 2026-12-02T08:17:13Z
 status: active
 ---
 
@@ -29,9 +29,21 @@ Active broker client (LDN + NYC, Beeks-hosted). Main work: algo order routing UA
 
 ## Streams
 
+### ldn-mdproxy-dead — LDN marketDataProxy points at a server that no longer runs Compass
+status: open · since: 2026-12-01 · last: 2026-12-01
+State: James Furness found on 2026-12-01 that LDN `marketDataProxy` still targets the old reporting server via a 2020 `always` rule; nothing listens there, so it has received nothing and retries about once a minute (129k refused attempts in 90 days). NYC is unaffected. A coming firewall change and DNS retirement will turn the refusals into timeouts, with no functional change.
+Next: Mahi removes the 2020 rule and, if LDN needs no proxying, `marketDataProxy` from LDN config via change-record and infra-deploy.
+Refs: https://mahifx.slack.com/archives/CP7A1F8BT/p1796137794341889
+
+### nov-value-add-report — November value-add report held, not sent
+status: open · since: 2026-12-01 · last: 2026-12-01
+State: Will Carter posted the November 2026 value-add report and client email draft for review on 2026-12-01; rory.king replied "hold" within minutes. October was also held because October LR is below the fixed fee, to be revisited once the hedger figure is in the report.
+Next: Mahi adds the hedger figure to the report before revisiting sign-off.
+Refs: https://mahifx.slack.com/archives/CP7A1F8BT/p1796117464123359 https://mahifx.slack.com/archives/CP7A1F8BT/p1796118013809759
+
 ### cme-early-close — CME early closes leave TT algo orders hanging
 status: open · since: 2026-11-26 · last: 2026-11-29
-State: Thanksgiving CME early close (2026-11-26): Mahi sent algo orders with expire times after the close, TT/CME rejected them ("RCM-X: end time must be before market close"), Mahi relayed the reject to OneZero as a cancel and OneZero resubmitted 1 ms later, so orders kept looping; Liam Cordelle posted an example (order 78101/78102) on 2026-11-27 and warned it would repeat that day because of another CME early close. It did: from 18:00Z on 2026-11-27 the overnight desk reported gold (Feb) and Nasdaq orders hanging again, Isaac Dann cancelled them and checked all three TT order gateways (no open orders, nothing since 18:13Z), and Graeme Watkins disabled the Mahi connections for AMB and Surya on the OneZero side so orders fail over to chunking while the desk traded manually. On 2026-11-29 23:35Z the overnight desk asked why a GCG7-FEB27 order was cancelled; Nathan Burch showed the cancel came from the client side and TT confirmed it 20ms later. No agreed handling of future early closures is visible yet.
+State: On the 2026-11-26 CME early close Mahi sent algo orders expiring after the close; TT/CME rejected them, Mahi relayed a cancel to OneZero and OneZero resubmitted 1 ms later, so orders looped. It repeated from 18:00Z on 2026-11-27 (gold Feb and Nasdaq hanging); Isaac Dann cancelled them and found the three TT gateways clean, and Graeme Watkins disabled the Mahi AMB and Surya connections on the OneZero side so orders chunk while the desk traded manually. On 2026-11-29 a cancelled GCG7-FEB27 order was shown to be a client-side cancel confirmed by TT. No agreed early-closure handling yet.
 Next: Mahi and the client agree how early closures are handled (Mahi has no CME holiday calendar); Mahi decides how to re-enable the AMB and Surya connections.
 Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1795714611396679 https://mahifx.slack.com/archives/C09HN93T0G2/p1795771473573759 https://mahifx.slack.com/archives/C09HN93T0G2/p1795996264798789
 
@@ -51,7 +63,7 @@ Refs: https://mahifx.slack.com/archives/CP7A1F8BT/p1795160898098069 https://mahi
 
 ### stonex-child-execs — Child-order exec reports on StoneX TT connection trigger alerts
 status: open · since: 2026-11-25 · last: 2026-11-26
-State: Maten Rehimi told the client on 2026-11-25 that execution reports for child orders of TT algo orders on the StoneX/Surya TT connection (comp IDs PTSAMORD1 // TT_PTSAMORD1) trigger Mahi alerting, the same issue as on the SURYA_RETAIL TT connection, and asked them to check whether the first two options are enabled and disable them. Graeme Watkins asked Brandon to request this from StoneX and record it in the client knowledge base for new Mahi TT connections. On 2026-11-26 Brandon asked Mahi to screenshot or point to where the setting is in TT so they can ask StoneX to change it.
+State: Maten Rehimi told the client on 2026-11-25 that child-order exec reports on the StoneX/Surya TT connection trigger Mahi alerting (as on SURYA_RETAIL) and asked them to disable the first two options; Graeme Watkins had Brandon ask StoneX. On 2026-11-26 Brandon asked Mahi to show where the setting is in TT.
 Next: Mahi (Maten Rehimi) shows Brandon where the setting is in TT; client asks StoneX to disable it.
 Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1795621196455869 https://mahifx.slack.com/archives/C09HN93T0G2/p1795668338524089
 
@@ -127,8 +139,8 @@ Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1793686895184259 https://ma
 
 
 ### surya-entity-move — Client moved to Indonesian entity PT Surya Anugrah Mulya
-status: open · since: 2026-11-01 · last: 2026-11-01
-State: Nicole Vivian posted on 2026-11-01 that Valutrades has moved to its Indonesia entity, PT Surya Anugrah Mulya, with new commercial and Mahi-system-support contacts on the client side (addresses in the thread). Implications for contract party, billing and the Surya TT connection are not discussed yet.
+status: watching · since: 2026-11-01 · last: 2026-11-01
+State: Nicole Vivian posted on 2026-11-01 that Valutrades has moved to its Indonesia entity, PT Surya Anugrah Mulya, with new commercial and Mahi-system-support contacts on the client side (addresses in the thread). No follow-up on contract party, billing or the Surya TT connection since; no activity since 2026-11-01, downgraded to watching.
 Next: Mahi to check whether the contracting/billing party and client-channel contacts need updating.
 Refs: https://mahifx.slack.com/archives/CP7A1F8BT/p1793566129040399
 
@@ -209,7 +221,7 @@ Refs: https://mahifx.slack.com/archives/CP7A1F8BT/p1785744760869439 https://mahi
 
 ### hotspot-pegged — CBOE Hotspot pegged-order integration
 status: watching · since: 2026-09-03 · last: 2026-10-05
-State: Graeme asked whether Mahi still has a CBOE Hotspot integration (ITCH MD plus FIX orders, in active use per James Furness) and the cost to map text strings to pegged order types. Mahi uses Auto Peg set up on the venue side today; mapping on Mahi's side estimated 1-3 days. Andrew Morgan is happy to SOW; Graeme said he will come back on Hotspot. Downgraded to watching: no activity for 31d, client has not returned.
+State: Graeme asked about CBOE Hotspot (ITCH MD plus FIX, in use); mapping text strings to pegged types on Mahi side est. 1-3 days, Andrew Morgan happy to SOW. Client has not returned since 2026-10-05.
 Next: client comes back on Hotspot.
 Refs: https://mahifx.slack.com/archives/CP7A1F8BT/p1788444927995509 https://mahifx.slack.com/archives/CP7A1F8BT/p1791206090832099
 
@@ -219,11 +231,6 @@ status: closed · since: 2026-11-24 · last: 2026-11-26 · closed: 2026-11-27
 State: After the client rolled gold Dec2026 to Feb2027 for Surya on 2026-11-24, orders (incl. ScalePOV, 5 lots) were rejected overnight with "Unable to find security definition for instrument: GCG7-FEB27"; Nathan Burch got trades flowing about 19:52Z and told Garry Bersnov the new contract had not been set up on the Surya retail margin account (normally automatic), was added manually, no rejects since, and the cause was raised with Dev. At Garry's request Nathan added GCH7, GCJ7, CLH7, CLJ7 and NQH7 (matching the AMB account, which updates automatically). Daria Horton (internal) ticketed TT security definitions as a regression on 26.4: not updated since mid-Sep for the additional markets (Zendesk 23909). Closed: on 2026-11-26 Liam Cordelle told Garry a permanent fix is applied; no rejects reported since.
 Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1795540318668029 https://mahifx.slack.com/archives/C09HN93T0G2/p1795564582113569 https://mahifx.slack.com/archives/C09HN93T0G2/p1795694335996299
 
-
-### ip-whitelist-beeks — Brandon cannot reach Compass/Echo from new IP
-status: closed · since: 2026-09-08 · last: 2026-09-16 · closed: 2026-11-16
-State: Client asked to whitelist 108.136.145.119 for Echo and Compass; Brandon still could not connect as of 2026-09-16, Beeks running a TCP dump. No activity since 2026-09-16; assumed resolved.
-Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1788860536902869 https://mahifx.slack.com/archives/C09HN93T0G2/p1789557438771399
 
 ## Arc
 - 2026-05-21 — Both SOWs signed: Scale POV and Quantitative Brokers (QB)
