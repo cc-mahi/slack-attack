@@ -19,19 +19,25 @@ contacts:
   - {name: "Andreas Kleanthous / Mohamad Malkani / Rafik Mansour", role: "ops: futures notices", confidence: low}
   - {name: "Omar Maatouk", role: "ops: pricing / hedging config, LP NOP", confidence: low}
   - {name: "Ali Wehbe / Ahmad Hashem", role: "ops: energy futures specs, reject reports", confidence: low}
-last_catchup: 2026-12-01T08:12:53Z
+last_catchup: 2026-12-02T08:12:38Z
 status: active
 ---
 ## Now
 Migrating everything onto Mahi in stages; Nikos drives, escalates fast.
-11-30: IG XAG hedge disrupted (IG network issue) and SPX out-of-session rejects at 17:00 NY, Indices hedger toggled; Nikos probing LR options (per-client roll/twilight profile made, reject-vs-skew, market orders); 11-27 out-of-session XAUUSD trades, A-book hedger turned off as stopgap; 11-21 weekend outage RCA given, startup fix and reboot-timing change pending; hot-hot failover needs a Centroid AWS link.
+12-02: change CHG-2612-B72G pauses index/futures hedgers in the US break (verifying). 11-30: IG XAG hedge disrupted (IG network issue) and SPX out-of-session rejects at 17:00 NY, Indices hedger toggled; Nikos probing LR options (per-client roll/twilight profile made, reject-vs-skew, market orders); 11-27 out-of-session XAUUSD trades, A-book hedger turned off as stopgap; 11-21 weekend outage RCA given, startup fix and reboot-timing change pending; hot-hot failover needs a Centroid AWS link.
 Open: NFP LR-off review (no owner), TRADEVOLUME reset bug, NDXUSD price flip, DAXFUT-Z spread, IG NOP/commission, manual-intervention protocol.
 
 ## Streams
 
+### hedger-offhours-rejects — Hedger sending orders outside session hours
+status: open · since: 2026-11-13 · last: 2026-12-02
+State: 12-02 Shyam raised CHG-2612-B72G (index and futures hedgers pause in the US break, daily close; window 06:45-07:45Z), now implemented and verifying (5 of 5 checks pending, Shyam to verify by 12-04); this acts on the 17:00-18:00 NY pause question. 11-30 22:03 UTC PH NOC got a burst of SPXUSD "symbol out of session" rejects (acct 555 hedging to CMC); Shyam turned the Indices hedger off 22:10, back on 23:01, and asked whether to permanently disable hedging attempts for the Indices hedgers over 17:00-18:00 New York; Amana will check internally. 11-27 19:48 UTC PH NOC got a burst of rejections and an out-of-session XAUUSD trade (acct 8011508) with the market closed; Isaac turned the A-book hedger off as a stopgap (Isaac watching risk, will re-enable); Amana says close-trading is configured on all symbols and will check why a trade went through at 19:45:15. 11-26 PH NOC saw D30 "out of session" rejects: Mahi hedge orders on G30 hit CMC's 02:00-02:15 UTC break; no CMC session times configured; CMC's stale price was dropped by a filter after 10 minutes. A per-instrument session override is possible (offered for G30EUR, Nikos undecided); per-market override raised with Dev. 11-23 CL1USD roll rejects (Daria to add a hedger hold-back).
+Next: Shyam to verify CHG-2612-B72G by 12-04 and confirm the SPX out-of-session rejects stop; Amana to explain the 19:45 out-of-session trade; Isaac to re-enable the A-book hedger as needed; Nikos to decide on the G30EUR override; Dev on per-market sessions; Daria to implement the roll hold-back.
+Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1794607758054459 https://mahifx.slack.com/archives/C08T42TMKU3/p1796192514966119
+
 ### market-order-brokered — Market orders from the hedger when out of time or client brokered
 status: open · since: 2026-11-30 · last: 2026-11-30
-State: 11-30 Nikos asked whether Mahi can execute with a market order when the hedging algo runs out of time or a client is brokered; Kate says not currently possible; Nikos then asked if Mahi sends a market order only for a brokered client (no answer yet).
+State: 11-30 Nikos asked whether Mahi can execute with a market order when the hedging algo runs out of time or a client is brokered; Kate says not currently possible; Nikos then asked if only for a brokered client (no answer yet).
 Next: Mahi (Kate) to answer Nikos's follow-up.
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1796022477653479 https://mahifx.slack.com/archives/C08SYSMP0EB/p1796026147597669
 
@@ -40,12 +46,6 @@ status: open · since: 2026-11-17 · last: 2026-11-30
 State: 11-30 Nikos asked for a per-client LR profile for roll and twilight only; Shyam created "39001415 - Roll & Twilight" at the top of the counterparty LR profiles, currently default values (not binding), Nikos to edit; CP-specific LR is not visible in the published price. Nikos asked whether LR can reject instead of skew: Shyam says LR gives worse fills (up to the cap) not rejects, except when the client keeps sending at top of book; a market order fills at up to the cap. 11-17 Nikos asked for a custom LR for client 39001415 (aggressive limit flow, bad 5s markouts); Rory offered options A (burst 1M then 125k per 500 ms) or B (burst 2M then 2M per 10 s), recommending B; Will notes B degrades the client's execution.
 Next: Nikos to set the values in the new roll/twilight profile (A, B or other).
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1794923308374639 https://mahifx.slack.com/archives/C08SYSMP0EB/p1796018377997599
-
-### hedger-offhours-rejects — Hedger sending orders outside session hours
-status: open · since: 2026-11-13 · last: 2026-11-30
-State: 11-30 22:03 UTC PH NOC got a burst of SPXUSD "symbol out of session" rejects (acct 555 hedging to CMC); Shyam turned the Indices hedger off 22:10, back on 23:01, and asked whether to permanently disable hedging attempts for the Indices hedgers over 17:00-18:00 New York; Amana will check internally. 11-27 19:48 UTC PH NOC got a burst of rejections and an out-of-session XAUUSD trade (acct 8011508) with the market closed; Isaac turned the A-book hedger off as a stopgap (FX has regular hours, Rafik queried; Isaac watching risk and will re-enable); Amana says close-trading is configured on all symbols and will check why a trade went through at 19:45:15. 11-26 PH NOC saw D30 "out of session" rejects: Mahi hedge orders on G30 hit CMC's 02:00-02:15 UTC break; no CMC session times are configured and CMC published a stale price until a filter dropped it after 10 minutes. A per-instrument session override is possible (offered for G30EUR, Nikos undecided); per-market override raised with Dev. 11-23 CL1USD roll rejects (Daria to add a hedger hold-back); 11-16 CHG-2611-Y8P9 to stop G8 weekend orders.
-Next: Amana to answer Shyam on disabling Indices hedging 17:00-18:00 NY; Amana to explain the 19:45 out-of-session trade; Isaac to re-enable the A-book hedger as needed; Nikos to decide on the G30EUR override; Dev on per-market sessions; William to apply the weekend change; Daria to implement the roll hold-back.
-Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1794607758054459 https://mahifx.slack.com/archives/C08SYSMP0EB/p1796079791026579
 
 ### ig-xau-hedging — IG_CENTROID as a metals hedge venue
 status: open · since: 2026-11-03 · last: 2026-11-30
@@ -67,7 +67,7 @@ Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1795693557738829 https://ma
 
 ### futures-expiry-recs — Futures rolls, expiries and position adjustments
 status: open · since: 2026-08-17 · last: 2026-11-26
-State: 11-26 Mohamad Malkani gave notice that the BrentOil7H future starts 11-27, to be activated after EOD. 11-25 Rafik gave notice of GC6Z and SI6Z (Dec) settlement; Nathan flattened both in Compass by 21:08 UTC. Amana posts expiry and start notices and Mahi zeroes positions at EOD, re-subscribing new contracts on Mahi_CMC_FIX. CrudeOilG7 and SI7H started 11-18.
+State: 11-26 Mohamad Malkani gave notice that the BrentOil7H future starts 11-27, to be activated after EOD. 11-25 Rafik gave notice of GC6Z and SI6Z (Dec) settlement; Nathan flattened both in Compass by 21:08 UTC. Amana posts expiry/start notices; Mahi zeroes positions at EOD and re-subscribes new contracts. CrudeOilG7 and SI7H started 11-18.
 11-19 Masri reported hedging on the wrong symbol after SI7H was enabled: XAGFUT-H was not remapped from the P to the W futures hedger profile at EOD. Rory remapped it and netted the mismatch at CMC (10,250oz).
 Next: Mahi to check futures contract rolls are fully remapped at EOD; Daria to confirm CrudeOilG7 is live.
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1786993422025149 https://mahifx.slack.com/archives/C08SYSMP0EB/p1795722208737329
@@ -80,7 +80,7 @@ Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1790602136754039 https://ma
 
 ### gateway-split — Distribution gateway split (dist3 / HP dist4)
 status: open · since: 2026-10-23 · last: 2026-11-25
-State: 11-25 Isaac called the instrument split complete and began dropping the gateway throttle from 1/10ms to 1/8ms, aiming for 1/5ms or 2/10ms. Plan (CHG-2610-TRFK): FX and Metals stay on dist1/HP dist2; the rest moved to dist3/HP dist4 (done 11-05 to 11-11). Karen's question on removing a throttle and disabling CFD/crypto on old sessions unanswered. Hadeel suspects ndx-price-flip relates to the index move.
+State: 11-25 Isaac called the instrument split complete and began dropping the gateway throttle from 1/10ms to 1/8ms, aiming for 1/5ms or 2/10ms. Plan (CHG-2610-TRFK): FX and Metals stay on dist1/HP dist2; the rest moved to dist3/HP dist4 (done 11-11). Karen's question on removing a throttle and disabling CFD/crypto on old sessions unanswered.
 Next: Rory to answer Karen; Isaac to remove migrated symbols from dist1/HP dist2 at an EOD restart and keep stepping the throttle down.
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1792765304547529 https://mahifx.slack.com/archives/C08T42TMKU3/p1795598397306789
 
@@ -105,7 +105,7 @@ Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1791457134754879 https://ma
 
 ### last-look-tuning — Last look and TP slippage
 status: open · since: 2026-08-20 · last: 2026-11-20
-State: 11-20 a client's EURUSD fill took 500ms (manual arber selection rule has 500ms last look). Clients complain about slipped TP limits and Nikos wants last look cut from 50ms to 25ms then 10-15ms via the execution profile (Nathan checking for a lower limit, no answer seen). 11-16 XBTUSD limit cancelled at 150ms; client price missing in price-forensics (VWAP fault, raised internally).
+State: 11-20 a client's EURUSD fill took 500ms (manual arber selection rule has 500ms last look). Clients complain about slipped TP limits and Nikos wants last look cut from 50ms to 25ms then 10-15ms via the execution profile (Nathan checking for a lower limit, no answer seen). 11-16 XBTUSD limit cancelled at 150ms; price-forensics lacked the client price (VWAP fault, raised internally).
 Next: Nathan to confirm minimum last-look setting; William to raise the VWAP price-generation issue internally.
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1787200767810479 https://mahifx.slack.com/archives/C08SYSMP0EB/p1795190587378189
 
@@ -256,12 +256,12 @@ Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1792148151058599 https://ma
 
 ### hedger-execution — Hedger partial-fill crashes and swapfree sizing
 status: closed · since: 2026-08-18 · last: 2026-09-28 · closed: 2026-11-30
-State: No activity since 09-28; assumed resolved (partial-fill crash fixed 08-23; backstop and DTA rules re-tuned 09-28).
+State: No activity since 09-28; assumed resolved (crash fixed 08-23; rules re-tuned 09-28).
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1787084603512219 https://mahifx.slack.com/archives/C08SYSMP0EB/p1790584111487529
 
 ### gold-24-7 — 24/7 XAU pricing
 status: closed · since: 2026-08-24 · last: 2026-09-21 · closed: 2026-11-23
-State: No activity since 09-21; Isaac was happy to pipe weekend gold pricing to clients.
+State: No activity since 09-21;
 Refs: https://mahifx.slack.com/archives/C08T42TMKU3/p1787559144038639 https://mahifx.slack.com/archives/C08T42TMKU3/p1789983776166919
 
 ## Arc
