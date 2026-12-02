@@ -21,12 +21,12 @@ contacts:
   - {name: "Keshav Woottum", role: "ops — yield simulations, reporting", confidence: low}
   - {name: "George Moore", role: "ops — LP/UBS test-trade liaison, sim data", confidence: low}
   - {name: "Justin", role: "Exinity exec — CFD licence / commercial decisions", confidence: low}
-last_catchup: 2026-12-01T08:12:54Z
+last_catchup: 2026-12-02T08:14:30Z
 status: active
 ---
 
 ## Now
-Thanksgiving: off-market reval quotes again caused PnL spikes at the 2026-11-26 open; signalProcessFI1 errored and was restarted 2026-11-27. Retail skew ceiling halving (2026-11-25) was applied 2026-11-26, reverted, and the retail pricers restarted 2026-11-30. Market FOKs on the Chuck session expire (no FOK-capable LP; send IoC). XAUFUT-Z expiry flattened 2026-11-25; futures books now in yield profiles. Will Carter wants an in-person QBR in early December (Andrew to pick a date).
+Thanksgiving: off-market reval quotes again caused PnL spikes at the 2026-11-26 open; signalProcessFI1 errored and was restarted 2026-11-27. Retail skew ceiling halving (2026-11-25) was applied 2026-11-26, reverted, and the retail pricers restarted 2026-11-30. Market FOKs on the Chuck session expire (no FOK-capable LP; send IoC). XAUFUT-Z expiry flattened 2026-11-25; futures books now in yield profiles. QBR slipping: Exinity unavailable for two weeks (2026-12-01); exit needs 12 months' notice.
 Recurring signal-process errors (latest 2026-11-26, signalProcessCFD1, restored) await a dev fix; trading-2 tickstore filled 2026-11-20 (fix PR 1101 awaits deploy); trading-1 gateway may fail to start again after a reboot; Centroid tag fix awaits retest.
 Exinity is migrating LPs from Hidden Road to Wedbush. Open on Mahi: STRDPARTNER disable RCA and alert, per-book PnL-drop alerts, XAU position realignment, TradersHub A-book move, XCUUSD spread decision, adaptive-skew sim owner, oil/silver futures scoping.
 
@@ -68,11 +68,11 @@ State: During Centroid/Mahi conformance testing on 2026-10-28 Matt saw an A-Book
 Next: Louie to say whether API_111000012 can send IoC instead of FOK; Matt to retest the party-ID tags and report back; Mahi (Kate) offered on 2026-10-30 to configure Allow Top Up on the Chuck profile; Exinity (Daniel/Matt) to say yes or change Centroid-side config so FOK is not brokered to WB.
 Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1793264343496069 https://mahifx.slack.com/archives/C0456LSHQQK/p1794594865097469 https://mahifx.slack.com/archives/C0456LSHQQK/p1795611498839669 https://mahifx.slack.com/archives/C0456LSHQQK/p1795613644357589
 
-### qbr-planning — In-person Exinity QBR in early December
-status: open · since: 2026-11-25 · last: 2026-11-25
-State: Internal only. Will Carter caught up with George on 2026-11-24; Daniel is in town the first two weeks of December. Will wants an in-person QBR to show what Mahi has going on and why Exinity is underperforming the network; attendees would be Daniel, Nick and George. Will asked Andrew Morgan to find a date.
-Next: Andrew Morgan to give a date; Will to invite Exinity.
-Refs: https://mahifx.slack.com/archives/C040V9LNKT5/p1795601758993329 https://mahifx.slack.com/archives/C040V9LNKT5/p1795601801255739
+### qbr-planning — Exinity QBR scheduling, value-add report and contract read
+status: open · since: 2026-11-25 · last: 2026-12-01
+State: Internal only. Will wants an in-person QBR in early December to show why Exinity underperforms the network. On 2026-12-01 Daniel said he, Nick and George cannot make the next two weeks; Kate offered Daniel alone. Andrew reads Exinity as cagey, maybe dialling Mahi down for a roll-your-own. Nicole: 7th Addendum (2025-03-28) gives rolling 12-month terms and termination for convenience on 12 months' notice at any time (notice now ends ~Dec 2027); the CFD addendum is 3 months' notice. November value-add report awaits Kate's sign-off; Kate will review skew and propose changes to Daniel in a couple of days.
+Next: Kate to sign off the value-add report, run the skew review and rearrange the QBR; Andrew to give a date.
+Refs: https://mahifx.slack.com/archives/C040V9LNKT5/p1795601758993329 https://mahifx.slack.com/archives/C040V9LNKT5/p1796116772946499 https://mahifx.slack.com/archives/C040V9LNKT5/p1796155945926679
 
 ### tickstore-disk-full — trading-2 tickstore filled, tick data lost
 status: open · since: 2026-11-20 · last: 2026-11-20
@@ -214,12 +214,12 @@ Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1787324960613979 https://ma
 
 ### skew-ceiling-halved — Exinity halved retail skew ceiling for Thanksgiving
 status: closed · since: 2026-11-25 · last: 2026-11-30 · closed: 2026-12-01
-State: Ceiling halving on CLIENT_PRICE_RETAIL (~47 instruments) was applied with the 2026-11-26 EOD restarts and has since been reverted. On 2026-11-30 Kate confirmed this, and Daniel asked for an immediate restart; both pricers were restarted one at a time by 17:47Z.
+State: Ceiling halving on CLIENT_PRICE_RETAIL (~47 instruments) applied 2026-11-26, then reverted; both pricers restarted one at a time by 17:47Z on 2026-11-30.
 Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1795620680347519 https://mahifx.slack.com/archives/C0456LSHQQK/p1796060874653779
 
 ### futures-rule-32896 — Rule 32896 force-internalised futures instead of hedging 1:1
 status: closed · since: 2026-11-27 · last: 2026-11-27 · closed: 2026-11-30
-State: Rule 32896 force-internalised futures; Kate added the "Futures B external Wash" rule to it on 2026-11-27 so futures hedge like rule 0; Louie confirmed.
+State: Kate added the "Futures B external Wash" rule to rule 32896 on 2026-11-27 so futures hedge like rule 0; confirmed.
 Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1795787460625069 https://mahifx.slack.com/archives/C0456LSHQQK/p1795792285904739
 
 ### compass-26-4-upgrade — Compass 26.4 upgrade and post-upgrade signal overflow
