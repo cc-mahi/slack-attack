@@ -10,7 +10,7 @@ channels:
   internal-toa-ops: C035H1VNCAD
   toa-nado-shared: C09RGU1T1GE
 contacts: []
-last_catchup: 2026-12-01T08:12:39Z
+last_catchup: 2026-12-02T08:17:13Z
 status: active
 ---
 
@@ -52,9 +52,9 @@ Next: Toa/Mahi to answer Daria on extending or disabling the ISAM/KGI not-tickin
 Refs: https://mahifx.slack.com/archives/C035H1VNCAD/p1782371422081669 https://mahifx.slack.com/archives/C035H1VNCAD/p1788162803181199 https://mahifx.slack.com/archives/C035H1VNCAD/p1789134750585619 https://mahifx.slack.com/archives/C035H1VNCAD/p1793662534164719
 
 ### insti-indicative-pricing — LDN insti pricing indicative after EBS decommission and around rolls
-status: open · since: 2026-08-17 · last: 2026-11-01
+status: watching · since: 2026-08-17 · last: 2026-11-01
 State: EBS decommission removed `EBS_IMP_CHI`, which LDN insti pricing relied on, so insti FX went indicative; the EBS feed is now killed. During rolls CBOE_HR_LDN is the main reference and CBOE liquidity can be too thin for a stable price (Elan was to ask CBOE). Ops muted alerts via `monitoring.pricing.suppressAlertsDuring` and Lee removed SINGAPORE_MONDAY. James: CLIENT_PRICE_INSTI_LDN may be indicative because it is the only model without index reference-price fallback ("rather no price than a degraded price"). 2026-10-15 Nathan Burch asked whether 6A/6B/6E/6J/6M/6N/6S/6Z, GC, MGC, SI and SIL Dec-26 futures should be priced: LDN pricerInsti reference markets changed, and no base spreads exist on CHI or LDN insti. Lee replied that they are not published to clients but are available via CME/COMEX. On 2026-11-01 Daria restarted the Argamon LDN prices and pricerInsti1 raised `marketData.pricing.modelError` (unable to create 12 of 35 pricing models, all no-reference-price markets, same as the 10-15 case); she asked whether those instruments should be removed.
-Next: Toa/Argamon to answer whether those futures (and the 12 failing models) should be priced or removed; Elan to follow up with CBOE on liquidity.
+Next: Downgraded to watching: no activity for 31 days. Toa/Argamon to answer whether those futures (and the 12 failing models) should be priced or removed; Elan to follow up with CBOE on liquidity.
 Refs: https://mahifx.slack.com/archives/C035H1VNCAD/p1787002323906439 https://mahifx.slack.com/archives/C035H1VNCAD/p1787003951012219 https://mahifx.slack.com/archives/C035H1VNCAD/p1792028629227619 https://mahifx.slack.com/archives/C035H1VNCAD/p1793571986506049
 
 ### argamon-relays — Argamon-raised issues relayed from mahi-argamon-operations
