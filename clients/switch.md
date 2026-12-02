@@ -14,7 +14,7 @@ contacts:
   - {name: Dom Gilbert, role: "Think Huge (Switch parent) - COO/shareholder; drives hosting cost questions"}
   - {name: Paul Pintiliescu, role: "Think Huge - infrastructure/CTO-side; asks hardware questions"}
   - {name: Brandon, role: "Think Huge - infrastructure lead (US west coast)"}
-last_catchup: 2026-12-01T08:12:39Z
+last_catchup: 2026-12-02T08:15:28Z
 status: active
 ---
 
@@ -30,14 +30,14 @@ Next: Switch/Sammy to review and return the MNDA (party details unconfirmed; cha
 Refs: https://mahifx.slack.com/archives/C0C7QB281J6/p1793042795810709 https://mahifx.slack.com/archives/C0C7QB281J6/p1793203037567439 https://mahifx.slack.com/archives/C0C7QB281J6/p1793284717969209 https://mahifx.slack.com/archives/C0C7QB281J6/p1794823857777629
 
 ### sva-credibility — Switch doubts FI numbers; UTC-corrected XAUUSD SVA rerun
-status: open · since: 2026-10-26 · last: 2026-10-28
-State: Switch's own backtest gave about $2/M and a 52% hit rate on gold. Will's review (2026-10-28) says their trade file is in MT5 server time (UTC+3 summer, +2 winter), so reading it as UTC compares fills with prices 2-3h away. All 13 monthly XAUUSD SVA runs on UTC-corrected input are done: gold skew $9.89/M, positive in all 13 months (lowest $7.61/M); the July runs said ~$4.1/M and were likely under-sold; whole-book case $5.3m-6.1m over 13 months against $15k/month fixed; non-gold $1.25m is from the July runs and likely understated. A control run (same engine, 3 months, timestamps read as UTC) was due ~20:00 UTC to confirm it lands near $2/M. Proposed response once MNDA is settled: send the UTC-converted file so Switch can rerun, offer a fill-by-fill session, keep proof-before-payment in the integration month. Cameron Hughes saved raw SVA/SI data to Drive and wants to see what Sammy showed commercially.
+status: watching · since: 2026-10-26 · last: 2026-10-28
+State: No activity since 2026-10-28; watching, response held behind the MNDA. Switch's own backtest gave about $2/M and a 52% hit rate on gold. Will's review (2026-10-28) says their trade file is in MT5 server time (UTC+3 summer, +2 winter), so reading it as UTC compares fills with prices 2-3h away. All 13 monthly XAUUSD SVA runs on UTC-corrected input are done: gold skew $9.89/M, positive in all 13 months (lowest $7.61/M); the July runs said ~$4.1/M and were likely under-sold; whole-book case $5.3m-6.1m over 13 months against $15k/month fixed; non-gold $1.25m is from the July runs and likely understated. A control run (same engine, 3 months, timestamps read as UTC) was due ~20:00 UTC to confirm it lands near $2/M. Proposed response once MNDA is settled: send the UTC-converted file so Switch can rerun, offer a fill-by-fill session, keep proof-before-payment in the integration month. Cameron Hughes saved raw SVA/SI data to Drive and wants to see what Sammy showed commercially.
 Next: Will to read control-run result; Mahi to own the $4.1 to $9.9/M change; response to Switch held until MNDA question resolved; Will to retrieve what Sammy showed commercially.
 Refs: https://mahifx.slack.com/archives/C0C7QB281J6/p1793039397274569 https://mahifx.slack.com/archives/C0C7QB281J6/p1793193969380179 https://mahifx.slack.com/archives/C0C7QB281J6/p1793201070227169
 
 ### contract-proposal — Proposal and contract pending
-status: open · since: 2026-10-08 · last: 2026-10-22
-State: Proposal is with Sammy; contract unsigned. Sammy was off this week (family bereavement) but on 2026-10-15 said Switch will 100% be a Mahi customer (relayed by Will). Switch is evaluating Mahi as risk/bridge provider. Sammy asked Kate for an autoclassifier screenshot to present to Switch on Tuesday (Compass vs OneZero); Kate was wary given recent issues, Will agreed to use an anonymised demo screen and Andrew is preparing an IB-safe login. On 2026-10-21 Will said Sammy has re-engaged and he is reviewing the latest commercials. On 2026-10-22 Sammy asked Will for the FI success rate on gold from Switch's data; Will said he would look.
+status: watching · since: 2026-10-08 · last: 2026-10-22
+State: No activity since 2026-10-22; watching, blocked behind the MNDA and the held SVA response. Proposal is with Sammy; contract unsigned. Sammy was off this week (family bereavement) but on 2026-10-15 said Switch will 100% be a Mahi customer (relayed by Will). Switch is evaluating Mahi as risk/bridge provider. Sammy asked Kate for an autoclassifier screenshot to present to Switch on Tuesday (Compass vs OneZero); Kate was wary given recent issues, Will agreed to use an anonymised demo screen and Andrew is preparing an IB-safe login. On 2026-10-21 Will said Sammy has re-engaged and he is reviewing the latest commercials. On 2026-10-22 Sammy asked Will for the FI success rate on gold from Switch's data; Will said he would look.
 Next: Will to review latest commercials and respond to Sammy; Will to pull FI success rate on gold for Sammy.
 Refs: https://mahifx.slack.com/archives/C0C7QB281J6/p1791454134051789 https://mahifx.slack.com/archives/C0C7QB281J6/p1791465957208229 https://mahifx.slack.com/archives/C0C7QB281J6/p1792584843864439 https://mahifx.slack.com/archives/C0C7QB281J6/p1792663788281489
 
