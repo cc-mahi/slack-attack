@@ -19,14 +19,20 @@ contacts:
   - {name: "Orpheas Paphitis", role: "client — acknowledged channel/book changes 2026-08", confidence: low}
   - {name: "Regina", role: "client ops — Centroid bridge / FIX session incidents (older context)", confidence: low}
   - {name: "David", role: "client ops — execution-rule / pricing-model questions (older context)", confidence: low}
-last_catchup: 2026-12-01T08:13:44Z
+last_catchup: 2026-12-02T08:14:26Z
 status: active
 ---
 
 ## Now
-Active, metals-heavy broker client (XAUUSD) on a NYC Compass stack, hands-on and still learning the tooling (Cyprus staff in weekly training). Live threads: removing _HOLDING markets from visibility (asked 11-26); LP position re-sync (~$30M manual-hedge LP positions in B House; evening adjustments booked 2026-11-12, USDJPY B-to-A move still requested); LP-entity migration to AU venues cut over on 2026-11-02 (Finalto disabled, no AU entity yet); unwinding the _HOLDING books by EOD with LDN help, Radex risk-splitting residue plus an incoming MeanFin flow, and Go's gateway saturation from ~20 channels. Pricing smoothness (flicker vs the MetaQuotes feed) and a suspicious MINT LP feed are the sensitive pricing items.
+Active, metals-heavy broker client (XAUUSD) on a NYC Compass stack, hands-on and still learning the tooling (Cyprus staff in weekly training). Live threads: removing _HOLDING markets from visibility (asked 11-26); LP position re-sync (~$30M manual-hedge LP positions in B House; evening adjustments booked 2026-11-12, USDJPY B-to-A move still requested); LP-entity migration to AU venues cut over on 2026-11-02 (Finalto disabled, no AU entity yet); unwinding the _HOLDING books by EOD with LDN help, Radex risk-splitting residue plus an incoming MeanFin flow, and Go's gateway saturation from ~20 channels. Pricing smoothness is the live sensitive item: Kieran complained 2026-12-02 that Go's prices jump more than peers (AUDUSD skew ceiling cut to 0.1 pips, other FX under review); EURUSD skew signals changed 12-01. A suspicious MINT LP feed was noted earlier.
 
 ## Streams
+
+### fx-skew-jumpy — Kieran: Go price jumps more than peers; skew sizing cut
+status: open · since: 2026-12-01 · last: 2026-12-02
+State: On 2026-12-02 Kieran said Go's prices move too much, with much larger tails than IC, Vantage, Fusion, FP and Pepper in his charts, and AUDUSD jumping non-stop while peers stayed still. Shyam cut the AUDUSD skew ceiling from 0.3 to 0.1 pips (spread is ~0.1 pips, so skew was ~3x spread) while investigating, and noted a small AUDUSD FI loss, a possible arb; skew sizing on other FX may need review. Separately on 2026-12-01 Nathan replaced flow-price-thresh with IFMS and Flow-thresh-98 for EURUSD skew (beta-tested the week before); skew went from $0.91/M (19-25 Nov) to $2.85/M over the first two live days, which could add to jumpiness there. Same theme as the earlier flicker/smoothness concern.
+Next: Shyam to review skew sizing on other FX pairs and report back to Kieran; watch EURUSD pricing smoothness after the signal change.
+Refs: https://mahifx.slack.com/archives/C09J1DP2QQH/p1796191232467709 https://mahifx.slack.com/archives/CNF3WPNSK/p1796193881222989
 
 ### au-lp-migration — LP migration to Go's Australian entity via *_HOLDING markets
 status: open · since: 2026-09-08 · last: 2026-12-01
@@ -120,12 +126,6 @@ Refs: https://mahifx.slack.com/archives/C09J1DP2QQH/p1787628603910739 https://ma
 status: closed · since: 2026-10-16 · last: 2026-10-18 · closed: 2026-11-20
 State: No activity since 2026-10-18; assumed resolved (dev ticket outcome not seen). Compass 26.4 was announced to Go on 2026-10-16 (performance, stability, UI) and completed 2026-10-17 at the Saturday reboot. At the 2026-10-18 21:01 UTC open, 57 orders in the first second were cancelled by the internal latency safeguard ("excessive internal latency") because the order-handling process was still warming up after the weekend restart; normal by 21:01:02, no further cancels. Nathan raised a dev ticket on why the post-restart warm-up did not prepare the process; Will accepted, minimal impact.
 Refs: https://mahifx.slack.com/archives/C09J1DP2QQH/p1792164137750009 https://mahifx.slack.com/archives/C09J1DP2QQH/p1792361497379359
-
-### xau-pricing-skew — Gold/FX pricing smoothness, skew and failover
-status: closed · since: 2026-06-01 · last: 2026-09-17 · closed: 2026-11-17
-State: No activity since 2026-09-17; closed as stale (flicker root cause and no-failover change never confirmed, re-raise if it recurs). Earlier: 2026-08-18 call: Kieran happy with skew sizes and slippage complaints down but wants smoother price; Go publishes to MetaQuotes every ~80ms while fills use live Compass price, which flickers; Daria suggested throttling publishing, Nathan investigating flicker before skew goes up again. 08-19 Isaac cut benchmark spread skew weight on FX after Mac's AUDCAD jumps (flow-price-thresh). 09-15 call: client price went offline and failover to the continuity pool published huge spikes; Kieran wants no price unless the client-price LPs are online; Isaac removed MAHI_CONTINUITY_NYC from the continuity pool meanwhile. 09-17: USDJPY indicative for ~8 min at open was Wide Spread Suppression (max 0.25 vs 0.267). Downgraded to watching: no activity since 09-17.
-Next: Nathan to follow up on throttle/flicker root cause and the no-failover pricing change; no outcome seen.
-Refs: https://mahifx.slack.com/archives/CNF3WPNSK/p1787014679025069 https://mahifx.slack.com/archives/CNF3WPNSK/p1789447371722669 https://mahifx.slack.com/archives/C09J1DP2QQH/p1789626541976419
 
 ## Arc
 - 2026-04-23 — All Books tenant profile migration; execution rules use All Books
