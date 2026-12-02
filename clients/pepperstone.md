@@ -18,7 +18,7 @@ contacts:
   - {name: "Gabriel Bignon", role: "YP/arb, failover breaks", confidence: low}
   - {name: "Tom Smith", role: "tech/ops: DB/IP (not Tom Williams)", confidence: low}
   - {name: "Tom Williams", role: "COO since 2026-08"}
-last_catchup: 2026-12-01T08:13:44Z
+last_catchup: 2026-12-02T08:15:28Z
 status: active
 ---
 
@@ -28,6 +28,12 @@ Gateway kill-switch fixes out on FX and CFD, crypto next; crypto SI hedger outag
 Owed: FX SI report, 1003 tag on crypto hedgers, GBPUSD FI loss look, 78 missing arbers, 26D-Toxic whitelist answer, spot backup trader, manual-adjustment route. CFD licence steps to USD 45k/month; procurement contests the USD 1,500 day rate.
 
 ## Streams
+
+### classification-upload — Pepperstone's own counterparty classification upload (SOW #5)
+status: open · since: 2026-05-19 · last: 2026-12-02
+State: Live on crypto as of 2026-11-06: Pepperstone can upload up to three counterparty lists (Compass UPLOAD1-3); Reece's 116-account test list loads hourly into the A Book's UPLOAD1 (NYC only). 12-02 MK asked for "upload 1" in MCC to route to BSHARP, crypto env first; Kate replied there is no BSHARP channel in the crypto env yet and asked whether to set one up (no answer yet). FX and CFD are on 26.4 but have no download config yet.
+Next: MK to answer Kate on creating a BSHARP channel in crypto; ask Pepperstone whether each platform gets its own list; add the FX and CFD download config on request; Liam to confirm the SOW is issued.
+Refs: https://mahifx.slack.com/archives/C033K2P0RPT/p1779146841798919 https://mahifx.slack.com/archives/C06AR8MT8NT/p1796198069401599?thread_ts=1796198069.401599&cid=C06AR8MT8NT
 
 ### crypto-hedging — Crypto spot hedger tuning and LP de-prioritisation
 status: open · since: 2026-07-13 · last: 2026-12-01
@@ -161,12 +167,6 @@ State: Reece listed 116 latency arbers (YTD) but only 38 are in the NY B Book ar
 Next: Mahi (Daria/London team) to explain why 78 are not picked up and reply to Reece by Monday at the latest.
 Refs: https://mahifx.slack.com/archives/C06AR8MT8NT/p1793857304268939 https://mahifx.slack.com/archives/C06AR8MT8NT/p1793942588498509?thread_ts=1793857304.268939&cid=C06AR8MT8NT
 
-### classification-upload — Pepperstone's own counterparty classification upload (SOW #5)
-status: open · since: 2026-05-19 · last: 2026-11-06
-State: Live on crypto as of 2026-11-06: Pepperstone can upload up to three counterparty lists (Compass UPLOAD1-3); Reece's 116-account test list loads hourly into the A Book's UPLOAD1 (NYC only). FX and CFD are on 26.4 but have no download config yet.
-Next: Ask Pepperstone whether each platform gets its own list; add the FX and CFD download config on request; Liam to confirm the SOW is issued.
-Refs: https://mahifx.slack.com/archives/C033K2P0RPT/p1779146841798919 https://mahifx.slack.com/archives/C033K2P0RPT/p1793972837891119
-
 ### a-book-client-risk — Client losing A-book money, accounts trading both books
 status: open · since: 2026-11-06 · last: 2026-11-06
 State: Stephen (2026-11-06): client 51506969 cost the A book -$8k while flat on the day; he will broker them meanwhile. Daria: A gained ~$5k from them earlier, aggregate yield looks good; review next week. Two other accounts trade the same way.
@@ -217,7 +217,7 @@ Refs: https://mahifx.slack.com/archives/C06AR8MT8NT/p1785164826669399 https://ma
 
 ### cfd-limit-breach — CFD limit orders to IG via OZ filled through their limits
 status: closed · since: 2026-11-18 · last: 2026-11-20 · closed: 2026-11-20
-State: limit orders via OZ to IG filled through their limits; closed 2026-11-20, no later activity.
+State: no activity since 2026-11-20; assumed resolved.
 Refs: https://mahifx.slack.com/archives/C06AR8MT8NT/p1795150336898869?thread_ts=1795038777.609329&cid=C06AR8MT8NT
 
 ### java4shell-stopgap — Java4Shell JVM-flag stopgap restarts on NY and admin servers
@@ -227,12 +227,12 @@ Refs: https://mahifx.slack.com/archives/C033K2P0RPT/p1795005886462009
 
 ### compass-tob-qty — Quantity display in the new Compass top-of-book view
 status: closed · since: 2026-11-17 · last: 2026-11-17 · closed: 2026-11-30
-State: answered by William (per-tick plot, hover shows quantity); no activity since 2026-11-17; assumed resolved.
+State: answered by William (hover shows quantity); assumed resolved.
 Refs: https://mahifx.slack.com/archives/C06AR8MT8NT/p1794922777524659 https://mahifx.slack.com/archives/C06AR8MT8NT/p1794932549738729?thread_ts=1794922777.524659&cid=C06AR8MT8NT
 
 ### gbpjpy-position-break — GBPJPY A-book position mismatch from a 28 Oct cross-book trade
 status: closed · since: 2026-11-13 · last: 2026-11-13 · closed: 2026-11-30
-State: Nathan proposed three 1M book-to-book transfers on DISTRIBUTION_NYC for Ruby to book; no activity since 2026-11-13; assumed resolved.
+State: no activity since 2026-11-13; assumed resolved.
 Refs: https://mahifx.slack.com/archives/C06AR8MT8NT/p1794531022323509 https://mahifx.slack.com/archives/C06AR8MT8NT/p1794535924722929?thread_ts=1794531022.323509&cid=C06AR8MT8NT
 
 ### echo-cfd-ld-parties — LD parties not visible in the CFD Echo
@@ -242,12 +242,12 @@ Refs: https://mahifx.slack.com/archives/C06AR8MT8NT/p1793723922411939 https://ma
 
 ### fx-xag-nop-limit — Inventory hedger blocked on XAGUSD per-market NOP limits
 status: closed · since: 2026-10-23 · last: 2026-11-02 · closed: 2026-11-19
-State: hedger was inside limits (risk -1.41M vs 1.6M level); Stephen to reconcile; no activity since 2026-11-02; assumed resolved.
+State: hedger was inside limits; no activity since 2026-11-02; assumed resolved.
 Refs: https://mahifx.slack.com/archives/C06AR8MT8NT/p1793579076774179
 
 ### dst-sunday-check — US DST change: confirm no pricing/execution breaks
 status: closed · since: 2026-10-29 · last: 2026-11-01 · closed: 2026-11-19
-State: no breakage reported since 2026-11-01; no activity since; assumed resolved.
+State: no breakage reported; assumed resolved.
 Refs: https://mahifx.slack.com/archives/C06AR8MT8NT/p1793564093291219?thread_ts=1793525397.111909&cid=C06AR8MT8NT
 
 ## Arc
