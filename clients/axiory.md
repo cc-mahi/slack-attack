@@ -14,7 +14,7 @@ contacts:
   - {name: "Roman", role: "Axiory main commercial/relationship contact (no surname confirmed)", confidence: low}
   - {name: "Magda", role: "Axiory, possibly attending Cyprus event alongside Roman", confidence: low}
   - {name: "Jan", role: "Axiory TY office, data/ops requests (surname unknown)", confidence: low}
-last_catchup: 2026-12-01T08:12:39Z
+last_catchup: 2026-12-02T08:13:37Z
 status: active
 ---
 
@@ -24,6 +24,12 @@ Kate Stagg is actively tuning skew config from the weekly skew-health runs. CFD 
 Client channel was quiet until 11-26, when Axiory asked for XAUJPY to be added with skew; Kate accepted.
 
 ## Streams
+
+### value-add-report — Monthly value-add report and client email
+status: open · since: 2026-12-01 · last: 2026-12-01
+State: Will Carter posted the November 2026 value-add report and email draft (rolled forward from Kate's reviewed October draft) in the internal channel. Awaiting Kate Stagg's "signed off" or "hold" reply in the thread; once signed off, Kate sends the email to the senior contacts in the first week of the month.
+Next: Kate to review and reply; then send to the client.
+Refs: https://mahifx.slack.com/archives/C06KQT6EU3W/p1796117425322599
 
 ### xaujpy-setup — XAUJPY instrument add with skew
 status: open · since: 2026-11-26 · last: 2026-11-26
@@ -41,11 +47,6 @@ Refs: https://mahifx.slack.com/archives/C06KQT6EU3W/p1791483332472299 https://ma
 status: watching · since: 2026-10-08 · last: 2026-10-14
 State: Upcoming or recent imposed windows: PrimeXM LD4 cross-connect port upgrade 10-10 (brief BGP drops), Beeks cross-site link move 10-17 05:00-09:00Z (replication blips), AWS taking down LD_SEC 10-22 21:00-23:00Z (London Beeks clients). Informational; Kate is listed as the Axiory owner.
 Refs: https://mahifx.slack.com/archives/C06KQT6EU3W/p1791494708657249 https://mahifx.slack.com/archives/C06KQT6EU3W/p1791998802022569
-
-### skew-arb-tuning — Skew tuning and GBPAUD/arb handling
-status: closed · since: 2026-05-22 · last: 2026-08-28 · closed: 2026-11-16
-State: No activity since 2026-08-28; assumed resolved. Weekly skew-health runs (Kate, 08-28) found capture healthy (about $100k/wk TKY, $21k/wk LDN, mostly XAUUSD) and made config-only changes: flow-price-thresh published for five crosses on TKY (measurement only), a very small harmonics skew on GBPAUD TKY (LDN stays off after the Jan and May arbs; FI-drop alert is the tripwire), USDJPY/GBPJPY/XAGUSD signal swaps, dedicated graph threads for XAUUSD/USDJPY. AXIORY_MT5_LDN is now excluded via book scope (it double counted PXM trades). NDXUSD/G30EUR re-wire since 22 Jul is a net win (about $880/wk).
-Refs: https://mahifx.slack.com/archives/C06KQT6EU3W/p1779469727749819 https://mahifx.slack.com/archives/C06KQT6EU3W/p1787914227833699
 
 ## Arc
 - 2026-04-27 — LD4 pricing broke at open (LDN dist channel internalisation market overridden to CLIENT_PRICE_TKY via WAN replication, 04-20); restored, `_z` symbols back on MAHI pricing by 05-02
