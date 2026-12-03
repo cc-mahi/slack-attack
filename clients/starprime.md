@@ -17,7 +17,7 @@ contacts:
   - {name: "Umar Bin Aziz", role: "client ops; execution/pricing incident reporting, needs execution-rule-editor write access", confidence: low}
   - {name: "Clarice Frost", role: "overnight ops (startrader.com)", confidence: low}
   - {name: "Allan Maira", role: "overnight ops (startrader.com)", confidence: low}
-last_catchup: 2026-12-02T08:15:30Z
+last_catchup: 2026-12-03T08:15:41Z
 status: active
 ---
 
@@ -28,18 +28,24 @@ Samin wants a redundant Compass instance (pricing owed) and is pitching Compass 
 
 ## Streams
 
+### si-hedging — SI model, hedger NOP restarts and LP position reconciliation
+status: open · since: 2026-08-17 · last: 2026-12-03
+State: Samin updates NOP limits and execution markets most days (FINIOR/FINALTO most recently; FINALTO again 30 Nov, restart actioned by Isaac Dann within 6 min) and asks Mahi to restart the SI and ARB hedgers by hand; Mahi (Isaac, Shyam Hari, Rory King) restarts within minutes. The XAUUSD ISPRIME limit is hedging.rules.execution.maximumMarketPosition (not dynamic). The arb hedger honours NOP limits, and since 29 Oct Isaac's fix makes it enforce maximumMarketPosition; the XAU arb gates were loosened 30 Oct as an A/B test (rollback if edge below -3 $/M). A 27 Oct hybridHedgerSI1 crash came from a backstop buy at a venue at its position cap. XAG went live on SI 19 Oct; on 10 Nov ISPRIME was removed from the XAGUSD SI/ARB markets and Nathan Burch removed two ISPRIME_VIP LP-reducing rules and emptied the EOW/EOD Cannon whitelists to bring hybridHedgerSI back. LP positions are realigned through paired maker/distribution adjustments after Alison Koay sends StarPrime snapshots: 4, 12, 20 Nov done; 23 Nov XAUUSD ISPRIME_VIP +712 unconfirmed; 25 Nov ISPRIME_VIP +835 agreed by Shyam, not confirmed done; 26 Nov EDGEWATER +1,500, KAMA_RETAIL +4,492, FINALTO -6,000 actioned by Shyam within 10 min; 2 Dec XAUUSD ISPRIME_VIP +570 done by Shyam within 45 min; 3 Dec XAUUSD FINIOR_CAPITAL -798 / KAMA_RETAIL +797 done by Daria Horton in 9 min. On 3 Dec Alison Koay asked to remove maker FINIOR_CAPITAL from the SI and ARB hedgers; Daria removed it from the XAUUSD execution markets and restarted the SI arb, but an order still routed there at 06:38 UTC because an override on the hybrid hedger was missed, and Daria restarted the hybrid with FINIOR_CAPITAL removed (07:32 UTC, Alison acknowledged). On 23 Nov Isaac said arbHedgerSI1 being off was unintended and he would switch it on; Samin wants EURUSD turned on for SI (ready).
+Next: Mahi to confirm Alison's 23 Nov ISPRIME_VIP +712 and 25 Nov +835 adjustments (maker and distribution) are done; Isaac Dann to confirm arbHedgerSI1 is back on; enable EURUSD on SI; Isaac Dann to keep monitoring the arb A/B test and roll back if edge drops below -3 $/M; Samin to decide whether to switch the arb hedger back on now it respects position limits; Will Carter owes Samin an answer on SI revenue-share mechanics; dev fix so the backstop skips a venue at its position cap; arb LP position reduction still wanted.
+Refs: https://mahifx.slack.com/archives/C096422RPKK/p1786973579898989 https://mahifx.slack.com/archives/C096422RPKK/p1794463691867519 https://mahifx.slack.com/archives/C096422RPKK/p1796191916193149 https://mahifx.slack.com/archives/C096422RPKK/p1796277088503119
+
+### nov-value-add — November value-add microsite for StarPrime
+status: open · since: 2026-12-02 · last: 2026-12-02
+State: On 2 Dec Cameron Hughes built a November value-add microsite for StarPrime from Will Carter's invoice value-add report: $227.4k on $12.06bn, $18.86/M (pricing $2.4k, liquidity reduction $225.0k). The outage conversation item is left off until the outage summary and the reject-alert question are answered. Isaac Dann also noted NotionalCaps filling a client near the VWAP of its order spam (Price Forensics link posted).
+Next: Cameron Hughes to add the outage item once the outage summary and reject-alert question are answered; share the microsite with Samin.
+Refs: https://mahifx.slack.com/archives/C095MJHC68J/p1796209405271869 https://mahifx.slack.com/archives/C095MJHC68J/p1796202631636189
+
 ### tag-blacklist-ux — Counterparty tag blacklist scale and wildcard matching
 status: open · since: 2026-07-31 · last: 2026-11-30
 State: The reference.marketSupport.tagList grows without bound, is slow to load and edit, and Samin asked Dev for a more efficient mechanism (Nathan Burch passed it to Dev on 14 Oct); Justin Young mocked up a Compass Tag List Editor that Samin called much cleaner, aiming for the next release. On 19 Oct Samin reported blacklisted tags still hitting ISPRIME, with fill rates about 10%. Cause: the key allows only one block per market (whitelist or blacklist) and Compass had rejected the whole list since a 12 Oct change, so no blacklists were live for the SI hedgers after the weekend restarts; Nathan reverted and Samin removed the remaining whitelist blocks. Wildcards are unsupported, so each SXR_5038 tag must be blacklisted individually per market. On 27 Oct Samin again saw blacklisted tags hitting ISPRIME_VIP; Shyam Hari found the accounts were listed under prefix SXR_5164 but belong under SXR_5255 and advised adding SXR_5255_200831, _201135 and _201875 to the ISPRIME_VIP block; no confirmation yet. On 29 Oct Samin chased: tag SXR_5183_5183-1000430 added the day before was still attempted on ISPRIME. On 4 Nov Samin asked for automatic blacklisting of a tag after 10 consecutive rejects at a maker (also counting rejects across interleaved fills elsewhere); Isaac Dann said it is not a current feature but worthwhile, and as a stopgap added alerts flagging an LP rejecting most hedger orders on an instrument within five minutes. Samin asked for it by email. On 16 Nov Shyam Hari asked to blacklist SXR_5255_200291 (many ISPRIME_VIP cancels); Samin will handle it. On 30 Nov Samin asked for a wildcard (asterisk) function so Kama flow never returns to Kama; Shyam Hari said wildcards are still unsupported (exact match per tag), pointed him to the new Compass tag list editor (Reference Data > Markets > LP > pencil > Add tags, batch paste) and agreed to raise wildcard support with dev.
 Next: Shyam Hari to raise LP tag blacklist wildcards with dev (30 Nov); Isaac Dann to look into auto-blacklisting and whether the alert can reach Samin by email; Mahi to answer Samin's 29 Oct SXR_5183_5183-1000430 query; Samin to blacklist SXR_5255_200291 and add the three SXR_5255 tags and individual SXR_5038 tags to each market's blacklist; Samin to adopt the shipped tag list editor.
 Refs: https://mahifx.slack.com/archives/C096422RPKK/p1785477517683469 https://mahifx.slack.com/archives/C096422RPKK/p1792383801728039 https://mahifx.slack.com/archives/C096422RPKK/p1793795613983459 https://mahifx.slack.com/archives/C096422RPKK/p1796018707064589
 
-
-### si-hedging — SI model, hedger NOP restarts and LP position reconciliation
-status: open · since: 2026-08-17 · last: 2026-12-02
-State: Samin updates NOP limits and execution markets most days (FINIOR/FINALTO most recently; FINALTO again 30 Nov, restart actioned by Isaac Dann within 6 min) and asks Mahi to restart the SI and ARB hedgers by hand; Mahi (Isaac, Shyam Hari, Rory King) restarts within minutes. The XAUUSD ISPRIME limit is hedging.rules.execution.maximumMarketPosition (not dynamic). The arb hedger honours NOP limits, and since 29 Oct Isaac's fix makes it enforce maximumMarketPosition; the XAU arb gates were loosened 30 Oct as an A/B test (rollback if edge below -3 $/M). A 27 Oct hybridHedgerSI1 crash came from a backstop buy at a venue at its position cap. XAG went live on SI 19 Oct; on 10 Nov ISPRIME was removed from the XAGUSD SI/ARB markets and Nathan Burch removed two ISPRIME_VIP LP-reducing rules and emptied the EOW/EOD Cannon whitelists to bring hybridHedgerSI back. LP positions are realigned through paired maker/distribution adjustments after Alison Koay sends StarPrime snapshots: 4, 12, 20 Nov done; 23 Nov XAUUSD ISPRIME_VIP +712 unconfirmed; 25 Nov ISPRIME_VIP +835 agreed by Shyam, not confirmed done; 26 Nov EDGEWATER +1,500, KAMA_RETAIL +4,492, FINALTO -6,000 actioned by Shyam within 10 min; 2 Dec XAUUSD ISPRIME_VIP +570 done by Shyam within 45 min. On 23 Nov Isaac said arbHedgerSI1 being off was unintended and he would switch it on; Samin wants EURUSD turned on for SI (ready).
-Next: Mahi to confirm Alison's 23 Nov ISPRIME_VIP +712 and 25 Nov +835 adjustments (maker and distribution) are done; Isaac Dann to confirm arbHedgerSI1 is back on; enable EURUSD on SI; Isaac Dann to keep monitoring the arb A/B test and roll back if edge drops below -3 $/M; Samin to decide whether to switch the arb hedger back on now it respects position limits; Will Carter owes Samin an answer on SI revenue-share mechanics; dev fix so the backstop skips a venue at its position cap; arb LP position reduction still wanted.
-Refs: https://mahifx.slack.com/archives/C096422RPKK/p1786973579898989 https://mahifx.slack.com/archives/C096422RPKK/p1794463691867519 https://mahifx.slack.com/archives/C096422RPKK/p1794980132234459 https://mahifx.slack.com/archives/C096422RPKK/p1796191916193149
 
 ### access-data-requests — Access provisioning and ad-hoc data/report requests
 status: open · since: 2026-08-18 · last: 2026-11-25
@@ -123,11 +129,6 @@ Refs: https://mahifx.slack.com/archives/C096422RPKK/p1788398257009819 https://ma
 status: closed · since: 2026-11-17 · last: 2026-11-19 · closed: 2026-11-19
 State: set up by Shyam Hari 17 Nov; Shahid's 19 Nov test trade filled.
 Refs: https://mahifx.slack.com/archives/C096422RPKK/p1794889229907999 https://mahifx.slack.com/archives/C096422RPKK/p1795073366476739
-
-### compass-26-4-release — Compass 26.4 weekend release and hedger start-up check
-status: closed · since: 2026-10-16 · last: 2026-10-18 · closed: 2026-11-18
-State: 26.4 live 17-18 Oct; hedger pre-check failure fixed by splitting Metals profiles; its tag-list validation broke blacklists (see tag-blacklist-ux). Assumed resolved.
-Refs: https://mahifx.slack.com/archives/C095MJHC68J/p1792157236841079 https://mahifx.slack.com/archives/C095MJHC68J/p1792353921178369
 
 ### price-tick-query — Jay's 29 Oct price tick screenshot query
 status: closed · since: 2026-10-29 · last: 2026-10-30 · closed: 2026-11-25
