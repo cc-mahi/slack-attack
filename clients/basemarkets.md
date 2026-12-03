@@ -14,7 +14,7 @@ contacts:
   - {name: "Kate B", role: "Base Markets - client contact (A book hedger, LMAX/Scope accounts, group codes)", confidence: low}
   - {name: "Aytugan Khafizov", role: "FastMT/Tegis - integration contact (Centroid setup, TEM config)", confidence: low}
   - {name: "Anatoly", role: "Base Markets / Tegis - sign-off contact for TEM switch", confidence: low}
-last_catchup: 2026-12-02T08:13:37Z
+last_catchup: 2026-12-03T08:13:04Z
 status: active
 ---
 
@@ -22,6 +22,12 @@ status: active
 Margin call on Base 2026-11-12: Mahi is adjusting positions to clear risk, moving some LP positions SCOPE to LMAX, and the hedger must stay off until Kate Stagg says otherwise. 26Degrees is cancelling XAUUSD hedger orders sent at 2dp (1dp suspected limit). Tegis (Base's main flow) is paused for algo testing: hybridHedgerC1 is off and being removed from hiera (Tegis recoding its algo, expects to trade again in January), and Tegis now wants only a FIX 4.4 price feed from Mahi while trading through MT5's own API (agreed 2026-10-20; Mahi sent pricing connection details 2026-10-21, whitelisted Base's IPs 2026-10-28; swapping one IP at Base's 2026-11-02 request, still pending after Alex chased 2026-11-06). Base has decommissioned MT4; Mahi has asked to remove the MT4 bridge connections. Two LMAX_2 fills Base placed outside Compass (AUDUSD, XAGUSD) need Compass positions corrected. XAU hedging on the A book was retuned 2026-10-08 after repeated overnight PnL drops from account 111125, and brokered-XAU slippage is being monitored after the $20/M markup was removed.
 
 ## Streams
+
+### hbarusd-pricing — Base added HBARUSD; Mahi enabling pricing
+status: open · since: 2026-12-03 · last: 2026-12-03
+State: Kate (Base) added HBARUSD to Base's platform on 2026-12-03 and asked for pricing. Nathan Burch found no HBARUSD pricing from any LP; Kate said Scope_B price it. Daria Horton added HBARUSD to the subscribed instruments, scheduled EOD restarts, and will set up Compass pricing once prices arrive.
+Next: Mahi (Daria Horton) to confirm pricing after the EOD restarts and set up the Compass pricing for Base to subscribe to.
+Refs: https://mahifx.slack.com/archives/C09D8V41JAG/p1796268569646639 https://mahifx.slack.com/archives/C09D8V41JAG/p1796274784020969
 
 ### group-additions-1019 — Base requests for new A/B book MT groups in Compass config
 status: open · since: 2026-10-19 · last: 2026-11-26
@@ -51,18 +57,18 @@ Next: Alex/Tegis to supply the traceroute; Mahi (Kate Stagg) to swap the whiteli
 Refs: https://mahifx.slack.com/archives/C09D05EPCTV/p1777470115067619 https://mahifx.slack.com/archives/C09D8V41JAG/p1788345375042849 https://mahifx.slack.com/archives/C09D8V41JAG/p1792572631430259 https://mahifx.slack.com/archives/C09D8V41JAG/p1794318831741919
 
 
-### partial-ab-book-split — Partial A / partial B book risk split by counterparty tag
-status: open · since: 2026-10-29 · last: 2026-11-02
-State: Kate Stagg noted 2026-10-29 that Base wants a partly-B-book, partly-A-book setup: Base supplies counterparty tags and Mahi risk-splits a percentage to the Compass book. On 2026-11-02 she posted the tag list (200493, 200356, 200505, 200414, 200494, 200469) with the split 25% B book / 75% A book. No client-channel request seen and no confirmation yet that the config is applied.
-Next: Mahi (Kate Stagg) to configure the 25/75 risk split for those tags and confirm.
-Refs: https://mahifx.slack.com/archives/C09D05EPCTV/p1793286795594799 https://mahifx.slack.com/archives/C09D05EPCTV/p1793623127357889
-
-
 ### tegis-book-pause — Tegis C book warehoused while Tegis tests algo/API
 status: watching · since: 2026-05-18 · last: 2026-12-01
 State: Pause stands while Tegis recodes its algo; on 2026-12-01 Kate Stagg relayed from Base's Kate that Tegis expects to start trading again in January. Tegis flow runs through the Compass-managed C book hedged to LMAX (positions migrated 2026-06-29; VIP zero-spread prices via CLIENT_PRICE_VIP_LDN routed to C_CLIENTS). Tegis closed out positions around 2026-10-02 to change algos, and on 2026-10-13 asked for the book to be warehoused while they test. Kate Stagg turned off hybridHedgerC1 with startInOffState=TRUE, then said she is stopping it and removing it from hiera; it must not be turned on until testing is done and positions are flat.
 Next: Tegis to confirm go-live in January; re-add hybridHedgerC1 to hiera then.
 Refs: https://mahifx.slack.com/archives/C09D05EPCTV/p1782780254069969 https://mahifx.slack.com/archives/C09D05EPCTV/p1791885596379839 https://mahifx.slack.com/archives/C09D05EPCTV/p1791886158813629 https://mahifx.slack.com/archives/C09D05EPCTV/p1796121144906819
+
+
+### partial-ab-book-split — Partial A / partial B book risk split by counterparty tag
+status: watching · since: 2026-10-29 · last: 2026-11-02
+State: Downgraded to watching (no activity since 2026-11-02). Kate Stagg noted 2026-10-29 that Base wants a partly-B-book, partly-A-book setup: Base supplies counterparty tags and Mahi risk-splits a percentage to the Compass book. On 2026-11-02 she posted the tag list (200493, 200356, 200505, 200414, 200494, 200469) with the split 25% B book / 75% A book. No client-channel request seen and no confirmation yet that the config is applied.
+Next: Mahi (Kate Stagg) to configure the 25/75 risk split for those tags and confirm.
+Refs: https://mahifx.slack.com/archives/C09D05EPCTV/p1793286795594799 https://mahifx.slack.com/archives/C09D05EPCTV/p1793623127357889
 
 
 ### xbtusd-cancels-1030 — XBTUSD orders cancelled: continuity pool missing for crypto
