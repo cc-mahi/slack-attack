@@ -17,7 +17,7 @@ contacts:
   - {name: "Priojit", role: "TOT hire working closer with Compass (Jan 2026)", confidence: low}
   - {name: "Todd Hodges", role: "TOT internal contact; Compass product training Jan 2026", confidence: low}
   - {name: "Arjie", role: "MatchTrader operations contact at TOT", confidence: low}
-last_catchup: 2026-12-02T08:17:13Z
+last_catchup: 2026-12-03T08:15:40Z
 status: active
 ---
 
@@ -26,6 +26,12 @@ Prop firm; Mahi is dealing desk and risk. Payouts were high last week; Cameron H
 Open: TOT plans a perps offering in January (Mahi to ask instruments and funding; Match launched its own perps add-on, promo ends 2026-12-05, Mahi assessing FIX route); EURUSD PSM widening was stuck on 13-17 Nov (round-numbers override applied, $/M anomaly under investigation); Matt says TOT is back to #13 on Prop Firm Match spreads; no second price source if Mahi Central eu-west-2 drops (Liam Cordelle weighing options); MatchTrader IP whitelist (Mahi to action); CADCHF 4 ms-apart fills with 1.3 pip difference (Mahi to explain); drop-copy volume check with Shane.
 
 ## Streams
+
+### nov-valueadd-microsite — November value-add microsite for TOT
+status: open · since: 2026-12-02 · last: 2026-12-02
+State: On 2026-12-02 Cameron Hughes posted (internally) a November 2026 value-add microsite for TOT, built from Will's invoice value-add report and laid out like the 5ers page: about $1.09M on $40.53bn, $26.90/M (pricing $242.7k, liquidity reduction $847.6k). No replies yet; not seen sent to TOT.
+Next: Cameron Hughes to review and share with TOT if approved.
+Refs: https://mahifx.slack.com/archives/C08TG143F4L/p1796209405770789
 
 ### holiday-schedule — TOT asks for Mahi holiday schedule
 status: open · since: 2026-11-28 · last: 2026-11-28
