@@ -21,28 +21,40 @@ contacts:
   - {name: "Keshav Woottum", role: "ops — yield simulations, reporting", confidence: low}
   - {name: "George Moore", role: "ops — LP/UBS test-trade liaison, sim data", confidence: low}
   - {name: "Justin", role: "Exinity exec — CFD licence / commercial decisions", confidence: low}
-last_catchup: 2026-12-02T08:14:30Z
+last_catchup: 2026-12-03T08:14:25Z
 status: active
 ---
 
 ## Now
-Thanksgiving: off-market reval quotes again caused PnL spikes at the 2026-11-26 open; signalProcessFI1 errored and was restarted 2026-11-27. Retail skew ceiling halving (2026-11-25) was applied 2026-11-26, reverted, and the retail pricers restarted 2026-11-30. Market FOKs on the Chuck session expire (no FOK-capable LP; send IoC). XAUFUT-Z expiry flattened 2026-11-25; futures books now in yield profiles. QBR slipping: Exinity unavailable for two weeks (2026-12-01); exit needs 12 months' notice.
-Recurring signal-process errors (latest 2026-11-26, signalProcessCFD1, restored) await a dev fix; trading-2 tickstore filled 2026-11-20 (fix PR 1101 awaits deploy); trading-1 gateway may fail to start again after a reboot; Centroid tag fix awaits retest.
-Exinity is migrating LPs from Hidden Road to Wedbush. Open on Mahi: STRDPARTNER disable RCA and alert, per-book PnL-drop alerts, XAU position realignment, TradersHub A-book move, XCUUSD spread decision, adaptive-skew sim owner, oil/silver futures scoping.
+Thanksgiving: off-market reval quotes again caused PnL spikes at the 2026-11-26 open; signalProcessFI1 errored and was restarted 2026-11-27. Retail skew ceiling halving (2026-11-25) was applied 2026-11-26, reverted, and the retail pricers restarted 2026-11-30. Market FOKs on the Chuck session expire (no FOK-capable LP; send IoC). XAUFUT-Z expiry flattened 2026-11-25; futures books now in yield profiles. QBR slipping: Exinity unavailable for two weeks (2026-12-01), Nick and MK silent after the gift; exit needs 12 months' notice. AUDSGD/AUDNOK FOKs from Centroid expire at Wedbush LPs (12-02).
+Recurring signal-process errors await a dev fix; trading-2 tickstore filled 2026-11-20 (fix PR 1101 awaits deploy); trading-1 gateway may fail to start again after a reboot; Centroid tag fix awaits retest.
+Exinity is migrating LPs from Hidden Road to Wedbush. Open on Mahi: STRDPARTNER RCA and alert, PnL-drop alerts, XAU realignment, TradersHub A-book move, XCUUSD spreads, adaptive-skew sim owner, oil/silver futures.
 
 ## Streams
+
+### signal-process-alerts — Alerts on signal processes, no execution impact
+status: open · since: 2026-11-05 · last: 2026-12-03
+State: Recurring alerts on the CFD/FI signal processes (2026-11-12, 11-13, 11-19, 11-26, 11-27, 12-02, 12-03), each restored by Mahi within minutes (latest: 12-02 19:03Z Shyam, a known issue with a permanent dev fix pending; 12-03 04:50Z Daria). No trading impact (signal processes are outside execution); may relate to the 2026-10-26 FI1 overflow.
+Next: Mahi dev to deliver the fix for the recurring signal-process errors and tell Exinity the cause.
+Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1793854172360089 https://mahifx.slack.com/archives/C0456LSHQQK/p1795667468587179 https://mahifx.slack.com/archives/C0456LSHQQK/p1795743027323379 https://mahifx.slack.com/archives/C0456LSHQQK/p1796273427254979
+
+### centroid-fok-conformance — Centroid conformance: FOK brokered orders expire
+status: open · since: 2026-10-29 · last: 2026-12-02
+State: Centroid's liquidity pool has no FOK-capable market, so FOKs brokered to Wedbush LPs expire (2026-10-28 A-Book XAU FOK expired while a PrimeXM one filled; 2026-11-25 API_111000012 market FOKs on the Chuck session expired: Chuck routes straight to the pool; sent as IoC they would fill, no answer yet). Kate (2026-10-30) offered Allow Top Up on the Chuck profile. 2026-11-13: Centroid test trades lack the MT5 login tag in Counterparty; Rory gave the party-ID block (453=1, 448=MT5_3056_tem, 447=D, 452=3). 2026-12-02: Matt asked whether it is the no-FOK policy again for AUDSGD; Rory showed AUDSGD/AUDNOK arrive from Centroid as FOK and the Exotics profile on the EXINITY CONNECT rule brokers them to Wedbush, so they expire in ms (other exotics fill because Mahi sends IoC and tops up). Rory is confirming the cause and proposes Centroid sending IoC (59=3) or adding AUDSGD/AUDNOK to internal pricing so top-up covers them.
+Next: Matt to say whether Centroid can send IoC for AUDSGD/AUDNOK; Rory to confirm the cause and the internal-pricing alternative; Louie to say whether API_111000012 can send IoC; Matt to retest the party-ID tags; Exinity (Daniel/Matt) to accept Allow Top Up on Chuck or change Centroid config so FOK is not brokered to WB.
+Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1793264343496069 https://mahifx.slack.com/archives/C0456LSHQQK/p1795611498839669 https://mahifx.slack.com/archives/C0456LSHQQK/p1795613644357589 https://mahifx.slack.com/archives/C0456LSHQQK/p1796211794921879
+
+### qbr-planning — Exinity QBR scheduling, value-add report and contract read
+status: open · since: 2026-11-25 · last: 2026-12-02
+State: Internal only. Will wants an in-person QBR in early December to show why Exinity underperforms the network. On 2026-12-01 Daniel said he, Nick and George cannot make the next two weeks; Kate offered Daniel alone. Andrew reads Exinity as cagey, maybe dialling Mahi down for a roll-your-own. Nicole: 7th Addendum (2025-03-28) gives rolling 12-month terms and termination for convenience on 12 months' notice at any time (notice now ends ~Dec 2027); the CFD addendum is 3 months' notice. November value-add report awaits Kate's sign-off; Kate will review skew and propose changes to Daniel in a couple of days. On 2026-12-02 Bonnie said wine sent to Exinity and Pepperstone drew no reply from Nick or MK and offered a catch-up with Nick; Kate said Mahi is already arranging one and will check in with MK.
+Next: Kate to sign off the value-add report, run the skew review and rearrange the QBR; Andrew to give a date.
+Refs: https://mahifx.slack.com/archives/C040V9LNKT5/p1795601758993329 https://mahifx.slack.com/archives/C040V9LNKT5/p1796116772946499 https://mahifx.slack.com/archives/C040V9LNKT5/p1796155945926679 https://mahifx.slack.com/archives/C040V9LNKT5/p1796224390740799
 
 ### eurnok-false-position — Disputed false position in Insti books (EURNOK, then USDNOK)
 status: open · since: 2026-11-27 · last: 2026-11-30
 State: On 2026-11-27 Christian asked how to close a false EURNOK position in B_INSTI_BROKERED_CLIENT_WASH. On 2026-11-30 Isaac explained the -1,000 EURNOK is the wash for an open client short (111000023, sold 1,000 on 27 Nov, brokered to UBS) and clears when the client closes. Christian then said the wrong position is USDNOK, and at 17:29Z pointed to USDNOK in A_INSTI_HOUSE (DISTRIBUTION_INSTI_LDN). No reply yet.
 Next: Mahi (Isaac) to investigate the USDNOK position in A_INSTI_HOUSE and advise or adjust.
 Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1795787366203189 https://mahifx.slack.com/archives/C0456LSHQQK/p1796059788034529
-
-### signal-process-alerts — Alerts on signal processes, no execution impact
-status: open · since: 2026-11-05 · last: 2026-11-27
-State: On 2026-11-27 ~01:30Z Samuel reported an error on signalProcessFI1; Daria restarted it by 01:33Z and called it resolved. On 2026-11-26 ~04:31Z Mukhammad asked Mahi to check an error; Shyam confirmed signalProcessCFD1 was all good by 04:35Z. Same on 2026-11-12, 11-13, 11-19 (Nathan restored each; dev working on a fix). No trading impact (signal processes are outside execution); may relate to the 2026-10-26 FI1 overflow.
-Next: Mahi dev to deliver the fix for the recurring signal-process errors and tell Exinity the cause.
-Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1793854172360089 https://mahifx.slack.com/archives/C0456LSHQQK/p1795059543591619 https://mahifx.slack.com/archives/C0456LSHQQK/p1795667468587179 https://mahifx.slack.com/archives/C0456LSHQQK/p1795743027323379
 
 ### lp-client-tags-448 — LPs want client tags in tag 448 (party ID)
 status: open · since: 2026-11-26 · last: 2026-11-26
@@ -61,18 +73,6 @@ status: open · since: 2026-11-17 · last: 2026-11-25
 State: On 2026-11-17 Daniel reported B_EXTERNAL_WASH hedge orders (e.g. XAUFUT-Z, a Velocity fill) not appearing in yield profiles. Internally William added the futures and wash books to analytics.parties (17:02Z) and riskPath outsiderBooks (17:50Z). No confirmation to Daniel seen in the shared channel. On 2026-11-25 Christian asked Mahi to flatten positions as the XAUFUT-Z contract had expired; Isaac actioned it that evening.
 Next: Mahi to tell Daniel the books are added and confirm the trades now show.
 Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1794926506147159 https://mahifx.slack.com/archives/C040V9LNKT5/p1794937853367899 https://mahifx.slack.com/archives/C0456LSHQQK/p1795625931220089
-
-### centroid-fok-conformance — Centroid conformance: FOK brokered orders expire
-status: open · since: 2026-10-29 · last: 2026-11-25
-State: During Centroid/Mahi conformance testing on 2026-10-28 Matt saw an A-Book XAU/USD FOK on Centroid expire while a PrimeXM FOK filled: the liquidity pool has no FOK-capable gold market. On 2026-10-30 Kate explained Centroid (001) hits the Chuck profile with top-up off while STP FOKs (65280, A-BOOK rule) have Allow Top Up on; Daniel asked whether Centroid can be set up like STP. On 2026-11-13 Matt reported Centroid test trades reach Mahi but the Counterparty column lacks the MT5 login tag (MT5_3056_tem); Rory gave the party-ID block to send (453=1, 448=MT5_3056_tem, 447=D, 452=3). On 2026-11-25 Louie reported API_111000012 market FOKs on the Chuck session rejected with "Internalisation Disabled IoC expired"; Rory explained Chuck routes every order straight to the liquidity pool, whose LPs do not accept FOK, so they expire; sent as IoC they would fill. No answer yet on whether the client can send IoC.
-Next: Louie to say whether API_111000012 can send IoC instead of FOK; Matt to retest the party-ID tags and report back; Mahi (Kate) offered on 2026-10-30 to configure Allow Top Up on the Chuck profile; Exinity (Daniel/Matt) to say yes or change Centroid-side config so FOK is not brokered to WB.
-Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1793264343496069 https://mahifx.slack.com/archives/C0456LSHQQK/p1794594865097469 https://mahifx.slack.com/archives/C0456LSHQQK/p1795611498839669 https://mahifx.slack.com/archives/C0456LSHQQK/p1795613644357589
-
-### qbr-planning — Exinity QBR scheduling, value-add report and contract read
-status: open · since: 2026-11-25 · last: 2026-12-01
-State: Internal only. Will wants an in-person QBR in early December to show why Exinity underperforms the network. On 2026-12-01 Daniel said he, Nick and George cannot make the next two weeks; Kate offered Daniel alone. Andrew reads Exinity as cagey, maybe dialling Mahi down for a roll-your-own. Nicole: 7th Addendum (2025-03-28) gives rolling 12-month terms and termination for convenience on 12 months' notice at any time (notice now ends ~Dec 2027); the CFD addendum is 3 months' notice. November value-add report awaits Kate's sign-off; Kate will review skew and propose changes to Daniel in a couple of days.
-Next: Kate to sign off the value-add report, run the skew review and rearrange the QBR; Andrew to give a date.
-Refs: https://mahifx.slack.com/archives/C040V9LNKT5/p1795601758993329 https://mahifx.slack.com/archives/C040V9LNKT5/p1796116772946499 https://mahifx.slack.com/archives/C040V9LNKT5/p1796155945926679
 
 ### tickstore-disk-full — trading-2 tickstore filled, tick data lost
 status: open · since: 2026-11-20 · last: 2026-11-20
@@ -152,12 +152,6 @@ State: On 2026-11-03 Daniel reported Echo TOB crashing when EURUSD is selected f
 Next: Daria to investigate; Daniel to say whether 2026-10-25 also fails.
 Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1793686208763259 https://mahifx.slack.com/archives/C0456LSHQQK/p1793686599906029
 
-### admin-feed-multicast — Multicast change undo to restore admin feeds
-status: open · since: 2026-11-02 · last: 2026-11-02
-State: Saturday 2026-10-31's multicast change broke the admin feeds; Liam posted change CHG-2611-0Z3D (approved) to undo it Mon 2026-11-02 22:00-23:00Z. Internal only, no Exinity thread seen.
-Next: Confirm admin feeds restored after the 22:00Z window.
-Refs: https://mahifx.slack.com/archives/C040V9LNKT5/p1793646965293749
-
 ### compass-config-questions — Config and UI how-it-works questions
 status: watching · since: 2026-09-09 · last: 2026-11-11
 State: On 2026-11-11 Matt asked how to view order books at a timestamp for a pricing stream; Rory pointed to Compass price forensics (better than Echo TOB; full depth needs Pulse), Matt found the trade-detail widget sufficient, and Rory confirmed price-forensics spreads are per unit (e.g. $60.80 x 900oz); Matt's extra Compass IP was whitelisted. Daniel's 2026-10-06 ask to check AEXEUR/HISKHKD/S30SGD are enabled has no reply.
@@ -214,7 +208,7 @@ Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1787324960613979 https://ma
 
 ### skew-ceiling-halved — Exinity halved retail skew ceiling for Thanksgiving
 status: closed · since: 2026-11-25 · last: 2026-11-30 · closed: 2026-12-01
-State: Ceiling halving on CLIENT_PRICE_RETAIL (~47 instruments) applied 2026-11-26, then reverted; both pricers restarted one at a time by 17:47Z on 2026-11-30.
+State: Retail ceiling halving applied 2026-11-26, then reverted; pricers restarted 2026-11-30.
 Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1795620680347519 https://mahifx.slack.com/archives/C0456LSHQQK/p1796060874653779
 
 ### futures-rule-32896 — Rule 32896 force-internalised futures instead of hedging 1:1
@@ -222,9 +216,14 @@ status: closed · since: 2026-11-27 · last: 2026-11-27 · closed: 2026-11-30
 State: Kate added the "Futures B external Wash" rule to rule 32896 on 2026-11-27 so futures hedge like rule 0; confirmed.
 Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1795787460625069 https://mahifx.slack.com/archives/C0456LSHQQK/p1795792285904739
 
+### admin-feed-multicast — Multicast change undo to restore admin feeds
+status: closed · since: 2026-11-02 · last: 2026-11-02 · closed: 2026-12-03
+State: No activity since 2026-11-02; assumed resolved (change CHG-2611-0Z3D undid the 10-31 multicast change that broke admin feeds).
+Refs: https://mahifx.slack.com/archives/C040V9LNKT5/p1793646965293749
+
 ### compass-26-4-upgrade — Compass 26.4 upgrade and post-upgrade signal overflow
 status: closed · since: 2026-10-23 · last: 2026-10-26 · closed: 2026-11-26
-State: Compass 26.4 live 2026-10-24; signalProcessFI1 overflow on 2026-10-26 fixed ~17:23Z, no recurrence. Later alerts are in signal-process-alerts.
+State: Live 2026-10-24; FI1 overflow 2026-10-26 fixed. Later alerts: signal-process-alerts.
 Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1792760362955399 https://mahifx.slack.com/archives/C040V9LNKT5/p1793035385218119
 
 ## Arc
