@@ -13,7 +13,7 @@ channels:
 contacts:
   - {name: David Manoukian, role: "ATC trading/sales lead (Dave M); raises execution and depth issues in #mahi-atc"}
   - {name: Malik Khan, role: "ATC ops/back office; LP and connectivity contact, owns UAT and whitelisting requests"}
-last_catchup: 2026-12-02T08:13:37Z
+last_catchup: 2026-12-03T08:12:47Z
 status: active
 ---
 ## Now
@@ -23,6 +23,12 @@ ATC is a matched-principal broker in a build phase (prop launch, Britannia prime
 Top risk: Mahi-held LP cross positions dwarfed client trades; auditors escalated 11-02, ATC self-reported to the FCA (~11-09/10), the ~USD 10m gap was explained as accumulated hedging P&L, and ~1m CHF stays unexplained. CFD hedgers stay off after the 11-10 SPX mishap (-$80.5k) pending the Compass rebase; 11-17 a DOW hedger was bounced and reconfigured to clear risk (made P&L, FCA concern).
 
 ## Streams
+
+### monthly-pnl-report — monthly P&L report for Jack
+status: open · since: 2026-06-07 · last: 2026-12-02
+State: Cameron Hughes built a November value-add microsite (12-02, $19.7k on $1.65bn, $11.95/M; liquidity reduction low because non-arb flow has been brokered since 11-06) and flagged that ATC need a heads-up before it goes. Will posted the November ATC value-add report and email draft on 2026-12-01 for Cameron Hughes to review and sign off, then send to ATC's senior contacts in the first week of the month; the October draft is still awaiting his review. Jack Manoukian wants the P&L report alongside each invoice; August was requested 2026-09-12 (Bonnie asked if it could be sent proactively), September was posted unprompted by Cameron Hughes on 10-01, and October was requested by Jack and delivered by Cameron Hughes on 11-10. April trade CSVs were delivered 09-17.
+Next: Cameron Hughes to give ATC the heads-up on the low liquidity-reduction figure, then sign off and send the November report/microsite (and October draft) in the first week of December.
+Refs: https://mahifx.slack.com/archives/C046RNF64VD/p1780865571965479 https://mahifx.slack.com/archives/C04AZM0LPMH/p1789217003836759 https://mahifx.slack.com/archives/C04AZM0LPMH/p1794322207441799 https://mahifx.slack.com/archives/C046RNF64VD/p1796209406749199
 
 ### finalto-pb — Finalto now offering prime brokerage to ATC
 status: open · since: 2026-12-01 · last: 2026-12-01
@@ -97,13 +103,6 @@ status: open · since: 2026-11-03 · last: 2026-11-03
 State: On 2026-11-03 Will flagged a P&L drop at ~07:10 UTC and traced it to an arbitrageur hitting an EURCHF price (yield profiles and price forensics shared); the same account tried again but the following trades were cancelled. Will added a continuity-fee markup in the channel explorer for the SNGMON zone as a response.
 Next: Watch whether EURCHF arbing recurs after the markup.
 Refs: https://mahifx.slack.com/archives/C046RNF64VD/p1793696634409629 https://mahifx.slack.com/archives/C046RNF64VD/p1793697495114959
-
-### monthly-pnl-report — monthly P&L report for Jack
-status: watching · since: 2026-06-07 · last: 2026-12-01
-State: Will posted the November ATC value-add report and email draft on 2026-12-01 for Cameron Hughes to review and sign off, then send to ATC's senior contacts in the first week of the month; the October draft is still awaiting his review. Jack Manoukian wants the P&L report alongside each invoice; August was requested 2026-09-12 (Bonnie asked if it could be sent proactively), September was posted unprompted by Cameron Hughes on 10-01, and October was requested by Jack and delivered by Cameron Hughes on 11-10. April trade CSVs were delivered 09-17.
-Next: Cameron Hughes to review/sign off the November report (and October draft) and send it in the first week of December.
-Refs: https://mahifx.slack.com/archives/C046RNF64VD/p1780865571965479 https://mahifx.slack.com/archives/C04AZM0LPMH/p1789217003836759 https://mahifx.slack.com/archives/C04AZM0LPMH/p1794322207441799 https://mahifx.slack.com/archives/C046RNF64VD/p1796117417325439
-
 
 ### xau-hedging — gold hedging and P&L bleed
 status: watching · since: 2026-05-27 · last: 2026-10-08
