@@ -15,7 +15,7 @@ contacts:
   - {name: "Richard Holman", role: "Velocity principal: pricing/hedging policy, commercial terms, prospect flow"}
   - {name: "Russell Hewson", role: "Velocity: sim data requests, Echo login"}
   - {name: "Liv Mottershead", role: "Velocity, joined Richard's team 2026-07", confidence: low}
-last_catchup: 2026-12-02T08:17:13Z
+last_catchup: 2026-12-03T08:15:40Z
 status: active
 ---
 ## Now
@@ -25,6 +25,12 @@ status: active
 11-11 internal review: hedging loses 57% of round trips; commercials: volume-banded fee, contract draft with Will C then client CFO.
 
 ## Streams
+### tag-1107-sng — 1107Z5B99B3A0: hourly SNG reversal flow, winning more of it
+status: open · since: 2026-11-27 · last: 2026-12-02
+State: 12-02 11:30 UTC Will C posted the Compass yield profiles for 1107Z5B99B3A0 noting its PnL comes from high LR on the tag. 11-27 07:12 UTC Daria (internal) analysed 1107Z5B99B3A0, the account behind the recent gold gains: it trades in SNG on its active days, roughly hourly (not precisely), reversing direction each time. Mahi has taken 18% of its flow since it started, large orders split across a pool; most flow is one large order, so responding faster after the first order changes nothing for 80% of trades. SNG and SNGLDN are 50% wider than LDN/NY; bringing them in line or tighter would have won ~3.7k oz more over 10 days, $6.7k yield at 4 min, for about -$700 spread, at the cost of holding more risk at once in the SI book. 1107 tags were already on the 11-11 review list of losing tags.
+Next: Mahi (Will C/Denny): decide whether to tighten SNG and SNGLDN gold spreads toward LDN/NY and accept more SI-book risk.
+Refs: https://mahifx.slack.com/archives/CPDS0M2KF/p1795763532887959 https://mahifx.slack.com/archives/CPDS0M2KF/p1796211048117409
+
 ### fx-si-sims — FX systematic internalisation to offset gold
 status: open · since: 2026-11-11 · last: 2026-12-01
 State: 12-01 Dan raised a new FX opportunity (a new hedging client, FX pairs unspecified; asked whether the A feed is still EURUSD/GBPUSD/AUDUSD focus); Denny (09:56 UTC) asked what FX and for trade data, then raw data and context on the flow (10:43). Dan: most of the tags Denny wanted from the 11-1x list are internal or Mahi hedge tags and cannot be added, pricing into two of them now; VELS IDs per the table still under discussion, VELS27 not possible; Richard (10:43) said they have added every tag they can. Dan is filtering the new client's markout data to the pairs already running and will send it. 11-25 Jackson chased GBPJPY (12:28 UTC); Denny replied with follow-up questions needed to set it up, pointing at Jackson's earlier request. 11-19 Richard sent the FX tag overview: of 16 tags 8 are possible (50587, 811, 50528, 573, 1032, 361, 772) and 8 are not (deliverable clients, internal accounts, and a couple of Mahi hedging accounts); Dan then enabled 1032 and 573. 11-18 Will C/Denny proposed to Richard a phased FX rollout with sign-off per step (target spreads per instrument, agree tags and simulated yield profiles, then compare live to sim); phase one is EURUSD, AUDUSD, GBPUSD plus the 13 Nov SI tags (only one on so far; Dan: most are internal accounts, some Sydney being asked). A_CLIENTS FX feed is used for SI FX with MWMS and BMSL overnight (Denny). Richard asked for GBPJPY on Prem; 11-17 Denny moved B-book classified EURUSD, GBPUSD and AUDUSD flow into a 5 minute SI. 11-11/16 FX SI on picked tags (25 proposed, 32 soft tags under CHG-2611-RJV7) is meant to offset the loss-leading 9c Prem feed.
@@ -42,12 +48,6 @@ status: open · since: 2026-12-01 · last: 2026-12-01
 State: 12-01 Will C posted the November Velocity value-add report and email draft for Denny's sign-off (held in October until the addendum takes Velocity off PnL share, so as not to reopen the INV-1039 dispute). Will C (10:06 UTC): the story can only be net book PnL as trading revenue, no good skew to show; wants headline total PnL in the Compass book plus the SI total book, then the value breakdown. Denny (14:58): value is tight-priced market making on Mahi tech, classified hedging and SI on soft flow; proposes a counterfactual of Velocity doing STP on a wider price at a fraction of the volume (PnL = markup x volume) and wants a volume value-add.
 Next: Denny: sign off or hold, rework with the volume counterfactual; send email in the first week of the month after removing the page 2 reviewer notes.
 Refs: https://mahifx.slack.com/archives/CPDS0M2KF/p1796117466950419 https://mahifx.slack.com/archives/CPDS0M2KF/p1796137088728989
-
-### tag-1107-sng — 1107Z5B99B3A0: hourly SNG reversal flow, winning more of it
-status: open · since: 2026-11-27 · last: 2026-11-27
-State: 11-27 07:12 UTC Daria (internal) analysed 1107Z5B99B3A0, the account behind the recent gold gains: it trades in SNG on its active days, roughly hourly (not precisely), reversing direction each time. Mahi has taken 18% of its flow since it started, large orders split across a pool; most flow is one large order, so responding faster after the first order changes nothing for 80% of trades. SNG and SNGLDN are 50% wider than LDN/NY; bringing them in line or tighter would have won ~3.7k oz more over 10 days, $6.7k yield at 4 min, for about -$700 spread, at the cost of holding more risk at once in the SI book. 1107 tags were already on the 11-11 review list of losing tags.
-Next: Mahi (Will C/Denny): decide whether to tighten SNG and SNGLDN gold spreads toward LDN/NY and accept more SI-book risk.
-Refs: https://mahifx.slack.com/archives/CPDS0M2KF/p1795763532887959
 
 ### fx-hedger-tuning — FX hedging rules, arb hedger and SI clearance
 status: open · since: 2026-11-23 · last: 2026-11-26
@@ -116,8 +116,8 @@ Next: Will C to review Nicole's draft, then send to client CFO (Tim) for sign-of
 Refs: https://mahifx.slack.com/archives/CPDS0M2KF/p1788953874786009 https://mahifx.slack.com/archives/CPDS0M2KF/p1790847451087629 https://mahifx.slack.com/archives/CPDS0M2KF/p1791298648881549 https://mahifx.slack.com/archives/CPDS0M2KF/p1793614039432379
 
 ### aud-dkk-synthetic — Synthetic AUDDKK cross as a favour
-status: open · since: 2026-10-28 · last: 2026-11-02
-State: 11-02 client (Jackson) saw no AUD/DKK on A or Prem; Daria found AUDDKK was produced in the model but missing from the distribution market, added it, restart scheduled for EOD. 10-28/29 Richard asked for a synthetic AUD/DKK as a favour (no flow expected); triangulated in the model, Denny bounced pricer1/2 for AUDDKK and USDDKK.
+status: watching · since: 2026-10-28 · last: 2026-11-02
+State: Downgraded to watching 2026-12-03 (no activity since 11-02; AUDDKK post-restart confirmation not seen). 11-02 client (Jackson) saw no AUD/DKK on A or Prem; Daria found AUDDKK was produced in the model but missing from the distribution market, added it, restart scheduled for EOD. 10-28/29 Richard asked for a synthetic AUD/DKK as a favour (no flow expected); triangulated in the model, Denny bounced pricer1/2 for AUDDKK and USDDKK.
 Next: Mahi: confirm AUDDKK prices after the EOD restart. Client: subscribe and say if the price needs adjusting.
 Refs: https://mahifx.slack.com/archives/C05NB72AGR2/p1793199398168089 https://mahifx.slack.com/archives/C05NB72AGR2/p1793298225682449 https://mahifx.slack.com/archives/C05NB72AGR2/p1793596439286539
 
@@ -153,13 +153,13 @@ Refs: https://mahifx.slack.com/archives/C05NB72AGR2/p1787725457576859 https://ma
 
 ### last-look-slack — Last-look retry and passing client slack back
 status: closed · since: 2026-10-26 · last: 2026-10-29 · closed: 2026-12-01
-State: Closed: no activity since 10-29; assumed resolved. 10-29 Richard questioned fill rate on tag 1133 (cancels shown in Echo, XAUUSD); Denny: last look triggers the cancels, all the cancelled flow is sharp, so relaxing last look just accepts more of it; its fill rate is about 67%, average for the hedger. 10-26 Richard queried a trade rejected then instantly refilled; Denny: the first order was cancelled by last look, the retry was repriced to our TOB and passed. Richard then said Velocity had stopped passing slack (client-side limit) to Mahi because it was not improving them, asked whether that is resolved and whether to resume; Denny will check execution settings and revert.
+State: Closed: no activity since 10-29; assumed resolved. 10-29 Richard questioned fill rate on tag 1133; Denny: last look cancels only sharp flow, fill rate about 67%. 10-26 retry-after-reject explained (repriced to TOB); Richard said Velocity stopped passing slack to Mahi and asked whether to resume.
 Next: Mahi (Denny): answer on whether slack can be passed again.
 Refs: https://mahifx.slack.com/archives/C05NB72AGR2/p1793032599037739 https://mahifx.slack.com/archives/C05NB72AGR2/p1793033048353429 https://mahifx.slack.com/archives/C05NB72AGR2/p1793290667230129
 
 ### hedger-reliability — Hedger switched off or crashing
 status: closed · since: 2026-09-04 · last: 2026-10-01 · closed: 2026-12-01
-State: Closed: no activity since 10-01; assumed resolved. Hybrid hedger left off into NFP (09-04) and crashed on unacked LP orders (09-11) and after a DB_PRO add (10-01); hedger-off safeguards proposed in MahiProduct PR 67.
+State: Closed: no activity since 10-01; assumed resolved. Hybrid hedger left off (09-04) and crashed (09-11, 10-01); safeguards proposed in MahiProduct PR 67.
 Refs: https://mahifx.slack.com/archives/CPDS0M2KF/p1788525147002129 https://mahifx.slack.com/archives/CPDS0M2KF/p1790871377514399
 
 ## Arc
