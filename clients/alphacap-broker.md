@@ -11,7 +11,7 @@ channels:
   mahi-alpha-cap-broker: C09F15FRTAB
 contacts:
   - {name: "Gerard McConnell", role: "ACG Markets — sign-off / Prop side ops contact; queried abnormal rollover prints", confidence: low}
-last_catchup: 2026-12-02T08:12:38Z
+last_catchup: 2026-12-03T08:12:47Z
 status: active
 ---
 
@@ -19,6 +19,12 @@ status: active
 Alpha is live (first trades 2026-11-09). David Rapp's in-person risk session happened 2026-11-12; Will Carter posted the written summary 2026-11-16 and awaits David's reply (prop-to-broker account list, logins, training call). George (Alpha) got a Compass login and a walkthrough call on 2026-11-30, pending IP whitelist. Cameron Hughes is back (2026-11-25) and relaying a DDoS worry from Rapp. Other follow-up: a backup hedging LP scope. Hedger activation, re-enabling expectedBookStatusOnTimezones and Softs/XNG/XAGEUR spikes remain open. Aug/Sep invoices still a soft overhang.
 
 ## Streams
+
+### value-add-microsite — November value-add microsite
+status: open · since: 2026-12-02 · last: 2026-12-02
+State: On 2026-12-02 Cameron Hughes posted a November value-add microsite for Alpha Capital (prop side), built from Will Carter's invoice value-add report and laid out like the 5ers page: funded accounts $9.20/M, all stages $9.59/M. The funded-only pricing figure has no Compass proof view, so it carries no link. No client reaction seen yet.
+Next: Share with Alpha contacts once reviewed (not yet confirmed sent).
+Refs: https://mahifx.slack.com/archives/C09FFSWHZ8W/p1796209404760799
 
 ### inperson-risk-session — In-person risk management session
 status: open · since: 2026-11-09 · last: 2026-11-30
@@ -57,9 +63,9 @@ Next: Rapp to create the group; Cameron Hughes to tailor execution for it.
 Refs: https://mahifx.slack.com/archives/C09FFSWHZ8W/p1793708733600729 https://mahifx.slack.com/archives/C09FFSWHZ8W/p1793708760060049
 
 ### alert-suppression — Monitoring noise before hedgers go on
-status: watching · since: 2026-08-17 · last: 2026-09-10
+status: open · since: 2026-08-17 · last: 2026-09-10
 State: expectedBookStatusOnTimezones was set empty on 2026-08-17 to stop false alerts while hedgers are off and must be switched back on at go-live. On 2026-09-10 a PagerDuty alert for the SYNAPSE_MT5_B and backup sessions was a stopped Windows service on the backup MT5 trade server; Maten restarted it.
-Next: (downgraded to watching 2026-12-02: no activity in 83d, reason: pending re-enable, no new signal) Cameron Hughes to re-enable expectedBookStatusOnTimezones now Alpha is live and hedgers go on.
+Next: (re-opened 2026-12-03 after stale review; hedgers still not activated) Cameron Hughes to re-enable expectedBookStatusOnTimezones now Alpha is live and hedgers go on.
 Refs: https://mahifx.slack.com/archives/C09FFSWHZ8W/p1786998729725629 https://mahifx.slack.com/archives/C09FFSWHZ8W/p1789031144504449
 
 ### dashboard-access — Client dashboard access restored
