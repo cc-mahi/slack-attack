@@ -16,7 +16,7 @@ contacts:
   - {name: "Tom McLean", role: "Argamon ops / daily trading monitoring", confidence: low}
   - {name: "Hafiz Mehmood", role: "Argamon back-office / analytics tables", confidence: low}
   - {name: "Maitrya Anupam", role: "Argamon ops (copied on bridge migration)", confidence: low}
-last_catchup: 2026-12-02T08:12:39Z
+last_catchup: 2026-12-03T08:12:47Z
 status: active
 ---
 
@@ -50,11 +50,17 @@ On 2026-11-09 Jump (via OZ) asked, through Levi, how Mahi would connect if the c
 Next: Levi to get Jump to confirm the whitelist and supply the internet failover endpoint, then Shyam to add the backup host and test; Shyam to watch the 0.45x CFD skew for arbing; Argamon wanted internal reconciliations to account for Mahi internalisation (status not seen).
 Refs: https://mahifx.slack.com/archives/C06U76A7ZJR/p1787541873458239 https://mahifx.slack.com/archives/C06U76A7ZJR/p1791422519718139 https://mahifx.slack.com/archives/C06TW3D8NMV/p1794189940988869 https://mahifx.slack.com/archives/C06U76A7ZJR/p1795727529239549
 
+### xau-beta-pricing-tuning — XAU beta pricing and Jane reference remap
+status: open · since: 2026-12-02 · last: 2026-12-02
+State: Shyam made a series of pricing config edits on 2026-12-02: the seven XAUUSD signal entries (flow-price-thresh at 0.3 of benchmark spread plus six FMR widening tiers) were added to the beta market rule, then a 60s defensive hold and a tightening-strategy change on the beta retail rule, and finally the reference/benchmark market was remapped from JANE_RCTV_HRP_1 to JANE_RCTV_NWPB_1 across arb protection, minimum spread and reference selectors (XAUUSD, MXN, ZAR, EURJPY, AUDCAD, ILS). The skew-watch routine reads the billing counter (house perspective): the 1d read on the first edit was XAUUSD -$0.03/M on $3.62bn before and +$0.86/M on $1.58bn after, vs control $0.21/M to $0.30/M; the verdict comes at day 7 and replays await a Jenkins launch. Shyam has an open PR (MahiProduct #340) to stop Skew watch reading beta prices but cannot merge it.
+Next: Shyam to give the revert condition and merge the Skew watch PR; day-7 verdict from skew-watch.
+Refs: https://mahifx.slack.com/archives/C06U76A7ZJR/p1796223032153579 https://mahifx.slack.com/archives/C06U76A7ZJR/p1796251706463189
+
 ### cboe-fx-hedging — Cboe FX session and hedging setup
-status: open · since: 2026-11-30 · last: 2026-12-01
-State: The Beeks cross-connect to Cboe was configured over the 2026-11-27/29 weekend and Mahi has been connected to Cboe since 2026-12-01. The new Cboe FX market data session (CBOE_HRP_1) dropped and reconnected after coming up, triggering stream alerts that Tom queried on 2026-11-30; Shyam fixed two settings on 2026-12-01 and the session is stable, alerts stopped. Nothing trades on Cboe yet, so no pricing or hedging impact.
-Next: Shyam to run test trades and set up Cboe hedging.
-Refs: https://mahifx.slack.com/archives/C06TW3D8NMV/p1796029054311209 https://mahifx.slack.com/archives/C06TW3D8NMV/p1796083414895289
+status: open · since: 2026-11-30 · last: 2026-12-03
+State: The Beeks cross-connect to Cboe was configured over the 2026-11-27/29 weekend and Mahi has been connected since 2026-12-01; the new CBOE_HRP_1 market data session's early drops were fixed on 2026-12-01. The XAU Cboe hedging pilot went live on 2026-12-03: a passive CboePassive rule on the HRP hybrid hedger rests up to 75 oz once gold risk is 27 oz+, joins Cboe's best bid/offer, never crosses, quotes only the side the OR-IMI-IMS signal allows, with a 4 orders/s throttle and existing XAU rules unchanged (modelled on Toa's Cboe passive rule). The first fill (53 oz) was +$64/M at inception and -$126/M by 500ms (house perspective); Shyam is monitoring and tuning. On 2026-12-03 Shyam also raised the signal pull-away hold from 50ms to 3s because of heavy cancels; Daria pointed to an override to suppress the "cancel request was processed successfully" order-reject alerts.
+Next: Shyam to monitor and tune CboePassive; suppress the cancel alerts if the noise persists.
+Refs: https://mahifx.slack.com/archives/C06TW3D8NMV/p1796029054311209 https://mahifx.slack.com/archives/C06U76A7ZJR/p1796257296149129 https://mahifx.slack.com/archives/C06U76A7ZJR/p1796264951401449
 
 ### jane-street-ny4 — Jane Street setup on NY4 via Reactive
 status: open · since: 2026-11-23 · last: 2026-12-02
@@ -67,13 +73,6 @@ status: open · since: 2026-06-09 · last: 2026-11-16
 State: Argamon NY moved its bridge from Centroid to PXM on the 2026-09-26/27 weekend (ZD 23532; retail dist sessions connected 2026-09-27). The Centroid bridge IP has changed again, to 192.229.22.160 (Tom McLean, 2026-10-21): it sits outside the 192.229.23.x range the Beeks cross-connect route covers, so Centroid must advertise it over the cross-connect. Shyam raised NOCINT-856420 with Beeks and ZD 23672. Tom has no firm date for the move to the new IP (it was due last month). Mahi infra change CHG-2610-HSJB (approved 2026-10-28): Tokyo link cutover on Sat 2026-10-31 10:00-11:00Z will drop Centroid FIX sessions for up to 60 min. Earlier: Wintermute queried 2026-09-09 whether altcrypto connectivity via Mahi was down; Kate confirmed the decommission was agreed. On 2026-11-13 Afterprime reported retail MT4/MT5 down for about ten minutes; Rory showed the Centroid bridge retail price connection went quiet at 16:01:02 UTC, Mahi's test request and then the session failed at 16:01:51 for lack of acks, and Centroid did not log back in until 16:11:02 UTC (prices resumed immediately; the retail order session stayed up and nothing restarted on Mahi's side). Nevio will ask Centroid why it stalled and took nine minutes to reconnect. On 2026-11-16 Shyam flagged the Centroid UAT price session (Argamon-Centroid-UAT-Prices) dropping and reconnecting frequently, apparently Centroid UAT falling behind on the stream; live Centroid sessions are fine and Levi is checking with Centroid.
 Next: Nevio and Levi to get Centroid's explanation for the 2026-11-13 stall and the UAT drops; Argamon (Tom) to give the Centroid move date; Shyam/Beeks to confirm the route change for 192.229.22.160; Argamon to be aware of the 2026-10-31 Centroid session drop.
 Refs: https://mahifx.slack.com/archives/C06TW3D8NMV/p1781000635571119 https://mahifx.slack.com/archives/C06U76A7ZJR/p1793206534345309 https://mahifx.slack.com/archives/C06TW3D8NMV/p1794589247435179 https://mahifx.slack.com/archives/C06TW3D8NMV/p1794794780957499
-
-### lucera-hard-timeout — Lucera LD fill latency and hard timeout
-status: open · since: 2026-10-18 · last: 2026-11-02
-State: Levi questioned an EURUSD buy on the Lucera LD distribution session filled over 120ms after placement; Argamon wants to match Lucera's 90ms expiry. Nathan explained expiry is the per-FIX-session hardTimeoutLength on fixClientConnection (currently 80ms) and a HARD_TIMEOUT comment means the timeout fired: internalised orders cancel, brokered orders fill if the pool price still crosses (it did, 1.11891 vs limit 1.11892). The fill was at 80ms in Compass but the execution report went out 42ms later, so the delay looks internal to Toa; Nathan is investigating and Levi has the FIX messages to take to Lucera.
-On 2026-11-02 Levi asked which FIX tag populates the counterparty ID for CLIENTS_HRP_LUCERA on LD Compass; Daria said it uses tag 109 if present, else falls back to tag 1 plus 448, and Levi will clean up the tags with Lucera.
-Next: Nathan to find the cause of the 42ms gap between fill and execution report.
-Refs: https://mahifx.slack.com/archives/C06TW3D8NMV/p1792362870440649 https://mahifx.slack.com/archives/C06TW3D8NMV/p1793602642195049
 
 ### compass-26-4-upgrade — Compass 26.4 upgrade and deploys
 status: watching · since: 2026-08-17 · last: 2026-10-13
@@ -92,6 +91,12 @@ status: watching · since: 2026-07-24 · last: 2026-10-05
 State: Downgraded to watching, no activity since 2026-10-05. Retail NY volume is down roughly 50% month on month (2026-07) and the book has been weak; INST-1 started trading with large, highly toxic volumes and the Internalise <500k - INST rule means Mahi took the hit. Shyam added INST-1 to the Retail Book fast-hedge whitelist on 2026-10-05; weekly PnL was $18k in the week to 2026-08-20 but noted as lucky on XAUUSD moves.
 Next: Watch whether the whitelist reduces the PnL drops.
 Refs: https://mahifx.slack.com/archives/C06U76A7ZJR/p1784863388281539 https://mahifx.slack.com/archives/C06U76A7ZJR/p1791171597533909
+
+### lucera-hard-timeout — Lucera LD fill latency and hard timeout
+status: closed · since: 2026-10-18 · last: 2026-11-02 · closed: 2026-12-03
+State: No activity since 2026-11-02; assumed resolved (cause of the 42ms gap never posted). Levi questioned an EURUSD buy on the Lucera LD distribution session filled over 120ms after placement; Argamon wants to match Lucera's 90ms expiry. Nathan explained expiry is the per-FIX-session hardTimeoutLength on fixClientConnection (currently 80ms) and a HARD_TIMEOUT comment means the timeout fired: internalised orders cancel, brokered orders fill if the pool price still crosses (it did, 1.11891 vs limit 1.11892). The fill was at 80ms in Compass but the execution report went out 42ms later, so the delay looks internal to Toa; Nathan is investigating and Levi has the FIX messages to take to Lucera.
+On 2026-11-02 Levi asked which FIX tag populates the counterparty ID for CLIENTS_HRP_LUCERA on LD Compass; Daria said it uses tag 109 if present, else falls back to tag 1 plus 448, and Levi will clean up the tags with Lucera.
+Refs: https://mahifx.slack.com/archives/C06TW3D8NMV/p1792362870440649 https://mahifx.slack.com/archives/C06TW3D8NMV/p1793602642195049
 
 ### hsbc-hrp-pricing — HSBC market data via Reactive not streaming
 status: closed · since: 2026-10-27 · last: 2026-10-27 · closed: 2026-11-27
