@@ -18,13 +18,19 @@ contacts:
   - {name: "Constantinos P", role: "5ers trading ops — pricing/execution checks", confidence: low}
   - {name: "Kirill Oleskevic", role: "YourBourse support — shared channel tickets", confidence: low}
   - {name: "Valter Timanov", role: "YourBourse — MT5 filtration / bridge diagnostics", confidence: low}
-last_catchup: 2026-12-03T08:12:30Z
+last_catchup: 2026-12-04T08:12:19Z
 status: active
 ---
 ## Now
 CHURN RISK: Yaniv said on 2026-10-20 he wants to give 3 months' notice (Beeks incidents, unnamed cheaper rival). On 2026-11-10 Kate's call with him: the rival presented its test results, 5ers plan to go live with it on a group soon, and his priority is now seamless failover (the rival claims no pricing break if a feed drops); 11-17 YourBourse confirmed it can do automatic pricing/execution failover and Kate plans an AWS backup server. Mahi's October funded-gold skew PnL was $461k vs the rival's $240k; Mahi offered a side-by-side on an MT5 group. CPI hero moment posted 11-10 ($44/M vs $16.63/M average); adaptive sized skew is live. Beeks still owes RCAs; CHG-2611-SR0F backup-link rebuild (11-07) result not seen. 57 single stocks loaded but paused (11-19: Yaniv will use B2Broker pricing, volumes tiny). LMAX market-data feed down since 10-31 (ACCESS_DENIED).
 
 ## Streams
+
+### java25-change-1203 — Compass Java 25 move at weekend reboots
+status: open · since: 2026-12-03 · last: 2026-12-03
+State: Liam posted CHG-2612-FRQ2 (Infra/Servers): Compass moves to Java 25, going live at the weekend reboots, window Thu 2026-12-03 15:00Z to Sun 12-06 22:00Z; Kate is the informed party. Approved 14:08Z and staged to go live at restart; no client-facing comms seen.
+Next: Verify after the weekend reboot that 5ers' processes came up cleanly on Java 25.
+Refs: https://mahifx.slack.com/archives/C079M09MGGP/p1796305289663599 https://mahifx.slack.com/archives/C079M09MGGP/p1796317776247849
 
 ### churn-risk-1020 — Yaniv's notice threat and retention response
 status: open · since: 2026-10-20 · last: 2026-12-01
