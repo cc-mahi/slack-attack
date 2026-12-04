@@ -19,14 +19,20 @@ contacts:
   - {name: "Orpheas Paphitis", role: "client — acknowledged channel/book changes 2026-08", confidence: low}
   - {name: "Regina", role: "client ops — Centroid bridge / FIX session incidents (older context)", confidence: low}
   - {name: "David", role: "client ops — execution-rule / pricing-model questions (older context)", confidence: low}
-last_catchup: 2026-12-03T08:14:24Z
+last_catchup: 2026-12-04T08:13:20Z
 status: active
 ---
 
 ## Now
-Active, metals-heavy broker client (XAUUSD) on a NYC Compass stack, hands-on and still learning the tooling (Cyprus staff in weekly training). Live threads: removing _HOLDING markets from visibility (asked 11-26); LP position re-sync (~$30M manual-hedge LP positions in B House; evening adjustments booked 2026-11-12, USDJPY B-to-A move still requested); LP-entity migration to AU venues cut over on 2026-11-02 (Finalto disabled, no AU entity yet); unwinding the _HOLDING books by EOD with LDN help, Radex risk-splitting residue plus an incoming MeanFin flow, and Go's gateway saturation from ~20 channels. Pricing smoothness is the live sensitive item: Kieran complained 2026-12-02 that Go's prices jump more than peers; Nathan replaced the shared skew override on the six non-EUR majors on 12-03 and is monitoring (7-day verdict); EURUSD skew signals changed 12-01. HOLDING FIX processes are gone; Go to drop its OZ adapters. A suspicious MINT LP feed was noted earlier.
+Active, metals-heavy broker client (XAUUSD) on a NYC Compass stack, hands-on and still learning the tooling (Cyprus staff in weekly training). Live threads: removing _HOLDING markets from visibility (asked 11-26); LP position re-sync (~$30M manual-hedge LP positions in B House; evening adjustments booked 2026-11-12, USDJPY B-to-A move still requested); LP-entity migration to AU venues cut over on 2026-11-02 (Finalto disabled, no AU entity yet); unwinding the _HOLDING books by EOD with LDN help, Radex risk-splitting residue plus an incoming MeanFin flow, and Go's gateway saturation from ~20 channels. Pricing smoothness is the live sensitive item: Kieran complained 2026-12-02 that Go's prices jump more than peers; Nathan replaced the shared skew override on the six non-EUR majors on 12-03 and is monitoring (7-day verdict); EURUSD skew signals changed 12-01. HOLDING FIX processes are gone; Go to drop its OZ adapters. A suspicious MINT LP feed was noted earlier. IG Fast Path (gold/silver) execution test attempted 2026-12-04, fell back; analysis due for the 12-08 meeting.
 
 ## Streams
+
+### ig-demo-stream — IG DEMO / Fast Path price stream for latency comparison
+status: open · since: 2026-10-22 · last: 2026-12-04
+State: Go set up an IG DEMO stream (reusing the dormant HRP bridge connection) with improved Spot Gold and Silver latency; it must not feed any models. IG_DEMO was configured in Compass on 2026-11-04 but had no quotes (Go hub rejecting the subscription). On 2026-12-04 Mac said Go would switch IG XAUUSD/XAGUSD to IG's new Fast Path stream via the MAHI_IG connection to test execution, asked for IG to be removed from XAUUSD/XAGUSD pricing/hedging configs (Nathan did) and for analysis of how the DEMO Fast Path pricing performed over the last week, for the meeting next Tuesday (12-08). Will then had Nathan toggle the IG_DEMO MD and orders sessions; they logged on but no prices streamed (an OZ config on Go's side lets the current IG and Demo streams through but not Fast Path). Go reverted its configs and Nathan put IG back as an eligible hedger/order market (06:20 UTC).
+Next: Mahi (Nathan/quant) to prepare the DEMO Fast Path performance analysis for the 2026-12-08 meeting (if data exists, as the feed had no quotes earlier); Will Rozet to fix the OZ config next week and retry the Fast Path switch (IG will again need removing from XAU/XAG configs first).
+Refs: https://mahifx.slack.com/archives/C09J1DP2QQH/p1792629269396489 https://mahifx.slack.com/archives/C09J1DP2QQH/p1796356649767629 https://mahifx.slack.com/archives/C09J1DP2QQH/p1796365227713999
 
 ### fx-skew-jumpy — Kieran: Go price jumps more than peers; FX majors skew rule replaced
 status: open · since: 2026-12-01 · last: 2026-12-03
@@ -92,12 +98,6 @@ status: open · since: 2026-11-06 · last: 2026-11-06
 State: Will Carter's corrected NFP read (13:30-13:33 UTC, 2026-11-06): LR $2.3k on $48M ($48/M) across Go B_CLIENTS books, skew flat, but PSM only ~$245 and almost all on XAUUSD ($239); zero on majors, so either PSM is not wired there or did not fire into the release. The first post showed inflated figures (duplicate yieldprofiles rows, yen counted as dollars), corrected in-thread. Internal concern is the pitch that event minutes are where PSM earns for other clients.
 Next: Run /psm-health-check on Go (not seen done).
 Refs: https://mahifx.slack.com/archives/CNF3WPNSK/p1793977091543839 https://mahifx.slack.com/archives/CNF3WPNSK/p1793980102512179
-
-### ig-demo-stream — New IG DEMO price stream for latency comparison
-status: open · since: 2026-10-22 · last: 2026-11-04
-State: Mac said Go will receive a new IG DEMO price stream with improved Spot Gold and Silver latency and asked for analysis over a couple of news events against Go's other LPs and the current IG stream; it must NOT be included in any models. Go reused the dormant HRP bridge connection (no market data from HRP since April) for the demo feed. Nathan set up IG_DEMO in Compass on the HRP FIX session details on 2026-11-04: session logged on with heartbeats but no quotes, as Go's hub is rejecting the subscription. Test stream only, no orders will be sent. No historic data exists, so the news-event analysis waits for data to accumulate.
-Next: Go to fix the hub subscription rejection so market data streams; Mahi to run the news-event latency comparison once data has accumulated.
-Refs: https://mahifx.slack.com/archives/C09J1DP2QQH/p1792629269396489 https://mahifx.slack.com/archives/CNF3WPNSK/p1793764431608789
 
 ### lr-benign-flow — Published LR also charged on benign counterparties
 status: watching · since: 2026-10-27 · last: 2026-10-27
