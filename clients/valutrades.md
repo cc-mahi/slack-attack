@@ -17,7 +17,7 @@ contacts:
   - {name: "Andri Zamroni", role: "client trading ops — algo settings/limits, yield profiles", confidence: low}
   - {name: "Mohamad Richard", role: "client — Compass/Echo user requests", confidence: low}
   - {name: "Neil Whitehead", role: "client data/tech — backtesting, MySQL/Pulse queries (older lead)", confidence: low}
-last_catchup: 2026-12-03T08:12:30Z
+last_catchup: 2026-12-04T08:16:45Z
 status: active
 ---
 
@@ -48,10 +48,10 @@ Next: Mahi and the client agree how early closures are handled (Mahi has no CME 
 Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1795714611396679 https://mahifx.slack.com/archives/C09HN93T0G2/p1795771473573759 https://mahifx.slack.com/archives/C09HN93T0G2/p1795996264798789
 
 ### ab-book-queries — A/B book classification requests from overnight team
-status: open · since: 2026-07-08 · last: 2026-11-27
-State: Recurring: the client overnight desk posts "please advise Ac <id>" and a Mahi analyst replies A or B book with a chart, usually within minutes. Latest 2026-11-27: 87530798 answered A book by Cameron Hughes after 3 min. Before that 2026-11-26: 69575523 answered A book by William Denny after about 33 min (the client chased once). Before that 2026-11-25: 77004329 answered B book, one to keep an eye on (Cameron Hughes). On 2026-11-26 Brandon asked whether these recommendations sit in a database he can pull programmatically; Shyam Hari said the calls are not stored, each is an analyst's read of the account's markouts and PnL at the time, and Brandon accepted (supersedes the earlier profile-recs-creds programmatic-access ask for these calls). Earlier requests (2026-10-21 to 2026-11-20) were answered A or B within minutes by Mahi analysts. Andri asked how to read the chart and where to see it, and Shyam explained it is a yield profile (house-perspective markouts by horizon) - no answer yet on where the client can view it. Client also asked what the Echo yield-profile "Off Market" filter means (Daria Horton explained 2026-08-20).
+status: open · since: 2026-07-08 · last: 2026-12-03
+State: Recurring: the client overnight desk posts "please advise Ac <id>" and a Mahi analyst replies A or B book with a chart, usually within minutes. Latest 2026-12-03: Graeme Watkins asked about 7 SAM-prefixed account tags; Rory King replied in a thread within about 13 min that all look A book on the balance and appear interconnected in strategy. Before that 2026-11-27: 87530798 answered A book by Cameron Hughes after 3 min. Before that 2026-11-26: 69575523 answered A book by William Denny after about 33 min (the client chased once). Before that 2026-11-25: 77004329 answered B book, one to keep an eye on (Cameron Hughes). On 2026-11-26 Brandon asked whether these recommendations sit in a database he can pull programmatically; Shyam Hari said the calls are not stored, each is an analyst's read of the account's markouts and PnL at the time, and Brandon accepted (supersedes the earlier profile-recs-creds programmatic-access ask for these calls). Earlier requests (2026-10-21 to 2026-11-20) were answered A or B within minutes by Mahi analysts. Andri asked how to read the chart and where to see it, and Shyam explained it is a yield profile (house-perspective markouts by horizon) - no answer yet on where the client can view it. Client also asked what the Echo yield-profile "Off Market" filter means (Daria Horton explained 2026-08-20).
 Next: Mahi tells Andri where the yield profile can be viewed (Echo/Compass).
-Refs: https://mahifx.slack.com/archives/CSLM3Q8AD/p1783493649978839 https://mahifx.slack.com/archives/CSLM3Q8AD/p1795784838828099
+Refs: https://mahifx.slack.com/archives/CSLM3Q8AD/p1783493649978839 https://mahifx.slack.com/archives/CSLM3Q8AD/p1795784838828099 https://mahifx.slack.com/archives/CSLM3Q8AD/p1796312471810429
 
 
 ### nyc-tmp-fill-incident — Client DB report filled NYC /tmp, fills not delivered
@@ -129,13 +129,6 @@ status: open · since: 2026-09-01 · last: 2026-11-04
 State: Re-opened. On 2026-11-04 Brandon asked for Echo and Compass credentials for a new user at the Surya entity (Slava); Daria Horton said Mahi will send them directly once created. Liam Cordelle noted on 2026-10-23 that the client has logins in the system (one named, one overnight) and offered to arrange access. On 2026-10-26 Garry asked Liam to add his own email and reset the overnight password. Andri asked whether a screenshotted control is where to cancel an order in Compass; Shyam Hari confirmed. Earlier: Echo user audit and removal of 14 users (2026-09-01); new Compass and Echo account for a client analyst created 2026-09-29.
 Next: Liam adds Garry's email and resets the overnight password; Mahi (Daria Horton) creates and sends Slava's Echo/Compass credentials.
 Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1788234307503689 https://mahifx.slack.com/archives/C09HN93T0G2/p1793767610138899
-
-
-### xau-mini-micro-source — Client queries source of XAUUSD mini/micro pricing
-status: open · since: 2026-11-03 · last: 2026-11-03
-State: On 2026-11-03 Andri Zamroni urgently asked where mini and micro (XAUUSD, XAUUSD3) pricing comes from, saying around 06:17 UTC it was higher than ISPrime (bid 3923 / ask 3922 vs 3921.9 / 3922.2 on the direct ISPrime symbol). Daria Horton found both configured to the same reference markets with only ISP_OZNY4_RETAIL_MARGIN_VT pricing, and Compass max TOB offer 06:14-06:19 was 3922.61, in line with ISPrime. Andri said the client has no other feed and will check further on their side; no Mahi fault identified.
-Next: client checks their side; Mahi on request.
-Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1793686895184259 https://mahifx.slack.com/archives/C09HN93T0G2/p1793689672004209
 
 
 ### surya-entity-move — Client moved to Indonesian entity PT Surya Anugrah Mulya
@@ -230,6 +223,12 @@ Refs: https://mahifx.slack.com/archives/CP7A1F8BT/p1788444927995509 https://mahi
 status: closed · since: 2026-11-24 · last: 2026-11-26 · closed: 2026-11-27
 State: After the client rolled gold Dec2026 to Feb2027 for Surya on 2026-11-24, orders (incl. ScalePOV, 5 lots) were rejected overnight with "Unable to find security definition for instrument: GCG7-FEB27"; Nathan Burch got trades flowing about 19:52Z and told Garry Bersnov the new contract had not been set up on the Surya retail margin account (normally automatic), was added manually, no rejects since, and the cause was raised with Dev. At Garry's request Nathan added GCH7, GCJ7, CLH7, CLJ7 and NQH7 (matching the AMB account, which updates automatically). Daria Horton (internal) ticketed TT security definitions as a regression on 26.4: not updated since mid-Sep for the additional markets (Zendesk 23909). Closed: on 2026-11-26 Liam Cordelle told Garry a permanent fix is applied; no rejects reported since.
 Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1795540318668029 https://mahifx.slack.com/archives/C09HN93T0G2/p1795564582113569 https://mahifx.slack.com/archives/C09HN93T0G2/p1795694335996299
+
+
+### xau-mini-micro-source — Client queries source of XAUUSD mini/micro pricing
+status: closed · since: 2026-11-03 · last: 2026-11-03 · closed: 2026-12-04
+State: No activity since 2026-11-03; assumed resolved. Andri Zamroni asked where XAUUSD mini/micro pricing comes from (above ISPrime at 06:17Z); Daria Horton found both on the same reference markets with ISP_OZNY4_RETAIL_MARGIN_VT only and Compass TOB in line with ISPrime. No Mahi fault identified.
+Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1793686895184259 https://mahifx.slack.com/archives/C09HN93T0G2/p1793689672004209
 
 
 ## Arc
