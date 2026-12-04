@@ -14,7 +14,7 @@ contacts:
   - {name: "Roman", role: "Axiory main commercial/relationship contact (no surname confirmed)", confidence: low}
   - {name: "Magda", role: "Axiory, possibly attending Cyprus event alongside Roman", confidence: low}
   - {name: "Jan", role: "Axiory TY office, data/ops requests (surname unknown)", confidence: low}
-last_catchup: 2026-12-03T08:12:30Z
+last_catchup: 2026-12-04T08:12:19Z
 status: active
 ---
 
@@ -24,6 +24,11 @@ Kate Stagg is actively tuning skew config from the weekly skew-health runs. CFD 
 Client channel was quiet until 11-26, when Axiory asked for XAUJPY to be added with skew; Kate accepted.
 
 ## Streams
+
+### infra-change-notices — Infra and network change windows affecting Axiory
+status: open · since: 2026-10-08 · last: 2026-12-03
+State: Informational change notices land in the internal channel with Kate Stagg listed as Axiory owner. Latest: Liam Cordelle's self-approved Compass admin-tier update (PR #132, stops configMismatch alert noise) ran 2026-12-03 10:15-11:45Z and was verified and closed the same day. Earlier windows (PrimeXM LD4 port upgrade 10-10, Beeks link move 10-17, AWS LD_SEC takedown 10-22) are past.
+Refs: https://mahifx.slack.com/archives/C06KQT6EU3W/p1791494708657249 https://mahifx.slack.com/archives/C06KQT6EU3W/p1796291936685519
 
 ### value-add-report — Monthly value-add report and client email
 status: open · since: 2026-12-01 · last: 2026-12-01
@@ -42,11 +47,6 @@ status: watching · since: 2026-10-08 · last: 2026-10-09
 State: Downgraded to watching (no Slack activity for 38d; restart outcome never posted). Change CHG-2610-6A7S staged Fri 10-09, live at the weekend restart; approved at RC #7224. Axiory sets neither PSM adjustment-widening nor tightening parameters, so from restart prices widen/tighten by one increment on PSM-W/PSM-T signals in LDN and TKY; Liam decided to let that go on. Client was told 10-09 and is being monitored over the open. Infra main moved to LDN + TKY ahead of staging (CHG-2610-WP2T, self-approved).
 Next: confirm the restart landed cleanly (nothing posted yet); close if still silent at 60d.
 Refs: https://mahifx.slack.com/archives/C06KQT6EU3W/p1791483332472299 https://mahifx.slack.com/archives/C06KHNQQYMR/p1791543782667709
-
-### infra-change-notices — Infra and network change windows affecting Axiory
-status: watching · since: 2026-10-08 · last: 2026-10-14
-State: Upcoming or recent imposed windows: PrimeXM LD4 cross-connect port upgrade 10-10 (brief BGP drops), Beeks cross-site link move 10-17 05:00-09:00Z (replication blips), AWS taking down LD_SEC 10-22 21:00-23:00Z (London Beeks clients). Informational; Kate is listed as the Axiory owner.
-Refs: https://mahifx.slack.com/archives/C06KQT6EU3W/p1791494708657249 https://mahifx.slack.com/archives/C06KQT6EU3W/p1791998802022569
 
 ## Arc
 - 2026-04-27 — LD4 pricing broke at open (LDN dist channel internalisation market overridden to CLIENT_PRICE_TKY via WAN replication, 04-20); restored, `_z` symbols back on MAHI pricing by 05-02
