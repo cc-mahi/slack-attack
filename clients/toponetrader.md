@@ -17,15 +17,27 @@ contacts:
   - {name: "Priojit", role: "TOT hire working closer with Compass (Jan 2026)", confidence: low}
   - {name: "Todd Hodges", role: "TOT internal contact; Compass product training Jan 2026", confidence: low}
   - {name: "Arjie", role: "MatchTrader operations contact at TOT", confidence: low}
-last_catchup: 2026-12-03T08:15:40Z
+last_catchup: 2026-12-04T08:16:45Z
 status: active
 ---
 
 ## Now
 Prop firm; Mahi is dealing desk and risk. Payouts were high last week; Cameron Hughes widened spread-table spreads (TOT no longer on Prop Firm Match) as a first step. Cameron Hughes also sent TOT an NFP value-add note (about $4.3k over the release).
-Open: TOT plans a perps offering in January (Mahi to ask instruments and funding; Match launched its own perps add-on, promo ends 2026-12-05, Mahi assessing FIX route); EURUSD PSM widening was stuck on 13-17 Nov (round-numbers override applied, $/M anomaly under investigation); Matt says TOT is back to #13 on Prop Firm Match spreads; no second price source if Mahi Central eu-west-2 drops (Liam Cordelle weighing options); MatchTrader IP whitelist (Mahi to action); CADCHF 4 ms-apart fills with 1.3 pip difference (Mahi to explain); drop-copy volume check with Shane.
+Open: Java 25 change goes live at the 2026-12-06 weekend reboots; TOT plans a perps offering in January (Mahi to ask instruments and funding; Match launched its own perps add-on, promo ends 2026-12-05, Mahi assessing FIX route); EURUSD PSM widening was stuck on 13-17 Nov (round-numbers override applied, $/M anomaly under investigation); Matt says TOT is still low on Prop Firm Match spreads (3 Dec); no second price source if Mahi Central eu-west-2 drops (Liam Cordelle weighing options); MatchTrader IP whitelist (Mahi to action); CADCHF 4 ms-apart fills with 1.3 pip difference (Mahi to explain); drop-copy volume check with Shane.
 
 ## Streams
+
+### compass-java25 — Compass moves to Java 25 at weekend reboots
+status: open · since: 2026-12-03 · last: 2026-12-03
+State: Liam Cordelle raised change CHG-2612-FRQ2 (Infra, Servers) on 2026-12-03 to move Compass to Java 25, going live at the weekend reboots in the window Thu 2026-12-03 15:00Z to Sun 2026-12-06 22:00Z; Cameron Hughes informed. Approved 14:08Z and staged, goes live at restart.
+Next: Liam Cordelle to verify after the weekend restart.
+Refs: https://mahifx.slack.com/archives/C08TG143F4L/p1796305295270419 https://mahifx.slack.com/archives/C08TG143F4L/p1796317776586939
+
+### payout-ratio-levers — Payout ratio, skew and spread levers
+status: open · since: 2026-09-30 · last: 2026-12-03
+State: Call with Matt and Shane on 2026-09-30: 2-Step Pro payout ratio was 47% over 6 weeks; Mahi raised skew on 1-Step and 2-Step, spreads on majors restored on Prop Firm Match, max loss 9% to 8% the agreed fallback, Shane to flag each new Launchpad group for harsher execution. Re-opened 2026-11-09: Shane told Cameron Hughes TOT payouts were high last week and they want changes in place. TOT no longer uses Prop Firm Match (same as other props), so Cameron Hughes added wider spreads on the spread-table instruments as a first step. On 2026-11-17 Matt told Cameron Hughes TOT is #13 on the Prop Firm Match spreads list and "somehow it reverted back"; William Denny said Mahi will look into it. On 2026-12-03 Matt said TOT is still low on the list; Daria Horton replied Mahi will have a look.
+Next: Mahi (Daria Horton / Cameron Hughes) to look into the Prop Firm Match ranking; watch payouts after the wider spreads; further levers (skew, max loss) if still high.
+Refs: https://mahifx.slack.com/archives/C08TG143F4L/p1789027773632959 https://mahifx.slack.com/archives/C08TG143F4L/p1794238452068779 https://mahifx.slack.com/archives/C08U853T684/p1796320565524009 https://mahifx.slack.com/archives/C08U853T684/p1796325955485569
 
 ### nov-valueadd-microsite — November value-add microsite for TOT
 status: open · since: 2026-12-02 · last: 2026-12-02
@@ -62,12 +74,6 @@ status: open · since: 2026-11-13 · last: 2026-11-17
 State: Daria Horton found PSM widened EURUSD on almost every sample from 2026-11-13 ~15:00 UTC to 2026-11-17 21:20 UTC (~54 trading hours vs a normal 20-30%), caused by the `round-numbers` input to PSM-W giving 1.1000 a 50-pip approach zone while price sat inside it. A client-wide registry override (`maxTiers: 3`, 5-pip zone) went live 2026-11-17 21:20 with the signalProcessFI1 restart (XAUUSD loses its $5 zone around $100 levels); two stale 2025 rules blocking imports were fixed first. Widening stays on until EURUSD moves >5 pips from 1.1000. Widened-period yield averaged 45-53 $/M from 16 Nov vs ~20 before, more than the cap explains, so still under investigation. Daria asked Andrew Morgan to review.
 Next: Daria Horton to check widened share over 2026-11-18 session and explain the $/M excess; Andrew Morgan to review.
 Refs: https://mahifx.slack.com/archives/C08TG143F4L/p1794951032551019
-
-### payout-ratio-levers — Payout ratio, skew and spread levers
-status: open · since: 2026-09-30 · last: 2026-11-17
-State: Call with Matt and Shane on 2026-09-30: 2-Step Pro payout ratio was 47% over 6 weeks; Mahi raised skew on 1-Step and 2-Step, spreads on majors restored on Prop Firm Match, max loss 9% to 8% the agreed fallback, Shane to flag each new Launchpad group for harsher execution. Re-opened 2026-11-09: Shane told Cameron Hughes TOT payouts were high last week and they want changes in place. TOT no longer uses Prop Firm Match (same as other props), so Cameron Hughes added wider spreads on the spread-table instruments as a first step. On 2026-11-17 Matt told Cameron Hughes TOT is #13 on the Prop Firm Match spreads list and "somehow it reverted back"; William Denny said Mahi will look into it.
-Next: Mahi (Cameron Hughes / William Denny) to look into the Prop Firm Match ranking; watch payouts after the wider spreads; further levers (skew, max loss) if still high.
-Refs: https://mahifx.slack.com/archives/C08TG143F4L/p1789027773632959 https://mahifx.slack.com/archives/C08TG143F4L/p1794238452068779 https://mahifx.slack.com/archives/C08U853T684/p1794931416547649 https://mahifx.slack.com/archives/C08U853T684/p1794931621065459
 
 ### nfp-valueadd-post — Cameron Hughes' NFP value-add note to TOT
 status: open · since: 2026-11-09 · last: 2026-11-09
