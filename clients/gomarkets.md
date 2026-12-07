@@ -19,7 +19,7 @@ contacts:
   - {name: "Orpheas Paphitis", role: "client — acknowledged channel/book changes 2026-08", confidence: low}
   - {name: "Regina", role: "client ops — Centroid bridge / FIX session incidents (older context)", confidence: low}
   - {name: "David", role: "client ops — execution-rule / pricing-model questions (older context)", confidence: low}
-last_catchup: 2026-12-04T08:13:20Z
+last_catchup: 2026-12-07T08:16:01Z
 status: active
 ---
 
@@ -29,10 +29,16 @@ Active, metals-heavy broker client (XAUUSD) on a NYC Compass stack, hands-on and
 ## Streams
 
 ### ig-demo-stream — IG DEMO / Fast Path price stream for latency comparison
-status: open · since: 2026-10-22 · last: 2026-12-04
-State: Go set up an IG DEMO stream (reusing the dormant HRP bridge connection) with improved Spot Gold and Silver latency; it must not feed any models. IG_DEMO was configured in Compass on 2026-11-04 but had no quotes (Go hub rejecting the subscription). On 2026-12-04 Mac said Go would switch IG XAUUSD/XAGUSD to IG's new Fast Path stream via the MAHI_IG connection to test execution, asked for IG to be removed from XAUUSD/XAGUSD pricing/hedging configs (Nathan did) and for analysis of how the DEMO Fast Path pricing performed over the last week, for the meeting next Tuesday (12-08). Will then had Nathan toggle the IG_DEMO MD and orders sessions; they logged on but no prices streamed (an OZ config on Go's side lets the current IG and Demo streams through but not Fast Path). Go reverted its configs and Nathan put IG back as an eligible hedger/order market (06:20 UTC).
+status: open · since: 2026-10-22 · last: 2026-12-07
+State: Go set up an IG DEMO stream (reusing the dormant HRP bridge connection) with improved Spot Gold and Silver latency; it must not feed any models. IG_DEMO was configured in Compass on 2026-11-04 but had no quotes (Go hub rejecting the subscription). On 2026-12-04 Mac said Go would switch IG XAUUSD/XAGUSD to IG's new Fast Path stream via the MAHI_IG connection to test execution, asked for IG to be removed from XAUUSD/XAGUSD pricing/hedging configs (Nathan did) and for analysis of how the DEMO Fast Path pricing performed over the last week, for the meeting next Tuesday (12-08). Will then had Nathan toggle the IG_DEMO MD and orders sessions; they logged on but no prices streamed (an OZ config on Go's side lets the current IG and Demo streams through but not Fast Path). Go reverted its configs and Nathan put IG back as an eligible hedger/order market (06:20 UTC). On 2026-12-07 03:08 UTC Mac asked Mahi to toggle the IG_DEMO feed again and Nathan said he would do it now (outcome not seen).
 Next: Mahi (Nathan/quant) to prepare the DEMO Fast Path performance analysis for the 2026-12-08 meeting (if data exists, as the feed had no quotes earlier); Will Rozet to fix the OZ config next week and retry the Fast Path switch (IG will again need removing from XAU/XAG configs first).
-Refs: https://mahifx.slack.com/archives/C09J1DP2QQH/p1792629269396489 https://mahifx.slack.com/archives/C09J1DP2QQH/p1796356649767629 https://mahifx.slack.com/archives/C09J1DP2QQH/p1796365227713999
+Refs: https://mahifx.slack.com/archives/C09J1DP2QQH/p1792629269396489 https://mahifx.slack.com/archives/C09J1DP2QQH/p1796356649767629 https://mahifx.slack.com/archives/C09J1DP2QQH/p1796612913013509
+
+### psm-nfp-review — PSM earned little on Go through NFP
+status: open · since: 2026-11-06 · last: 2026-12-04
+State: 2026-12-04 NFP (13:30-13:33 UTC) read from Mahi's value-add-moments routine, posted by Will Carter with Nathan as lead: client books $41.2M in 3 min, LR $1,103 ($27/M vs $2/M baseline hour), skew billing counter $801 ($19/M vs $10/M), net Mahi levers $46/M; drivers are XAUUSD in the MU, AU and SC NYC B books. PSM is not mentioned. Marked not client-ready: 6% of release fills flagged off-market, price-path and execution check pending, then hand to client-highlights. Earlier read, 2026-11-06 (corrected): LR $2.3k on $48M ($48/M) across Go B_CLIENTS books, skew flat, but PSM only ~$245 and almost all on XAUUSD ($239); zero on majors, so either PSM is not wired there or did not fire into the release. The first post showed inflated figures (duplicate yieldprofiles rows, yen counted as dollars), corrected in-thread. Internal concern is the pitch that event minutes are where PSM earns for other clients.
+Next: Run /psm-health-check on Go (not seen done); complete the off-market fill check on the 12-04 NFP read before any client use.
+Refs: https://mahifx.slack.com/archives/CNF3WPNSK/p1793977091543839 https://mahifx.slack.com/archives/CNF3WPNSK/p1796395278633239
 
 ### fx-skew-jumpy — Kieran: Go price jumps more than peers; FX majors skew rule replaced
 status: open · since: 2026-12-01 · last: 2026-12-03
@@ -93,12 +99,6 @@ State: Mac said NZDUSD showed a 1.5 point spread at the 2026-11-09 open (after t
 Next: Nathan to finish the NZDUSD config review; Mac to decide on any logic change. Finalto is disabled since the AU cutover, so the benchmark LP set may be worth checking.
 Refs: https://mahifx.slack.com/archives/C09J1DP2QQH/p1794188482158489 https://mahifx.slack.com/archives/C09J1DP2QQH/p1794200213809719
 
-### psm-nfp-review — PSM earned little on Go through NFP
-status: open · since: 2026-11-06 · last: 2026-11-06
-State: Will Carter's corrected NFP read (13:30-13:33 UTC, 2026-11-06): LR $2.3k on $48M ($48/M) across Go B_CLIENTS books, skew flat, but PSM only ~$245 and almost all on XAUUSD ($239); zero on majors, so either PSM is not wired there or did not fire into the release. The first post showed inflated figures (duplicate yieldprofiles rows, yen counted as dollars), corrected in-thread. Internal concern is the pitch that event minutes are where PSM earns for other clients.
-Next: Run /psm-health-check on Go (not seen done).
-Refs: https://mahifx.slack.com/archives/CNF3WPNSK/p1793977091543839 https://mahifx.slack.com/archives/CNF3WPNSK/p1793980102512179
-
 ### lr-benign-flow — Published LR also charged on benign counterparties
 status: watching · since: 2026-10-27 · last: 2026-10-27
 State: Downgraded to watching: no activity since 10-27, internal-only with no client action. Isaac noted that because Go runs published LR, LR also lands on benign flow: the lr-health check on 2026-10-02 flagged 57 benign counterparties charged about $4.6k in total (mostly a few hundred dollars each, largest ~$1.6k). He dismissed the cards as the expected cost of published LR. If Go asks about fills for good clients, a more targeted setup (Infinox approach: penalise toxic flow harder, benign less) could be offered, but it shows up mostly as slippage so needs client sign-off and probably ties into Go's colour-routing work; unclear Go would be interested.
@@ -112,20 +112,14 @@ Next: confirm effect on last-look release timing after the EOD restart; Nathan t
 Refs: https://mahifx.slack.com/archives/C09J1DP2QQH/p1787846033418999 https://mahifx.slack.com/archives/CNF3WPNSK/p1792075782283879
 
 ### lp-hedging-limits — LP hedging behaviour, NOP limits, clearing positions
-status: watching · since: 2026-06-09 · last: 2026-10-06
-State: Finalto hedging stopped from 2026-09-01 because its per-LP NOP limit (10m high / 8m low watermark) tripped and stayed tripped (not a config change); Will cut the position. On 2026-10-01 Go put Finalto reducing-only and Shyam adjusted NOP settings; Kate reverted them 10-02 at Mac's request. On 09-28 Mahi cleared a 14.49m over-hedged ISPRIME AUDUSD via arbHedgerSubTrading1 plus an adjustment from B_HEDGING_MANUAL (worked, hedger switched off). USDMXN residual LP positions (09-18): no auto reduce-exposure model, Daria suggested small internalise rules before brokering. On 2026-10-06 Will reported ~70% LMAX_LDN rejection and very little flow; Nathan said hedgers do not rank LPs (best aggregated quote wins; LMAX_LDN gold spread ~8x ISPRIME so rarely competitive) and is investigating the reject rate. Downgraded to watching: no activity since 10-06.
-Next: Nathan to report back on why LMAX_LDN is rejecting ~70%.
+status: closed · since: 2026-06-09 · last: 2026-10-06 · closed: 2026-12-07
+State: Finalto hedging stopped from 2026-09-01 because its per-LP NOP limit (10m high / 8m low watermark) tripped and stayed tripped (not a config change); Will cut the position. On 2026-10-01 Go put Finalto reducing-only and Shyam adjusted NOP settings; Kate reverted them 10-02 at Mac's request. On 09-28 Mahi cleared a 14.49m over-hedged ISPRIME AUDUSD via arbHedgerSubTrading1 plus an adjustment from B_HEDGING_MANUAL (worked, hedger switched off). USDMXN residual LP positions (09-18): no auto reduce-exposure model, Daria suggested small internalise rules before brokering. On 2026-10-06 Will reported ~70% LMAX_LDN rejection and very little flow; Nathan said hedgers do not rank LPs (best aggregated quote wins; LMAX_LDN gold spread ~8x ISPRIME so rarely competitive) and is investigating the reject rate. No activity since 10-06; closed as stale (LMAX_LDN reject-rate outcome not seen; re-raise if hedging rejects or NOP limits resurface).
 Refs: https://mahifx.slack.com/archives/C09J1DP2QQH/p1788419249269449 https://mahifx.slack.com/archives/C09J1DP2QQH/p1790556017984519 https://mahifx.slack.com/archives/C09J1DP2QQH/p1791253970054589
 
 ### mint-inventory-book — Gold inventory hedging and the MINT LP
 status: closed · since: 2026-08-25 · last: 2026-09-21 · closed: 2026-11-26
 State: Go wants Compass to automate hedging excess gold risk above internal limits (inventory book and hedger, possibly an SI-book, plus an unwind hedger); Nathan confirmed a B-book gold hedger to a specific LP is possible. Go onboarded LP MINT CFD (FIX sessions set 2026-09-16). On 09-21 Nathan found MINT's XAUUSD feed looks like a copy of Go's own client price (0.969 mid correlation vs 0.33-0.57 for real LPs, +$0.04 spread, ~6ms lag) and Kieran had described a special relationship where Go can broker at a price they decide; concerns are MINT benefiting from Go's skew and Mahi hedgers picking MINT off. Logged on the wiki; not seen raised with Go in channel. No activity since 09-21; closed as stale (re-raise if MINT feed concern or inventory book resurfaces).
 Refs: https://mahifx.slack.com/archives/C09J1DP2QQH/p1787628603910739 https://mahifx.slack.com/archives/CNF3WPNSK/p1789949763533859
-
-### open-latency-cancels — Weekend release and post-restart open latency cancels
-status: closed · since: 2026-10-16 · last: 2026-10-18 · closed: 2026-11-20
-State: No activity since 2026-10-18; assumed resolved (dev ticket outcome not seen). Compass 26.4 was announced to Go on 2026-10-16 (performance, stability, UI) and completed 2026-10-17 at the Saturday reboot. At the 2026-10-18 21:01 UTC open, 57 orders in the first second were cancelled by the internal latency safeguard ("excessive internal latency") because the order-handling process was still warming up after the weekend restart; normal by 21:01:02, no further cancels. Nathan raised a dev ticket on why the post-restart warm-up did not prepare the process; Will accepted, minimal impact.
-Refs: https://mahifx.slack.com/archives/C09J1DP2QQH/p1792164137750009 https://mahifx.slack.com/archives/C09J1DP2QQH/p1792361497379359
 
 ## Arc
 - 2026-04-23 — All Books tenant profile migration; execution rules use All Books
