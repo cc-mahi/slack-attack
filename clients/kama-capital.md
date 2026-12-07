@@ -16,7 +16,7 @@ contacts:
   - {name: "Jad Hayek", role: "ops / access, whitelisting, Compass users"}
   - {name: "Mahmoud Kleit", role: "built Kama's swap sync tool; on holiday as of 2026-10-09", confidence: low}
   - {name: "Sammy (xrigroup)", role: "third-party consultant helping Kama on SI and tags; pushes SI", confidence: low}
-last_catchup: 2026-12-04T08:14:55Z
+last_catchup: 2026-12-07T08:16:00Z
 status: active
 ---
 
@@ -26,10 +26,16 @@ Live Compass-managed A Book on XAUUSD (plus HFT and Kama Securities flow); pilot
 ## Streams
 
 ### futures-cfd-onboarding — Futures and CFDs added to Kama's Compass
-status: open · since: 2026-10-29 · last: 2026-12-02
-State: Kama want futures and CFDs live (added to the contract at no extra cost, see pilot-commercials). Indices are set up on the pricing model; futures went into the client DB 6-7 Nov (CHG-2611-X9VR, verification due 10 Nov, no result seen); CFD and futures books, hedgers and channels were staged under CHG-2611-G9MP and CHG-2611-0KWV (approved 10 Nov). Velocity is the main CFD LP except oil. On 12 Nov Kate applied Kama's quantity limits and futures, index and oil test trades passed; contract sizes agreed (Kama oil lot 1,000 barrels, min 10 barrels). Hedging: US/UK oil to Velocity, futures and spot indices to Scope, HFT CFD flow to Edgewater; Moe wants no two-way flow with Velocity (Kate to check). On 18 Nov CFD test trades on the skewed, non-skewed and HFT feeds routed on the correct channels; Ali will check futures test trades per feed and give spread feedback. hybridHedgerCFD1 alerted on a duplicate CL1USD hedging rule (18 Nov, no resolution visible). Kate has asked repeatedly (19, 23 Nov) when CFD flow routes to Mahi; Kama are discussing internally. Kama edited execution rules and spread profile via the admin server 23-24 Nov and 2 Dec (content not visible). On 25 Nov Ali said Kama might add FX Edge for spot indices alongside Scope and asked whether test trades were done there (unanswered). On 2 Dec Kate asked if Kama are ready to go live with CFDs; Ali would update on 3 Dec (no reply seen in Slack through 4 Dec). Open: decimal places for futures/CFD pricing (unanswered); UKOFUT-F test trade error 'Cannot convert from CO1 to USD' (needs adding to a pricer process, internal).
+status: open · since: 2026-10-29 · last: 2026-12-04
+State: Kama want futures and CFDs live (added to the contract at no extra cost, see pilot-commercials). Indices are set up on the pricing model; futures went into the client DB 6-7 Nov (CHG-2611-X9VR, verification due 10 Nov, no result seen); CFD and futures books, hedgers and channels were staged under CHG-2611-G9MP and CHG-2611-0KWV (approved 10 Nov). Velocity is the main CFD LP except oil. On 12 Nov Kate applied Kama's quantity limits and futures, index and oil test trades passed; contract sizes agreed (Kama oil lot 1,000 barrels, min 10 barrels). Hedging: US/UK oil to Velocity, futures and spot indices to Scope, HFT CFD flow to Edgewater; Moe wants no two-way flow with Velocity (Kate to check). On 18 Nov CFD test trades on the skewed, non-skewed and HFT feeds routed on the correct channels; Ali will check futures test trades per feed and give spread feedback. hybridHedgerCFD1 alerted on a duplicate CL1USD hedging rule (18 Nov, no resolution visible). Kate has asked repeatedly (19, 23 Nov) when CFD flow routes to Mahi; Kama are discussing internally. Kama edited execution rules and spread profile via the admin server 23-24 Nov, 2 Dec and, for execution rules (Jad), 4 Dec at 13:00 and 13:42 UTC (content not visible). On 25 Nov Ali said Kama might add FX Edge for spot indices alongside Scope and asked whether test trades were done there (unanswered). On 2 Dec Kate asked if Kama are ready to go live with CFDs; Ali would update on 3 Dec (no reply seen in Slack through 7 Dec). Open: decimal places for futures/CFD pricing (unanswered); UKOFUT-F test trade error 'Cannot convert from CO1 to USD' (needs adding to a pricer process, internal).
 Next: Kate to answer Ali on FX Edge test trades for spot indices; Ali to confirm CFD go-live on the morning of 3 Dec (Moe/Ali discussing internally), send futures test trades on each feed and give CFD spread feedback; Kate to check the Velocity two-way flow question, resolve the CL1USD duplicate-rule alert, fix the CO1 to USD pricer-process error and get the dp answer; Inald to finish verification (CHG-2611-X9VR); Kate/William to finish CFD and futures books and hedgers (CHG-2611-G9MP, CHG-2611-0KWV), apply Kama's quantity limits, then enable client routing.
-Refs: https://mahifx.slack.com/archives/C0B7T6S6D0C/p1793283834284999 https://mahifx.slack.com/archives/C0B7T6S6D0C/p1794484184431989 https://mahifx.slack.com/archives/C0B7T6S6D0C/p1795087595740039 https://mahifx.slack.com/archives/C0B7T6S6D0C/p1796219930521319
+Refs: https://mahifx.slack.com/archives/C0B7T6S6D0C/p1793283834284999 https://mahifx.slack.com/archives/C0B7T6S6D0C/p1795087595740039 https://mahifx.slack.com/archives/C0B7T6S6D0C/p1796219930521319 https://mahifx.slack.com/archives/C0C1L6G37HN/p1796391754429929
+
+### nfp-value-add — NFP 4 Dec pricing value-add read (internal)
+status: open · since: 2026-12-04 · last: 2026-12-04
+State: Will's /value-add-moments read of the 4 Dec NFP release (13:30-13:33 UTC, client books, house perspective): volume $62.8M in 3 min vs $93.6M in the prior hour, LR $0 in both, skew (billing counter) $1,909 ($30/M) vs $898 ($10/M) baseline, driven by B_CLIENTS_LDN XAUUSD. Not client-ready: 4% of release fills flagged off-market, price-path and execution check still pending. The skew figure has no Compass proof view over a 3-minute window (UI gap).
+Next: Kate (lead) to run the price-path and execution check, then hand to /client-highlights.
+Refs: https://mahifx.slack.com/archives/C0B6FMU96G2/p1796395272965129
 
 ### billed-skew-fix — Billed-skew rows fix (CHG-2612-SD40)
 status: open · since: 2026-12-03 · last: 2026-12-03
@@ -70,21 +76,21 @@ Next: Mahi to confirm whether news criteria can be added to execution rules.
 Refs: https://mahifx.slack.com/archives/C0B7T6S6D0C/p1790009143944299 https://mahifx.slack.com/archives/C0C1L6G37HN/p1793098819391439 https://mahifx.slack.com/archives/C0C1L6G37HN/p1794578047239229
 
 ### markup-removal — Moe orders all markups removed
-status: open · since: 2026-11-06 · last: 2026-11-06
+status: watching · since: 2026-11-06 · last: 2026-11-06
 State: On 6 Nov Moe told Kate to remove any markup on the system, saying nothing like this should happen without Kama approving it and that Kama only marks up its own clients; Kate removed all internalise and broker markups (markupProfiles edits 12:45-12:52 UTC). Kate explained the internalisation markup (agreed 1-2 Oct) also hit brokered trades, since brokered fills peg to the channel price. Moe and Ali acknowledged; HFT and A-book internalised flow now carries no markup, which may affect the A/HFT economics in the SI and pilot-commercials discussions.
-Next: Kama to confirm any markup they do want, via explicit approval.
+Next: Downgraded to watching (no activity since 6 Nov). Kama to confirm any markup they do want, via explicit approval.
 Refs: https://mahifx.slack.com/archives/C0B7T6S6D0C/p1793969043880159 https://mahifx.slack.com/archives/C0B7T6S6D0C/p1793970050098779
 
 ### gbpcad-quote-block — GBPCAD rejects at market open (quote blocked)
-status: open · since: 2026-11-06 · last: 2026-11-06
+status: watching · since: 2026-11-06 · last: 2026-11-06
 State: On 6 Nov Ali asked Mahi to check the reject reasons on GBPCAD at the market open the night before: Kama's logs show quote blocked and he thinks Scope was not quoting then (screenshot only). No reply yet.
-Next: Mahi to diagnose and reply.
+Next: Downgraded to watching (no activity since 6 Nov). Mahi to diagnose and reply.
 Refs: https://mahifx.slack.com/archives/C0B7T6S6D0C/p1793948581789389
 
 ### si-and-risk-golive — Risk-management go-live and SI
-status: open · since: 2026-09-15 · last: 2026-11-05
+status: watching · since: 2026-09-15 · last: 2026-11-05
 State: Risk go-live began 2026-09-14 but the first A Book client switched off after a position-rec scare and an SOR restart that tripped PXM's firewall; flow came back 17-23 Sep. Mahi view (Andrew, Will): flow with Kama in aggregation (e.g. Star, tag 42060) is not SI material. Kate's SI sims (22-26 Oct) on Kama's XAUUSD drop copy: Compass-good flow beat A-booking by about $400k but other flow did not reliably, and the gain leaned on four HFT-routed logins and tag 42060. On the 29 Oct call Kama were disappointed; Kate said hardly any accounts are round-trip, so Mahi is likely in aggregation. Kama wanted their own tags and to exclude a few physical gold hedgers (Moe to send list). Kama also wants to add 26degrees and ISAM and asked for anonymised reject-rate data from other clients; Kate recommends giving no figure and offering to measure on Kama's own flow (no sign it was sent). On 5 Nov Kate posted follow-up SI analysis on the 51 logins using sub tags (proposal: 2h time box, no cap; about +$476k vs A-book, $16M peak). On the 5 Nov call Kama chose to park SI and get CFDs and futures live first, since new clients are arriving and they want to see that flow; they can go live later and review new tags in real time. Kama want FX and XAG flow sent to Velocity (tested 9 Nov, see lp-pool-expansion).
-Next: SI parked by Kama; revisit once CFDs/futures are live; Moe to send the physical-hedger exclusion list if SI resumes; Kate to reply on reject rates (recommended: no number).
+Next: Downgraded to watching (SI parked by Kama, no activity since 5 Nov); revisit once CFDs/futures are live; Moe to send the physical-hedger exclusion list if SI resumes; Kate to reply on reject rates (recommended: no number).
 Refs: https://mahifx.slack.com/archives/C0B6FMU96G2/p1789482321712589 https://mahifx.slack.com/archives/C0B6FMU96G2/p1793275423756799 https://mahifx.slack.com/archives/C0B6FMU96G2/p1793877406602359 https://mahifx.slack.com/archives/C0B6FMU96G2/p1793883514943189
 
 ### cross-pricing-spreads — Direct cross pricing and spread control
@@ -147,31 +153,29 @@ State: XPDUSD published mid jumped between two LP price levels 10-40bp apart (wo
 Next: Check XPD price variation after the weekend restart.
 Refs: https://mahifx.slack.com/archives/C0B6FMU96G2/p1791557308635619
 
-### beeks-multicast — Beeks multicast/IGMP issue and false PnL alerts
-status: watching · since: 2026-09-28 · last: 2026-10-07
-State: Outdated reference mid prices caused false PnL-drop pager alerts on Kama; tied to a Beeks multicast issue (Zendesk 23343, Beeks NOCINT-839427). On 30 Sep Beeks said enabling IGMP snooping mitigated storm control, that it is still investigating blackholing on an LD5 distribution switch (servers cannot see the querier), and that Mahi should take no action and leave its test scripts in place. Liam sent a chaser on 7 Oct asking for an ETA; no Beeks answer is visible since; no Kama-side impact seen since, so downgraded to watching.
-Next: Liam/Inald to chase Beeks for a fix ETA.
-Refs: https://mahifx.slack.com/archives/C0B6FMU96G2/p1790597791892939 https://mahifx.slack.com/archives/C0B6FMU96G2/p1791364219575089
-
-### kama-securities-oz — Kama Securities entity and OZ hub connections
-status: watching · since: 2026-09-23 · last: 2026-10-05
-State: Kama Securities MT5 A and B clients were routed to Compass on 23 Sep (Cameron Hughes saw no rejects). On 2 Oct infra added clientDistributionGatewayOZ3 and InstOZ4 for 10 extra distribution connections for Kama's OZ hub, copying the PXM setup. On 5 Oct Arun saw all ten OZ FIX sessions unconnected; Kate confirmed they are not live yet (OZ is new to Kama, credentials issued) and turned monitoring off until they connect.
-Next: Re-enable OZ session monitoring when Kama connects.
-Refs: https://mahifx.slack.com/archives/C0B7T6S6D0C/p1790147027559829 https://mahifx.slack.com/archives/C0B6FMU96G2/p1791200801834109
-
 ### pilot-commercials — Pilot end and post-pilot terms
 status: closed · since: 2026-09-10 · last: 2026-11-20 · closed: 2026-11-23
 State: Kama signed the new post-pilot terms on 20 Nov, 11 minutes after receipt (Bonnie, internal). Terms were the draft Compass Services Agreement (3-month rolling, volume tiers, futures and CFDs at no extra cost). Whether Kama Securities MT5 and the new A/HFT books count toward the bands was not visible in Slack.
 Refs: https://mahifx.slack.com/archives/C0B6FMU96G2/p1789029069493129 https://mahifx.slack.com/archives/C0B6FMU96G2/p1795166660229179
 
+### beeks-multicast — Beeks multicast/IGMP issue and false PnL alerts
+status: closed · since: 2026-09-28 · last: 2026-10-07 · closed: 2026-12-07
+State: Outdated reference mid prices caused false PnL-drop pager alerts on Kama; tied to a Beeks multicast issue (Zendesk 23343, Beeks NOCINT-839427). On 30 Sep Beeks said enabling IGMP snooping mitigated storm control, that it is still investigating blackholing on an LD5 distribution switch (servers cannot see the querier), and that Mahi should take no action and leave its test scripts in place. Liam sent a chaser on 7 Oct asking for an ETA; no Beeks answer is visible since; no Kama-side impact seen since. Closed: no activity since 7 Oct; assumed resolved or tracked in Beeks ticket.
+Refs: https://mahifx.slack.com/archives/C0B6FMU96G2/p1790597791892939 https://mahifx.slack.com/archives/C0B6FMU96G2/p1791364219575089
+
+### kama-securities-oz — Kama Securities entity and OZ hub connections
+status: closed · since: 2026-09-23 · last: 2026-10-05 · closed: 2026-12-07
+State: Kama Securities MT5 A and B clients were routed to Compass on 23 Sep (Cameron Hughes saw no rejects). On 2 Oct infra added clientDistributionGatewayOZ3 and InstOZ4 for 10 extra distribution connections for Kama's OZ hub, copying the PXM setup. On 5 Oct Arun saw all ten OZ FIX sessions unconnected; Kate confirmed they are not live yet (OZ is new to Kama, credentials issued) and turned monitoring off until they connect. Closed: no activity since 5 Oct; re-enable OZ session monitoring if Kama connects.
+Refs: https://mahifx.slack.com/archives/C0B7T6S6D0C/p1790147027559829 https://mahifx.slack.com/archives/C0B6FMU96G2/p1791200801834109
+
 ### scope-price-latency — Hedge-fund client blames Scope price latency for win-rate drop
 status: closed · since: 2026-10-01 · last: 2026-10-01 · closed: 2026-12-01
-State: From Kate's 1 Oct call notes: one of Kama's clients, an aggregating hedge fund that sends weekly stats, saw Kama's win rate fall from 27% to 17% in a week and attributes it to latency in Scope's price. At the time Kama passed Scope's price straight through (Scope was the only market in price formation and the hedging pool). Kate flagged it as "one to look into at rostro"; no follow-up seen in Slack since. Price formation and the pool have since widened beyond Scope (see lp-pool-expansion), which may dilute the effect. Closed: no activity since last; assumed resolved.
+State: From Kate's 1 Oct call notes: one of Kama's clients, an aggregating hedge fund that sends weekly stats, saw Kama's win rate fall from 27% to 17% in a week and attributes it to latency in Scope's price. At the time Kama passed Scope's price straight through (Scope was the only market in price formation and the hedging pool). No follow-up seen. Pool since widened beyond Scope. Closed: no activity; assumed resolved.
 Refs: https://mahifx.slack.com/archives/C0B6FMU96G2/p1790858811618719
 
 ### limit-order-deviation — Limit order deviation (tag 10001)
 status: closed · since: 2026-09-25 · last: 2026-09-28 · closed: 2026-12-01
-State: Kama pass limit-order deviation in tag 10001, which is not in Mahi's FIX spec; Mahi expects it baked into price (tag 44). Moe explained on 25 Sep that PXM sets the limit price from Kama's TOB (not the client's limit) and sends a deviation, so Compass should respect limit plus/minus deviation and allow worse fills up to it; this also explains Scope limit rejects. William noted price improvement is off on all A_CLIENTS rules and has a cap setting. Mahi still does not accept the tag and no decision on honouring it is visible. Closed: no activity since last; assumed resolved.
+State: Kama pass limit-order deviation in tag 10001, which is not in Mahi's FIX spec; Mahi expects it baked into price (tag 44). Moe explained on 25 Sep that PXM sets the limit price from Kama's TOB (not the client's limit) and sends a deviation, so Compass should respect limit plus/minus deviation and allow worse fills up to it; this also explains Scope limit rejects. William noted price improvement is off on all A_CLIENTS rules and has a cap setting. No decision on honouring it visible. Closed: no activity; assumed resolved.
 Refs: https://mahifx.slack.com/archives/C0B7T6S6D0C/p1790332508870719 https://mahifx.slack.com/archives/C0B6FMU96G2/p1790598299904109
 
 ## Arc
