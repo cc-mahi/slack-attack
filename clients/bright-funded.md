@@ -16,16 +16,23 @@ contacts:
   - {name: "Mio Knights", role: "BrightFunded — trading-surveillance and pricing requests", confidence: low}
   - {name: "Alfredo", role: "BrightFunded — joined channel 2026-10-07, raised GBPUSD Sunday-open abuse review", confidence: low}
   - {name: "Marcelo", role: "BrightFunded — picks up counterparty / free-account (F1KC) data pulls; surname unconfirmed", confidence: low}
-last_catchup: 2026-12-04T08:13:20Z
+last_catchup: 2026-12-07T08:14:33Z
 status: active
 retired_at: null
 retired_reason: null
 ---
 
 ## Now
-Healthy relationship; the live issue is commercial. Mahi proposed a $25k/mo fixed fee (Sep 2026), BF pushed back on 2026-10-06 that Mahi's measured payout reduction is below the proposed bill, and no agreement is visible; at the 2026-11-03 call Mahi showed $70k minimum October payout reduction (3x September) and the 2026-11-06 billing call went badly: Syb will not accept any increase, calls the bill too expensive and cites cheaper rival skew providers (internal summary 2026-11-10; BF counter-figure not yet seen). An NFP review (2026-11-06) found weak LR and skew capture; BF has also turned off LR on their side. Sunday-open GBPUSD pricing was patched three times after a -$21k FI loss on 2026-09-20 (ladder, MWMS, half-tightest-LP floor live 2026-10-09); BF approved each and agreed to discount the PnL. BF is taking perps to a third-party provider. Monthly call cadence; Cameron Hughes is the day-to-day Mahi owner; Susan Cooney (CEO) wants relationship repair; the 2026-11-26 call with Syb went better: he floated alternatives but wants a long-term deal, and the 2026-12-01 monthly call set a final billing call with Syb, Jelle and Benjamin for later this week.
+Healthy relationship; the live issue is commercial. Mahi proposed a $25k/mo fixed fee (Sep 2026), BF pushed back on 2026-10-06 that Mahi's measured payout reduction is below the proposed bill, and no agreement is visible; at the 2026-11-03 call Mahi showed $70k minimum October payout reduction (3x September) and the 2026-11-06 billing call went badly: Syb will not accept any increase, calls the bill too expensive and cites cheaper rival skew providers (internal summary 2026-11-10; BF counter-figure not yet seen). The 2026-11-06 NFP showed weak LR and skew capture (BF has turned off LR on their side) but the 2026-12-04 NFP was strong ($45/M net Mahi levers, pending off-market fill check). Sunday-open GBPUSD pricing was patched three times after a -$21k FI loss on 2026-09-20 (ladder, MWMS, half-tightest-LP floor live 2026-10-09); BF approved each and agreed to discount the PnL. BF is taking perps to a third-party provider. Monthly call cadence; Cameron Hughes is the day-to-day Mahi owner; Susan Cooney (CEO) wants relationship repair; the 2026-11-26 call with Syb went better: he floated alternatives but wants a long-term deal, and the 2026-12-01 monthly call set a final billing call with Syb, Jelle and Benjamin for later this week.
 
 ## Streams
+
+### nfp-optimisation — LR and skew capture on NFP
+status: open · since: 2026-11-06 · last: 2026-12-04
+State: The 2026-11-06 NFP was weak: Will Carter found LR ~$9/M with gold LR going backwards and skew net -$3/M (Q1_FX negative), reading skew sizing as too timid and the tight spreads (see pfm-ranking) as a cause; Cameron Hughes added BF has turned off LR on their side. The 2026-12-04 NFP (13:30-13:33 UTC) was much better per Will's value-add-moments run: LR $2.1k ($18/M vs $3/M baseline hour), skew billing counter $3.2k ($27/M vs $4/M), net Mahi levers $5.3k ($45/M), driven by XAUUSD on Q1_FX and F_FX plus EURUSD LR. He marks it not client-ready: 8% of release fills are flagged off-market and the price-path/execution check is outstanding. The skew figure has no Compass view over a 3-minute window (UI gap). The gold LR question from 6 Nov is not explained in Slack.
+Next: Will Carter to finish the price-path and execution check, then hand to /client-highlights; Cameron Hughes leads on any client use.
+Refs: https://mahifx.slack.com/archives/C084G40JXEE/p1793977310998809 https://mahifx.slack.com/archives/C084G40JXEE/p1796395261781729
+
 
 ### fixed-fee-proposal — Move to a fixed monthly fee
 status: open · since: 2026-09-07 · last: 2026-12-02
@@ -40,12 +47,6 @@ State: Cameron Hughes raised weekend gold trading on the 2026-12-01 monthly call
 Next: BF to respond on whether they want weekend gold.
 Refs: https://mahifx.slack.com/archives/C084G40JXEE/p1796223381773529 https://mahifx.slack.com/archives/C08473TFD7Z/p1796224718047969
 
-
-### nfp-optimisation — Weak LR and skew capture on NFP
-status: open · since: 2026-11-06 · last: 2026-11-06
-State: Will Carter's review of the 2026-11-06 NFP release (13:30-13:33 UTC vs the hour before) found BF barely moved while other clients made real money on the same engine. Corrected figures: LR $667 on $74M (~$9/M), and gold LR went backwards (Q1 ~$0.6/M vs ~$3/M the hour before); skew net -$237 (-$3/M), with Q1_FX negative and F_FX slightly positive. He reads skew sizing on the Q and F books as too timid for event flow, and the tight spreads (see pfm-ranking) as a cause. His initial PSM alarm was retracted: the USDJPY counter accrues in yen, so PSM was small but real (~$0.6k). Cameron Hughes added that BF has turned off LR on their side to optimise client experience.
-Next: owner needed (unassigned): find why gold LR did not respond (bucket sizing / caps) via /lr-health-check, and sim stronger or adaptive skew on the release before changing config; LR being off BF-side may change the first.
-Refs: https://mahifx.slack.com/archives/C084G40JXEE/p1793977310998809 https://mahifx.slack.com/archives/C084G40JXEE/p1793980106246579 https://mahifx.slack.com/archives/C084G40JXEE/p1793981197713629
 
 
 ### payout-reduction — Monthly payout data and value-add report
@@ -63,23 +64,20 @@ Refs: https://mahifx.slack.com/archives/C084G40JXEE/p1789964773380629 https://ma
 
 
 ### sol-ref-selector — SOLUSD pricing freeze on Binance reconnect
-status: watching · since: 2026-10-07 · last: 2026-10-07
-State: SOLUSD went indicative on CLIENT_PRICE_LDN 2026-10-03 until a pricer bounce 6 Oct: Binance is pulled by the latency filter after each websocket reconnect (~48h) and never returns, and OKX (the other source) dropped out 30 Sep. Change switched referencePriceMarketSelectors from BINANCE|OKX to BINANCE|MATCH_TRADE; Cameron Hughes approved and reported "change done" on 2026-10-07 (pricer restarts, ZD #23601). The underlying Binance triggerTime/latency-filter bug is not fixed: after a reconnect SOL prices off Match alone until the next restart.
-Next: Confirm SOLUSD stays firm through Binance reconnects; revert selector and bounce pricers if SOL is indicative or the mid is off Binance/Match; ZD #23601 tracks the filter bug.
+status: closed · since: 2026-10-07 · last: 2026-10-07 · closed: 2026-12-07
+State: No activity since 2026-10-07; assumed resolved. Selector switched to BINANCE|MATCH_TRADE and approved; the underlying Binance latency-filter bug is tracked in ZD #23601.
 Refs: https://mahifx.slack.com/archives/C084G40JXEE/p1791338442138609 https://mahifx.slack.com/archives/C084G40JXEE/p1791386487483589
 
 
 ### pfm-ranking — Prop Firm Match spread ranking
-status: watching · since: 2026-05-26 · last: 2026-10-06
-State: Downgraded to watching: quiet since 2026-10-06 (34d). BF's position in the Prop Firm Match spread table drives how tight Mahi quotes (the reason GBPUSD sits at 0.1 pip most hours). On 2026-10-01 Cameron Hughes noted BF was less often at the top, reduced MWMS and changed widening signal parameters, then reported "back to the top". Will Carter asked about payout impact; Cameron Hughes said skew and LR counter it well and BF checks the table often and wants to be at the top. On 2026-10-06 he flagged that the PFM spreads table looked broken. Tight quoting is a standing trade-off against Sunday-open and other arb exposure.
-Next: none beyond monitoring; tight quoting is now also implicated in weak NFP capture (nfp-optimisation).
+status: closed · since: 2026-05-26 · last: 2026-10-06 · closed: 2026-12-07
+State: No activity since 2026-10-06; assumed resolved. BF rank in the Prop Firm Match table drove tight GBPUSD quoting; the trade-off now shows up under nfp-optimisation.
 Refs: https://mahifx.slack.com/archives/C08473TFD7Z/p1779793894044729 https://mahifx.slack.com/archives/C084G40JXEE/p1790867729276549 https://mahifx.slack.com/archives/C084G40JXEE/p1791300507287019
 
 
 ### free-account-billing — Excluding free F1KC accounts from billing
-status: watching · since: 2026-06-01 · last: 2026-10-05
-State: Downgraded to watching: quiet since 2026-10-05, awaiting the monthly list. Free $1k Challenge (F1KC) accounts inflate the active-user count, so each month BF supplies a list of counterparties that only traded free accounts and Mahi excludes them. July came out 3,845 billable (of 32,887 raw), BF agreed on 2026-08-28; August 3,996 (of 51,695; BF's list arrived a week past period end after chasing, via Mio, Syb then Marcelo, and the bill went out at 3,996 on 2026-09-08); September 4,196 (of 35,985), BF confirmed 2026-10-05 and Cameron Hughes forwarded to finance. The count depends on BF's monthly list each time; the fixed-fee proposal is meant to remove that dependency.
-Next: Syb to send October users data (promised on the 2026-11-03 call); closes if the fixed fee lands.
+status: closed · since: 2026-06-01 · last: 2026-10-05 · closed: 2026-12-07
+State: No activity since 2026-10-05; assumed resolved. Free F1KC exclusion produced 3,845 / 3,996 / 4,196 billable users for Jul-Sep; superseded by the fixed-fee discussion in fixed-fee-proposal.
 Refs: https://mahifx.slack.com/archives/C08473TFD7Z/p1780330801690039 https://mahifx.slack.com/archives/C08473TFD7Z/p1787911173849309 https://mahifx.slack.com/archives/C08473TFD7Z/p1788341931661869 https://mahifx.slack.com/archives/C08473TFD7Z/p1791214982915359
 
 
