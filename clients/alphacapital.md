@@ -12,7 +12,7 @@ channels:
 contacts:
   - {name: "Gerard McConnell", role: "Alpha Capital, routing / platform / prop-product contact", confidence: low}
   - {name: "Jade", role: "Alpha Capital (last name and role unknown; raised statement of account request 2026-05-22)", confidence: low}
-last_catchup: 2026-12-04T08:12:02Z
+last_catchup: 2026-12-07T08:14:31Z
 status: active
 ---
 
@@ -25,10 +25,10 @@ Billing: Alpha still 4 invoices behind (2026-10-29); Mahi is holding the DX dire
 ## Streams
 
 ### gw-latency-config-264 — Distribution gateways fail to start on 26.4 (old latencyMonitoring key)
-status: open · since: 2026-12-01 · last: 2026-12-01
-State: Core is staged on 26.4 (change CHG-2612-J25F). The two distribution gateways fail to start on it because `distribution.node.latencyMonitoring` is still in the old array shape; Justin Young warned (2026-12-01) not to restart them before Saturday's weekly reboot (~08:50Z 2026-12-05). If one is restarted and will not come up, delete the rule on that key and start it again (default monitoring applies). After a gateway runs 26.4 the key can be re-set in the new LatencyMonitoringJSON shape (500 ms critical, 10 s page, same 10 instruments as the old rule, all channels).
+status: open · since: 2026-12-01 · last: 2026-12-04
+State: Core is staged on 26.4 (change CHG-2612-J25F); Leonardo Borsi told Alpha on 2026-12-04 their Compass upgrade to the latest version is planned for the weekend, monitored over the open. The two distribution gateways fail to start on it because `distribution.node.latencyMonitoring` is still in the old array shape; Justin Young warned (2026-12-01) not to restart them before Saturday's weekly reboot (~08:50Z 2026-12-05). If one is restarted and will not come up, delete the rule on that key and start it again (default monitoring applies). After a gateway runs 26.4 the key can be re-set in the new LatencyMonitoringJSON shape (500 ms critical, 10 s page, same 10 instruments as the old rule, all channels).
 Next: Justin Young / on-call to re-apply the new-schema monitoring once gateways run 26.4; log any restart in the change thread.
-Refs: https://mahifx.slack.com/archives/C0540PPA5ND/p1796127073970159 https://mahifx.slack.com/archives/C06UHTDQ8JF/p1796127348370299
+Refs: https://mahifx.slack.com/archives/C0540PPA5ND/p1796127073970159 https://mahifx.slack.com/archives/C070016ND6X/p1796400599063589
 
 ### ops-trial-plans — Alpha OPS limited-time trial plans on alpha cap prop
 status: open · since: 2026-11-30 · last: 2026-11-30
@@ -49,11 +49,10 @@ Refs: https://mahifx.slack.com/archives/C08A4RJMQMP/p1794321119855439 https://ma
 
 
 ### nfp-value-add — NFP release value-add figures and client message
-status: open · since: 2026-11-06 · last: 2026-11-06
-State: Will Carter's NFP analysis (13:30-13:33 UTC 2026-11-06) was first posted at ~$71k, then corrected for a ~4x volume overcount to LR ~$16.3k on $553M ($29.5/M, gold on Q1 $33/M) plus PSM ~$5.4k, total ~$22k; it claimed skew was zero everywhere, which Cameron Hughes disputed and Will said needs a rerun. Cameron Hughes nonetheless sent Alpha a client message the same day citing LR ~$16.3k, PSM ~$5.3k and skew ~$10k (~$13/M), total ~$32k, so the skew figure sent to the client contradicts the internal finding that skew is off. Skew state is unresolved and also bears on the spread-proposal stream.
+status: watching · since: 2026-11-06 · last: 2026-11-06
+State: Will Carter's NFP analysis (13:30-13:33 UTC 2026-11-06) was first posted at ~$71k, then corrected for a ~4x volume overcount to LR ~$16.3k on $553M ($29.5/M, gold on Q1 $33/M) plus PSM ~$5.4k, total ~$22k; it claimed skew was zero everywhere, which Cameron Hughes disputed and Will said needs a rerun. Cameron Hughes nonetheless sent Alpha a client message the same day citing LR ~$16.3k, PSM ~$5.3k and skew ~$10k (~$13/M), total ~$32k, so the skew figure sent to the client contradicts the internal finding that skew is off. No Slack activity since 2026-11-06; downgraded to watching. Skew state is unresolved and also bears on the spread-proposal stream.
 Next: Rerun the analysis and settle whether skew is on at Alpha; correct the client message if the ~$10k skew figure is wrong. Sim proposal (skew on, adaptive sizing) still needs an owner.
 Refs: https://mahifx.slack.com/archives/C06UHTDQ8JF/p1793978158037899 https://mahifx.slack.com/archives/C070016ND6X/p1793985300039609
-
 
 ### spread-proposal — Business review and tighter-spread proposal for Alpha
 status: watching · since: 2026-10-30 · last: 2026-10-30
@@ -104,3 +103,4 @@ Refs: https://mahifx.slack.com/archives/C06UHTDQ8JF/p1789378377294579 https://ma
 - 2026-08-02 — clientDistributionGateway3 removed (unused)
 - 2026-09-08 — Invoice arrears escalated (ACG Markets, ACG Broker)
 - 2026-09-21 — Alpha planned go-live with its own broker
+- 2026-12-04 — Compass 26.4 upgrade announced to Alpha for the weekend
