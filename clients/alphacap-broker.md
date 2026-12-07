@@ -11,7 +11,7 @@ channels:
   mahi-alpha-cap-broker: C09F15FRTAB
 contacts:
   - {name: "Gerard McConnell", role: "ACG Markets — sign-off / Prop side ops contact; queried abnormal rollover prints", confidence: low}
-last_catchup: 2026-12-04T08:12:02Z
+last_catchup: 2026-12-07T08:14:31Z
 status: active
 ---
 
@@ -19,6 +19,18 @@ status: active
 Alpha is live (first trades 2026-11-09). David Rapp's in-person risk session happened 2026-11-12; Will Carter posted the written summary 2026-11-16 and awaits David's reply (prop-to-broker account list, logins, training call). George (Alpha) got a Compass login and a walkthrough call on 2026-11-30, pending IP whitelist. Cameron Hughes is back (2026-11-25) and relaying a DDoS worry from Rapp. Other follow-up: a backup hedging LP scope. Hedger activation, re-enabling expectedBookStatusOnTimezones and Softs/XNG/XAGEUR spikes remain open. Aug/Sep invoices still a soft overhang.
 
 ## Streams
+
+### compass-changes — Compass 26.4 release and Aeron unicast change
+status: open · since: 2026-12-04 · last: 2026-12-04
+State: Two change records on Alpha's install went through the 2026-12-04 weekend reboot. Compass 26.4 (CHG-2612-FH05, Leonardo Borsi) was approved by Liam Cordelle and implemented 2026-12-05, with 8 of 8 checks pending. The Aeron market data to admin over unicast config change (CHG-2612-BDDW, Liam, self-approved) was implemented 2026-12-05 with 2 of 3 checks pending. Cameron Hughes is the informed party on both.
+Next: Leonardo Borsi to verify 26.4 by 2026-12-10; Liam Cordelle to verify the Aeron change by 2026-12-08.
+Refs: https://mahifx.slack.com/archives/C09FFSWHZ8W/p1796400479797819 https://mahifx.slack.com/archives/C09FFSWHZ8W/p1796405068830909
+
+### nfp-value-add — NFP print value-add read
+status: open · since: 2026-12-04 · last: 2026-12-04
+State: Will Carter's /value-add-moments run on the 2026-12-04 NFP release (13:30-13:33 UTC, house perspective) showed LR $24,680 ($31/M) against $3/M in the baseline hour; the skew billing counter did not print around the event, so read it as LR only. Not client-ready: 22% of release fills are flagged off-market, so the price path needs checking before it goes to /client-highlights.
+Next: Cameron Hughes (lead) to check the off-market fills, then hand to /client-highlights.
+Refs: https://mahifx.slack.com/archives/C09FFSWHZ8W/p1796395239438229
 
 ### value-add-microsite — November value-add microsite
 status: open · since: 2026-12-02 · last: 2026-12-02
@@ -51,21 +63,21 @@ Next: Cameron Hughes to act on Rapp's request to activate hedgers and re-check m
 Refs: https://mahifx.slack.com/archives/C09FFSWHZ8W/p1777462009649679 https://mahifx.slack.com/archives/C09FFSWHZ8W/p1793628933742509 https://mahifx.slack.com/archives/C09FFSWHZ8W/p1794236304666409
 
 ### argamon-shared-chan — Shared Slack channel with Argamon
-status: open · since: 2026-10-08 · last: 2026-11-03
+status: watching · since: 2026-10-08 · last: 2026-11-03
 State: Rapp wants a Slack group including Argamon so the LP and Mahi can resolve issues directly when he is offline. Mahi had hoped to avoid one (Will Carter asked for risks on 2026-10-08; Cameron Hughes listed them and proposed a Mahi-admined, ops-only channel). On 2026-11-03 Rapp asked Bonnie Cassidy to move it along and she agreed; Cameron Hughes accepted it as Rapp really wants it. Argamon's Tom McLean supplied seven Argamon addresses to add.
 Next: Bonnie Cassidy to create the channel; Cameron Hughes to confirm membership.
 Refs: https://mahifx.slack.com/archives/C09FFSWHZ8W/p1791455602185639 https://mahifx.slack.com/archives/C09F15FRTAB/p1793693990087839 https://mahifx.slack.com/archives/C09FFSWHZ8W/p1793700342470859
 
 ### prop-deposit-accounts — Risk managing deposit-funded prop accounts
-status: open · since: 2026-11-03 · last: 2026-11-03
+status: watching · since: 2026-11-03 · last: 2026-11-03
 State: Rapp asked how Mahi will risk manage prop-based accounts that are given the deposit and can only withdraw PnL. Cameron Hughes replied the best approach is to B-book and optimise the rest, as props usually do, and Rapp is setting up an MT5 group so they can be identified in Compass. Related to the earlier LPOA retail-account grouping.
 Next: Rapp to create the group; Cameron Hughes to tailor execution for it.
 Refs: https://mahifx.slack.com/archives/C09FFSWHZ8W/p1793708733600729 https://mahifx.slack.com/archives/C09FFSWHZ8W/p1793708760060049
 
 ### alert-suppression — Monitoring noise before hedgers go on
-status: open · since: 2026-08-17 · last: 2026-09-10
+status: watching · since: 2026-08-17 · last: 2026-09-10
 State: expectedBookStatusOnTimezones was set empty on 2026-08-17 to stop false alerts while hedgers are off and must be switched back on at go-live. On 2026-09-10 a PagerDuty alert for the SYNAPSE_MT5_B and backup sessions was a stopped Windows service on the backup MT5 trade server; Maten restarted it.
-Next: (re-opened 2026-12-03 after stale review; hedgers still not activated) Cameron Hughes to re-enable expectedBookStatusOnTimezones now Alpha is live and hedgers go on.
+Next: (watching 2026-12-07: no signal since 2026-09-10, hedgers still not activated) Cameron Hughes to re-enable expectedBookStatusOnTimezones now Alpha is live and hedgers go on.
 Refs: https://mahifx.slack.com/archives/C09FFSWHZ8W/p1786998729725629 https://mahifx.slack.com/archives/C09FFSWHZ8W/p1789031144504449
 
 ### dashboard-access — Client dashboard access restored
