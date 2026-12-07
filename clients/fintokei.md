@@ -16,7 +16,7 @@ contacts:
   - {name: "Lukas Sedlacek", role: "Fintokei/Purple Technology risk; suspicious-client reviews"}
   - {name: "Kristof Heger", role: "Fintokei/Purple Technology; order-fill queries"}
   - {name: "Roman Komurka", role: "Fintokei/Purple Technology; pricing/skew opinions", confidence: low}
-last_catchup: 2026-12-04T08:12:02Z
+last_catchup: 2026-12-07T08:14:31Z
 status: active
 ---
 
@@ -24,6 +24,18 @@ status: active
 Reduced-spread LS model signed off; z symbols still showed old pricing 2026-11-10 after the first EOD switch (missed config step), second restart promised at 2026-11-10 EOD as Fintokei clients expect it from midnight. MT5 gateway on the main server stopped 2026-10-23 08:33 UTC (no logs, auto-restart now on; fixed MT4/MT5 build sent, deploy pending). LD-environment networking incident on 2026-10-16 (fleet-wide, hosting provider investigating) hit Fintokei connectivity; Liam reported signs of recovery at 10:46 UTC, no RCA or all-clear seen. Live on Compass 26.4 since the 2026-10-11 weekend restart. Mahi is fighting two pricing-skew problems: arbitrageurs exploiting skew flicker (GBPJPY, XBT) and XAU FI performance collapsing from 2026-10-12. Fintokei wants orders to survive LP feed gaps (TTL / last-price execution); Mahi is offering normalisation instead. New MT4 servers now live for z-symbol pricing (2026-11-11); z execution on MT4 pending Fintokei confirming groups. New batch of 63 MT4R/MT5 accounts requested 2026-11-04, change CHG-2611-6248 pending approval.
 
 ## Streams
+
+### compass-26-4-upgrade — Compass 26.3 to 26.4 and related deploys
+status: open · since: 2026-10-08 · last: 2026-12-05
+State: 26.4 went live at the 2026-10-11 weekend restart; known pricing change: fintokei sets neither adjustmentSignalParametersForWidening nor ForTightening, so prices widen/tighten one increment on PSM-W/PSM-T signals (Liam let it go on). No post-upgrade issues were reported in Slack. A further Compass 26.4 release (CHG-2612-FH05, Leonardo Borsi responsible, Kate informed) was approved by Liam on 2026-12-04, staged for the 2026-12-04 to 12-06 window and applied at the weekend restart; Leonardo told Fintokei on 2026-12-04 and Mahi monitors the open. Status 2026-12-05 04:05Z: implemented, verifying, 8 of 8 checks pending.
+Next: Leonardo to complete verification by 2026-12-10; ask Kate whether Zendesk 23102 (BMSL timezone overrides, needs release/26.3+) is unblocked.
+Refs: https://mahifx.slack.com/archives/C08R694QVNX/p1791483333881419 https://mahifx.slack.com/archives/C08R694QVNX/p1796400239135909 https://mahifx.slack.com/archives/C08QWKFARDL/p1796400611757949 https://mahifx.slack.com/archives/C08R694QVNX/p1796443556759279?thread_ts=1796400239.135909
+
+### nfp-value-add-moment — NFP 2026-12-04 pricing value-add read (internal)
+status: open · since: 2026-12-04 · last: 2026-12-04
+State: Will Carter's /value-add-moments run for the 2026-12-04 13:30 UTC NFP print found Mahi levers earned more through the release than in the baseline hour (LR $7/M vs $1/M, billing-counter skew $21/M vs $6/M, net $29/M vs $7/M). Not client-ready: 9% of release fills are flagged off-market and the price-path and execution check is outstanding; the skew figure has no Compass proof view over a 3-minute window (UI gap).
+Next: Kate (named lead) to run the price-path/execution check, then hand to /client-highlights.
+Refs: https://mahifx.slack.com/archives/C08R694QVNX/p1796395245126059
 
 ### usdkrw-symbol — Fintokei adding USD/KRW
 status: open · since: 2026-11-25 · last: 2026-11-25
@@ -66,12 +78,6 @@ status: watching · since: 2026-10-16 · last: 2026-10-16
 State: Liam Cordelle announced a networking incident in the LD environment on 2026-10-16 (~09:31 UTC), advising clients with a failover to switch to it. Adam Foltyn asked which connections were affected and whether it was isolated to Fintokei; Liam said it is fleet-wide, all LD clients affected to some extent, with the hosting provider investigating. At ~10:46 UTC Liam reported signs of recovery. No all-clear, root cause or Fintokei-specific impact summary posted yet.
 Next: Mahi (Liam) to post all-clear, RCA and Fintokei-specific details.
 Refs: https://mahifx.slack.com/archives/C08QWKFARDL/p1792143076144139 https://mahifx.slack.com/archives/C08QWKFARDL/p1792147616452629
-
-### compass-26-4-upgrade — Compass 26.3 to 26.4 and related deploys
-status: watching · since: 2026-10-08 · last: 2026-10-13
-State: 26.4 staged 2026-10-09, live at the weekend restart (client told 2026-10-09). Known pricing change: fintokei sets neither adjustmentSignalParametersForWidening nor ForTightening, so prices now widen/tighten one increment on PSM-W/PSM-T signals; Liam decided to let it go on. RC #7224 (includes a fix for an arb hedger on adaptive reference pricing that failed to start) was approved/self-approved 2026-10-09; infra main to LDN was self-approved before staging. Hugepages on trading-1 raised 2026-10-11 and a Hedger Config/Channel Explorer UI deploy landed 2026-10-13. No post-upgrade issues reported in Slack.
-Next: ask Kate whether Zendesk 23102 (BMSL timezone overrides, needed release/26.3+) is now unblocked.
-Refs: https://mahifx.slack.com/archives/C08R694QVNX/p1791483333881419 https://mahifx.slack.com/archives/C08QWKFARDL/p1791543779812879 https://mahifx.slack.com/archives/C08R694QVNX/p1791866232732339
 
 ### skew-arb-defence — arbitrageurs exploiting skew flicker (GBPJPY, XBT)
 status: watching · since: 2026-09-30 · last: 2026-11-10
