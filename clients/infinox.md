@@ -18,22 +18,52 @@ contacts:
   - {name: "Andreas Lykotrafitis", role: "Infinox trading desk (night shift) — Echo training attendee", confidence: low}
   - {name: "Andreas Kazelas", role: "Infinox trading ops — Heavy/No LR and Toxic XAUUSD requests", confidence: low}
   - {name: "Aditya", role: "Infinox product/strategy head — Mahi bridge-deal advocate; reported leaving for RCX 2026-10", confidence: low}
-last_catchup: 2026-12-04T08:14:55Z
+last_catchup: 2026-12-07T08:16:00Z
 status: active
 ---
 
 ## Now
-Gold3X had no price from Sunday's open to ~04:40 UTC 10-26 (engine bug in geared session start tied to next week's US clock change; pricers restarted, ZD 23699), and Infinox then reported XAUUSD spikes Shyam could not see in Mahi's pricing; Infinox wants ticks to escalate to its bridge team.
-Custom layered XAUUSD symbol (`XAUUSD.l`) was shelved on 11-02 (Clio: settled with the client, no need to proceed); Isaac's gold LR redesign (+$406k/month modelled, sent 10-21) awaits Infinox, and Isaac chased for an answer on 10-27; routine LR / classification support continues in #mahi-infinox.
-Commercially: CH's crypto-intro deal is quiet since 10-14; no Slack activity 11-13..11-16. Sadiq asked for Echo access for two more users; Kate says Echo is now in Compass and they need Compass logins.
+Infinox is onboarding FinPrime on its PrimeXM bridge to replace Vantage in Mahi's price pool (12-04); Sadiq owes the stream mapping and instrument list. A Compass upgrade to latest ran over the 12-04/05 weekend.
+Internally Isaac and Andrew want to pivot the stalled crypto-intro deal into a pitch that shows Infinox losing money on its crypto flow; Will's 12-04 NFP value-add (net Mahi levers $113/M) awaits the price-path check. November value-add email still needs Kate's sign-off.
+Gold LR redesign (+$406k/month modelled) still awaits an Infinox answer; Gold3X engine fix before the US clock change is unconfirmed; routine LR / classification requests continue.
 
 ## Streams
+
+### finprime-lp-swap — FinPrime replacing Vantage in the price pool
+status: open · since: 2026-12-04 · last: 2026-12-04
+State: On 12-04 Sadiq said Infinox is onboarding FinPrime on its PrimeXM bridge to replace Vantage, which will eventually leave Mahi's price aggregation pool; they will first monitor FinPrime spreads, quality and execution internally. Kate asked for FinPrime market data in Compass so Mahi can help analyse its pricing, and pointed to the existing market-data FIX connection (Target XC246, Sender Q008) to which an extra LP stream can be added, needing only the subscription mapping (as with Mahi_Vantage_Stream) and instrument list. Sadiq will send these once onboarded.
+Next: Sadiq to send the FinPrime stream mapping and instrument list after onboarding; Mahi then subscribes it in Compass.
+Refs: https://mahifx.slack.com/archives/C022S6NL82D/p1796381582245619 https://mahifx.slack.com/archives/C022S6NL82D/p1796387193262579
+
+### compass-26-4-upgrade — Compass 26.4 upgrades and LDN infra move
+status: open · since: 2026-10-08 · last: 2026-12-04
+State: Infinox was upgraded from Compass 26.3 to 26.4 over the weekend of 10-09 (PSM overlays opted out, no pricing change intended), alongside an infra move to LDN, with no fallout reported. On 12-04 Leonardo told Infinox in #mahi-infinox that the Compass environment will be upgraded to the latest version over the weekend, monitored over the open; internally change CHG-2612-FH05 (Compass 26.4 release, staged, live at each weekly reboot, 12-04 16:00Z to 12-06 04:30Z) was raised with Kate informed and its thread shows completion reactions by 12-05 04:05 UTC.
+Next: Watch the open for post-upgrade issues.
+Refs: https://mahifx.slack.com/archives/C01QGUXPKEY/p1791483335954819 https://mahifx.slack.com/archives/C022S6NL82D/p1796400642412269
+
+### crypto-intro-deal — CH crypto business for broker intros
+status: open · since: 2026-10-06 · last: 2026-12-04
+State: CH offered Mahi Infinox's crypto business, with help towards a crypto licence, if Mahi introduced 2-3 brokers to take the liquidity; the plan (10-14) was to introduce CH to Youssef at GCC, with Amana GCC plus one more as candidates. On 12-04 Isaac said pricing and executing Infinox's crypto/BTC was blocked by the introductions for CH's B2B business, which has had little success, and proposed pivoting: show Infinox they are losing money on this flow and offer to price and execute it with proper protections. Andrew asked what was decided and whether Infinox has seen it; Isaac has sent nothing and offered to put something together, Andrew suggested drip-feeding / seeding it and thought B-booking it.
+Next: Isaac to draft a pivot pitch on Infinox's crypto flow losses for Andrew.
+Refs: https://mahifx.slack.com/archives/C01QGUXPKEY/p1791283923202179 https://mahifx.slack.com/archives/C01QGUXPKEY/p1796391182948689
+
+### nfp-hero-moment — NFP value-add posts to Infinox
+status: open · since: 2026-11-06 · last: 2026-12-04
+State: The 11-06 payrolls post on Infinox's gold book went to #mahi-infinox at 14:51 UTC (corrected figures $157M gold, LR ~$20k at $129/M, skew ~$13k); open then was confirming PXM_GU_CLIENTS is Infinox's own book and who owns the promised predictive spread modulation replay. On 12-04 Will posted an internal value-add moment for the 13:30-13:33 UTC NFP: $486M volume, LR $28.8k ($59/M) against $169 in the baseline hour, skew $26.3k ($54/M), net Mahi levers $55k ($113/M), driven by B_CLIENTS XAUUSD LR $28.4k and skew $12.6k plus PXM_GU_CLIENTS XAUUSD skew $12.8k. Marked not client-ready: price-path and execution check pending, then hand to /client-highlights; skew has no Compass proof view over 3 minutes (UI gap). Kate is lead.
+Next: Complete the price-path and execution check, then /client-highlights; name an owner for the spread modulation replay and confirm the PXM_GU_CLIENTS attribution.
+Refs: https://mahifx.slack.com/archives/C01QGUXPKEY/p1793976608090879 https://mahifx.slack.com/archives/C01QGUXPKEY/p1796395233770809
 
 ### lr-profile-ops — Routine LR / execution-profile moves
 status: open · since: 2026-05-12 · last: 2026-12-03
 State: On 12-03 Andreas Kazelas asked for MT5_87018814_Centroid_3595661 (09:00 UTC) and MT5_87018814_Centroid_3631194 (13:20 UTC) to go on Heavy LR and Isaac actioned each within ~4 and ~1 minutes. Earlier on 12-03 Trading Ops asked what REJECT_SYSTEM_ERROR RATE_LIMIT_EXCEEDED on NDXUSD (seen since 12-02) means; Shyam explained the 150 new orders/second per-account limit, said account 87954294 regularly bursts 150+ mostly 0.01-lot orders (same account as 11-23) and suggested fewer larger orders or a higher limit for it; Trading Ops said keep the limit as is for now. On 11-30 Georgia asked to add MT5_87985214_n/a to Heavy LR and Shyam added it by 06:54 UTC; on 11-27 Trading Ops asked to add MT5_c_b_88007889 and MT5_c_b_88009790 to No LL (Isaac agreed; completion not seen). On 11-25 at 10:04 UTC Trading Ops asked to add Live06_MT4__86058223 and Live06_MT4__86057612 to Heavy LR, then at 10:11 asked to swap them for the plain 86058223 and 86057612 tags; Cameron Hughes actioned both ("Done" 10:12). Earlier on 11-25 Andreas Kazelas asked for MT5_87018814_Centroid_3605629 to go on Heavy LR and Shyam said he will do it (completion not seen). On 11-24 Trading Ops asked to add MT5_plain_b_88009377 and MT5_plain_b_88010717 to No LL and Nathan confirmed it actioned. On 11-23 Sadiq asked about a "provider reject" error on Infinox's bridge logs; Isaac explained rate limit exceeded means one counterparty traded over its per-counterparty throttle, then found the last hour's rejects all came from MT5_plain_b_87954294 on the default 150/1000ms limit; Sadiq said no action needed. On 11-20 Trading Ops asked to add MT5_plain_b_87934952 (under no profile but receiving LR on some trades) to No LR and whether that means no LR ever; William added it and confirmed LR is capped at $0.01/M per the No LR rule. On 11-19 Trading Ops asked (and chased, 17:16-17:21 UTC) to remove MT5_87985214_n/a from any LR profile (thought to be under Toxic Harsher) and Isaac actioned it within ~8 minutes; at 20:58 UTC Andreas Kazelas asked for MT5_87018814_Centroid_2145765152 on Heavy LR and Nathan said he would action it (completion not seen). On 11-18 Andreas Kazelas asked for 14 more MT5_87018814_Centroid_* tags on Heavy LR and Kate confirmed done within ~7 minutes. On 11-02 Georgia asked whether MT5_87018814_Centroid_3623025 received LR; William confirmed it sits on the Heavy LR counterparty profile and earned $81/M of LR on XAUUSD flow (its only flow), and Georgia accepted. On 10-28 Andreas Kazelas asked for three MT5_87018814_Centroid accounts to go on Heavy LR and Kate said she would do it. Near-daily requests from Trading Ops to move counterparties between Heavy, Extra Heavy, Medium, Short LL, No LL and Toxic XAUUSD profiles, normally actioned within an hour or so by Isaac, Kate, Rory, William, Shyam, Nathan or Daria. On 10-21 two Centroid accounts went to Heavy LR and the 16 MT5_87952662_* accounts moved from Heavy to Extra Heavy LR (Isaac confirmed 19:38 BST) after Isaac modelled Harsher at 26 $/M, Heavy at 59 and Extra Heavy at 141 on their 30-day flow; one more Centroid account was added to Toxic XAUUSD on 10-22 (Isaac: will action), and MT5_3001867_VidaMarkets_80001857 went to No LL on 10-22 (William confirmed within 9 minutes). On 10-23 Trading Ops asked whether tags INF_MT5__87964749 / MT5_+_b_87964749 sit under a profile and to keep that client on No LR until further notice, and Andreas asked for MT5_87018814_Centroid_3623025 to go to Heavy LR (Kate: will do). On 10-26 Georgia asked whether MT5_87036249_ServiceCom is under any LR profile; Kate found it in none and unclassified, no action needed. Shyam notified that NZ support is on bank holiday Mon 10-26 (emergency cover; email support@ or phone). Medium-vs-Heavy rule order (10-15): rules apply top-down, Kate recommends exclusions first, then harshest to least harsh. Extra Heavy LR (05-21, CH request) and Gold3X profile exist.
 Next: Georgia to review rule order and come back to Kate.
 Refs: https://mahifx.slack.com/archives/C022S6NL82D/p1779345609246989 https://mahifx.slack.com/archives/C022S6NL82D/p1795121888831389 https://mahifx.slack.com/archives/C022S6NL82D/p1796021671016049 https://mahifx.slack.com/archives/C022S6NL82D/p1796304049933379
+
+### oct-value-add-report — Monthly value-add report and email (Oct, now Nov)
+status: open · since: 2026-11-17 · last: 2026-12-01
+State: On 12-01 Will posted the November value-add report (PDF) and email draft in #internal-infinox, rolled forward from the reviewed October draft; it replaces the unsigned October report, so one email goes out, not two. Kate is asked to reply "signed off" or "hold" with a reason in-thread; no reply yet. Once signed off Kate sends the email herself to the senior contacts on the wiki page in the first week of the month, after the page-2 reviewer notes are removed.
+Next: Kate to review and sign off or hold; send the email in the first week of December.
+Refs: https://mahifx.slack.com/archives/C01QGUXPKEY/p1794917703589099 https://mahifx.slack.com/archives/C01QGUXPKEY/p1796117450479409
 
 ### drop-copy-session — PXM drop copy session schedule
 status: open · since: 2026-11-27 · last: 2026-11-27
@@ -47,23 +77,11 @@ State: On 11-22 at 23:07 UTC Andreas Kazelas asked Mahi to check GOLD3X pricing 
 Next: CH to confirm whether Gold3x is unfrozen in PXM; Mahi to ship the engine fix before the US clock change and tell Infinox the cause; unskewed source fix and jitter re-introduction still unconfirmed.
 Refs: https://mahifx.slack.com/archives/C022S6NL82D/p1784673730662679 https://mahifx.slack.com/archives/C022S6NL82D/p1793003403134579 https://mahifx.slack.com/archives/C022S6NL82D/p1795388869668559
 
-### oct-value-add-report — Monthly value-add report and email (Oct, now Nov)
-status: open · since: 2026-11-17 · last: 2026-12-01
-State: On 12-01 Will posted the November value-add report (PDF) and email draft in #internal-infinox, rolled forward from the reviewed October draft; it replaces the unsigned October report, so one email goes out, not two. Kate is asked to reply "signed off" or "hold" with a reason in-thread; no reply yet. Once signed off Kate sends the email herself to the senior contacts on the wiki page in the first week of the month, after the page-2 reviewer notes are removed.
-Next: Kate to review and sign off or hold; send the email in the first week of December.
-Refs: https://mahifx.slack.com/archives/C01QGUXPKEY/p1794917703589099 https://mahifx.slack.com/archives/C01QGUXPKEY/p1796117450479409
-
 ### fill-tick-queries — Execution, slippage and raw-tick requests
 status: open · since: 2026-07-08 · last: 2026-11-16
 State: On 11-16 Andreas Kazelas asked for XAUUSD tick-by-tick history for 08:55-08:57 GMT+2 and Kate delivered a B_CLIENTS tick CSV in-thread within about 20 minutes; he thanked the team (closed out; Kate also offered to look into whatever he is investigating, no answer seen). On 11-02 Georgia reported many XAUUSD spikes over the prior 2 hours; Kate checked 12:40-14:45 Cyprus time, found pricing aligned with the market and asked for spike times, and Georgia replied no further investigation was needed. On 10-28 Trading Ops asked which execution profile suits XAUUSDmini at 0.1-0.2 lots and what the Small Size Fast 10,000 Base Notional means; Isaac explained the rule applies only to orders of USD 10k or less, so 0.1-0.2 lots (~40-80k) hit mid size fast if under 50k, else the catch-all rule, and Trading Ops accepted. William also confirmed Mahi does not execute tag VIDA_MT5__21246122 (no delay). On 10-29 Clio queried a 0.12-lot XAUUSD stop-loss filled out of market (SL 4037, fill 4036.19 vs low 4036.81); Kate found Mahi's bid was 4036.79 and a client sell influx from 14:36:39 UTC depleted B clients liquidity so channel LR applied within its cap, and offered to review channel LR settings; on 10-30 Clio countered that a 0.12-lot order should fill at TOB. Also on 10-30 Trading Ops asked Mahi to verify an EURUSD tick (1.11871, then back to 1.1182) that stopped out a client and which they cannot find in their vantage feed; Nathan is looking. Infinox periodically queries fills and asks for raw ticks (XAUUSD 09-04, 07-15; EURUSD 10-09 on 10-13). On 10-23 Andreas reported an MT5 pricing issue 13:10:12-13:10:28 GMT+3 and Isaac supplied the XAUUSD Price Forensics tick CSV. On 10-26 Andreas reported many XAUUSD spikes (06:23-06:24 GMT+3 and 04:10-04:11 GMT) and asked for ticks; Shyam said Mahi's XAUUSD pricing looked clean at both times and no spikes were visible, ticks were being pulled, and Andreas replied he needs them to escalate to Infinox's bridge team. Rory delivered the EURUSD ticks (full day, then re-cut to 21:00 UTC 10-08..20:59 UTC 10-09) and confirmed bid_price_0/offer_price_0 is TOB. Will Carter noted internally on 10-15 that the reason behind the request is unknown and the team should not be blindsided on pricing; he has discussed it with Rory. Recent explainers: last-look start-vs-end fill rule (09-08), default LR profile burst mechanics for MT5_plain_b_87997401 (10-08).
 Next: Kate to answer Clio on why 0.12 lots took channel LR rather than TOB and whether to review channel LR; Nathan to validate the 10-30 EURUSD tick; still unknown why Infinox wanted 10-09 EURUSD ticks (26.4 upgrade impact?).
 Refs: https://mahifx.slack.com/archives/C022S6NL82D/p1791886436475979 https://mahifx.slack.com/archives/C022S6NL82D/p1794849543332179 https://mahifx.slack.com/archives/C022S6NL82D/p1794850862771619
-
-### nfp-hero-moment — NFP value-add post to Infinox
-status: open · since: 2026-11-06 · last: 2026-11-06
-State: Will drafted a client-ready post on the 11-06 US payrolls release on Infinox's gold book (13:30-13:33 UTC) and posted it in #mahi-infinox at 14:51 UTC with Compass Price Forensics and Yield Profiles links, pitching predictive spread modulation with a replay of their own flow. Will's internal 15:48 correction says the first draft overstated volume and LR dollars about 3x (raw yieldprofiles double counted); the corrected figures are $157M of gold, LR ~$20k at $129/M against ~$2/M the hour before, skew ~$13k, ~$34k total. The client post as sent carries $157M, $129/M LR and $28/M skew, so it matches the corrected volume and rates. Open: confirm PXM_GU_CLIENTS is Infinox's own book ($8.6k of the skew), and who owns the predictive spread modulation replay the post promises. Justin confirmed the latest Compass UI was shipped 11-06.
-Next: Mahi to name an owner for the spread modulation replay on Infinox flow; confirm the PXM_GU_CLIENTS attribution.
-Refs: https://mahifx.slack.com/archives/C01QGUXPKEY/p1793976608090879 https://mahifx.slack.com/archives/C01QGUXPKEY/p1793980095852719 https://mahifx.slack.com/archives/C022S6NL82D/p1793976677123399
 
 ### lr-redesign — B_CLIENTS XAUUSD LR redesign proposal
 status: watching · since: 2026-10-20 · last: 2026-10-27
@@ -77,27 +95,16 @@ State: Infinox repeatedly asks to pull accounts out of automated classifications
 Next: (watching, quiet since 10-15) William/Mahi to reconcile why Big XAUUSD fired for classified accounts and reply to Georgia.
 Refs: https://mahifx.slack.com/archives/C022S6NL82D/p1784122243791649 https://mahifx.slack.com/archives/C022S6NL82D/p1791239276076609 https://mahifx.slack.com/archives/C022S6NL82D/p1792065605339689
 
-### crypto-intro-deal — CH crypto business for broker intros
-status: watching · since: 2026-10-06 · last: 2026-10-14
-State: CH offered Mahi Infinox's crypto business, with help towards an Infinox crypto licence, if Mahi introduces 2-3 brokers to take the liquidity. Isaac's view: start with XBT and XET, crypto skew PnL maybe 20k-100k p/m, 24/7 XAU raised but not pursued. On 10-14 Isaac said the plan is to introduce CH to Youssef at GCC; Will thinks the candidates are Amana GCC plus one more, preferring brokers without horrendous flow who are flexible and not too big. Velocity was floated earlier.
-Next: (watching, quiet since 10-14) Isaac and Will to settle 1-2 more broker candidates and make the intros.
-Refs: https://mahifx.slack.com/archives/C01QGUXPKEY/p1791283923202179 https://mahifx.slack.com/archives/C01QGUXPKEY/p1791994970744929
-
-### compass-26-4-upgrade — 26.3 to 26.4 upgrade and LDN infra move
-status: watching · since: 2026-10-08 · last: 2026-10-09
-State: Infinox was upgraded from Compass 26.3 to 26.4 over the weekend of 10-09 (approved at RC #7223/#7224, restart at the weekend, monitored over the open); Infinox opted out of the PSM overlays, so no pricing change was intended. A separate infra change moved "infra main" to LDN on 10-09. No post-upgrade fallout reported in channel; the Sadiq EURUSD tick request on 10-13 may be related (see fill-tick-queries).
-Refs: https://mahifx.slack.com/archives/C01QGUXPKEY/p1791483335954819 https://mahifx.slack.com/archives/C01QGUXPKEY/p1791558221851879
-
-### pxm-latency — XAUUSD fill latency dispute with PrimeXM
-status: watching · since: 2026-10-01 · last: 2026-10-06
-State: Infinox says the 2026-09-28 12:04 UTC XAUUSD fill reflects a price about 400ms stale. Mahi (Isaac, Rory): order arrived 12:04:08.138, filled .220 (82ms, within 75-100ms last-look), publishing was normal, Tag 52 is 1-4ms after TransactTime and PXM-to-Mahi sessions average 0.25ms. PrimeXM replied its "received" time is bridge processing time, with delays of up to 381ms across 12:04:07.9-14.5, so the gap sits after Mahi hands off.
-Next: Infinox Trading Ops to ask PrimeXM what accounts for the arrival-to-processing delay; they said on 10-06 they would revert. Nothing since; downgraded to watching (quiet >30d).
-Refs: https://mahifx.slack.com/archives/C022S6NL82D/p1790862218777389 https://mahifx.slack.com/archives/C022S6NL82D/p1791251845973249
-
 ### echo-compass-access — Echo / Compass logins for new Infinox users
 status: closed · since: 2026-10-26 · last: 2026-10-28 · closed: 2026-11-30
 State: No activity since 10-28; assumed resolved. On 10-28 Trading Ops asked for Compass access for a further user (Andreas Sofocleous); Isaac found a user already exists and Trading Ops asked for a password-reset link by email. Earlier, Sadiq asked for Echo access for Dmitrii Ponomarev and Alain Saad; Kate replied Echo pages are now integrated into Compass, linked the yield profiles and price forensics screens, and noted neither user has a Compass login yet.
 Refs: https://mahifx.slack.com/archives/C022S6NL82D/p1792999339513029 https://mahifx.slack.com/archives/C022S6NL82D/p1793197137096099
+
+### pxm-latency — XAUUSD fill latency dispute with PrimeXM
+status: closed · since: 2026-10-01 · last: 2026-10-06 · closed: 2026-12-07
+State: No activity since 10-06; assumed resolved with PrimeXM. Infinox says the 2026-09-28 12:04 UTC XAUUSD fill reflects a price about 400ms stale. Mahi (Isaac, Rory): order arrived 12:04:08.138, filled .220 (82ms, within 75-100ms last-look), publishing was normal, Tag 52 is 1-4ms after TransactTime and PXM-to-Mahi sessions average 0.25ms. PrimeXM replied its "received" time is bridge processing time, with delays of up to 381ms across 12:04:07.9-14.5, so the gap sits after Mahi hands off.
+Next: Infinox Trading Ops to ask PrimeXM what accounts for the arrival-to-processing delay; they said on 10-06 they would revert. Nothing since; downgraded to watching (quiet >30d).
+Refs: https://mahifx.slack.com/archives/C022S6NL82D/p1790862218777389 https://mahifx.slack.com/archives/C022S6NL82D/p1791251845973249
 
 ## Arc
 - 2026-05-15 — Lazaros Zografopoulos (trading desk, arb classification oversight) left Infinox
