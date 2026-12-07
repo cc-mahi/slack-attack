@@ -17,15 +17,27 @@ contacts:
   - {name: "Priojit", role: "TOT hire working closer with Compass (Jan 2026)", confidence: low}
   - {name: "Todd Hodges", role: "TOT internal contact; Compass product training Jan 2026", confidence: low}
   - {name: "Arjie", role: "MatchTrader operations contact at TOT", confidence: low}
-last_catchup: 2026-12-04T08:16:45Z
+last_catchup: 2026-12-07T08:17:29Z
 status: active
 ---
 
 ## Now
 Prop firm; Mahi is dealing desk and risk. Payouts were high last week; Cameron Hughes widened spread-table spreads (TOT no longer on Prop Firm Match) as a first step. Cameron Hughes also sent TOT an NFP value-add note (about $4.3k over the release).
-Open: Java 25 change goes live at the 2026-12-06 weekend reboots; TOT plans a perps offering in January (Mahi to ask instruments and funding; Match launched its own perps add-on, promo ends 2026-12-05, Mahi assessing FIX route); EURUSD PSM widening was stuck on 13-17 Nov (round-numbers override applied, $/M anomaly under investigation); Matt says TOT is still low on Prop Firm Match spreads (3 Dec); no second price source if Mahi Central eu-west-2 drops (Liam Cordelle weighing options); MatchTrader IP whitelist (Mahi to action); CADCHF 4 ms-apart fills with 1.3 pip difference (Mahi to explain); drop-copy volume check with Shane.
+Open: XAUUSD skew lost about $36.5k through 4 Dec NFP (sizing issue; Will Carter asks for a replay with a release-time cut); Java 25 change goes live at the 2026-12-06 weekend reboots; TOT plans a perps offering in January (Mahi to ask instruments and funding; Match launched its own perps add-on, promo ends 2026-12-05, Mahi assessing FIX route); EURUSD PSM widening was stuck on 13-17 Nov (round-numbers override applied, $/M anomaly under investigation); Matt says TOT is still low on Prop Firm Match spreads (3 Dec); no second price source if Mahi Central eu-west-2 drops (Liam Cordelle weighing options); MatchTrader IP whitelist (Mahi to action); CADCHF 4 ms-apart fills with 1.3 pip difference (Mahi to explain); drop-copy volume check with Shane.
 
 ## Streams
+
+### nfp-skew-sizing — XAUUSD skew lost through 4 Dec NFP
+status: open · since: 2026-12-04 · last: 2026-12-04
+State: Will Carter's value-add-moments post (lead: Cameron Hughes) shows XAUUSD skew (billing counter) at about -$36.5k (-$867/M) over 13:30-13:33 UTC on 2026-12-04 NFP, the largest loss in the fleet and seen across several clients, with LR +$5.8k and 36% of release fills flagged off-market. His skew-health-check reply calls it a sizing issue, not abuse: the attractive rule (1.5x benchmark spread, 6-20 pip floor/ceiling) balloons when the spread blows out at the print, and has no release-time cut like ROLL/TWILIGHT (0.4x). Skew went against the house on 53-59% of 539 fills from 262 counterparties; the loss is structural, not one arber.
+Next: replay 13:25-13:40 with a release-time cut or lower ceiling before any live change; Cameron Hughes to decide. Recurs on NFP, CPI, FOMC until sized.
+Refs: https://mahifx.slack.com/archives/C08TG143F4L/p1796395291229849 https://mahifx.slack.com/archives/C08TG143F4L/p1796395692239379
+
+### compass-retry-queue — Signals/risk reporting onto 26.4, bounded retry queue
+status: open · since: 2026-12-04 · last: 2026-12-04
+State: Liam Cordelle self-approved CHG-2612-STY2 (Compass PR #47, signals and risk reporting onto 26.4 with a bounded retry queue) on 2026-12-04, rescheduled to 14:47-17:30Z; implemented, 6 of 6 verification checks pending; Cameron Hughes informed.
+Next: Liam Cordelle to verify by 2026-12-15.
+Refs: https://mahifx.slack.com/archives/C08TG143F4L/p1796395259022619 https://mahifx.slack.com/archives/C08TG143F4L/p1796396955337709
 
 ### compass-java25 — Compass moves to Java 25 at weekend reboots
 status: open · since: 2026-12-03 · last: 2026-12-03
