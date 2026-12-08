@@ -10,7 +10,7 @@ channels:
   internal-toa-ops: C035H1VNCAD
   toa-nado-shared: C09RGU1T1GE
 contacts: []
-last_catchup: 2026-12-07T08:12:22Z
+last_catchup: 2026-12-08T08:12:50Z
 status: active
 ---
 
@@ -20,6 +20,12 @@ Main threads: the CBOE hedger on CHI keeps tripping its PnL firewall (six trips 
 Several Argamon-raised issues arrive as forwards from `mahi-argamon-operations`, which is not in this dossier's channels.
 
 ## Streams
+
+### janest-minqty-reject — Jane St orders rejected on min-quantity mismatch (LDN)
+status: open · since: 2026-12-07 · last: 2026-12-08
+State: On 12-07 about 100 orders to Jane St from Toa Argamon LDN were rejected (PagerDuty incident) because the SOR passed on the client order's minimum quantity of 100 while the JANE_HR_LDN venue minimum is 1000; Daria found no config that takes the larger minimum to satisfy both (example order 500k USD). On 12-08 Lee pushed a fix to 26.4, pending release.
+Next: release the 26.4 fix to Toa Argamon LDN and confirm no further Jane St min-qty rejects.
+Refs: https://mahifx.slack.com/archives/C035H1VNCAD/p1796681489306609 https://mahifx.slack.com/archives/C035H1VNCAD/p1796703727130699
 
 ### ldn-beeks-xconnect — Argamon LDN trading-1 cannot reach Beeks cross-connect gateway
 status: open · since: 2026-12-06 · last: 2026-12-06
