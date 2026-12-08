@@ -14,7 +14,7 @@ contacts:
   - {name: "Kate B", role: "Base Markets - client contact (A book hedger, LMAX/Scope accounts, group codes)", confidence: low}
   - {name: "Aytugan Khafizov", role: "FastMT/Tegis - integration contact (Centroid setup, TEM config)", confidence: low}
   - {name: "Anatoly", role: "Base Markets / Tegis - sign-off contact for TEM switch", confidence: low}
-last_catchup: 2026-12-07T08:12:04Z
+last_catchup: 2026-12-08T08:12:02Z
 status: active
 ---
 
@@ -41,13 +41,11 @@ State: Kate Stagg said in the internal channel on 2026-11-12 that Base was margi
 Next: Base (Kate) to send the LP positions to move; Mahi (Kate Stagg) to move them, finish closing the residual oz, and keep the hedger off until she says otherwise.
 Refs: https://mahifx.slack.com/archives/C09D05EPCTV/p1794493628126709 https://mahifx.slack.com/archives/C09D8V41JAG/p1794492530220489
 
-
 ### 26degrees-xau-qty — 26Degrees cancelling XAUUSD hedger orders sent to 2dp
 status: open · since: 2026-11-12 · last: 2026-11-12
 State: Rory King reported 2026-11-12 that 26Degrees cancelled XAUUSD hedger trades, with risk already cleared. He suspects 26Degrees only accepts 1dp quantity (a 25.39oz request filled for 25.3) and asked Base to confirm; Base's Kate said she will check. If confirmed Mahi will switch to 1dp and restart the hedgers.
 Next: Base (Kate) to confirm the 1dp limit; Rory to change quantity precision and restart hedgers.
 Refs: https://mahifx.slack.com/archives/C09D8V41JAG/p1794472494169219 https://mahifx.slack.com/archives/C09D8V41JAG/p1794474722274159
-
 
 ### tegis-mt5-api — Tegis moving to MT5 API trading with Mahi price feed only
 status: open · since: 2026-04-29 · last: 2026-11-10
@@ -56,13 +54,11 @@ Whitelisting: Tegis first had connection timeouts 2026-10-27; Alex gave two stat
 Next: Alex/Tegis to supply the traceroute; Mahi (Kate Stagg) to swap the whitelisted IP and confirm; Tegis to connect to the price feed.
 Refs: https://mahifx.slack.com/archives/C09D05EPCTV/p1777470115067619 https://mahifx.slack.com/archives/C09D8V41JAG/p1788345375042849 https://mahifx.slack.com/archives/C09D8V41JAG/p1792572631430259 https://mahifx.slack.com/archives/C09D8V41JAG/p1794318831741919
 
-
 ### tegis-book-pause — Tegis C book warehoused while Tegis tests algo/API
 status: watching · since: 2026-05-18 · last: 2026-12-01
 State: Pause stands while Tegis recodes its algo; on 2026-12-01 Kate Stagg relayed from Base's Kate that Tegis expects to start trading again in January. Tegis flow runs through the Compass-managed C book hedged to LMAX (positions migrated 2026-06-29; VIP zero-spread prices via CLIENT_PRICE_VIP_LDN routed to C_CLIENTS). Tegis closed out positions around 2026-10-02 to change algos, and on 2026-10-13 asked for the book to be warehoused while they test. Kate Stagg turned off hybridHedgerC1 with startInOffState=TRUE, then said she is stopping it and removing it from hiera; it must not be turned on until testing is done and positions are flat.
 Next: Tegis to confirm go-live in January; re-add hybridHedgerC1 to hiera then.
 Refs: https://mahifx.slack.com/archives/C09D05EPCTV/p1782780254069969 https://mahifx.slack.com/archives/C09D05EPCTV/p1791885596379839 https://mahifx.slack.com/archives/C09D05EPCTV/p1791886158813629 https://mahifx.slack.com/archives/C09D05EPCTV/p1796121144906819
-
 
 ### partial-ab-book-split — Partial A / partial B book risk split by counterparty tag
 status: watching · since: 2026-10-29 · last: 2026-11-02
@@ -70,13 +66,11 @@ State: Downgraded to watching (no activity since 2026-11-02). Kate Stagg noted 2
 Next: Mahi (Kate Stagg) to configure the 25/75 risk split for those tags and confirm.
 Refs: https://mahifx.slack.com/archives/C09D05EPCTV/p1793286795594799 https://mahifx.slack.com/archives/C09D05EPCTV/p1793623127357889
 
-
 ### xbtusd-cancels-1030 — XBTUSD orders cancelled: continuity pool missing for crypto
 status: watching · since: 2026-10-30 · last: 2026-10-30
 State: Downgraded to watching (no activity since 2026-10-30). Kate (Base) asked 2026-10-30 why an XBTUSD order was cancelled. Kate Stagg found the trades were being force-internalised, i.e. filled on the continuity pool, which had not been set up for crypto; she has now set it up so these cancels should stop. Kate (Base) then asked whether the order was also classified as a dynamic arbitrageur; no answer seen yet. Related to the earlier XBTUSD cancels in brokered-xau-slippage.
 Next: Kate Stagg to answer whether dynamic-arb classification contributed.
 Refs: https://mahifx.slack.com/archives/C09D8V41JAG/p1793349196856979 https://mahifx.slack.com/archives/C09D8V41JAG/p1793376640811379
-
 
 ### lmax2-offsystem-fills — LMAX_2 fills placed outside Compass, positions out of sync
 status: watching · since: 2026-10-21 · last: 2026-10-22
@@ -84,19 +78,16 @@ State: Downgraded to watching (no activity since 2026-10-22). Nathan Burch told 
 Next: Mahi (Nathan Burch / Kate Stagg) to correct Compass positions for AUDUSD and XAGUSD at LMAX_2 and SCOPE_B.
 Refs: https://mahifx.slack.com/archives/C09D8V41JAG/p1792620629451529 https://mahifx.slack.com/archives/C09D8V41JAG/p1792653037394839
 
-
 ### xauusd-1000oz-tob — Suffixed XAUUSD symbol with 1000oz top of book for a larger client
 status: watching · since: 2026-10-13 · last: 2026-10-21
 State: Downgraded to watching (no activity since 2026-10-21). Kate (Base) wants a suffixed XAUUSD symbol for a larger client wanting 1000oz TOB. On 2026-10-16 Kate Stagg said Rory will set up a new XAUUSD-only pricing model replicating LMAX_2 tiers (1000oz TOB; LMAX being asked to switch feeds) with markup, streamed under a suffix via MCC to one Base client. Change CHG-2610-DYQM (two pricers for a new full pricing model) was approved 2026-10-21 and Rory bounced restAdminServer1 and dashboardGateway to pick it up; likely this model, not confirmed in-channel.
 Next: Rory to finish the pricing model; LMAX feed switch.
 Refs: https://mahifx.slack.com/archives/C09D05EPCTV/p1791886072967149 https://mahifx.slack.com/archives/C09D05EPCTV/p1792573543784969
 
-
 ### a-book-hedger-netting — Base switches A book hedger off while netting LP positions
 status: watching · since: 2026-09-04 · last: 2026-10-15
 State: Kate (Base) repeatedly turns the A book hedger off to net LP positions manually (2026-09-14, 09-22, 10-09, 10-15; back on within ~20 minutes on 10-15). Manual hedge trades through LP GUIs bypass Compass, so positions then need correcting in Compass (SCOPE_B buy 510 / LMAX_2 sell 407 XAU on 09-22). On 2026-09-22 Base asked to route all A book hedging to LMAX_2.
 Refs: https://mahifx.slack.com/archives/C09D8V41JAG/p1790055333398639 https://mahifx.slack.com/archives/C09D8V41JAG/p1792073335429129
-
 
 ### mt4-decom — Base decommissioned MT4; Mahi removing MT4 bridge connections
 status: watching · since: 2026-10-11 · last: 2026-10-13
@@ -104,20 +95,20 @@ State: Downgraded to watching (no reply since 2026-10-13). Shyam Hari saw SYNAPS
 Next: Base to confirm nothing still needs the MT4 bridge; then Mahi removes both connections.
 Refs: https://mahifx.slack.com/archives/C09D8V41JAG/p1791755009916399 https://mahifx.slack.com/archives/C09D8V41JAG/p1791925041012299
 
-
 ### xau-hedging-tuning — A book XAU hedging losses and hedger retuning
-status: watching · since: 2026-08-10 · last: 2026-10-08
-State: Downgraded to watching (no activity since 2026-10-08). Recurring A book PnL drops from large internalised XAU tickets (111319 $6k 2026-09-18; 111125 ~$8.7k 2026-09-29 with 1,960oz in one second; ~$3k and ~$4k 2026-10-08), driven by slow hedging. Fixes so far: LMAX_2 brought in as primary venue beside SCOPE_B (Scope kept as backstop after Scope blacklisting/cancel problems in August), dynamic execution rules enabled for Broker-classified tag, VAR-CLEARANCE-OVERNIGHT-LARGE rule (50oz floor), and on 2026-10-08 the SCOPE_B static adjustment removed, a 30s dynamic fill-ratio adjustment added and 10 pip tolerance on the overnight rule. 111125 whitelisted to A BOOK Broker list as a stopgap. Monitoring.
-Next: Watch overnight XAU unwinds after the 2026-10-08 retune; decide whether to un-whitelist 111125.
+status: closed · since: 2026-08-10 · last: 2026-10-08 · closed: 2026-12-08
+State: no activity since 2026-10-08; assumed resolved after the 2026-10-08 retune (SCOPE_B static adjustment removed, 30s dynamic fill-ratio adjustment, 10 pip tolerance on overnight rule). 111125 remains whitelisted to the A BOOK Broker list.
 Refs: https://mahifx.slack.com/archives/C09D05EPCTV/p1786349367512409 https://mahifx.slack.com/archives/C09D05EPCTV/p1790644032875939 https://mahifx.slack.com/archives/C09D05EPCTV/p1791454047171069
 
-
 ### brokered-xau-slippage — Slippage on brokered XAU fills; markup removed
-status: watching · since: 2026-10-02 · last: 2026-10-07
-State: Downgraded to watching (no activity since 2026-10-07). XBTUSD orders were cancelled 2026-10-02 because brokered flow priced outside the limit; fixed with local crypto in LIQUIDITY_POOL_LDN and a temporary A BOOK rule. On 2026-10-06 Kate (Base) complained of slippage on small XAU trades (200479). Kate Stagg's analysis of 2,096 brokered fills found median $29/M worse than published, mostly the $20/M brokering fee; LMAX_2 was added to LIQUIDITY_POOL_LDN, liquidityPoolSOR1 bounced, and Base removed the $20/M markup (replay: median $0/M, ~$7.8k/week back to clients). Price improvement still off on A BOOK profiles.
-Next: Kate Stagg to check real fills after Athena catches up and again after a week (about 2026-10-14); no result posted yet.
+status: closed · since: 2026-10-02 · last: 2026-10-07 · closed: 2026-12-08
+State: no activity since 2026-10-07; assumed resolved. Base removed the $20/M markup, LMAX_2 was added to LIQUIDITY_POOL_LDN (replay median $0/M); no follow-up fill check was posted.
 Refs: https://mahifx.slack.com/archives/C09D8V41JAG/p1790957952350349 https://mahifx.slack.com/archives/C09D8V41JAG/p1791281610611709 https://mahifx.slack.com/archives/C09D05EPCTV/p1791385257726699
 
+### sek-usdsek-hedge — SEK A book position unable to clear; USDSEK added as hedge instrument
+status: closed · since: 2026-12-07 · last: 2026-12-07 · closed: 2026-12-08
+State: Daria Horton (Mahi) asked 2026-12-07 to add USDSEK as a hedging instrument because a SEK A book position could not clear via EURSEK with no EUR risk; Kate (Base) agreed and Daria confirmed the position cleared.
+Refs: https://mahifx.slack.com/archives/C09D8V41JAG/p1796681836494129 https://mahifx.slack.com/archives/C09D8V41JAG/p1796683204407689
 
 ## Arc
 - 2026-04 — Base Markets onboarding Tegis flow; Tegis/Centroid FIX integration begins
