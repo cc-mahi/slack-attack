@@ -15,7 +15,7 @@ contacts:
   - {name: Layan, role: "GCC ops; posts daily Finalto gold fills asking Compass adjustment", confidence: low}
   - {name: Carl Tannous, role: "GCC ops; closes positions, escalates Finalto unresponsiveness", confidence: low}
   - {name: Khalil, role: "senior GCC contact above Youssef; pushed $70k compensation demand after 2026-05-15 XAGUSD incident", confidence: low}
-last_catchup: 2026-12-07T08:14:31Z
+last_catchup: 2026-12-08T08:12:02Z
 status: active
 ---
 ## Now
@@ -24,6 +24,20 @@ Live work: LMAX perps (test-traded, not yet live), Amana as a third hedging venu
 On 11-19 Youssef said GCC's flow looks sharp to its LPs and wants to discuss hedger order slicing. Finalto spiky since 10-14; the Infinox LP intro was walked back to no pressure after Youssef objected on 10-22. A 10-27 tag-blacklist change blocked a client at Finalto for ~15 min; Youssef is jumpy and Will Carter wants great care with client experience. On 11-02 a perps demo test hit live LMAX (~$5.5k, flattened). After the 10-16 LD network outage (~2h) Youssef wants GCC-provisioned main plus standby servers (Mahi reply pending).
 
 ## Streams
+
+### layan-adjustments — Daily Finalto gold fill reports, Compass adjustment
+status: open · since: 2026-04-30 · last: 2026-12-07
+State: 12-07: Nael posted two Finalto gold fills (AM fix 4,581 oz long at 10:49 UTC, PM fix 1,555 oz short at 15:41); Rory acknowledged each within minutes and confirmed done in thread (10:57, 15:56). Almost every weekday ~15:00 UTC GCC ops (Layan, lately Nael) posts a gold long (occasionally short, sometimes silver) filled on Finalto (from 11-20 also Amana) and asks Mahi to adjust Compass; Rory, Cameron Hughes, William or Isaac Dann acknowledges and confirms. Since 11-04 Rory answers "will do" within minutes and usually confirms done same day, though confirmation sometimes lags 1-3 hours. 12-04: Nael's 1,504 oz gold long on Finalto (10:58) acknowledged by Rory within minutes and confirmed done at 11:21. 12-01: Nael's 828 oz short and Layan's 1,098 oz long acknowledged within minutes, no done-confirmation seen. Earlier gaps: GCC chased on 09-22, 10-07, 10-09, 10-13; no done-confirmation on 10-21, 10-27, 10-29. On 10-27 Compass showed 4,081 XAU vs the client's 6,404; positions aligned after Carl confirmed.
+Next: Rory/ops to confirm the 10-21 gold and silver adjustment and the 10-09 2,572 oz Finalto gold adjustment to Layan; confirm each adjustment in thread same day.
+Refs: https://mahifx.slack.com/archives/C09PNC1MFAA/p1786976522444999 https://mahifx.slack.com/archives/C09PNC1MFAA/p1793117803222009 https://mahifx.slack.com/archives/C09PNC1MFAA/p1796145744628049 https://mahifx.slack.com/archives/C09PNC1MFAA/p1796658968732709
+
+
+### cmc-lp — CMC market data and order connections
+status: open · since: 2026-12-02 · last: 2026-12-07
+State: On 12-07 Liam Cordelle posted CHG-2612-Z5W0 (Compass PR 208: CMC logon brand set per session, LP startup-alert fixes), self-approved, staged to go live at the 22:00-22:05Z restart; NZ also sets CMC logon brand to 2 on both CMC session rules at the break (ZD-23943), and the LMAX and LMAX_DEFENSIVE sessions drop and log back on then too. Marked implemented 23:05Z with 5 of 5 verify checks pending (Liam to verify by 12-08). The new CMC market data and order connections went live at EOD on 12-01, but CMC rejects Mahi's FIX logon on both sessions ("login details do not match our records"). At 00:02 UTC on 12-02 Nathan Burch asked GCC to check with CMC; Carl Tannous replied they will check and get back. GCC signed up for CMC as a possible insto LP (see insto-pricing).
+Next: Liam to complete verify checks by 12-08 and confirm CMC logon succeeds; GCC to get CMC to confirm credentials if it still rejects.
+Refs: https://mahifx.slack.com/archives/C09PNC1MFAA/p1796169756355199 https://mahifx.slack.com/archives/C09QS1NUA80/p1796654530758639
+
 
 ### lr-700106 — LR protection for tag 700106 after 5.2k oz position
 status: open · since: 2026-12-03 · last: 2026-12-04
@@ -38,23 +52,11 @@ State: Leonardo Borsi posted CHG-2612-FH05 on 12-04 (Compass 26.4 release, stage
 Next: Leonardo to complete the verify checks by 12-10; confirm GCC processes healthy after the weekend open.
 Refs: https://mahifx.slack.com/archives/C09QS1NUA80/p1796400239620329 https://mahifx.slack.com/archives/C09PNC1MFAA/p1796400620064989
 
-### layan-adjustments — Daily Finalto gold fill reports, Compass adjustment
-status: open · since: 2026-04-30 · last: 2026-12-04
-State: Almost every weekday ~15:00 UTC GCC ops (Layan, lately Nael) posts a gold long (occasionally short, sometimes silver) filled on Finalto (from 11-20 also Amana) and asks Mahi to adjust Compass; Rory, Cameron Hughes, William or Isaac Dann acknowledges and confirms. Since 11-04 Rory answers "will do" within minutes and usually confirms done same day, though confirmation sometimes lags 1-3 hours. 12-04: Nael's 1,504 oz gold long on Finalto (10:58) acknowledged by Rory within minutes and confirmed done at 11:21. 12-01: Nael's 828 oz short and Layan's 1,098 oz long acknowledged within minutes, no done-confirmation seen. Earlier gaps: GCC chased on 09-22, 10-07, 10-09, 10-13; no done-confirmation on 10-21, 10-27, 10-29. On 10-27 Compass showed 4,081 XAU vs the client's 6,404; positions aligned after Carl confirmed.
-Next: Rory/ops to confirm the 10-21 gold and silver adjustment and the 10-09 2,572 oz Finalto gold adjustment to Layan; confirm each adjustment in thread same day.
-Refs: https://mahifx.slack.com/archives/C09PNC1MFAA/p1786976522444999 https://mahifx.slack.com/archives/C09PNC1MFAA/p1793117803222009 https://mahifx.slack.com/archives/C09PNC1MFAA/p1796145744628049 https://mahifx.slack.com/archives/C09PNC1MFAA/p1796383290351899
-
 ### java25-upgrade — Compass Java 25 move (CHG-2612-FRQ2)
 status: open · since: 2026-12-03 · last: 2026-12-03
 State: Liam Cordelle posted change CHG-2612-FRQ2 on 12-03: Compass moves to Java 25, going live at the weekend reboots (window 12-03 15:00Z to 12-06 22:00Z), approval pending from the approvers group, Rory informed. Not discussed with GCC in Slack.
 Next: approvers to approve; confirm weekend reboot completes and processes come up healthy.
 Refs: https://mahifx.slack.com/archives/C09QS1NUA80/p1796305297336139
-
-### cmc-lp — CMC market data and order connections
-status: open · since: 2026-12-02 · last: 2026-12-02
-State: The new CMC market data and order connections went live at EOD on 12-01, but CMC rejects Mahi's FIX logon on both sessions ("login details do not match our records"). At 00:02 UTC on 12-02 Nathan Burch asked GCC to check with CMC; Carl Tannous replied they will check and get back. GCC signed up for CMC as a possible insto LP (see insto-pricing).
-Next: GCC to get CMC to fix the credentials or confirm the correct ones; Nathan to retest logon.
-Refs: https://mahifx.slack.com/archives/C09PNC1MFAA/p1796169756355199
 
 ### value-add-nov — November value-add report held
 status: open · since: 2026-12-01 · last: 2026-12-01
