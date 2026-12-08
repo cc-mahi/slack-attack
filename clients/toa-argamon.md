@@ -21,7 +21,7 @@ contacts:
   - {name: "Jem", role: "Argamon exec (also 'Jeremy'); on weekly strategy calls with Elan, Daria and Shyam; surname unknown", confidence: low}
   - {name: "Joanna Theofanous", role: "Argamon ops; no activity seen in window", confidence: low}
   - {name: "Alexander Karnadi", role: "Argamon analytics/reconciliation; no activity seen in window", confidence: low}
-last_catchup: 2026-12-07T08:17:09Z
+last_catchup: 2026-12-08T08:14:00Z
 status: active
 ---
 
@@ -32,6 +32,20 @@ On the 12-01 call (68k Nov PnL, best since June) Argamon agreed XAU PSM to prod,
 
 ## Streams
 
+### jane-min-qty — Jane St min-qty rejects on LDN SOR (client min 100 vs LP min 1000)
+status: open · since: 2026-12-07 · last: 2026-12-08
+State: On 12-07 (22:11Z) Daria found ~100 orders to Jane St rejected at Toa Argamon LDN (PagerDuty incident): the SOR passed on the client order's minimum quantity of 100 while JANE_HR_LDN is configured with a minimum of 1000, and no config exists to take the larger of the two (order was 500k USD). Lee pushed a fix to 26.4 on 12-08 (04:22Z), pending release.
+Next: Lee's 26.4 fix to be released to Toa LDN; confirm rejects stop.
+Refs: https://mahifx.slack.com/archives/C035H1VNCAD/p1796681489306609 https://mahifx.slack.com/archives/C035H1VNCAD/p1796703727130699?thread_ts=1796681489.306609
+
+
+### cp-brokering-tag — Stale brokering tag on counterparty 108821
+status: open · since: 2026-12-07 · last: 2026-12-07
+State: Tom (Argamon) asked on 12-07 why counterparty 108821's improved December flow was brokered while poor September flow had been internalised. Cameron Hughes explained the classifier checks a rolling 28 days; it tagged the account for brokering on 10-15 after the better trades rolled out, nothing traded to re-score it, and the tag persisted when they returned 12-02. He removed the account from the automated brokering list as a one-off at Tom's request (15:02Z); the classifier keeps scoring and will re-tag if flow breaches thresholds again.
+Next: watch whether 108821 stays internalised.
+Refs: https://mahifx.slack.com/archives/C06TW3D8NMV/p1796652810265119 https://mahifx.slack.com/archives/C06TW3D8NMV/p1796655923902209?thread_ts=1796654868.944559
+
+
 ### cfd-indices-rollout — CFDs and indices into Compass (NY4)
 status: open · since: 2026-08-24 · last: 2026-12-04
 State: On 12-04 (04:17Z) Shyam raised maxVar on CFDs from 300 to 1000 as flow looks softer: est. 10% less hedging and +$1.7/M on internalised flow (about $100-150/wk). On 11-26 Shyam raised CFD skew (DOW, NDX, SPX, G30) from 0.35 to 0.45 of the benchmark spread, est. $150/week uplift, to be watched for arbing; the flow-price-thresh signal looks optimal. Indices (NDX, SPX, DOW, G30) moved from Jump STP to Compass in September (G30EUR 09-10, others 09-11), with CFD internalisation from 09-23 and skew sizing raised from 0.25x to 0.35x on 10-08. A "Broker CFDs - Large" rule brokers trades above $500k.
@@ -41,7 +55,7 @@ Refs: https://mahifx.slack.com/archives/C06U76A7ZJR/p1787541873458239 https://ma
 
 ### xau-spread-lr-psm — Wider gold spreads via higher LR and PSM beta
 status: open · since: 2026-11-17 · last: 2026-12-03
-State: Shyam's 12-03 (20:58Z) read, two days after XAU PSM went live on NY: publishing 0.16c tighter on average over 23h and charging 2.2c more at fills than the old setup, about $3/M extra (~$1k so far). Shyam is extending the same signal set to the beta XAU markets: the CLIENT_PRICE_BETA_NYC XAU rule got the retail rule's seven entries at 03:17Z on 12-02 (1d read: XAUUSD -$0.03/M on $3.62bn to $0.86/M on $1.58bn, control $0.21 to $0.30/M, billing counter, house perspective), and at 20:50Z he set a 60s defensive hold on the six FMR widening entries and moved tightening to PricingModelRelative on the beta retail XAU rule (reads pending). Shyam implemented the approved changes at 00:58Z on 12-02: XAU PSM live in prod, LR tightened to Toa's settings (0 burst, 62.5k/s refill, 1.5x vol multiplier, $250/m cap). On the 12-01 call (Shyam's notes) Jem and Elan were happy to move XAU PSM into prod and tighten LR further, with no client complaints and execution fine; November was a solid 68k PnL, best month since June. On the 11-17 call Jem and Elan agreed they need wider gold spreads to be profitable on gold. LR on XAU was tightened that evening (Daria, 22:06Z) from 500k surplus / 250k per 500ms to 150k surplus / 75k per 500ms, as Shyam proposed and Jem tightened further. They will go harder on LR for bursty flow (no big-client complaints since Toa LR went to $15/M; retail is $4/M), ramped incrementally. Absorbs the old xauusd-hedging thread.
+State: Shyam's 12-03 (20:58Z) read, two days after XAU PSM went live on NY: publishing 0.16c tighter on average over 23h and charging 2.2c more at fills than the old setup, about $3/M extra (~$1k so far). Shyam is extending the same signal set to the beta XAU markets: the CLIENT_PRICE_BETA_NYC XAU rule got the retail rule's seven entries at 03:17Z on 12-02 (1d read: XAUUSD -$0.03/M on $3.62bn to $0.86/M on $1.58bn, control $0.21 to $0.30/M, billing counter, house perspective), and at 20:50Z he set a 60s defensive hold on the six FMR widening entries and moved tightening to PricingModelRelative on the beta retail XAU rule (reads pending). Shyam implemented the approved changes at 00:58Z on 12-02: XAU PSM live in prod, LR tightened to Toa's settings (0 burst, 62.5k/s refill, 1.5x vol multiplier, $250/m cap). On the 12-01 call (Shyam's notes) Jem and Elan were happy to move XAU PSM into prod and tighten LR further, with no client complaints and execution fine; November was a solid 68k PnL, best month since June. On 11-17 Jem and Elan agreed they need wider gold spreads to profit on gold. LR on XAU was tightened that evening from 500k surplus / 250k per 500ms to 150k / 75k; they will go harder on LR for bursty flow, ramped incrementally. Absorbs the old xauusd-hedging thread.
 Next: watch gold spread and LR outcome after the 12-02 prod change; no complaints expected.
 Refs: https://mahifx.slack.com/archives/C06U76A7ZJR/p1794887022544449 https://mahifx.slack.com/archives/C06U76A7ZJR/p1796173104204139 https://mahifx.slack.com/archives/C06U76A7ZJR/p1796331495836899
 
@@ -62,7 +76,7 @@ Refs: https://mahifx.slack.com/archives/C06TW3D8NMV/p1793062310809789 https://ma
 
 ### cboe-maker-session — Argamon requesting Cboe ECN Maker session
 status: open · since: 2026-11-05 · last: 2026-12-03
-State: At 02:10Z on 12-04 Shyam switched the pull-away signal for Cboe passive hedging from OR-IMI-IMS to SIGN-ADAPT-IMI (about 250 vs 17,000 direction flips/hr; +28 vs +6 $/M mid move its way at 1s over 20 trading days) and will monitor markouts. The new CBOE-TOB placement profile made the parquet writer Lambda fail every 15 min from 23:06Z on 12-02 (PASSIVE_HEDGER_PRICE persisted twice); Arun's fix (drop it from marketdata.persistedMarketsSelectors, restart the persister at EOD) was done by Shyam on 12-03, no data lost. Cboe XAU hedging pilot went live by 12-03 00:21Z: a new passive CboePassive rule on the HRP hybrid hedger rests up to 75 oz once gold risk is 27 oz+, joining Cboe's best bid/offer without crossing, only on the side the OR-IMI-IMS signal allows, with a 4 orders/s throttle; first fill (53 oz) was +$64/M at inception and -$126/M by 500ms, so Shyam is monitoring and tuning. Levi said on 12-01 Cboe is tested and ready for trading and asked how to add it to hedging; Shyam is looking at how Toa uses it and will implement similar (Cboe passive hedging was added per the 12-02 client-call notes). Cboe has no formal minimum size (under 100k base units pays a $1 fee, not metals; metals whole ounces only). Beeks' X-connect went in over 11-27/29 (NOCINT-863225) and Cboe has been connected since 12-01; the market data session flapped on 11-30 and has been stable from 12-01 00:03Z after two Mahi-side settings. Argamon accepted the quoted 99 GBP/month for the hidden peg setup (11-24).
+State: At 02:10Z on 12-04 Shyam switched the pull-away signal for Cboe passive hedging from OR-IMI-IMS to SIGN-ADAPT-IMI (about 250 vs 17,000 direction flips/hr; +28 vs +6 $/M mid move its way at 1s over 20 trading days) and will monitor markouts. The new CBOE-TOB placement profile made the parquet writer Lambda fail every 15 min from 23:06Z on 12-02 (PASSIVE_HEDGER_PRICE persisted twice); Arun's fix (drop it from marketdata.persistedMarketsSelectors, restart the persister at EOD) was done by Shyam on 12-03, no data lost. Cboe XAU hedging pilot went live by 12-03 00:21Z: a new passive CboePassive rule on the HRP hybrid hedger rests up to 75 oz once gold risk is 27 oz+, joining Cboe's best bid/offer without crossing, only on the side the OR-IMI-IMS signal allows, with a 4 orders/s throttle; first fill (53 oz) was +$64/M at inception and -$126/M by 500ms, so Shyam is monitoring and tuning. Levi said on 12-01 Cboe is tested and ready for trading and asked how to add it to hedging; Shyam is looking at how Toa uses it and will implement similar (Cboe passive hedging was added per the 12-02 client-call notes). Cboe metals trade in whole ounces. Beeks' X-connect went in over 11-27/29 (NOCINT-863225) and Cboe has been connected since 12-01; the market data session flapped on 11-30 and has been stable from 12-01 00:03Z after two Mahi-side settings.
 Next: Shyam to tune the CboePassive rule from early fills and watch markouts on the new signal; Levi checking with HRP and CBOE whether it can be called live.
 Refs: https://mahifx.slack.com/archives/C083GP5F1CL/p1793840550520559 https://mahifx.slack.com/archives/C083GP5F1CL/p1796169443252949 https://mahifx.slack.com/archives/C06U76A7ZJR/p1796350255360019
 
@@ -146,34 +160,34 @@ Refs: https://mahifx.slack.com/archives/C06TW3D8NMV/p1794189940988869 https://ma
 
 ### lucera-fill-delay — Lucera insti fill report delayed 42ms (HARD_TIMEOUT)
 status: watching · since: 2026-10-18 · last: 2026-11-02
-State: Downgraded to watching: no activity since 11-02 (31d), 42ms cause never reported. Levi (Argamon) saw an EUR/USD Lucera order filled over 120ms after placement and wants the expiry to match Lucera's 90ms. Nathan explained the hard timeout is per FIX session (hardTimeoutLength, 80ms here) and a HARD_TIMEOUT comment means it fired and the order filled because the pool price still crossed. The fill was at 80ms in Compass but the execution report went out 42ms later on Mahi/Toa's side.  On 11-02 Levi asked which FIX tag sets the counterparty ID on LD Compass account CLIENTS_HRP_LUCERA; Daria says it uses tag 109 if present, else falls back to 1+448, and Levi will clean up the tags with Lucera.
+State: Downgraded to watching: no activity since 11-02 (31d), 42ms cause never reported. Levi (Argamon) saw an EUR/USD Lucera order filled over 120ms after placement and wants the expiry to match Lucera's 90ms. Nathan: hard timeout is per FIX session (80ms here); the fill was at 80ms in Compass but the execution report went out 42ms later. On 11-02 Levi asked which FIX tag sets the counterparty ID on LD Compass account CLIENTS_HRP_LUCERA; Daria says it uses tag 109 if present, else falls back to 1+448, and Levi will clean up the tags with Lucera.
 Next: Nathan to find the cause of the 42ms delay before the execution report was sent.
 Refs: https://mahifx.slack.com/archives/C06TW3D8NMV/p1792362870440649 https://mahifx.slack.com/archives/C06TW3D8NMV/p1792375513540999 https://mahifx.slack.com/archives/C06TW3D8NMV/p1793602642195049
 
 
 ### inst-toxic-flow — INST-1 large toxic flow in retail book
 status: watching · since: 2026-10-05 · last: 2026-10-27
-State: Downgraded to watching: no INST-1 discussion since 10-27 (31d). On 11-27 Shyam separately removed whale counterparty 84000303 from the retail fast-hedge whitelist (see fast-hedge-whitelist). INST-1 began trading the NY retail book with large, highly toxic volumes that are internalised under the "Internalise <500k - INST" rule, causing most of the recent PnL drops. Shyam added INST-1 to the Retail Book fast-hedge whitelist on 10-05; no follow-up on whether it worked. On the 10-27 call Elan agreed that INST-tagged retail flow can be sent to Chi if it gets too toxic.
+State: Downgraded to watching: no INST-1 discussion since 10-27 (31d). On 11-27 Shyam separately removed whale counterparty 84000303 from the retail fast-hedge whitelist (see fast-hedge-whitelist). INST-1 traded large, toxic volumes in the NY retail book (internalised under "Internalise <500k - INST"), driving most PnL drops; added to the fast-hedge whitelist 10-05, no follow-up. On the 10-27 call Elan agreed INST flow can go to Chi if too toxic.
 Next: Shyam to review the effect on retail PnL and decide whether to route INST flow to Chi.
 Refs: https://mahifx.slack.com/archives/C06U76A7ZJR/p1791171597533909 https://mahifx.slack.com/archives/C06U76A7ZJR/p1793068905149339
 
 
 ### ioc-timeouts-chi — XAUUSD IoC orders timed out with no LP response (CHI)
 status: watching · since: 2026-10-22 · last: 2026-10-22
-State: Between 03:39 and 03:40 UTC on 10-22, 8 XAUUSD orders from the AXI-OZOrders session were brokered to UBS, JPM and DB at Toa CHI and got no ack or execution report, so they timed out and clients were sent cancels. Nathan asked Argamon to check with the LPs whether any were received or filled; Maitrya replied they cannot see the trades on either reactive or Mahi NYC, and Nathan acknowledged. Cause of the missing LP responses is not stated.
+State: Between 03:39 and 03:40 UTC on 10-22, 8 XAUUSD orders from the AXI-OZOrders session were brokered to UBS, JPM and DB at Toa CHI and got no ack or execution report, so they timed out and clients were sent cancels. Argamon cannot see the trades at the LPs; cause not stated.
 Refs: https://mahifx.slack.com/archives/C06TW3D8NMV/p1792644401138689 https://mahifx.slack.com/archives/C06TW3D8NMV/p1792646965509099
 
 
 ### xau-invalid-increment — XAU price increment rejects (TOA_CHI, B2PRIME)
 status: watching · since: 2026-09-09 · last: 2026-10-09
-State: No activity since 2026-10-09; downgraded to watching, no confirmation that B2PRIME fixed the increment. On 09-09 TOA_CHI/A_EXTERNAL_WASH rejected 410 XAU orders with INVALID_INCREMENT; Mahi pulled TOA_CHI from the market, changed the increment and re-added it at EOD. On 2026-10-09 B2PRIME XAU orders after the 10-08 rollover were all priced to 3dp and rejected on increment; Shyam asked Argamon to raise it with B2PRIME and Maitrya agreed. A PD incident was also raised in internal-toa-ops.
+State: No activity since 2026-10-09; downgraded to watching, no confirmation that B2PRIME fixed the increment. On 09-09 TOA_CHI rejected 410 XAU orders on INVALID_INCREMENT (Mahi changed the increment). On 10-09 B2PRIME XAU orders after the roll were priced to 3dp and rejected; Maitrya agreed to raise it with B2PRIME.
 Next: Argamon to get B2PRIME to price XAU to the right increment; Mahi to confirm rejects stopped.
 Refs: https://mahifx.slack.com/archives/C083GP5F1CL/p1788912414279449 https://mahifx.slack.com/archives/C06TW3D8NMV/p1791507691705119
 
 
 ### compass-26-4 — Compass 26.3 to 26.4 upgrade
 status: watching · since: 2026-09-26 · last: 2026-10-09
-State: 26.4 deployed to Toa LDN/CHI and APN1 on 09-26 (aeron inband metadata enabled for KRAKEN as a test). The NY retail env was staged on 10-09 with a weekend restart planned (CHG-2610-FX8E, Argamon told in mahi-argamon-operations); Liam flagged that argamon sets neither widening nor tightening adjustment params, so prices will widen/tighten by one increment on PSM signals after the upgrade and decided to let it go on; James approved the RC.
+State: 26.4 live on Toa LDN/CHI/APN1 since 09-26. NY retail staged 10-09 for a weekend restart (CHG-2610-FX8E); Liam noted argamon sets no widening/tightening params so prices move one increment on PSM signals, and let it go.
 Next: confirm NY upgrade went live and PSM overlays behaved at the open (no post-restart report seen).
 Refs: https://mahifx.slack.com/archives/C035H1VNCAD/p1790435088325269 https://mahifx.slack.com/archives/C06U76A7ZJR/p1791483328149119 https://mahifx.slack.com/archives/C06TW3D8NMV/p1791543787933719
 
@@ -195,11 +209,6 @@ status: closed · since: 2026-08-17 · last: 2026-11-01 · closed: 2026-12-02
 State: No activity since 2026-11-01; assumed resolved. CLIENT_PRICE_INSTI_LDN repeatedly went indicative after the EBS decommission and during roll; James accepts that (no reference-price fallback, deliberately). pricerInsti1 last alarmed 11-01 (12 of 35 models without reference prices); Daria asked whether to remove them.
 Refs: https://mahifx.slack.com/archives/C035H1VNCAD/p1786949906190919 https://mahifx.slack.com/archives/C035H1VNCAD/p1787003951012219 https://mahifx.slack.com/archives/C035H1VNCAD/p1792028629227619 https://mahifx.slack.com/archives/C035H1VNCAD/p1793571986506049
 
-
-### crypto-pricing — Toa crypto pricing outages and sizes
-status: closed · since: 2026-08-19 · last: 2026-09-21 · closed: 2026-11-23
-State: No activity since 2026-09-21; assumed resolved. APN1 crypto pricing dropped 09-13 and 09-21; root cause never posted.
-Refs: https://mahifx.slack.com/archives/C06TW3D8NMV/p1787099040590799 https://mahifx.slack.com/archives/C06TW3D8NMV/p1789286838789979 https://mahifx.slack.com/archives/C06TW3D8NMV/p1789997451357139
 
 ## Arc
 - 2026-06 — Centroid migration from OneZero completed; Centroid test trades through July.
