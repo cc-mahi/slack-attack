@@ -19,7 +19,7 @@ contacts:
   - {name: "Andreas Kleanthous / Mohamad Malkani / Rafik Mansour", role: "ops: futures notices", confidence: low}
   - {name: "Omar Maatouk", role: "ops: pricing / hedging config, LP NOP", confidence: low}
   - {name: "Ali Wehbe / Ahmad Hashem", role: "ops: energy futures specs, reject reports", confidence: low}
-last_catchup: 2026-12-07T08:12:22Z
+last_catchup: 2026-12-08T08:12:02Z
 status: active
 ---
 ## Now
@@ -37,10 +37,16 @@ Next: Analytics to check P&L and decide on a write-up; decide a weekend breach-l
 Refs: https://mahifx.slack.com/archives/C08T42TMKU3/p1796492497086839 https://mahifx.slack.com/archives/C08SYSMP0EB/p1796629501901889?thread_ts=1796491865.770519&cid=C08SYSMP0EB
 
 ### maint-window-move — Moving the weekly maintenance window to Sunday
-status: open · since: 2026-12-06 · last: 2026-12-06
-State: 12-06 Karen asked to move Mahi's weekly maintenance from Sat 11:01-11:59 UTC to Sun 3 PM DXB (11:00 UTC) after two weekend FIX incidents, so support is available on both sides. The Saturday slot was set in Aug to match a former crypto LP's downtime that Amana no longer uses; Noel gave a holding reply and asked for CMC's weekly crypto maintenance time. Account team (Rory) to pick up 12-07.
-Next: Amana to share CMC's crypto maintenance time; Rory/account team to agree the new slot.
-Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1796551291675769 https://mahifx.slack.com/archives/C08T42TMKU3/p1796552233306929
+status: open · since: 2026-12-06 · last: 2026-12-07
+State: 12-06 Karen asked to move Mahi's weekly maintenance from Sat 11:01-11:59 UTC to Sun 3 PM DXB (11:00 UTC) after two weekend FIX incidents. The Saturday slot was set in Aug to match a former crypto LP's downtime that Amana no longer uses; Noel gave a holding reply and asked for CMC's weekly crypto maintenance time. 12-07 internally Justin's view is that the window should not change; Amana needs better weekend cover and checks instead. James: patch pipeline preps pre-window, installs 11:01-11:04, skips the weekly reboot if already rebooted.
+Next: Amana to share CMC's crypto maintenance time; Rory/account team to reply to Karen (internal lean: keep window, improve weekend cover).
+Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1796551291675769 https://mahifx.slack.com/archives/C08T42TMKU3/p1796635874093879
+
+### aswaqi-book-tag — Separate flow tag/book for another part of Amana's business (ASWAQI)
+status: open · since: 2026-12-07 · last: 2026-12-07
+State: 12-07 Karen asked whether a new book/tag (e.g. ASWAQI) can be created to flag flow from another part of Amana's business, alongside BBOOK, ABOOK and SWAPFREE. Rory: possible; if it behaves like B book, positions, risk and hedging stay as the existing B book workflow. For separate PnL reporting and recs; Amana discussing internally.
+Next: Amana to decide whether and for which flow.
+Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1796639940110589 https://mahifx.slack.com/archives/C08SYSMP0EB/p1796649911442239
 
 ### beeks-arp-outage — Amana bridge cut off after the Sat 12-05 patch window (Beeks gateway ARP)
 status: open · since: 2026-12-05 · last: 2026-12-06
@@ -54,7 +60,6 @@ State: 12-06 Mohamad Malkani gave notice that SM7H and NG7G start 12-07, to be a
 Next: Mahi to check futures contract rolls are fully remapped at EOD; Daria to confirm CrudeOilG7 is live.
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1786993422025149 https://mahifx.slack.com/archives/C08SYSMP0EB/p1796592716370919
 
-
 ### nfp-lr-review — NFP: LR and skew on gold
 status: open · since: 2026-11-06 · last: 2026-12-04
 State: Recurring: 11-06 NFP B_CLIENTS_LDN had $28M volume with LR $0 and net skew about -$721. 12-04 NFP (Will's value-add-moments): 3 min $87M, LR $977 ($11/M), skew -$1,901 (-$22/M), net Mahi levers -$924; several clients' XAUUSD skew lost through the print, so a network pattern. Rory is lead; no result yet.
@@ -65,7 +70,6 @@ Refs: https://mahifx.slack.com/archives/C08T42TMKU3/p1793977507421709 https://ma
 status: open · since: 2026-12-03 · last: 2026-12-03
 State: 12-03 PH NOC reported REJECTSYSTEMERROR rejects on BTCUSD for account 39000697. Daria: RATE_LIMIT_EXCEEDED, triggered above 150 orders/s per counterparty; the account spams 0.000001 XBT orders, most filled; it should stay under the limit and send larger orders.
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1796276651745689 https://mahifx.slack.com/archives/C08SYSMP0EB/p1796277093709449
-
 
 ### ndx-price-flip — NDXUSD / NDXFUT price flipping, not publishing; indices/oil moved to A-book pricing market
 status: open · since: 2026-11-12 · last: 2026-12-03
@@ -85,7 +89,6 @@ State: 11-30 Nikos asked whether Mahi can execute with a market order when the h
 Next: Mahi (Kate) to answer Nikos's follow-up.
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1796022477653479 https://mahifx.slack.com/archives/C08SYSMP0EB/p1796026147597669
 
-
 ### cp-39001415-lr — Counterparty LR for a bursty XAUUSD client (39001415)
 status: open · since: 2026-11-17 · last: 2026-11-30
 State: 11-30 Shyam created the "39001415 - Roll & Twilight" LR profile (default values, not binding) for Nikos to edit; LR gives worse fills up to the cap, not rejects. 11-17 Rory offered burst options A (1M then 125k/500ms) or B (2M then 2M/10s, recommended; Will notes B degrades execution).
@@ -104,13 +107,11 @@ State: 11-27 Masri reported opposite C-book positions on different LPs (AUDUSD, 
 Next: Isaac to clean up the indices hedging rules (LPR, markets).
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1795777977973039 https://mahifx.slack.com/archives/C08SYSMP0EB/p1795784088985829
 
-
 ### fx-crosses-async — Async for FX crosses on the A book
 status: open · since: 2026-11-26 · last: 2026-11-26
 State: 11-26 Nikos asked whether turning on Async for FX crosses (A book) is just a matter of directing flow to the A book; Isaac said yes, routing and hedging are set up and testing is optional. Moving a client needs an Amana repoint plus pre-repoint positions for Mahi to adjust B into A. Nikos: no one moving yet.
 Next: Amana to decide whether and when to move clients.
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1795693557738829 https://mahifx.slack.com/archives/C08SYSMP0EB/p1795697787990009
-
 
 ### client-tag-passthru — Client login tag for CMC dynamic logins
 status: open · since: 2026-09-28 · last: 2026-11-25
@@ -118,20 +119,17 @@ State: 11-25 Nikos could not find markouts per tag in Yield Profiles; Isaac: the
 Next: Mahi to say whether tag 109 (or 90017) can be consumed and returned; Amana to extend tag 58 to more clients/instruments.
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1790602136754039 https://mahifx.slack.com/archives/C08SYSMP0EB/p1795602679174819
 
-
 ### gateway-split — Distribution gateway split (dist3 / HP dist4)
 status: open · since: 2026-10-23 · last: 2026-11-25
 State: 11-25 Isaac called the instrument split complete and began dropping the gateway throttle from 1/10ms to 1/8ms, aiming for 1/5ms or 2/10ms. FX/Metals stay on dist1/HP dist2; the rest moved to dist3/HP dist4 (11-11). Karen's question on removing a throttle unanswered.
 Next: Rory to answer Karen; Isaac to remove migrated symbols from dist1/HP dist2 at an EOD restart and keep stepping the throttle down.
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1792765304547529 https://mahifx.slack.com/archives/C08T42TMKU3/p1795598397306789
 
-
 ### delay-rule-client — Removing a lone client from the 500 ms delay rule
 status: open · since: 2026-11-24 · last: 2026-11-24
 State: 11-24 Masri could not remove a client from the 500 ms delay because he is the only client on that rule; Nikos then put the client on another profile (08:06 UTC). No Mahi reply yet.
 Next: Mahi to advise how to empty/remove the rule.
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1795506928637669 https://mahifx.slack.com/archives/C08SYSMP0EB/p1795507614464439
-
 
 ### weekend-reboot-outage — Gateways not relaunching after the weekly reboot (CFD/crypto down 11-21)
 status: open · since: 2026-11-21 · last: 2026-11-23
@@ -145,13 +143,11 @@ State: CLIENT_PRICE_VIP_LDN pricers added 10-08 (CMC only from 10-14). 11-19 Nik
 Next: Rory to add the VIP_CLIENTS_CFD session and Dist3 restart; Mahi to adjust depth/spread after Nikos's tuning.
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1791457134754879 https://mahifx.slack.com/archives/C08T42TMKU3/p1795084157976699
 
-
 ### last-look-tuning — Last look and TP slippage
 status: open · since: 2026-08-20 · last: 2026-11-20
 State: 11-20 a client's EURUSD fill took 500ms (arber rule last look). Nikos wants last look cut from 50ms to 25ms then 10-15ms.
 Next: Nathan to confirm minimum last-look setting; William to raise the VWAP price-generation issue internally.
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1787200767810479 https://mahifx.slack.com/archives/C08SYSMP0EB/p1795190587378189
-
 
 ### si-books — SI energies and SI indices books
 status: open · since: 2026-08-17 · last: 2026-11-18
@@ -159,12 +155,10 @@ State: SI PnL went blank repeatedly; fix MahiMain#1203 deployed 10-29. 11-18 SI 
 Next: confirm indices PnL shows at Monday's open and the riskReportingCore log shows the Graphite last-mids load line.
 Refs: https://mahifx.slack.com/archives/C08T42TMKU3/p1786981181951769 https://mahifx.slack.com/archives/C08T42TMKU3/p1795014015075649
 
-
 ### gold-hedger-params — Gold B-book hedge/unhedge parameters
 status: open · since: 2026-11-18 · last: 2026-11-18
 State: 11-18 Masri asked why gold B-book hedging and unhedging felt slow. Rory: hedging starts above 15M USD XAU notional and immediately above about 18M; unhedging starts once LP exposure exceeds client exposure, straight away if bigger by roughly 100-160 oz (moves with volatility), else after 5 minutes of staying bigger.
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1795012985651829 https://mahifx.slack.com/archives/C08SYSMP0EB/p1795016416372829
-
 
 ### fx-hedge-pool-nop — FX exotic hedging pool, NOP and hedger stalls
 status: open · since: 2026-11-10 · last: 2026-11-13
@@ -172,13 +166,11 @@ State: 11-10 USDTRY A-book hedger blocked (CMC too wide); LMAX for all FX with 5
 Next: Mahi to decide whether to lower the 50k clip/minimum on USDTRY/USDMXN and finish explaining normal quantity to Nikos; Isaac to add the max-spread alert; Mahi to confirm LMAX NOP limits for exotics once Omar hears back.
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1794312795036509 https://mahifx.slack.com/archives/C08SYSMP0EB/p1794546126185519
 
-
 ### spread-widening-check — Is the illiquid-hours spread widening still enabled?
 status: open · since: 2026-11-11 · last: 2026-11-11
 State: 11-11 Nikos asked Mahi to investigate spread widening during illiquid hours back in August. He knows it is an algo feature protecting against arbers on sudden moves but does not remember whether it is still enabled or whether the maximum widening was reduced.
 Next: Rory to check the current widening feature and its max-spread cap and reply to Nikos.
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1794384286346449 https://mahifx.slack.com/archives/C08SYSMP0EB/p1794384343189959
-
 
 ### xpt-xpd-exposure — XPT/XPD A-book exposure stuck (hedger blocked)
 status: open · since: 2026-11-11 · last: 2026-11-11
@@ -186,13 +178,11 @@ State: 11-11 Masri flagged XPD/XPT A House exposure. Rory: built up since pricin
 Next: Rory to answer Nikos's last question and add alerting for a persistently blocked hedger; further hedger-rule review.
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1794385645413669 https://mahifx.slack.com/archives/C08SYSMP0EB/p1794400320702809
 
-
 ### dax-spread-vs-cmc — DAXFUT-Z spread wider than CMC
 status: open · since: 2026-11-10 · last: 2026-11-10
 State: On 11-10 Nikos said CMC is the main LP for DAX futures but Mahi's client spread does not follow CMC; Rory saw a different comparison on his side; Nikos posted a Light-vs-CMC spread comparison (Mahi significantly wider) and asked Mahi to act as clients complain.
 Next: Rory to investigate the DAXFUT-Z spread config against CMC and reply.
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1794297408817199 https://mahifx.slack.com/archives/C08SYSMP0EB/p1794297567238929
-
 
 ### fx-bbook-roll-pnl — FX B-book PnL differs Friday close vs Sunday roll
 status: open · since: 2026-11-09 · last: 2026-11-09
@@ -200,20 +190,17 @@ State: Nikos noted FX B-book at -28.9K from Friday close vs -17.4K at the Sunday
 Next: Mahi to decide whether to fix weekend price reload after restart and update Nikos.
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1794238430106659 https://mahifx.slack.com/archives/C08SYSMP0EB/p1794240841128049
 
-
 ### ibxeur-precision — IBXEUR rejections at Jump (1dp prices)
 status: open · since: 2026-11-09 · last: 2026-11-09
 State: 11-09 IBXEUR rejections (E35EUR first reported); Rory: fills at JUMP_CENTROID, which accepts only 1dp prices. Rory agreed to change the config (min/step size 1) by EOD.
 Next: Rory to confirm the IBXEUR precision change was applied.
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1794228473570299 https://mahifx.slack.com/archives/C08SYSMP0EB/p1794233939269029
 
-
 ### analytics-data-asks — Yield profiles, party IDs and data access
 status: open · since: 2026-08-17 · last: 2026-11-09
 State: 11-09 Nikos found TRADEVOLUME in riskreportingmetrics resetting after a restart; Nathan: no volume lost, gave workaround queries, creating a dev ticket; skew PnL (PRICINGBENCHMARKMIDLIFETIMEPNL) same-issue question unanswered. FP fee YTD: B_GOLD_CLIENTS_LDN double counts B_CLIENTS_LDN.
 Next: Isaac to confirm the FP YTD figure excluding the B_GOLD double count; Nathan to file the TRADEVOLUME ticket and answer on skew PnL.
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1786982712342769 https://mahifx.slack.com/archives/C08SYSMP0EB/p1794221465833699
-
 
 ### crude-futures-pricing — Crude oil futures price missing from CMC, switch to IG
 status: watching · since: 2026-12-02 · last: 2026-12-04
@@ -226,18 +213,15 @@ status: watching · since: 2026-12-02 · last: 2026-12-02
 State: 12-02 16:15 UTC PagerDuty flagged hybridHedgerSwapfree1 down; Isaac restarted it. No confirmation yet that it is healthy.
 Refs: https://mahifx.slack.com/archives/C08T42TMKU3/p1796228118788049 https://mahifx.slack.com/archives/C08T42TMKU3/p1796228132903929
 
-
 ### friday-hedger-off — Weekly Friday gold B-book hedger switch-off
 status: watching · since: 2026-11-06 · last: 2026-11-22
 State: 11-22 Daria updated the expected-status alert for the weekend-off gold hedgers. Amana turns the gold B-book hedgers off every Friday night.
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1793996267458159 https://mahifx.slack.com/archives/C08SYSMP0EB/p1795360163943539
 
-
 ### dashboard-releases — Dashboard deploys and fixes
 status: watching · since: 2026-08-26 · last: 2026-11-08
 State: Mahi ships dashboard-only releases to Amana PROD roughly weekly; NOC checks clean through 11-22.
 Refs: https://mahifx.slack.com/archives/C08T42TMKU3/p1787731205446379 https://mahifx.slack.com/archives/C08SYSMP0EB/p1794175624367319
-
 
 ### ng-depth-feed — Natgas client depth (TOB only) on the light feed
 status: watching · since: 2026-11-06 · last: 2026-11-06
@@ -245,13 +229,11 @@ State: Downgraded to watching (no activity since 11-06). 11-06 Karen and Hadeel 
 Next: Amana (Karen/Hadeel) to confirm depth now arrives; Rory to confirm the change went through.
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1793972045779729 https://mahifx.slack.com/archives/C08SYSMP0EB/p1793981700994789
 
-
 ### manual-intervention — Manual risk transfers and desk processes
 status: watching · since: 2026-11-04 · last: 2026-11-05
 State: Downgraded to watching (no activity since 11-05). 11-04 SI energies (CL) swung +20k to -90k; Mahi manual risk transfer saved about $177k. 11-05 Nikos wants a defined manual-intervention process; Isaac and Will plan a protocol and runbooks; no news calendar.
 Next: Isaac to send Nikos the energies VaR and saving; Mahi to draft the manual intervention protocol with Nikos.
 Refs: https://mahifx.slack.com/archives/C08T42TMKU3/p1793811329971989 https://mahifx.slack.com/archives/C08T42TMKU3/p1793865062079869
-
 
 ### min-size-rejects — Below-minimum reject storms after quantity-rule changes
 status: watching · since: 2026-11-01 · last: 2026-11-04
@@ -271,13 +253,11 @@ State: Downgraded to watching (no activity since 11-02; continuity-pool LP match
 Next: Mahi to answer Nikos on continuity-pool LP matching per CFD; dev to root-cause the restart gap.
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1793346104217759 https://mahifx.slack.com/archives/C08SYSMP0EB/p1793602301837479
 
-
 ### fx-metals-rollout — FX B-book and XPT/XPD go-lives
 status: watching · since: 2026-09-25 · last: 2026-11-02
 State: Downgraded to watching (no activity since 11-02; go-lives done). 11-02 USDMXN flow moved onto Mahi; MXN to SI 11-05. FX B-book live 10-14 (USD majors, no hedger by Amana's choice); 10-19 FX execution aggregation enabled.
 Next: Rory to clarify the all-FX hedger execution config with Nikos; confirm FX qty config and spread aggregation.
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1790335963373189 https://mahifx.slack.com/archives/C08SYSMP0EB/p1793632582556009
-
 
 ### hp-indices-energies — Indices and energies onto Mahi_A_HP
 status: watching · since: 2026-10-20 · last: 2026-10-29
@@ -285,44 +265,28 @@ State: Watching (no activity since 10-29). Indices and energies live on Mahi_A_H
 Next: Mahi to apply Hadeel's 10-26 indices Min/Step sheet and answer Nikos on market-closed trading; Amana to answer Shyam on disabling hybridHedgerIndicesSI1 17:00-18:00 NY and say whether NDX futures need 0.01.
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1792497820771659 https://mahifx.slack.com/archives/C08SYSMP0EB/p1793285687915249
 
-
 ### pricing-load-latency — Pricing model load and latency
 status: watching · since: 2026-08-20 · last: 2026-10-28
 State: Watching (no activity since 10-28). 219 instruments on CLIENT_PRICE_LDN caused an XAU/XAG gap 08-20; 10-23 unannounced 10ms A_CLIENTS throttle; 10-28 Karen asked for a Centroid tick capture.
 Next: William to remove the 10ms A_CLIENTS throttle and explain the 40ms gap; Isaac to run the Centroid capture for Karen; Isaac to complete the instrument reduction on CLIENT_PRICE_LDN.
 Refs: https://mahifx.slack.com/archives/C08T42TMKU3/p1787240208405969 https://mahifx.slack.com/archives/C08SYSMP0EB/p1793198412378569
 
-
 ### hp-gateway-precision — High-precision (HP2) gateway and quantity precision
 status: watching · since: 2026-08-13 · last: 2026-10-23
-State: Watching (quiet since 10-23). HP2 gateway (8dp) live after 08-18; 08-23 XAU/XAG increment mismatch rejected ~120k orders.
-Next: Amana to fix HP vs non-HP account routing; Mahi dev to fix the 1e-8 over-fill, confirm the permanent quantityDefinition fix is live and send Nikos the (unsent) RCA response.
+State: Quiet since 10-23. HP2 gateway (8dp) live after 08-18; 08-23 XAU/XAG increment mismatch rejected ~120k orders.
+Next: Amana to fix HP vs non-HP account routing; Mahi dev to fix the 1e-8 over-fill, confirm quantityDefinition fix is live, send Nikos the RCA response.
 Refs: https://mahifx.slack.com/archives/C08T42TMKU3/p1786632001568829 https://mahifx.slack.com/archives/C08SYSMP0EB/p1792769478527769
-
 
 ### outage-rcas — Outages with written RCAs
 status: watching · since: 2026-09-05 · last: 2026-10-16
-State: (no activity since 10-16) 09-05 weekend crypto outage; 10-14 CMC froze SPX/NDX 16 min; 10-16 17 XAUUSD fills force-cancelled. 11-21: see weekend-reboot-outage.
-Next: Mahi to raise the user-create/CEP-core engineering ticket; Mahi to decide whether to add non-CMC hedge routing for NDXUSD.
+State: Quiet since 10-16. 09-05 weekend crypto outage; 10-14 CMC froze SPX/NDX 16 min; 10-16 17 XAUUSD fills force-cancelled. 11-21: see weekend-reboot-outage.
+Next: Mahi to raise the user-create/CEP-core engineering ticket; Mahi to decide on non-CMC NDXUSD hedge routing.
 Refs: https://mahifx.slack.com/archives/C08T42TMKU3/p1788769386806729 https://mahifx.slack.com/archives/C08T42TMKU3/p1792168920916789
-
-
-### gcex-indices-lp — GCEX as second LP for indices
-status: closed · since: 2026-10-16 · last: 2026-10-22 · closed: 2026-11-23
-State: Superseded by the 10-21 decision to stop trading with GCEX; no activity since 10-22.
-Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1792148151058599 https://mahifx.slack.com/archives/C08T42TMKU3/p1792664415225229
-
 
 ### hedger-execution — Hedger partial-fill crashes and swapfree sizing
 status: closed · since: 2026-08-18 · last: 2026-09-28 · closed: 2026-11-30
 State: No activity since 09-28; assumed resolved (crash fixed 08-23; rules re-tuned 09-28).
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1787084603512219 https://mahifx.slack.com/archives/C08SYSMP0EB/p1790584111487529
-
-
-### gold-24-7 — 24/7 XAU pricing
-status: closed · since: 2026-08-24 · last: 2026-09-21 · closed: 2026-11-23
-State: No activity since 09-21;
-Refs: https://mahifx.slack.com/archives/C08T42TMKU3/p1787559144038639 https://mahifx.slack.com/archives/C08T42TMKU3/p1789983776166919
 
 ## Arc
 - 2026-04-30 — Amana management happy with Mahi; goal is all flow through Mahi
