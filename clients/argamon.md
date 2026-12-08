@@ -16,7 +16,7 @@ contacts:
   - {name: "Tom McLean", role: "Argamon ops / daily trading monitoring", confidence: low}
   - {name: "Hafiz Mehmood", role: "Argamon back-office / analytics tables", confidence: low}
   - {name: "Maitrya Anupam", role: "Argamon ops (copied on bridge migration)", confidence: low}
-last_catchup: 2026-12-07T08:12:03Z
+last_catchup: 2026-12-08T08:12:02Z
 status: active
 ---
 
@@ -24,6 +24,12 @@ status: active
 Argamon (Afterprime workspace) is growing beyond FX/XAUUSD into CFD indices via Jump (brokered, internalisation and skew now on) and is pushing for 500:1 leverage, which Mahi sims do not clearly support. NY Centroid bridge moved to PXM on the weekend of 2026-09-26; Compass 26.4 went on the weekend of 2026-10-10. Retail NY book is weak: toxic INST-1 flow, XAUUSD news-event hedging cost. On 2026-10-21 the retail FX book moved to a 500k G8 inventory cap (G8-Cap) to support higher leverage; being monitored. On 2026-10-27 Argamon asked for all FX on the new risk model; GTS HRP was pulled from NY pools and hedgers. Toa last-look tolerance 0 (from 2026-10-28) was reset on 2026-11-03 and TOA_CHI is back in gold hedging; on the 2026-11-02 call Argamon asked to extend cap internalisation beyond G8 (250k), explore B-booking soft CPs, and try PSM in beta.
 
 ## Streams
+
+### cp-classification-108821 — Counterparty 108821 brokered after quiet spell
+status: open · since: 2026-12-07 · last: 2026-12-07
+State: Tom asked on 2026-12-07 why counterparty 108821, whose Sept 14-18 USDJPY flow was toxic but internalised, is now brokered despite better December flow (back since 2026-12-02). Cameron Hughes confirmed the cause: the 28-day rolling check tagged it for brokering on 2026-10-15 when the early-week trades rolled out, and with no later trades nothing re-scored it, so the tag persisted into December. September is now out of the window and December is judged alone; Mahi offered to remove it from the brokering list manually.
+Next: Tom to say whether Mahi should take 108821 off the brokering list now (thread had 4 replies, not visible).
+Refs: https://mahifx.slack.com/archives/C06TW3D8NMV/p1796652810265119 https://mahifx.slack.com/archives/C06TW3D8NMV/p1796654868944559
 
 ### cfd-indices-rollout — CFD / indices via Jump into Compass
 status: open · since: 2026-08-24 · last: 2026-12-04
@@ -82,14 +88,14 @@ Next: Watch PSM widening/tightening effect on pricing.
 Refs: https://mahifx.slack.com/archives/C06U76A7ZJR/p1786964189701069 https://mahifx.slack.com/archives/C06U76A7ZJR/p1791483328149119 https://mahifx.slack.com/archives/C06U76A7ZJR/p1791866233863029
 
 ### pxm-ldn-toa — Toa LDN and PXM connectivity
-status: watching · since: 2026-07-21 · last: 2026-10-08
-State: Downgraded to watching, no activity since 2026-10-08. Toa LDN sessions to Argamon's PXM: ClientID via tag 448/452=3 was configured 2026-07-21; the Toa crypto session to PXM LD lost sequence numbers on 2026-09-20 (reset requested; running over internet pending xconnect). On 2026-10-08 two simultaneous XAUUSD orders showed different fills; Levi found PXM keeps price improvement by default and will configure it to pass all slippage through to the client, then re-enable on 2026-10-09; James agreed PXM should pass orders through unmodified.
+status: closed · since: 2026-07-21 · last: 2026-10-08 · closed: 2026-12-08
+State: No activity since 2026-10-08; assumed resolved. Toa LDN sessions to Argamon's PXM: ClientID via tag 448/452=3 was configured 2026-07-21; the Toa crypto session to PXM LD lost sequence numbers on 2026-09-20 (reset requested; running over internet pending xconnect). On 2026-10-08 two simultaneous XAUUSD orders showed different fills; Levi found PXM keeps price improvement by default and will configure it to pass all slippage through to the client, then re-enable on 2026-10-09; James agreed PXM should pass orders through unmodified.
 Next: Levi to confirm the PXM config change worked (not seen); xconnect for the crypto session.
 Refs: https://mahifx.slack.com/archives/C06TW3D8NMV/p1784590345336939 https://mahifx.slack.com/archives/C06TW3D8NMV/p1789872139334399 https://mahifx.slack.com/archives/C06TW3D8NMV/p1791464526120859
 
 ### retail-toxic-flow — Retail NY book PnL and toxic flow
-status: watching · since: 2026-07-24 · last: 2026-10-05
-State: Downgraded to watching, no activity since 2026-10-05. Retail NY volume is down roughly 50% month on month (2026-07) and the book has been weak; INST-1 started trading with large, highly toxic volumes and the Internalise <500k - INST rule means Mahi took the hit. Shyam added INST-1 to the Retail Book fast-hedge whitelist on 2026-10-05; weekly PnL was $18k in the week to 2026-08-20 but noted as lucky on XAUUSD moves.
+status: closed · since: 2026-07-24 · last: 2026-10-05 · closed: 2026-12-08
+State: No activity since 2026-10-05; assumed resolved. Retail NY volume is down roughly 50% month on month (2026-07) and the book has been weak; INST-1 started trading with large, highly toxic volumes and the Internalise <500k - INST rule means Mahi took the hit. Shyam added INST-1 to the Retail Book fast-hedge whitelist on 2026-10-05; weekly PnL was $18k in the week to 2026-08-20 but noted as lucky on XAUUSD moves.
 Next: Watch whether the whitelist reduces the PnL drops.
 Refs: https://mahifx.slack.com/archives/C06U76A7ZJR/p1784863388281539 https://mahifx.slack.com/archives/C06U76A7ZJR/p1791171597533909
 
