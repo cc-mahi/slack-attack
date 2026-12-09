@@ -14,7 +14,7 @@ contacts:
   - {name: "Kate B", role: "Base Markets - client contact (A book hedger, LMAX/Scope accounts, group codes)", confidence: low}
   - {name: "Aytugan Khafizov", role: "FastMT/Tegis - integration contact (Centroid setup, TEM config)", confidence: low}
   - {name: "Anatoly", role: "Base Markets / Tegis - sign-off contact for TEM switch", confidence: low}
-last_catchup: 2026-12-08T08:12:02Z
+last_catchup: 2026-12-09T08:12:33Z
 status: active
 ---
 
@@ -30,10 +30,10 @@ Next: Mahi (Daria Horton) to confirm pricing after the EOD restarts and set up t
 Refs: https://mahifx.slack.com/archives/C09D8V41JAG/p1796268569646639 https://mahifx.slack.com/archives/C09D8V41JAG/p1796274784020969
 
 ### group-additions-1019 — Base requests for new A/B book MT groups in Compass config
-status: open · since: 2026-10-19 · last: 2026-11-26
-State: Recurring request type. On 2026-10-19 Kate (Base) asked for three A book and four B book USD MT groups, done the same day. On 2026-10-21 she asked for two more A book groups and one B book group; no Mahi reply seen. On 2026-11-26 she asked for two more B book groups (AUD-MU-RZ-LOW-X, USD-MU-RZ-LOW-X) and two A book groups (AUD-MU-RZ-LOW-S, USD-MU-RZ-LOW-S); Shyam Hari acknowledged ("sure thing"). Whether the 10-21 groups were ever added is unconfirmed.
-Next: Mahi (Shyam Hari / Kate Stagg) to add the 11-26 groups, and confirm the 10-21 ones exist.
-Refs: https://mahifx.slack.com/archives/C09D8V41JAG/p1792404682249699 https://mahifx.slack.com/archives/C09D8V41JAG/p1795676030859579
+status: open · since: 2026-10-19 · last: 2026-12-09
+State: Recurring request type. On 2026-10-19 Kate (Base) asked for three A book and four B book USD MT groups, done the same day. On 2026-10-21 she asked for two more A book groups and one B book group; no Mahi reply seen. On 2026-11-26 she asked for two more B book and two more A book groups; Shyam Hari acknowledged. On 2026-12-09 she asked for real\USD-MU-SD-NAS-S and Shyam Hari added it under the A book the same morning. Whether the 10-21 and 11-26 groups were added is unconfirmed.
+Next: Mahi (Shyam Hari / Kate Stagg) to confirm the 10-21 and 11-26 groups exist.
+Refs: https://mahifx.slack.com/archives/C09D8V41JAG/p1792404682249699 https://mahifx.slack.com/archives/C09D8V41JAG/p1796797865651879
 
 ### margin-call-1112 — Base margin called 2026-11-12; Mahi clearing risk, LP positions to move SCOPE to LMAX
 status: open · since: 2026-11-12 · last: 2026-11-12
