@@ -10,7 +10,7 @@ channels:
   internal-toa-ops: C035H1VNCAD
   toa-nado-shared: C09RGU1T1GE
 contacts: []
-last_catchup: 2026-12-08T08:12:50Z
+last_catchup: 2026-12-09T08:13:47Z
 status: active
 ---
 
@@ -26,6 +26,12 @@ status: open · since: 2026-12-07 · last: 2026-12-08
 State: On 12-07 about 100 orders to Jane St from Toa Argamon LDN were rejected (PagerDuty incident) because the SOR passed on the client order's minimum quantity of 100 while the JANE_HR_LDN venue minimum is 1000; Daria found no config that takes the larger minimum to satisfy both (example order 500k USD). On 12-08 Lee pushed a fix to 26.4, pending release.
 Next: release the 26.4 fix to Toa Argamon LDN and confirm no further Jane St min-qty rejects.
 Refs: https://mahifx.slack.com/archives/C035H1VNCAD/p1796681489306609 https://mahifx.slack.com/archives/C035H1VNCAD/p1796703727130699
+
+### cme-hedger-chi — hedgerHrpCME1 and COMEX/CME gateway outages on CHI
+status: open · since: 2026-07-21 · last: 2026-12-08
+State: hedgerHrpCME1 keeps going down on CHI. On 09-07 a `hedging.rules.profiles.profileDefinitions` edit caused "No rule for converting: XAU to: ZAR", and Leonardo reverted it via the LDN audit log (audit does not replicate between regions). On 08-30 propTrader1HrpChi1 was down after the weekend restart because a profile mapping pointed at expired MGCQ6; Nathan repointed it to MGCZ6. On 09-27 the hedger tripped on order breaches and ordersCME1/ordersCOMEX1 were stuck in starting; Lee left the hedger off, turned it back on, and said he would fix ordersCOMEXMarex1 later. On 11-25 Shyam flagged (PagerDuty) that gold hedging on Toa Args CHI is still on the Dec contracts although the market has rolled to Feb; James announced the roll at 11:22 UTC: Dec close-only since 11:11 GMT, new gold hedging goes into Feb (GCG7/MGCG7) and silver into Mar; whether the hedger profile mapping was repointed is not confirmed. On 12-08 at 22:04Z Lee restarted the CME gateways in Chicago to pick up new session credentials; no outcome posted.
+Next: confirm the CME gateways came back after the 12-08 credentials restart; confirm gold hedging profile mapping points at the Feb contracts (as Nathan did for MGCQ6 to MGCZ6 on 08-30); Lee to fix ordersCOMEXMarex1.
+Refs: https://mahifx.slack.com/archives/C035H1VNCAD/p1784613134154519 https://mahifx.slack.com/archives/C035H1VNCAD/p1788800584804799 https://mahifx.slack.com/archives/C035H1VNCAD/p1795605763725059 https://mahifx.slack.com/archives/C035H1VNCAD/p1796767467165809
 
 ### ldn-beeks-xconnect — Argamon LDN trading-1 cannot reach Beeks cross-connect gateway
 status: open · since: 2026-12-06 · last: 2026-12-06
@@ -51,12 +57,6 @@ State: On 11-26 Maten flagged four XAG/USD forward trades (value date 2026-11-30
 Next: James to follow up on the forwarded report (route for XAG forwards).
 Refs: https://mahifx.slack.com/archives/C035H1VNCAD/p1795702942965179 https://mahifx.slack.com/archives/C035H1VNCAD/p1795703704149239
 
-### cme-hedger-chi — hedgerHrpCME1 and COMEX/CME gateway outages on CHI
-status: open · since: 2026-07-21 · last: 2026-11-25
-State: hedgerHrpCME1 keeps going down on CHI. On 09-07 a `hedging.rules.profiles.profileDefinitions` edit caused "No rule for converting: XAU to: ZAR", and Leonardo reverted it via the LDN audit log (audit does not replicate between regions). On 08-30 propTrader1HrpChi1 was down after the weekend restart because a profile mapping pointed at expired MGCQ6; Nathan repointed it to MGCZ6. On 09-27 the hedger tripped on order breaches and ordersCME1/ordersCOMEX1 were stuck in starting; Lee left the hedger off, turned it back on, and said he would fix ordersCOMEXMarex1 later. On 11-25 Shyam flagged (PagerDuty) that gold hedging on Toa Args CHI is still on the Dec contracts although the market has rolled to Feb; James announced the roll at 11:22 UTC: Dec close-only since 11:11 GMT, new gold hedging goes into Feb (GCG7/MGCG7) and silver into Mar; whether the hedger profile mapping was repointed is not confirmed.
-Next: confirm gold hedging profile mapping points at the Feb contracts (as Nathan did for MGCQ6 to MGCZ6 on 08-30); Lee to fix ordersCOMEXMarex1.
-Refs: https://mahifx.slack.com/archives/C035H1VNCAD/p1784613134154519 https://mahifx.slack.com/archives/C035H1VNCAD/p1788800584804799 https://mahifx.slack.com/archives/C035H1VNCAD/p1795605763725059
-
 ### pnl-var-alerting — PnL-drop, VaR and not-ticking alert noise
 status: watching · since: 2026-06-25 · last: 2026-11-02
 State: HRP_CLIENTS_NET PnL-drop alerts recur on LDN. James raised `monitoring.pnlDrop` limits on 2026-08-11 because Toa is running more risk. Leonardo flagged a -16,953 in 8 minutes drop on 09-11 with no follow-up. The 08-27 high-VaR alert was CHI and had cleared. On 08-31 Justin asked for auto-resolve on cleared-risk alerts, and James pointed at MXC-66. No tuning change after the 08-11 limit rise. On 2026-11-02 Daria said not-ticking alerts fire regularly around roll for ISAM_NW_LDN (down about 16:20-18:00 NY) and KGI_RCTV_NYC (about 16:50-18:15 NY) and asked whether to extend the alert threshold or disable monitoring for them; one thumbs-up, no decision seen.
@@ -69,17 +69,16 @@ State: EBS decommission removed `EBS_IMP_CHI`, which LDN insti pricing relied on
 Next: Downgraded to watching: no activity for 31 days. Toa/Argamon to answer whether those futures (and the 12 failing models) should be priced or removed; Elan to follow up with CBOE on liquidity.
 Refs: https://mahifx.slack.com/archives/C035H1VNCAD/p1787002323906439 https://mahifx.slack.com/archives/C035H1VNCAD/p1787003951012219 https://mahifx.slack.com/archives/C035H1VNCAD/p1792028629227619 https://mahifx.slack.com/archives/C035H1VNCAD/p1793571986506049
 
-### argamon-relays — Argamon-raised issues relayed from mahi-argamon-operations
-status: watching · since: 2026-08-19 · last: 2026-10-09
-State: Argamon issues reach this channel as forwards from Daria, William Denny and James. XBTJPY min-size and distribution config was updated (08-19) but Lee found no explicit 0.01 source. On 2026-09-21 Argamon raised an issue that William and James forwarded; its content is not visible in-channel. 2026-10-09 Shyam flagged XAUUSD invalid-increment rejects from B2PRIME, and Lee said he would raise it with Levi in `mahi-argamon-operations`.
-Next: Lee to raise the B2PRIME increment rejects with Argamon. Downgraded to watching: no activity for 35 days.
-Refs: https://mahifx.slack.com/archives/C035H1VNCAD/p1787118229196849 https://mahifx.slack.com/archives/C035H1VNCAD/p1789997987559629 https://mahifx.slack.com/archives/C035H1VNCAD/p1791507126707139
-
 ### arg-chi-disk — Argamon CHI /app/fx/apps/mahifx at 90%
 status: watching · since: 2026-10-05 · last: 2026-10-11
 State: Disk alert on 2026-10-05. Most space is model weights under `common/var`, plus EBS data that James said can be deleted. On 10-11 Nathan extended the volume by 50GB (422GB of 470GB, about 90%, down to about 80%) rather than the 200GB first proposed. Watching because EBS data deletion and model-weight growth are not confirmed.
 Next: someone to delete the EBS data.
 Refs: https://mahifx.slack.com/archives/C035H1VNCAD/p1791220309661789 https://mahifx.slack.com/archives/C035H1VNCAD/p1791711442423979
+
+### argamon-relays — Argamon-raised issues relayed from mahi-argamon-operations
+status: closed · since: 2026-08-19 · last: 2026-10-09 · closed: 2026-12-09
+State: No activity since 2026-10-09; assumed resolved. Argamon issues reach this channel as forwards from Daria, William Denny and James. XBTJPY min-size and distribution config was updated (08-19) but Lee found no explicit 0.01 source. On 2026-09-21 Argamon raised an issue that William and James forwarded; its content is not visible in-channel. 2026-10-09 Shyam flagged XAUUSD invalid-increment rejects from B2PRIME, and Lee said he would raise it with Levi in `mahi-argamon-operations`.
+Refs: https://mahifx.slack.com/archives/C035H1VNCAD/p1787118229196849 https://mahifx.slack.com/archives/C035H1VNCAD/p1789997987559629 https://mahifx.slack.com/archives/C035H1VNCAD/p1791507126707139
 
 ## Arc
 - 2025-09 — CVEX wound down (rebranded Pascal/Jetstream).
