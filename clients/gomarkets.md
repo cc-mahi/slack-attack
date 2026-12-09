@@ -19,7 +19,7 @@ contacts:
   - {name: "Orpheas Paphitis", role: "client — acknowledged channel/book changes 2026-08", confidence: low}
   - {name: "Regina", role: "client ops — Centroid bridge / FIX session incidents (older context)", confidence: low}
   - {name: "David", role: "client ops — execution-rule / pricing-model questions (older context)", confidence: low}
-last_catchup: 2026-12-08T08:11:49Z
+last_catchup: 2026-12-09T08:13:24Z
 status: active
 ---
 
@@ -27,6 +27,18 @@ status: active
 Active, metals-heavy broker client (XAUUSD) on a NYC Compass stack, hands-on and still learning the tooling (Cyprus staff in weekly training). Live threads: removing _HOLDING markets from visibility (asked 11-26); LP position re-sync (~$30M manual-hedge LP positions in B House; evening adjustments booked 2026-11-12, USDJPY B-to-A move still requested); LP-entity migration to AU venues cut over on 2026-11-02 (Finalto disabled, no AU entity yet); unwinding the _HOLDING books by EOD with LDN help, Radex risk-splitting residue plus an incoming MeanFin flow, and Go's gateway saturation from ~20 channels. Pricing smoothness is the live sensitive item: Kieran complained 2026-12-02 that Go's prices jump more than peers; Nathan replaced the shared skew override on the six non-EUR majors on 12-03 and is monitoring (7-day verdict); EURUSD skew signals changed 12-01. HOLDING FIX processes are gone; Go to drop its OZ adapters. A suspicious MINT LP feed was noted earlier. IG Fast Path (gold/silver) execution test attempted 2026-12-04, fell back; analysis due for the 12-08 meeting.
 
 ## Streams
+
+### fx-skew-jumpy — Kieran: Go price jumps more than peers; FX majors skew rule replaced
+status: open · since: 2026-12-01 · last: 2026-12-09
+State: Pricing spiked again on 2026-12-09 (04:01 UTC): Kieran posted an AUDCAD chart and said symbols needed fixing asap and asked Nathan to raise internally how such spikes can be spotted in future ("my number 1 hate"). Nathan made changes by 04:23 and Kieran replied "100x better"; the specific change is not stated. Earlier: on 2026-12-02 Kieran said Go's prices move too much versus IC, Vantage, Fusion, FP and Pepper (AUDUSD jumping non-stop); Shyam cut AUDUSD skew ceiling 0.3 to 0.1 pips. That evening Kieran posted an AI-assisted analysis: Go had the longest 1-minute wicks on six of seven majors (only EURUSD clean), with a near-constant ~0.6 pip whole-quote jump reverting in ~100 ms, which he reads as a mechanical feed or price-filter problem. Root cause per Nathan (2026-12-03): GBPUSD, NZDUSD, USDCAD, USDCHF, USDJPY and AUDUSD were all skewed by the same override; he moved them to a new skew rule (skews less often, smaller magnitude; counterfactual combined skew about -$1.3/M to $2.0/M over 3 days) and told Kieran it is in prod, FX majors excluding EURUSD. Mahi's skew-watch routine posted 1h reads showing skew on the changed pairs roughly flat to slightly lower ($2.79/M to $1.60/M; $2.44/M to $2.00/M) with its control moving the same way; verdict at day 7. Separately the 2026-12-01 EURUSD signal change (IFMS and Flow-thresh-98) took skew from $0.91/M to $2.85/M over two days.
+Next: Nathan to raise internally how price spikes can be detected earlier; to keep monitoring and tuning skew over the next few days; Kieran to confirm the charts look smoother; skew-watch reads at 6h, 1d, 7d.
+Refs: https://mahifx.slack.com/archives/C09J1DP2QQH/p1796191232467709 https://mahifx.slack.com/archives/C09J1DP2QQH/p1796270094129579 https://mahifx.slack.com/archives/CNF3WPNSK/p1796267598475859 https://mahifx.slack.com/archives/C09J1DP2QQH/p1796790319840599
+
+### lmax-reduce-only — Go asks LMAX_LDN set to reduce only
+status: open · since: 2026-12-08 · last: 2026-12-08
+State: On 2026-12-08 Will Rozet asked Mahi to put LMAX_LDN on reduce only and said Go will reverse it later that day; Nathan confirmed it was implemented. No reason given in channel.
+Next: Go to ask for the reversal; Mahi (Nathan) to revert when asked.
+Refs: https://mahifx.slack.com/archives/C09J1DP2QQH/p1796762374791669 https://mahifx.slack.com/archives/C09J1DP2QQH/p1796762604484149
 
 ### ig-demo-stream — IG DEMO / Fast Path price stream for latency comparison
 status: open · since: 2026-10-22 · last: 2026-12-07
@@ -39,12 +51,6 @@ status: open · since: 2026-11-06 · last: 2026-12-04
 State: 2026-12-04 NFP (13:30-13:33 UTC) read from Mahi's value-add-moments routine, posted by Will Carter with Nathan as lead: client books $41.2M in 3 min, LR $1,103 ($27/M vs $2/M baseline hour), skew billing counter $801 ($19/M vs $10/M), net Mahi levers $46/M; drivers are XAUUSD in the MU, AU and SC NYC B books. PSM is not mentioned. Marked not client-ready: 6% of release fills flagged off-market, price-path and execution check pending, then hand to client-highlights. Earlier read, 2026-11-06 (corrected): LR $2.3k on $48M ($48/M) across Go B_CLIENTS books, skew flat, but PSM only ~$245 and almost all on XAUUSD ($239); zero on majors, so either PSM is not wired there or did not fire into the release. The first post showed inflated figures (duplicate yieldprofiles rows, yen counted as dollars), corrected in-thread. Internal concern is the pitch that event minutes are where PSM earns for other clients.
 Next: Run /psm-health-check on Go (not seen done); complete the off-market fill check on the 12-04 NFP read before any client use.
 Refs: https://mahifx.slack.com/archives/CNF3WPNSK/p1793977091543839 https://mahifx.slack.com/archives/CNF3WPNSK/p1796395278633239
-
-### fx-skew-jumpy — Kieran: Go price jumps more than peers; FX majors skew rule replaced
-status: open · since: 2026-12-01 · last: 2026-12-03
-State: On 2026-12-02 Kieran said Go's prices move too much versus IC, Vantage, Fusion, FP and Pepper (AUDUSD jumping non-stop); Shyam cut AUDUSD skew ceiling 0.3 to 0.1 pips. That evening Kieran posted an AI-assisted analysis: Go had the longest 1-minute wicks on six of seven majors (only EURUSD clean), with a near-constant ~0.6 pip whole-quote jump reverting in ~100 ms, which he reads as a mechanical feed or price-filter problem. Root cause per Nathan (2026-12-03): GBPUSD, NZDUSD, USDCAD, USDCHF, USDJPY and AUDUSD were all skewed by the same override; he moved them to a new skew rule (skews less often, smaller magnitude; counterfactual combined skew about -$1.3/M to $2.0/M over 3 days) and told Kieran it is in prod, FX majors excluding EURUSD. Mahi's skew-watch routine posted 1h reads showing skew on the changed pairs roughly flat to slightly lower ($2.79/M to $1.60/M; $2.44/M to $2.00/M) with its control moving the same way; verdict at day 7. Separately the 2026-12-01 EURUSD signal change (IFMS and Flow-thresh-98) took skew from $0.91/M to $2.85/M over two days.
-Next: Nathan to keep monitoring and tuning skew over the next few days; Kieran to confirm the charts look smoother; skew-watch reads at 6h, 1d, 7d.
-Refs: https://mahifx.slack.com/archives/C09J1DP2QQH/p1796191232467709 https://mahifx.slack.com/archives/C09J1DP2QQH/p1796270094129579 https://mahifx.slack.com/archives/CNF3WPNSK/p1796267598475859
 
 ### au-lp-migration — LP migration to Go's Australian entity via *_HOLDING markets
 status: open · since: 2026-09-08 · last: 2026-12-02
