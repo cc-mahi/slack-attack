@@ -15,7 +15,7 @@ contacts:
   - {name: Layan, role: "GCC ops; posts daily Finalto gold fills asking Compass adjustment", confidence: low}
   - {name: Carl Tannous, role: "GCC ops; closes positions, escalates Finalto unresponsiveness", confidence: low}
   - {name: Khalil, role: "senior GCC contact above Youssef; pushed $70k compensation demand after 2026-05-15 XAGUSD incident", confidence: low}
-last_catchup: 2026-12-08T08:12:02Z
+last_catchup: 2026-12-09T08:14:00Z
 status: active
 ---
 ## Now
@@ -26,10 +26,10 @@ On 11-19 Youssef said GCC's flow looks sharp to its LPs and wants to discuss hed
 ## Streams
 
 ### layan-adjustments — Daily Finalto gold fill reports, Compass adjustment
-status: open · since: 2026-04-30 · last: 2026-12-07
-State: 12-07: Nael posted two Finalto gold fills (AM fix 4,581 oz long at 10:49 UTC, PM fix 1,555 oz short at 15:41); Rory acknowledged each within minutes and confirmed done in thread (10:57, 15:56). Almost every weekday ~15:00 UTC GCC ops (Layan, lately Nael) posts a gold long (occasionally short, sometimes silver) filled on Finalto (from 11-20 also Amana) and asks Mahi to adjust Compass; Rory, Cameron Hughes, William or Isaac Dann acknowledges and confirms. Since 11-04 Rory answers "will do" within minutes and usually confirms done same day, though confirmation sometimes lags 1-3 hours. 12-04: Nael's 1,504 oz gold long on Finalto (10:58) acknowledged by Rory within minutes and confirmed done at 11:21. 12-01: Nael's 828 oz short and Layan's 1,098 oz long acknowledged within minutes, no done-confirmation seen. Earlier gaps: GCC chased on 09-22, 10-07, 10-09, 10-13; no done-confirmation on 10-21, 10-27, 10-29. On 10-27 Compass showed 4,081 XAU vs the client's 6,404; positions aligned after Carl confirmed.
+status: open · since: 2026-04-30 · last: 2026-12-08
+State: 12-08: Nael posted the AM fix, 2,060 oz gold long on Finalto (12:41 UTC); Rory confirmed done at 15:18, a ~2.5h lag. 12-07: AM (4,581 oz long) and PM (1,555 oz short) fixes both acknowledged within minutes and confirmed done. Almost every weekday ~15:00 UTC GCC ops (Layan, lately Nael) posts a gold long (occasionally short, sometimes silver) filled on Finalto (from 11-20 also Amana) and asks Mahi to adjust Compass; Rory, Cameron Hughes, William or Isaac Dann acknowledges and confirms. Since 11-04 Rory answers "will do" within minutes and usually confirms done same day, though confirmation sometimes lags 1-3 hours. Earlier gaps: GCC chased on 09-22, 10-07, 10-09, 10-13; no done-confirmation on 10-21, 10-27, 10-29, 12-01.
 Next: Rory/ops to confirm the 10-21 gold and silver adjustment and the 10-09 2,572 oz Finalto gold adjustment to Layan; confirm each adjustment in thread same day.
-Refs: https://mahifx.slack.com/archives/C09PNC1MFAA/p1786976522444999 https://mahifx.slack.com/archives/C09PNC1MFAA/p1793117803222009 https://mahifx.slack.com/archives/C09PNC1MFAA/p1796145744628049 https://mahifx.slack.com/archives/C09PNC1MFAA/p1796658968732709
+Refs: https://mahifx.slack.com/archives/C09PNC1MFAA/p1786976522444999 https://mahifx.slack.com/archives/C09PNC1MFAA/p1793117803222009 https://mahifx.slack.com/archives/C09PNC1MFAA/p1796145744628049 https://mahifx.slack.com/archives/C09PNC1MFAA/p1796733714927579
 
 
 ### cmc-lp — CMC market data and order connections
@@ -39,12 +39,18 @@ Next: Liam to complete verify checks by 12-08 and confirm CMC logon succeeds; GC
 Refs: https://mahifx.slack.com/archives/C09PNC1MFAA/p1796169756355199 https://mahifx.slack.com/archives/C09QS1NUA80/p1796654530758639
 
 
+### beeks-route-1208 — 2026-12-08 Beeks BGP route change dropped GCC FIX sessions
+status: open · since: 2026-12-08 · last: 2026-12-08
+State: Inald Gjoni flagged (17:23 UTC 12-08) a ~25-30s disconnect, noticed by the client: Beeks made a BGP routing change for another IP in GCC's range and an upstream carrier briefly misrouted traffic while it propagated (NOCINT-865146, CHG-2612-NRF1; change record says ~50s, executed 10:19Z). Change record verified and closed 19:06Z. Second Beeks-related drop since the 10-16 outage; no client reply seen.
+Next: Mahi to decide whether to tell Youssef beyond what the client already flagged, given the open ld-network-incident follow-up.
+Refs: https://mahifx.slack.com/archives/C09QS1NUA80/p1796750582335569 https://mahifx.slack.com/archives/C09QS1NUA80/p1796753787338569
+
 ### lr-700106 — LR protection for tag 700106 after 5.2k oz position
-status: open · since: 2026-12-03 · last: 2026-12-04
-State: On 12-03 GCC (Nael) saw tag 700106 holding a 5.2k oz position and asked for the extra LR already applied to tag 700124 in the Asia session to be applied to 700106 immediately, to slip them if they trade it out in size. Rory (16:36 UTC): 700106 LR profile volume multiplier 2x and rate limit 100k to 50k; the channel notional cap change was reverted in favour of raising the global and per-channel LR profiles to 250 so the $/M cap binds at 250 $/M for 700106 and 100 $/M for other counterparty profiles; pricing model spreads for 3k and 5k oz up 50c as clearing that size takes about 45s. Will Carter: "Brilliant".
+status: open · since: 2026-12-03 · last: 2026-12-08
+State: 12-08 Rory: GCC up nearly 100k PnL this week, a large chunk from LR and price improvement on 700106, which is ~500M of 1.1bn weekly volume; he offered lowering LR on that tag, but Nael and Youssef want it kept through the Fed decision on 12-09. On 12-03 GCC (Nael) saw tag 700106 holding a 5.2k oz position and asked for the extra LR already applied to tag 700124 in the Asia session to be applied to 700106 immediately, to slip them if they trade it out in size. Rory (16:36 UTC): 700106 LR profile volume multiplier 2x and rate limit 100k to 50k; the channel notional cap change was reverted in favour of raising the global and per-channel LR profiles to 250 so the $/M cap binds at 250 $/M for 700106 and 100 $/M for other counterparty profiles; pricing model spreads for 3k and 5k oz up 50c as clearing that size takes about 45s. Will Carter: "Brilliant".
 On 12-04 700106 traded overnight (a 3.5k oz trade then several ~100 oz orders, sprayed across the book); Will Carter said the extra ~$20/M of LR kept the book above water for long enough (yield profiles linked in thread).
-Next: keep watching 700106 flow and slippage; no client reply visible.
-Refs: https://mahifx.slack.com/archives/C09QS1NUA80/p1796315767406059 https://mahifx.slack.com/archives/C09QS1NUA80/p1796381432642469
+Next: revisit 700106 LR level after the 12-09 Fed decision; keep watching flow and slippage.
+Refs: https://mahifx.slack.com/archives/C09QS1NUA80/p1796315767406059 https://mahifx.slack.com/archives/C09QS1NUA80/p1796743458312389
 
 ### compass-26-4-weekend — Compass 26.4 release staged for weekend reboot (CHG-2612-FH05)
 status: open · since: 2026-12-04 · last: 2026-12-04
