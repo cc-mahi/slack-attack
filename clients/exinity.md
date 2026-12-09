@@ -21,7 +21,7 @@ contacts:
   - {name: "Keshav Woottum", role: "ops — yield simulations, reporting", confidence: low}
   - {name: "George Moore", role: "ops — LP test-trade liaison, sim data", confidence: low}
   - {name: "Justin", role: "Exinity exec — CFD licence / commercial", confidence: low}
-last_catchup: 2026-12-08T08:11:49Z
+last_catchup: 2026-12-09T08:12:33Z
 status: active
 ---
 
@@ -31,6 +31,12 @@ Chuck-session and Centroid AUDSGD/AUDNOK FOKs expire at Wedbush LPs (send IoC). 
 Exinity is migrating LPs from Hidden Road to Wedbush. Open on Mahi: STRDPARTNER RCA and alert, PnL-drop alerts, XAU realignment, TradersHub A-book move, XCUUSD spreads, adaptive-skew sim owner, oil/silver futures.
 
 ## Streams
+
+### order-reject-queries — Reject and fill investigations
+status: open · since: 2026-09-21 · last: 2026-12-08
+State: On 2026-12-08 Louie asked what UBS's "liquidity temporarily unavailable" cancel meant; Nathan: UBS's own cancel reason; its EURUSD quote froze 17:24:45-17:33:14Z while still sent, looked best offer, UBS cancelled all orders, hedger filled on Jane Street 17:31Z (answered). On 2026-11-18 Samuel asked why API_111000021 gets cancels on XAU; Nathan found they are limit IoC XAUUSD buys of 950oz at Mahi's top-of-book offer with only ~100oz available, so they cancel with LIQUIDITY_VIOLATION while same-size market orders fill. Christian's 10-09 FIX-log request and Mukhammad's 10-02 XAU rejects: no outcome seen. The bridge must retry TPs; Mahi holds no pending TP/SL.
+Next: Christian to say what he needs from the FIX logs; Exinity to check its bridge retry behaviour.
+Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1790857668546679 https://mahifx.slack.com/archives/C0456LSHQQK/p1794981508143979 https://mahifx.slack.com/archives/C0456LSHQQK/p1796753594813769
 
 ### weekend-ops-reliability — Weekend restarts, FIX session windows, hedger recovery
 status: open · since: 2026-08-17 · last: 2026-12-06
@@ -103,12 +109,6 @@ status: open · since: 2026-11-20 · last: 2026-11-20
 State: Internal only. The trading-2 S3 tick uploader hung 2026-11-19 and the tickstore hit 100% at ~01:15Z on 2026-11-20, so tick data ~01:15-02:16Z is lost or truncated and some un-uploaded 2026-11-19 files were deleted. Lee restored space and crons by 04:32Z; ~260k files were still uploading. Fix (upload timeout, skip vanished files, cleaner lock) is merged in MfxCompassInfrastructure PR 1101 but not yet deployed to trading-2.
 Next: Infra-Deploy of PR 1101 to trading-2 with a change record; backlog upload to finish.
 Refs: https://mahifx.slack.com/archives/C040V9LNKT5/p1795142350003819 https://mahifx.slack.com/archives/C040V9LNKT5/p1795149262039629
-
-### order-reject-queries — Reject and fill investigations
-status: open · since: 2026-09-21 · last: 2026-11-18
-State: On 2026-11-18 Samuel asked why API_111000021 gets cancels on XAU; Nathan found they are limit IoC XAUUSD buys of 950oz at Mahi's top-of-book offer with only ~100oz available, so they cancel with LIQUIDITY_VIOLATION while same-size market orders fill. Open: Christian's 2026-10-09 FIX-log request and Mukhammad's 2026-10-02 XAU rejects have no outcome seen. The bridge must retry TPs; Mahi holds no pending TP/SL.
-Next: Christian to say what he needs from the FIX logs; Exinity to check its bridge retry behaviour.
-Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1790857668546679 https://mahifx.slack.com/archives/C0456LSHQQK/p1793756635298589 https://mahifx.slack.com/archives/C0456LSHQQK/p1794980608405509 https://mahifx.slack.com/archives/C0456LSHQQK/p1794981508143979
 
 ### si-insti-hedger-risk — SI Insti XAU hedger sat on risk, position transfer period
 status: open · since: 2026-11-17 · last: 2026-11-17
@@ -188,17 +188,6 @@ State: PrimeXM tag forwarding on CONNECT_FILLET lands in BIG_INSTI_CLIENTS_1 unl
 Next: Nathan to confirm the steps/books and help with the TradersHub adjustment.
 Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1788203770663179 https://mahifx.slack.com/archives/C0456LSHQQK/p1789471167917609 https://mahifx.slack.com/archives/C0456LSHQQK/p1791828427289149
 
-### velocity-nomura-onboard — Velocity (VTI C2C) and Nomura Elysium onboarding
-status: watching · since: 2026-08-21 · last: 2026-10-08
-State: No activity since 2026-10-08; downgraded to watching, Wedbush sign-off unconfirmed. William set up the Velocity VTI C2C connection (config 2026-09-02), tested Nomura's Elysium leg 2026-09-22 and made NOMURA_SW_WB live 2026-09-23. VELOCITY_WB test trades ran 2026-10-01; Rory confirmed pricing flowing 2026-10-08. Wedbush sign-off not seen.
-Next: Louie's test trade result; Wedbush conformance sign-off.
-Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1787314659822969 https://mahifx.slack.com/archives/C0456LSHQQK/p1789999351066319 https://mahifx.slack.com/archives/C0456LSHQQK/p1790864738809539 https://mahifx.slack.com/archives/C0456LSHQQK/p1791462553978629
-
-### insti-500ms-expiry — Institutional client sees ~500ms before orders expire
-status: closed · since: 2026-11-11 · last: 2026-11-11 · closed: 2026-12-07
-State: Rory found nothing on Mahi's side adding 500ms; Louie was to check two orders on Exinity's side. No reply since 2026-11-11; assumed resolved.
-Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1794419081666329 https://mahifx.slack.com/archives/C0456LSHQQK/p1794422570877219
-
 ### skew-ceiling-halved — Exinity halved retail skew ceiling for Thanksgiving
 status: closed · since: 2026-11-25 · last: 2026-11-30 · closed: 2026-12-01
 State: Retail ceiling halving applied 2026-11-26, then reverted; pricers restarted 2026-11-30.
@@ -208,6 +197,11 @@ Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1796060874653779
 status: closed · since: 2026-11-27 · last: 2026-11-27 · closed: 2026-11-30
 State: Kate added the "Futures B external Wash" rule to rule 32896 on 2026-11-27 so futures hedge like rule 0; confirmed.
 Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1795787460625069
+
+### insti-500ms-expiry — Institutional client sees ~500ms before orders expire
+status: closed · since: 2026-11-11 · last: 2026-11-11 · closed: 2026-12-07
+State: Rory found nothing on Mahi's side adding 500ms; Louie was to check two orders on Exinity's side. No reply since 2026-11-11; assumed resolved.
+Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1794419081666329 https://mahifx.slack.com/archives/C0456LSHQQK/p1794422570877219
 
 ### adausd-insti-rounding — Stale ADAUSD/DOGUSD on insti feeds
 status: closed · since: 2026-11-06 · last: 2026-11-06 · closed: 2026-12-07
@@ -223,6 +217,11 @@ Refs: https://mahifx.slack.com/archives/C040V9LNKT5/p1793646965293749
 status: closed · since: 2026-10-23 · last: 2026-10-26 · closed: 2026-11-26
 State: Live 2026-10-24; FI1 overflow 2026-10-26 fixed. Later alerts: signal-process-alerts.
 Refs: https://mahifx.slack.com/archives/C040V9LNKT5/p1793035385218119
+
+### velocity-nomura-onboard — Velocity (VTI C2C) and Nomura Elysium onboarding
+status: closed · since: 2026-08-21 · last: 2026-10-08 · closed: 2026-12-09
+State: No activity since 2026-10-08; assumed resolved, Wedbush sign-off never confirmed in channel. Velocity VTI C2C set up 2026-09-02, NOMURA_SW_WB live 2026-09-23, Velocity pricing flowing 2026-10-08.
+Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1787314659822969 https://mahifx.slack.com/archives/C0456LSHQQK/p1789999351066319 https://mahifx.slack.com/archives/C0456LSHQQK/p1790864738809539 https://mahifx.slack.com/archives/C0456LSHQQK/p1791462553978629
 
 ### copper-xcu-pricing — Copper (XCUUSD) stack and execution routing
 status: closed · since: 2026-08-21 · last: 2026-10-05 · closed: 2026-12-07
