@@ -15,16 +15,23 @@ contacts:
   - {name: "Richard Holman", role: "Velocity principal: pricing/hedging policy, commercial terms, prospect flow"}
   - {name: "Russell Hewson", role: "Velocity: sim data requests, Echo login"}
   - {name: "Liv Mottershead", role: "Velocity, joined Richard's team 2026-07", confidence: low}
-last_catchup: 2026-12-08T08:11:49Z
+last_catchup: 2026-12-09T08:13:48Z
 status: active
 ---
 ## Now
+12-09 Dan asked to move tag 911 from A to Prem; Celer FX tags 1067 Prem / 1068 A, USDCHF/USDJPY to follow.
 12-01 Mahi asked Dan for data on a new FX hedging client; Velocity says most wanted FX SI tags are internal/hedge tags and cannot be added. November value-add report in review: Will C and Denny settling on net book PnL plus a volume counterfactual. Fractional XAU on Mahi A still needs a client adapter fix (UAT).
 11-18/19 1034 off Prem and gold book healthier (client flow +$21/M at 1s, up $43/M since Monday); Mahi proposed a phased FX rollout to Richard (Celer tags on A feed, GBPJPY wants client details) and answered client 122's Prem-width complaint with network benchmarks. KAMA added to the Prem roll benchmark to stop 60-95c gold widening at 21:00 UTC; a 861 sale on 11-19 cost ~$600 when hedge orders to KAMA cancelled.
 11-16 1034 moved off Prem to A (13 exemptions remain, Will C wants them off), auto broker/arb classification and defensive LR live-ish; FX SI on 25 tags waiting on Richard.
-11-11 internal review: hedging loses 57% of round trips; commercials: volume-banded fee, contract draft with Will C then client CFO.
 
 ## Streams
+
+### flow-onboarding — Prospect datasets, new tags and tob size requests
+status: open · since: 2026-08-21 · last: 2026-12-09
+State: 12-09 08:06 UTC Dan asked to upgrade tag 911 (on feed A, 3 weeks of good flow, client wants tighter pricing) to Prem; unanswered. 12-08 Celer flow: Dan asked if it is only EURUSD/AUDUSD/GBPUSD; Denny asked if live on those, Dan said they were switched on last week then reverted to original pricing after something went wrong; Denny proposed letting EURUSD/AUDUSD/GBPUSD flow build, then adding USDCHF and USDJPY (yield profiles look ok); tags confirmed 1068 A / 1067 PREM. 11-18 Celer select clients switched on the A feed (FX only; Prem tag 1067, A tag 1068, expect 1068; Zendesk 23854); Denny asked for FX majors only, Dan's subscriptions trimmed to 9 pairs after one tag traded USDZAR to the street. Live yield profiles to be compared with the simulation. 11-16 Will C: Mahi will score each dataset at tradable spread net of hedge, check tag turnover, re-check at one and two weeks live, and give a Prem, A or not-yet call. 11-11 prospect dataset re-run: Denny +$85.15/M vs Dan's $125.85; unanswered. 11-03 Dan posted six contra tags for the A feed; no reply seen. 10-26 TF Global dataset lacks UTC timestamps and trade ID. Hantec asked for 500oz TOB (09-16); decision not yet communicated.
+Next: Denny: compare Celer live yield profiles vs sim. Mahi: answer Dan on $125.85 vs $85.15. Client: which dataset maps to which tag, whether 1034/371/372/367/1090 gave data. Mahi: assess the six contra tags for A feed. Client: re-send TF Global export with UTC timestamps. Mahi: reply on the 500oz TOB request; run SB1 FX sim.
+Refs: https://mahifx.slack.com/archives/C05NB72AGR2/p1787309743078989 https://mahifx.slack.com/archives/C05NB72AGR2/p1792062011672689 https://mahifx.slack.com/archives/C05NB72AGR2/p1794299892652179 https://mahifx.slack.com/archives/C05NB72AGR2/p1796803600318689
+
 ### tag-1107-sng — 1107Z5B99B3A0: hourly SNG reversal flow, winning more of it
 status: open · since: 2026-11-27 · last: 2026-12-02
 State: 12-02 11:30 UTC Will C posted the Compass yield profiles for 1107Z5B99B3A0 noting its PnL comes from high LR on the tag. 11-27 07:12 UTC Daria (internal) analysed 1107Z5B99B3A0, the account behind the recent gold gains: it trades in SNG on its active days, roughly hourly (not precisely), reversing direction each time. Mahi has taken 18% of its flow since it started, large orders split across a pool; most flow is one large order, so responding faster after the first order changes nothing for 80% of trades. SNG and SNGLDN are 50% wider than LDN/NY; bringing them in line or tighter would have won ~3.7k oz more over 10 days, $6.7k yield at 4 min, for about -$700 spread, at the cost of holding more risk at once in the SI book. 1107 tags were already on the 11-11 review list of losing tags.
@@ -73,12 +80,6 @@ State: 11-18 Will C: since turning off 1034 PnL is up $3.1k, and classified coun
 Next: Will C: Richard call on removing the 13 Prem exemptions; tell Dan when 1034 auto-classification is live on A; re-check 1009Z at ~$200M. Denny: answer Dan on rejected-flow what-if markouts; verify 1034 blacklist and the new reject rules work; alerts and pre-warning to clients. Will C/Dan: settle whether 1120 stays rejected and what is told to that client. Mahi: enable the premium EXEC list and verify routing; split 1107 tags out like 1034*. Client: tag removal up the broker chain, review the tag spreadsheet, confirm XAUUSD sends subtags.
 Refs: https://mahifx.slack.com/archives/CPDS0M2KF/p1792407215108419 https://mahifx.slack.com/archives/C05NB72AGR2/p1794841400895339 https://mahifx.slack.com/archives/CPDS0M2KF/p1794906861410419 https://mahifx.slack.com/archives/CPDS0M2KF/p1794994624050549
 
-### flow-onboarding — Prospect datasets, new tags and tob size requests
-status: open · since: 2026-08-21 · last: 2026-11-18
-State: 11-18 Celer select clients switched on the A feed (FX only; Prem tag 1067, A tag 1068, expect 1068; Zendesk 23854); Denny asked for FX majors only, Dan's subscriptions trimmed to 9 pairs after one tag traded USDZAR to the street. Live yield profiles to be compared with the simulation. 11-16 Will C: Mahi will score each dataset at tradable spread net of hedge, check tag turnover, re-check at one and two weeks live, and give a Prem, A or not-yet call. 11-11 prospect dataset re-run: Denny +$85.15/M vs Dan's $125.85; unanswered. 11-03 Dan posted six contra tags for the A feed; no reply seen. 10-26 TF Global dataset lacks UTC timestamps and trade ID. Hantec asked for 500oz TOB (09-16); decision not yet communicated.
-Next: Denny: compare Celer live yield profiles vs sim. Mahi: answer Dan on $125.85 vs $85.15. Client: which dataset maps to which tag, whether 1034/371/372/367/1090 gave data. Mahi: assess the six contra tags for A feed. Client: re-send TF Global export with UTC timestamps. Mahi: reply on the 500oz TOB request; run SB1 FX sim.
-Refs: https://mahifx.slack.com/archives/C05NB72AGR2/p1787309743078989 https://mahifx.slack.com/archives/C05NB72AGR2/p1792062011672689 https://mahifx.slack.com/archives/C05NB72AGR2/p1794299892652179 https://mahifx.slack.com/archives/C05NB72AGR2/p1795003275692639
-
 ### client-tooling — Access, reports and self-serve requests
 status: open · since: 2026-08-19 · last: 2026-11-17
 State: 11-17 Liam asked whether the Velocity dashboard is working better, to close Zendesk 23803; Denny: config now loads in a few seconds, a definite improvement. 11-16 CHG-2611-T123: correct outage-damaged yield profiles in Pulse/Athena. 11-13 Beeks faulty LD4 link switched off (CHG-2611-TCZ4, NOCINT-860378), one path left. 11-12 Dan asked for automated hourly PnL emails. 11-10 Dan asked for more classification lookbacks and a ClientId column in yield profiles. 11-07 admin server replacement done (CHG-2611-JBJV); MySQL replica rebuild and S3 allowlist removal remain. 11-06 Dan's second markouts set and sub tag column request unanswered.
@@ -92,25 +93,25 @@ Next: Shyam: follow up the other-client gaps found by the trial run.
 Refs: https://mahifx.slack.com/archives/C05NB72AGR2/p1794181586979739 https://mahifx.slack.com/archives/CPDS0M2KF/p1794187744710969
 
 ### premium-skew-lean — Skew on big premium tickets (slicers)
-status: open · since: 2026-10-22 · last: 2026-11-05
+status: watching · since: 2026-10-22 · last: 2026-11-05
 State: 11-05 Will C reviewing Premium yield profiles ('this flow is shite'), floated an SI on Premium and a 2 minute hold. 11-04 Will C: FM-BIG-100k-30s had the best backtest returns; Denny bounced pricerB1/2 and pricer1/2 to add FM-BIG-100k-30s on LDN, LDNNYC, NYC, SNG, SNGLDN timezones (not SNGMON, ROLL, TWILIGHT) after first starting an FM-BIG-100k-120s signal with 2c skew on A_CLIENTS (B_LDN) and holding off. Isaac to check whether FM-T-0-* signals are missing from the arb exclusion. Premium flow comes in streaks, mostly one client slicing (1034 tags); LR cannot capture it (97% limit IoC).
 Next: Will C: watch FM-BIG-100k-30s live, decide on SI for Premium. Isaac: check the FM-T-0-* arb exclusion.
 Refs: https://mahifx.slack.com/archives/CPDS0M2KF/p1792656425258739 https://mahifx.slack.com/archives/CPDS0M2KF/p1793794830996489 https://mahifx.slack.com/archives/CPDS0M2KF/p1793865227704789
 
 ### kau-kilo-gold — XAU/Kilogram (KAUUSD) pricing and hedge
-status: open · since: 2026-08-25 · last: 2026-11-05
+status: watching · since: 2026-08-25 · last: 2026-11-05
 State: 11-05 after the client call Denny moved KAU into a separate book with its own hedger (to keep it out of the SI book), bounced the reporting/risk processes to pick up the new books, and Dan's KAU test trade passed (13:34 UTC). Priced at fixed 32.15 x XAU; 3kg TOB on A feed; hedge lands 32.14 (client accepted). Ops signed off 09-18.
 Next: Client: spread protections for KAU; Mahi confirm 32.15 hedge behaviour on the new book.
 Refs: https://mahifx.slack.com/archives/C05NB72AGR2/p1787642723388769 https://mahifx.slack.com/archives/C05NB72AGR2/p1790778810519969 https://mahifx.slack.com/archives/C05NB72AGR2/p1793885687336439
 
 ### prem-a-feed — Prem and A feed spreads, fills, LR
-status: open · since: 2026-08-26 · last: 2026-11-04
+status: watching · since: 2026-08-26 · last: 2026-11-04
 State: 11-04 Dan chased the XAG PREM request; Denny asked why TOB should go 1000 to 5000, Dan said most LPs quote 5k TOB (about $250k notional); Denny will sim PnL first as most XAG volume hits the 4k second tier, whose width is in line with LPs. 11-03 Dan asked to amend XAGUSD core on PREM (drop the 1k layer, 5k to 0.0012); Rory said Mahi will look. 11-02 Daria turned off price-increment validation (CHG-2611-MRV4) so off-step limit orders stop rejecting. 10-28 Richard called gold exceptionally wide and the config overly defensive; Prem's twilight/roll minimum follows the tightest benchmark LP (LMAX's TOB cut dropped it); agreed a multiple of 9c (Kama added to benchmark 11-18, see hedging-pnl-turnaround). Richard holds Prem at 9c base.
 Next: Denny: sim the XAGUSD PREM TOB/layer change and answer. Isaac: add Kama to Prem benchmark and set twilight multiple (client may raise LMAX TOB change with LMAX). Mahi: decide on dropping Kama from A's twilight/roll MWMS benchmark; client to say how tight Prem should be. Will D: check the temporary volatility widening and bring prem back to 9c. (3dp item resolved 11-02: see State.)
 Refs: https://mahifx.slack.com/archives/C05NB72AGR2/p1787744856529959 https://mahifx.slack.com/archives/C05NB72AGR2/p1793134646597689 https://mahifx.slack.com/archives/C05NB72AGR2/p1793179982245099 https://mahifx.slack.com/archives/C05NB72AGR2/p1793787152502249
 
 ### commercial-terms — Move from PnL share to volume-banded fee
-status: open · since: 2026-09-09 · last: 2026-11-03
+status: watching · since: 2026-09-09 · last: 2026-11-03
 State: 11-02 Will C said Tim (client CFO) is finally back and asked Nicole to draft the contract for the new terms; 11-03 Nicole posted a draft Compass Services Agreement, noting the options make it a little complicated. 10-01 meeting: agreed to drop PnL share for a volume-banded long-term deal; 10-06 Richard accepted terms: 12-month $15k + $2.00/$1.50/$1.25 per M tiers, $20k minimum (3-month rolling $17.5k + higher tiers).
 Next: Will C to review Nicole's draft, then send to client CFO (Tim) for sign-off and new 12-month contracts; client wants consultation before Asia widening (SLAs).
 Refs: https://mahifx.slack.com/archives/CPDS0M2KF/p1788953874786009 https://mahifx.slack.com/archives/CPDS0M2KF/p1790847451087629 https://mahifx.slack.com/archives/CPDS0M2KF/p1791298648881549 https://mahifx.slack.com/archives/CPDS0M2KF/p1793614039432379
@@ -153,13 +154,12 @@ Refs: https://mahifx.slack.com/archives/C05NB72AGR2/p1787725457576859 https://ma
 
 ### last-look-slack — Last-look retry and passing client slack back
 status: closed · since: 2026-10-26 · last: 2026-10-29 · closed: 2026-12-01
-State: Closed: no activity since 10-29; assumed resolved. 10-29 Richard questioned fill rate on tag 1133; Denny: last look cancels only sharp flow, fill rate about 67%. 10-26 retry-after-reject explained (repriced to TOB); Richard said Velocity stopped passing slack to Mahi and asked whether to resume.
-Next: Mahi (Denny): answer on whether slack can be passed again.
+State: Closed: no activity since 10-29; assumed resolved. Last look cancels only sharp flow (1133 fill rate ~67%).
 Refs: https://mahifx.slack.com/archives/C05NB72AGR2/p1793032599037739 https://mahifx.slack.com/archives/C05NB72AGR2/p1793033048353429 https://mahifx.slack.com/archives/C05NB72AGR2/p1793290667230129
 
 ### hedger-reliability — Hedger switched off or crashing
 status: closed · since: 2026-09-04 · last: 2026-10-01 · closed: 2026-12-01
-State: Closed: no activity since 10-01; assumed resolved. Hybrid hedger left off (09-04) and crashed (09-11, 10-01); safeguards proposed in MahiProduct PR 67.
+State: Closed: no activity since 10-01; assumed resolved. Hybrid hedger off (09-04), crashed 09-11 and 10-01.
 Refs: https://mahifx.slack.com/archives/CPDS0M2KF/p1788525147002129 https://mahifx.slack.com/archives/CPDS0M2KF/p1790871377514399
 
 ## Arc
