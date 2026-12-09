@@ -17,7 +17,7 @@ contacts:
   - {name: John (Jun Yang), role: "GTC - raises pricing-quality issues (XAG quote jumps); has Compass access", confidence: low}
   - {name: Ralich, role: "OneZero - waived OZ per-million fees on GTCFX flow to Mahi; David Cooney's contact", confidence: low}
   - {name: Lochlan, role: "OneZero - internal-only escalation route if OZ fee/support talks stall; not to be shared with GTC", confidence: low}
-last_catchup: 2026-12-08T08:13:14Z
+last_catchup: 2026-12-09T08:13:25Z
 status: active
 ---
 ## Now
@@ -26,6 +26,13 @@ Main risk is load and stability: cent flow drives ticket rates. 11-30 riskPathBB
 24/7 XAU is the priority (hosting/DR plan, new 250k tier). GTC keeps raising XAU price quality: weekend-close spreads (12-01) and a 12-02 XAU vs XAU247 rollover gap, both awaiting Mahi. November value-add $6.17M ($11.21/M), report signed off. NFP gold result still needs an owner.
 
 ## Streams
+
+### xau247-ha-hosting — 24/7 XAU extra servers, DR and weekend hosting
+status: open · since: 2026-11-10 · last: 2026-12-08
+State: Plan (Isaac 11-11, Andrew agreed): hot/hot with a secondary set in AWS ($5-8k/month, unverified), primaries on the Beeks cluster; Equinix Private Cloud the alternative. GTC has 9 connections (7 OZ hubs, PXM, Centroid), so 18 secondary session pairs, whitelisting and bridge failover are needed. Andrew wants a written failover/weekend release plan before costing; Isaac's draft to Manglai asks GTC to ask OneZero, PrimeXM and Centroid about Fabric (Megaport an alternative) and which MT servers sit behind each hub. Beeks answers (Martyna) outstanding. 11-23: XAUUSD_24_7 subscribable from EOD, tXAUUSD to be discontinued once GTC confirms. 11-24 call: GTC asked to own the AWS hosting; Liam favours a flat no and suggests GTC ask OneZero for dedicated AWS connectivity (Fabric/Megaport or cross-connect, hosted connection at Equinix LD5). 11-26 Isaac messaged Manglai about AWS hosting and is arranging a call on the 24/7 XAU commercials. 12-08 Isaac: GTC treats the AWS secondaries as agreed on their end; Mahi still has to send costs and contract amendments for the new servers. Plan is one doc covering AWS costing and on-charge, banded weekend XAU volume costs and weekend support tiers, formally agreed before the amendment goes out. Liam asked whether GTC was asked about AWS dedicated connectivity; Isaac had and will chase.
+Next: Isaac to send the costing/on-charge doc and contract amendment, and chase GTC/OneZero on AWS dedicated connectivity; Isaac/Manglai call on hosting and 24/7 commercials; Liam/Dev to confirm the answer on GTC-owned hosting; GTC to confirm the switch to XAUUSD_24_7; GTC (Manglai) to answer the Fabric and MT-server questions; Isaac to finish the DR/release plan and send quote; Beeks (Martyna) to revert.
+Refs: https://mahifx.slack.com/archives/C0AKAPLU78W/p1794306401214489 https://mahifx.slack.com/archives/C0AKRP8C049/p1794309472636159 https://mahifx.slack.com/archives/C0AKAPLU78W/p1795703595060359 https://mahifx.slack.com/archives/C0AKAPLU78W/p1796724902186209
+
 
 ### infra-disk-alerting — Trading-server disk, replica and alert hygiene
 status: open · since: 2026-08-10 · last: 2026-12-07
@@ -81,13 +88,6 @@ status: open · since: 2026-08-19 · last: 2026-12-02
 State: November value-add is $6.17M on $550.36bn ($11.21/M; FI/skew $3.85M, LR $2.32M), up from $1.67M in October, $8.15M since go-live; Isaac signed off the November report 12-01 (fee multiple now ~61.7x against the $100k Fixed Fee); Sep-Nov averages $2.72M/month on pricing and LR, just under the $3M tier (September PSM $1.62M excluded, drop-copy bug). Isaac sent GTC the five standout gold hours ($406.5k); Stefanos will discuss it next Tuesday. Upsell is 24/7 XAUUSD. OZ's fee waiver (quiet) stands. 11-10/11-11: for 24/7 GTC is quoted hosting at cost (AWS), a $3k/month cluster-management fee, a 24/7 support fee and a new 250k/month tier above 5m value-add on the 3-month lookback (current: base 100k, 3m 150k, 4m 200k); needs a contract amendment. 11-16/17: GTC believes its bill is paid (24-hour payment rule) and Bonnie is sending their reply to billing. 11-25 Isaac added a notional cap ladder raising LR on orders over 300k to $100/M, estimated at +163k/week LR revenue (internal). 11-26 Isaac reported $41,800 over the last ~24 hours, slightly above estimates and just shy of an extra $1M a month. Andrew set out the contract reading: Aug-Oct were pilot months at $50k, November is the first at $100k (Schedule 1 cl. 2.2), and the step-ups to $150k at $3m/month and $200k at $4m/month use a three-month average of LR, PSM and skew revenue (cl. 2.3); Isaac's understanding is that pilot months count towards it.
 Next: Andrew/billing to confirm whether pilot months count towards the cl. 2.3 average; billing to reconcile GTC's payment claim with Bonnie's forwarded reply; Isaac to send the signed-off November email to GTC senior contacts in the first week of the month; Mahi to discuss value-add moments with GTC on Tuesday 12-08; Isaac to present the tier to GTC and send the quote once the Fabric answers, AWS figure and DR plan are in.
 Refs: https://mahifx.slack.com/archives/C0AKAPLU78W/p1788950931799769 https://mahifx.slack.com/archives/C0AKAPLU78W/p1790674407124919 https://mahifx.slack.com/archives/C0AKAPLU78W/p1794917700995739 https://mahifx.slack.com/archives/C0AKAPLU78W/p1796137973686069
-
-
-### xau247-ha-hosting — 24/7 XAU extra servers, DR and weekend hosting
-status: open · since: 2026-11-10 · last: 2026-11-26
-State: Plan (Isaac 11-11, Andrew agreed): hot/hot with a secondary set in AWS ($5-8k/month, unverified), primaries on the Beeks cluster; Equinix Private Cloud the alternative. GTC has 9 connections (7 OZ hubs, PXM, Centroid), so 18 secondary session pairs, whitelisting and bridge failover are needed. Andrew wants a written failover/weekend release plan before costing; Isaac's draft to Manglai asks GTC to ask OneZero, PrimeXM and Centroid about Fabric (Megaport an alternative) and which MT servers sit behind each hub. Beeks answers (Martyna) outstanding. 11-23: XAUUSD_24_7 subscribable from EOD, tXAUUSD to be discontinued once GTC confirms. 11-24 call: GTC asked to own the AWS hosting; Liam favours a flat no and suggests GTC ask OneZero for dedicated AWS connectivity (Fabric/Megaport or cross-connect, hosted connection at Equinix LD5). 11-26 Isaac messaged Manglai about AWS hosting and is arranging a call on the 24/7 XAU commercials.
-Next: Isaac/Manglai call on hosting and 24/7 commercials; Liam/Dev to confirm the answer on GTC-owned hosting; GTC to confirm the switch to XAUUSD_24_7; GTC (Manglai) to answer the Fabric and MT-server questions; Isaac to finish the DR/release plan and send quote; Beeks (Martyna) to revert.
-Refs: https://mahifx.slack.com/archives/C0AKAPLU78W/p1794306401214489 https://mahifx.slack.com/archives/C0AKRP8C049/p1794309472636159 https://mahifx.slack.com/archives/C0AKAPLU78W/p1794560779618239 https://mahifx.slack.com/archives/C0AKAPLU78W/p1795703595060359
 
 
 ### sltp-execution — Stop-loss/take-profit orders from OneZero without slippage
