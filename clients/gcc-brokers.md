@@ -15,7 +15,7 @@ contacts:
   - {name: Layan, role: "GCC ops; posts daily Finalto gold fills asking Compass adjustment", confidence: low}
   - {name: Carl Tannous, role: "GCC ops; closes positions, escalates Finalto unresponsiveness", confidence: low}
   - {name: Khalil, role: "senior GCC contact above Youssef; pushed $70k compensation demand after 2026-05-15 XAGUSD incident", confidence: low}
-last_catchup: 2026-12-09T08:14:00Z
+last_catchup: 2026-12-10T08:12:19Z
 status: active
 ---
 ## Now
@@ -26,10 +26,10 @@ On 11-19 Youssef said GCC's flow looks sharp to its LPs and wants to discuss hed
 ## Streams
 
 ### layan-adjustments — Daily Finalto gold fill reports, Compass adjustment
-status: open · since: 2026-04-30 · last: 2026-12-08
-State: 12-08: Nael posted the AM fix, 2,060 oz gold long on Finalto (12:41 UTC); Rory confirmed done at 15:18, a ~2.5h lag. 12-07: AM (4,581 oz long) and PM (1,555 oz short) fixes both acknowledged within minutes and confirmed done. Almost every weekday ~15:00 UTC GCC ops (Layan, lately Nael) posts a gold long (occasionally short, sometimes silver) filled on Finalto (from 11-20 also Amana) and asks Mahi to adjust Compass; Rory, Cameron Hughes, William or Isaac Dann acknowledges and confirms. Since 11-04 Rory answers "will do" within minutes and usually confirms done same day, though confirmation sometimes lags 1-3 hours. Earlier gaps: GCC chased on 09-22, 10-07, 10-09, 10-13; no done-confirmation on 10-21, 10-27, 10-29, 12-01.
+status: open · since: 2026-04-30 · last: 2026-12-09
+State: 12-09: AM fix (1,697 oz gold long, Finalto) acknowledged by Rory within a minute; PM fix (470 oz long) confirmed actioned by Cameron Hughes at 16:02 UTC. 12-08 AM fix confirmed done ~2.5h after posting. Almost every weekday ~15:00 UTC GCC ops (Layan, lately Nael) posts a gold long (occasionally short, sometimes silver) filled on Finalto (from 11-20 also Amana) and asks Mahi to adjust Compass; Rory, Cameron Hughes, William or Isaac Dann acknowledges and confirms. Since 11-04 Rory answers "will do" within minutes and usually confirms done same day, though confirmation sometimes lags 1-3 hours. GCC chased missing confirmations on 09-22, 10-07, 10-09, 10-13; none seen on 10-21, 10-27, 10-29, 12-01.
 Next: Rory/ops to confirm the 10-21 gold and silver adjustment and the 10-09 2,572 oz Finalto gold adjustment to Layan; confirm each adjustment in thread same day.
-Refs: https://mahifx.slack.com/archives/C09PNC1MFAA/p1786976522444999 https://mahifx.slack.com/archives/C09PNC1MFAA/p1793117803222009 https://mahifx.slack.com/archives/C09PNC1MFAA/p1796145744628049 https://mahifx.slack.com/archives/C09PNC1MFAA/p1796733714927579
+Refs: https://mahifx.slack.com/archives/C09PNC1MFAA/p1786976522444999 https://mahifx.slack.com/archives/C09PNC1MFAA/p1793117803222009 https://mahifx.slack.com/archives/C09PNC1MFAA/p1796145744628049 https://mahifx.slack.com/archives/C09PNC1MFAA/p1796829913378039
 
 
 ### cmc-lp — CMC market data and order connections
