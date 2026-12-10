@@ -21,7 +21,7 @@ contacts:
   - {name: "Keshav Woottum", role: "ops — yield simulations, reporting", confidence: low}
   - {name: "George Moore", role: "ops — LP test-trade liaison, sim data", confidence: low}
   - {name: "Justin", role: "Exinity exec — CFD licence / commercial", confidence: low}
-last_catchup: 2026-12-09T08:12:33Z
+last_catchup: 2026-12-10T08:12:19Z
 status: active
 ---
 
@@ -33,10 +33,10 @@ Exinity is migrating LPs from Hidden Road to Wedbush. Open on Mahi: STRDPARTNER 
 ## Streams
 
 ### order-reject-queries — Reject and fill investigations
-status: open · since: 2026-09-21 · last: 2026-12-08
-State: On 2026-12-08 Louie asked what UBS's "liquidity temporarily unavailable" cancel meant; Nathan: UBS's own cancel reason; its EURUSD quote froze 17:24:45-17:33:14Z while still sent, looked best offer, UBS cancelled all orders, hedger filled on Jane Street 17:31Z (answered). On 2026-11-18 Samuel asked why API_111000021 gets cancels on XAU; Nathan found they are limit IoC XAUUSD buys of 950oz at Mahi's top-of-book offer with only ~100oz available, so they cancel with LIQUIDITY_VIOLATION while same-size market orders fill. Christian's 10-09 FIX-log request and Mukhammad's 10-02 XAU rejects: no outcome seen. The bridge must retry TPs; Mahi holds no pending TP/SL.
+status: open · since: 2026-09-21 · last: 2026-12-09
+State: 2026-12-09: after the UBS freeze, Rory bounced pricer1/2 and removed UBS from referencePrice and BMSL at Daniel's request. 12-08 Louie asked what UBS's "liquidity temporarily unavailable" cancel meant; Nathan: UBS's own cancel reason; its EURUSD quote froze 17:24:45-17:33:14Z while still sent, looked best offer, UBS cancelled all orders, hedger filled on Jane Street 17:31Z (answered). On 2026-11-18 Samuel asked why API_111000021 gets cancels on XAU; Nathan found they are limit IoC XAUUSD buys of 950oz at Mahi's top-of-book offer with only ~100oz available, so they cancel with LIQUIDITY_VIOLATION while same-size market orders fill. Christian's 10-09 FIX-log request and Mukhammad's 10-02 XAU rejects: no outcome seen. Mahi holds no pending TP/SL; Exinity's bridge must retry.
 Next: Christian to say what he needs from the FIX logs; Exinity to check its bridge retry behaviour.
-Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1790857668546679 https://mahifx.slack.com/archives/C0456LSHQQK/p1794981508143979 https://mahifx.slack.com/archives/C0456LSHQQK/p1796753594813769
+Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1790857668546679 https://mahifx.slack.com/archives/C0456LSHQQK/p1794981508143979 https://mahifx.slack.com/archives/C040V9LNKT5/p1796822264958689
 
 ### weekend-ops-reliability — Weekend restarts, FIX session windows, hedger recovery
 status: open · since: 2026-08-17 · last: 2026-12-06
@@ -129,8 +129,8 @@ Next: Mahi to tell Exinity the stale-price alerts are live and which LPs they co
 Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1794292235121349 https://mahifx.slack.com/archives/C040V9LNKT5/p1794309815194049
 
 ### strd-partner-logon-gap — STRDPARTNER session disabled after sequence reset
-status: open · since: 2026-11-09 · last: 2026-11-09
-State: Samuel reported 2026-11-09 ~02:17Z that orders were not going through on ExinitySTRDPARTNER. Nathan re-enabled the session (~03:01Z) and explained at 06:20Z: the session's sequence numbers reset to 1 at the weekly start (Saturday 10:00 UTC); Exinity's side rejected the reply as MsgSeqNum too low and dropped within 4ms; Mahi's gateway treated the half-open logon as faulty and disabled the session; nothing re-enables it automatically. Orders were down ~two days from the 2026-11-07 open.
+status: watching · since: 2026-11-09 · last: 2026-11-09
+State: [watching: no activity since 2026-11-09] Samuel reported 2026-11-09 ~02:17Z that orders were not going through on ExinitySTRDPARTNER. Nathan re-enabled the session (~03:01Z) and explained at 06:20Z: the session's sequence numbers reset to 1 at the weekly start (Saturday 10:00 UTC); Exinity's side rejected the reply as MsgSeqNum too low and dropped within 4ms; Mahi's gateway treated the half-open logon as faulty and disabled the session; nothing re-enables it automatically. Orders were down ~two days from the 2026-11-07 open.
 Next: Nathan to report back on the review and the missing alert; fix so a fast disconnect cannot leave the session disabled.
 Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1794190632412229 https://mahifx.slack.com/archives/C0456LSHQQK/p1794205214970219
 
@@ -142,43 +142,43 @@ Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1790076650019729 https://ma
 
 ### strd-feed-drops — STRD connector and pricing drop-outs
 status: watching · since: 2026-10-28 · last: 2026-11-06
-State: [watching: no activity since 2026-11-06; causes of the 10-29 errors and the 11-06 late orders never reported back] 2026-11-06 XAUUSD orders on ExinitySTRD-Orders reached Mahi's gateway 3.2-4.0s after SendingTime then filled in ~40ms, so the delay arose before the gateway; cause still under investigation. Samuel's 2026-10-29 error report was handled by bringing processes up; cause open.
+State: [watching: no activity since 2026-11-06; causes of the 10-29 errors and the 11-06 late orders never reported back] 2026-11-06 XAUUSD orders on ExinitySTRD-Orders reached Mahi's gateway 3.2-4.0s after SendingTime then filled in ~40ms, so the delay arose before the gateway; cause still under investigation. Samuel's 10-29 errors were handled by bringing processes up; cause open.
 Next: Nathan to report the cause of the 2026-10-29 errors; Rory to report why the 2026-11-06 XAU orders arrived 3-4s late.
 Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1793222374723979 https://mahifx.slack.com/archives/C0456LSHQQK/p1793239541468319 https://mahifx.slack.com/archives/C0456LSHQQK/p1793977409207179
 
 ### pricing-spikes-widening — Spiky and wide pricing complaints
 status: watching · since: 2026-09-01 · last: 2026-11-06
-State: [watching: no activity since 2026-11-06; USDTHB recheck and Wedbush-in-MWMS backtest unconfirmed] On 2026-11-06 ~20:35Z Christian reported USDTHB not ticking for almost 10 min with poor pricing; Cameron Hughes added USDTHB to the referencePriceMarketSelectors override and asked Christian to recheck, no reply seen. Exinity is backtesting Wedbush LPs in MWMS after Sep 1 Wagyu spikes traced to Nomura.
+State: [watching: no activity since 2026-11-06; USDTHB recheck and Wedbush-in-MWMS backtest unconfirmed] On 2026-11-06 ~20:35Z Christian reported USDTHB not ticking for almost 10 min with poor pricing; Cameron Hughes added USDTHB to the referencePriceMarketSelectors override and asked Christian to recheck, no reply seen. Exinity is backtesting Wedbush LPs in MWMS after Sep 1 spikes traced to Nomura.
 Next: Christian to confirm USDTHB now ticks; Exinity to say whether spikiness persists or send a timestamp; Wedbush-in-MWMS backtest result unconfirmed.
 Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1788299416706969 https://mahifx.slack.com/archives/C0456LSHQQK/p1793100609912989 https://mahifx.slack.com/archives/C0456LSHQQK/p1793127985564209 https://mahifx.slack.com/archives/C0456LSHQQK/p1793997336044029
 
 ### echo-tob-crash — Echo TOB errors on historical dates
 status: watching · since: 2026-11-03 · last: 2026-11-03
-State: [watching: no activity since 2026-11-03] On 2026-11-03 Daniel reported Echo TOB crashing when EURUSD is selected for 2026-10-21 (recent days work). Daria pointed him to Compass price forensics; no root cause yet.
+State: [watching: no activity since 2026-11-03] Echo TOB crashes for EURUSD on 2026-10-21 (recent days work); Daria pointed Daniel to Compass price forensics; no root cause.
 Next: Daria to investigate; Daniel to say whether 2026-10-25 also fails.
 Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1793686208763259 https://mahifx.slack.com/archives/C0456LSHQQK/p1793686599906029
 
 ### wedbush-lp-migration — Hidden Road to Wedbush LPs, IOC/top-up mechanics
 status: watching · since: 2026-08-05 · last: 2026-10-30
-State: [watching: no activity since 2026-10-30] Wedbush LPs take no FOK/market orders, so STP clients top up with IOC Limits (live 2026-08-20). A 2026-09-17 top-up left a 200oz residual on LIQUIDITY_POOL_LDN, unresolved; Allow Top-Up is No on EXINITY_CONNECT_CHUCK.
+State: [watching: no activity since 2026-10-30] Wedbush LPs take no FOK/market orders; STP clients top up with IOC Limits (live 08-20). A 2026-09-17 top-up left a 200oz residual on LIQUIDITY_POOL_LDN, unresolved; Allow Top-Up is No on EXINITY_CONNECT_CHUCK.
 Next: Exinity to book/move the 200oz residual; confirm where top-up should be on versus off (Kate offered 2026-10-30 to enable it on Chuck, see centroid-fok-conformance).
 Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1787146976800389 https://mahifx.slack.com/archives/C0456LSHQQK/p1789637820930659 https://mahifx.slack.com/archives/C0456LSHQQK/p1793365009754819
 
 ### yield-sims-giraffe — Yield simulations on Exinity trade datasets
 status: watching · since: 2026-10-05 · last: 2026-10-20
-State: [watching: no activity since 2026-10-20] On 2026-10-20 Matt sent another UTC+3 sim request (TRAD-2510); Rory to confirm when run (benchmark is the LP-feed aggregate in referencePriceMarketSelectors). Rory ran the 2026-10-19 workbook. Keshav's GMT+3 datasets (half the trades 20-40 pips off mid) were not run.
-Next: Rory to run and report the 2026-10-20 sim; Matt to review the 2026-10-19 sim; Exinity (George/Keshav) to decide on excluding or correcting off-market trades in the earlier datasets.
+State: [watching: no activity since 2026-10-20] On 2026-10-20 Matt sent another UTC+3 sim request (TRAD-2510); Rory to confirm when run (benchmark is the LP-feed aggregate in referencePriceMarketSelectors). Rory ran the 10-19 workbook; Keshav's GMT+3 datasets (half the trades 20-40 pips off mid) were not run.
+Next: Rory to run and report the 2026-10-20 sim; Matt to review the 2026-10-19 sim; Exinity to decide on excluding or correcting off-market trades.
 Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1791216865711639 https://mahifx.slack.com/archives/C0456LSHQQK/p1791893099757919 https://mahifx.slack.com/archives/C0456LSHQQK/p1792509715236449
 
 ### insti-exotics-pricing — Exotic pairs unpriced on Distribution_Insti_LDN
 status: watching · since: 2026-10-15 · last: 2026-10-16
-State: [watching: no Exinity reply since 2026-10-16] Mukhammad asked why exotics (AUDNOK, AUDSEK etc.) are not priced on the Insti streams. Shyam traced it to the Hidden Road to Wedbush LP switch (21 Aug): AUDNOK/CHFNOK only have Jane Street and go blank 21:00-00:00 UTC; AUDSEK and CHFSGD have no Wedbush LP; TRYJPY, AUDSGD, ZARJPY go blank after rollover. Mahi offered UBS (LMAX for EURMXN).
+State: [watching: no Exinity reply since 2026-10-16] Mukhammad asked why exotics (AUDNOK, AUDSEK etc.) are not priced on the Insti streams. Shyam traced it to the Hidden Road to Wedbush LP switch (21 Aug): AUDNOK/CHFNOK only have Jane Street and go blank 21:00-00:00 UTC; AUDSEK and CHFSGD have no Wedbush LP; TRYJPY, AUDSGD, ZARJPY go blank after rollover. Mahi offered UBS/LMAX.
 Next: Exinity to confirm whether to add UBS/LMAX for the exotics.
 Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1792107598604319 https://mahifx.slack.com/archives/C0456LSHQQK/p1792111952713259
 
 ### xau-book-realignment — XAU position breaks across A House, Big House and Clients Net
 status: watching · since: 2026-09-25 · last: 2026-10-14
-State: [watching: awaiting Mahi reply to 2026-10-14 chase] The Big House vs Big Clients Net XAU break (a 2026-05-07 Invast to LMAX move booked to the wrong book) was fixed on 2026-09-28 by Rory with a six-row import into BIG_HEDGING_WASHBOOK_LDN and BIG_HOUSE, with the Big hedger off, plus a 14oz follow-up; Daniel confirmed it looked right. A 1.13k oz visual A House vs Clients Net break is not real risk (Nathan supplied a realignment CSV). On 2026-10-01 Daniel asked for the adjustment to use the CLIENTS book as source of truth instead; Rory said Mahi would look, and Daniel chased on 2026-10-14 with no reply seen.
+State: [watching: awaiting Mahi reply to 2026-10-14 chase] The Big House vs Big Clients Net XAU break (a 2026-05-07 Invast to LMAX move booked to the wrong book) was fixed on 2026-09-28 by Rory with a six-row import into BIG_HEDGING_WASHBOOK_LDN and BIG_HOUSE, with the Big hedger off, plus a 14oz follow-up; Daniel confirmed it looked right. A 1.13k oz visual A House vs Clients Net break is not real risk (Nathan supplied a realignment CSV). On 2026-10-01 Daniel asked for the adjustment to use the CLIENTS book as source of truth instead; Rory said Mahi would look; Daniel chased 10-14, no reply seen.
 Next: Mahi (Rory/Nathan) to produce adjustments using CLIENTS as the reference and reply to Daniel's 2026-10-14 chase.
 Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1790329597165279 https://mahifx.slack.com/archives/C0456LSHQQK/p1790613838734949 https://mahifx.slack.com/archives/C0456LSHQQK/p1790555345540849 https://mahifx.slack.com/archives/C0456LSHQQK/p1791976466451139
 
