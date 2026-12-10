@@ -10,7 +10,7 @@ channels:
   internal-toa-ops: C035H1VNCAD
   toa-nado-shared: C09RGU1T1GE
 contacts: []
-last_catchup: 2026-12-09T08:13:47Z
+last_catchup: 2026-12-10T08:13:09Z
 status: active
 ---
 
@@ -20,6 +20,12 @@ Main threads: the CBOE hedger on CHI keeps tripping its PnL firewall (six trips 
 Several Argamon-raised issues arrive as forwards from `mahi-argamon-operations`, which is not in this dossier's channels.
 
 ## Streams
+
+### expiring-open-positions — PagerDuty alert: open positions on derivatives expiring early next week
+status: open · since: 2026-12-10 · last: 2026-12-10
+State: On 12-10 at 02:04Z Daria relayed a PagerDuty alert that positions are still open on derivatives expiring early next week; the instruments and book are not named in-channel and no replies yet.
+Next: identify the expiring contracts and close or roll the open positions before expiry.
+Refs: https://mahifx.slack.com/archives/C035H1VNCAD/p1796868263920799
 
 ### janest-minqty-reject — Jane St orders rejected on min-quantity mismatch (LDN)
 status: open · since: 2026-12-07 · last: 2026-12-08
