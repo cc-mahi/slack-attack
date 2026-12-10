@@ -16,7 +16,7 @@ contacts:
   - {name: "Tom McLean", role: "Argamon ops / daily trading monitoring", confidence: low}
   - {name: "Hafiz Mehmood", role: "Argamon back-office / analytics tables", confidence: low}
   - {name: "Maitrya Anupam", role: "Argamon ops (copied on bridge migration)", confidence: low}
-last_catchup: 2026-12-09T08:12:34Z
+last_catchup: 2026-12-10T08:13:30Z
 status: active
 ---
 
@@ -24,6 +24,12 @@ status: active
 Argamon (Afterprime workspace) is growing beyond FX/XAUUSD into CFD indices via Jump (brokered, internalisation and skew now on) and is pushing for 500:1 leverage, which Mahi sims do not clearly support. NY Centroid bridge moved to PXM on the weekend of 2026-09-26; Compass 26.4 went on the weekend of 2026-10-10. Retail NY book is weak: toxic INST-1 flow, XAUUSD news-event hedging cost. On 2026-10-21 the retail FX book moved to a 500k G8 inventory cap (G8-Cap) to support higher leverage; being monitored. On 2026-10-27 Argamon asked for all FX on the new risk model; GTS HRP was pulled from NY pools and hedgers. Toa last-look tolerance 0 (from 2026-10-28) was reset on 2026-11-03 and TOA_CHI is back in gold hedging; on the 2026-11-02 call Argamon asked to extend cap internalisation beyond G8 (250k), explore B-booking soft CPs, and try PSM in beta.
 
 ## Streams
+
+### fill-price-6dp-rounding — VWAP fill at 6dp on multi-level fills
+status: open · since: 2026-12-10 · last: 2026-12-10
+State: Levi reported on 2026-12-10 a USDCAD sell (107605-1, Darwinex giveup via HRP) filled at 6dp while Argamon's FX default is 5dp, so the client's 5dp fill price conflicted with Mahi's. Nathan explained the order swept two book levels (30k at 1.42546, 20k at 1.42538) because Liquidity Reduction on EXCL_STANDARD counts traded volume at 3x with no burst, so a 324k fill 4ms earlier used 972k of 1M; the VWAP 1.425428 was not rounded back to 5dp on that code path. Published prices were 5dp. Nathan raised it with Dev as an edge case; Levi will watch for the fix.
+Next: Dev to round VWAP fills to the instrument's price format on this path.
+Refs: https://mahifx.slack.com/archives/C06TW3D8NMV/p1796865639959769 https://mahifx.slack.com/archives/C06TW3D8NMV/p1796868281067669
 
 ### eurgbp-price-variation — EURGBP NYC overnight price variation
 status: open · since: 2026-12-09 · last: 2026-12-09
