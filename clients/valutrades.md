@@ -17,17 +17,29 @@ contacts:
   - {name: "Andri Zamroni", role: "client trading ops — algo settings/limits, yield profiles", confidence: low}
   - {name: "Mohamad Richard", role: "client — Compass/Echo user requests", confidence: low}
   - {name: "Neil Whitehead", role: "client data/tech — backtesting, MySQL/Pulse queries (older lead)", confidence: low}
-last_catchup: 2026-12-09T08:12:19Z
+last_catchup: 2026-12-10T08:14:47Z
 status: active
 ---
 
 ## Now
-Client's AMB fund asked (2026-12-04) for a Compass instance in CME Aurora Chicago, deployment by end of January; no Mahi quote sent yet. NYC hazelcastNode has hit OOM at every Sunday restart for four weeks (2026-12-06 took signalProxyTx1 down 1h40m, markets closed); heap raise to 2048 MB needed before next weekend. Compass 26.4 went out the weekend of 2026-12-05.
-Client moved to its Indonesia entity PT Surya Anugrah Mulya (2026-11-01). CME early closes (2026-11-26/27) left TT algo orders hanging with no early-close calendar at Mahi; client disabled the Mahi AMB/Surya connections and traded manually, handling still to be agreed. 2026-11-20 NYC /tmp incident reconciled; client queries moving to a replica DB. Algo cutoff is now 1 minute (CHG-2611-WYCS).
+Client's AMB fund asked (2026-12-04) for a Compass instance in CME Aurora Chicago, deployment by end of January; no Mahi quote sent yet. NYC hazelcastNode has hit OOM at every Sunday restart for four weeks (2026-12-06 took signalProxyTx1 down 1h40m, markets closed); heap raise to 2048 MB needed before next weekend. Compass 26.4 went out the weekend of 2026-12-05. 2026-12-10: client asked Liam to revert the algo cutoff (TT cannot do 1 minute); 2026-12-09 OneZero queue limit disconnected the quote session during FOMC profile edits.
+Client moved to its Indonesia entity PT Surya Anugrah Mulya (2026-11-01). CME early closes (2026-11-26/27) left TT algo orders hanging with no early-close calendar at Mahi; client disabled the Mahi AMB/Surya connections and traded manually, handling still to be agreed. 2026-11-20 NYC /tmp incident reconciled; client queries moving to a replica DB. 
 Client has an unexplained LP labelled "Valutrades" on its FEED1 quote session; awaiting their decision. Mahi UAT is moving to new servers.
 Active broker client (LDN + NYC, Beeks-hosted): algo routing via TT and QB through OneZero, StoneX/Surya TT connection, pending bridge-to-production quote (~$5k/month offered 2026-10-12, 1 Jan launch targeted). Very happy per GreySpark reference call 2026-08-26 but stopped CFD client onboarding globally (2026-09-09).
 
 ## Streams
+
+### algo-close-cutoff — Algo orders to TT expire before NY close; 1-minute cutoff being reverted
+status: open · since: 2026-11-23 · last: 2026-12-10
+State: On 2026-12-10 Garry asked Liam to revert the cutoff from 1 minute to its previous configuration because TT confirmed a 1-minute-before-close setting is not possible. History: ScalePOV orders expired or were rejected ("end time must be before market close") on 2026-11-20 and 11-24 because Mahi cut algo duration 2 minutes before the 17:00 NY close; Liam set it to 1 minute on 2026-11-26 via CHG-2611-WYCS (live 2026-11-25 restart, 5 verification checks pending).
+Next: Liam reverts the algo cutoff (CHG-2611-WYCS) to the previous setting and confirms to Garry; Liam still owes the CHG-2611-WYCS verification.
+Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1795423437925179 https://mahifx.slack.com/archives/C09HN93T0G2/p1795607210353599 https://mahifx.slack.com/archives/C09HN93T0G2/p1795694335996299 https://mahifx.slack.com/archives/C09HN93T0G2/p1796879257435559
+
+### oz-nano-queue-disc — OneZero Nano queue limit force-disconnected Mahi FIX session
+status: open · since: 2026-12-09 · last: 2026-12-09
+State: At 19:20Z on 2026-12-09 OneZero force-disconnected the Mahi quote session (Surya_Live_Q to MahiFX_Live_Q) because its Nano message queue hit 16193 against a 16192 limit; the client overnight desk flagged it and later confirmed prices looked good again. Shyam Hari attributed it to back-to-back liquidity refresh profile edits made during the FOMC news event and will raise it with the dev team.
+Next: Mahi dev looks at why rapid profile edits flood the quote queue; Shyam reports back.
+Refs: https://mahifx.slack.com/archives/CSLM3Q8AD/p1796844286985329
 
 ### aurora-colo-quote — Client asks for Compass in CME Aurora Chicago colocation
 status: open · since: 2026-12-04 · last: 2026-12-07
@@ -67,7 +79,7 @@ Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1795714611396679 https://ma
 
 ### ab-book-queries — A/B book classification requests from overnight team
 status: open · since: 2026-07-08 · last: 2026-12-03
-State: Recurring: the client overnight desk posts "please advise Ac <id>" and a Mahi analyst replies A or B book with a chart, usually within minutes (latest 2026-12-03: Graeme asked about 7 SAM-prefixed accounts, Rory King answered all look A book and interconnected in about 13 min; 2026-11-25 one account was B book). On 2026-11-26 Brandon asked whether the calls are stored for programmatic pull; Shyam Hari said no, each is an analyst's read of markouts and PnL at the time, and Brandon accepted. Andri asked how to read the chart; Shyam explained it is a yield profile (house-perspective markouts by horizon), with no answer yet on where the client can view it.
+State: Recurring: the client overnight desk posts "please advise Ac <id>" and a Mahi analyst replies A or B book with a chart, usually within minutes (latest 2026-12-03: Graeme asked about 7 SAM-prefixed accounts, Rory King answered all look A book and interconnected in about 13 min; 2026-11-25 one account was B book). On 2026-11-26 Brandon asked whether the calls are stored for programmatic pull; Shyam Hari said no, each is an analyst's read of markouts and PnL at the time, and Brandon accepted. Andri asked how to read the chart (a house-perspective yield profile); not yet told where the client can view it.
 Next: Mahi tells Andri where the yield profile can be viewed (Echo/Compass).
 Refs: https://mahifx.slack.com/archives/CSLM3Q8AD/p1783493649978839 https://mahifx.slack.com/archives/CSLM3Q8AD/p1795784838828099 https://mahifx.slack.com/archives/CSLM3Q8AD/p1796312471810429
 
@@ -92,12 +104,6 @@ State: On 2026-11-25 Maten Rehimi asked the client to have OneZero UAT and Quant
 Next: Mahi whitelists 108.136.145.119 for the new UAT Compass; Brandon confirms OneZero connectivity and QB whitelisting.
 Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1795617474509929 https://mahifx.slack.com/archives/C09HN93T0G2/p1795667078588009
 
-
-### algo-close-cutoff — Algo orders to TT expire before NY close; cutoff change deployed
-status: open · since: 2026-11-23 · last: 2026-11-26
-State: Garry Bersnov reported on 2026-11-23 that a ScalePOV order (sent 16:56:47 NY on 2026-11-20) expired after filling 2 of 13, and asked for the cutoff to be 1 minute before close. Rory King found Mahi cuts algo duration so orders finish 2 minutes before the 17:00 NY close, and TT takes whole minutes. On 2026-11-25 Garry asked again if the cutoff had been updated, after a 3-lot ScalePOV order on GCG7-FEB27 at 21:58:38Z on 2026-11-24 was rejected ("RCM-X: end time must be before market close"); On 2026-11-26 Liam told Garry the cutoff is now 1 minute and a permanent fix for the rejections was applied. Liam Cordelle raised and self-approved change CHG-2611-WYCS (TT order gateways get new contracts; algo cutoff 16:59), live at the 22:00-22:05Z restart on 2026-11-25 and implemented; 5 of 5 verification checks pending, Liam to verify by 2026-11-27.
-Next: Liam verifies CHG-2611-WYCS by 2026-11-27 (5 checks pending in the record).
-Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1795423437925179 https://mahifx.slack.com/archives/C09HN93T0G2/p1795607210353599 https://mahifx.slack.com/archives/C09HN93T0G2/p1795694335996299
 
 
 ### java25-london — Java 25 upgrade on London servers rolled back
@@ -136,15 +142,15 @@ Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1792729759993029 https://ma
 
 
 ### algo-uat-testing — Algo config strings via TT / QB (UAT then prod)
-status: open · since: 2026-08-19 · last: 2026-11-08
-State: On 2026-11-08 Garry told Mahi the client will send algo parameters from its side on 2026-11-09 and asked whether the algo parameter service is ready in Production; Graeme added parameters already flow from OneZero and the client keeps the OneZero default for market open. No Mahi reply yet. Client sends params in tag 58, Mahi maps to tag 448 (TWAP+, POV, ScalePOV to TT; BOLT to QB); production released around 2026-09-18/21; no params means Mahi config is used, malformed params reject. UAT: TT algo engine stopped an order on 2026-11-03 (excessive child rejects, client raising with TT); client has no UAT GUI access; UAT orders are cancelled after 30 min by a Mahi-side timeout (Liam offered to disable it); TT ScalePOV and QB UAT orders unfilled, client raising both.
+status: watching · since: 2026-08-19 · last: 2026-11-08
+State: Downgraded to watching: no activity for 32d; Mahi still to answer Garry on production readiness. On 2026-11-08 Garry told Mahi the client will send algo parameters from its side on 2026-11-09 and asked whether the algo parameter service is ready in Production; Graeme added parameters already flow from OneZero and the client keeps the OneZero default for market open. No Mahi reply yet. Client sends params in tag 58, Mahi maps to tag 448 (TWAP+, POV, ScalePOV to TT; BOLT to QB); production released around 2026-09-18/21; no params means Mahi config is used, malformed params reject. UAT: TT stopped an order 2026-11-03 (excess child rejects); client has no UAT GUI; Mahi-side 30 min UAT timeout (Liam offered to disable); TT ScalePOV and QB UAT orders unfilled, client raising both.
 Next: Mahi confirms to Garry whether the algo parameter service is ready in Production (client sends params 2026-11-09); client raises the TT cancel with TT; Liam answers Graeme on a UAT GUI; client answers Liam on disabling the UAT timeout; client chases TT and QB; Mahi supplies FIX logs on request.
 Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1787128423896719 https://mahifx.slack.com/archives/C09HN93T0G2/p1794135431610409
 
 
 ### echo-compass-users — Echo/Compass user admin
 status: watching · since: 2026-09-01 · last: 2026-11-04
-State: Downgraded to watching: no activity for 33d; Mahi still to send Slava's credentials and reset the overnight password. On 2026-11-04 Brandon asked for Echo and Compass credentials for a new user at the Surya entity (Slava); Daria Horton said Mahi will send them directly once created. Liam Cordelle noted on 2026-10-23 that the client has logins in the system (one named, one overnight) and offered to arrange access. On 2026-10-26 Garry asked Liam to add his own email and reset the overnight password. Andri asked whether a screenshotted control is where to cancel an order in Compass; Shyam Hari confirmed. Earlier: Echo user audit and removal of 14 users (2026-09-01); new Compass and Echo account for a client analyst created 2026-09-29.
+State: Downgraded to watching: no activity for 33d; Mahi still to send Slava's credentials and reset the overnight password. On 2026-11-04 Brandon asked for Echo and Compass credentials for a new user at the Surya entity (Slava); Daria Horton said Mahi will send them directly once created. Liam Cordelle noted on 2026-10-23 that the client has logins in the system (one named, one overnight) and offered to arrange access. On 2026-10-26 Garry asked Liam to add his own email and reset the overnight password.
 Next: Liam adds Garry's email and resets the overnight password; Mahi (Daria Horton) creates and sends Slava's Echo/Compass credentials.
 Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1788234307503689 https://mahifx.slack.com/archives/C09HN93T0G2/p1793767610138899
 
@@ -171,7 +177,7 @@ Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1787042749088329 https://ma
 
 ### dashboard-stability — Compass dashboard and admin outages
 status: watching · since: 2026-08-17 · last: 2026-11-05
-State: On 2026-11-05 the overnight desk reported the NY admin trading/orders page slow to load (a filtered NQZ6 view); Shyam Hari and Daria Horton could load it fine, a refresh fixed it and the client confirmed. Earlier: Compass errors on 2026-09-20 (fix deployed by Sam Hewitt, trading unaffected), LDN dashboard login bounce fixed by a dashboard-only deploy on 2026-09-28 (NY already fixed), and a transient all-tab error on 2026-10-05 that cleared after refresh. Sam raised LDN backgroundJobs memory 2048 to 3072MB on 2026-09-01.
+State: On 2026-11-05 the overnight desk reported the NY admin trading/orders page slow to load (a filtered NQZ6 view); Shyam Hari and Daria Horton could load it fine, a refresh fixed it and the client confirmed. Earlier dashboard errors (Sep to Oct) were fixed or cleared with no trading impact.
 Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1789937493122649 https://mahifx.slack.com/archives/CSLM3Q8AD/p1793838767664399 https://mahifx.slack.com/archives/CSLM3Q8AD/p1793858285175349
 
 
