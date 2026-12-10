@@ -26,7 +26,7 @@ contacts:
   - {name: "Konstantinos Haitas", role: "IC; Compass/Echo access via Kyriakos, role unknown", confidence: low}
   - {name: "Marios Christofidis", role: "IC; joined 2026-09-14, role unknown", confidence: low}
   - {name: "Joshua Yiap", role: "IC; joined 2026-08-24, role unknown", confidence: low}
-last_catchup: 2026-12-09T08:12:19Z
+last_catchup: 2026-12-10T08:12:07Z
 status: active
 ---
 
