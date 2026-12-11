@@ -19,12 +19,12 @@ contacts:
   - {name: "Orpheas Paphitis", role: "client — acknowledged channel/book changes 2026-08", confidence: low}
   - {name: "Regina", role: "client ops — Centroid bridge / FIX session incidents (older context)", confidence: low}
   - {name: "David", role: "client ops — execution-rule / pricing-model questions (older context)", confidence: low}
-last_catchup: 2026-12-10T08:13:09Z
+last_catchup: 2026-12-11T08:14:30Z
 status: active
 ---
 
 ## Now
-Active, metals-heavy broker client (XAUUSD) on a NYC Compass stack, hands-on and still learning the tooling (Cyprus staff in weekly training). Live threads: Go questioning Mahi's MT4/MT5 analytics connections (12-09/10, awaiting Go decision); Nathan owes keep-or-revert on the 12-09 skew edits after a 12-10 escalation showing worse availability/variation; removing _HOLDING markets from visibility (asked 11-26); LP position re-sync (~$30M manual-hedge LP positions in B House; evening adjustments booked 2026-11-12, USDJPY B-to-A move still requested); LP-entity migration to AU venues cut over on 2026-11-02 (Finalto disabled, no AU entity yet); unwinding the _HOLDING books by EOD with LDN help, Radex risk-splitting residue plus an incoming MeanFin flow, and Go's gateway saturation from ~20 channels. Pricing smoothness is the live sensitive item: Kieran complained 2026-12-02 that Go's prices jump more than peers; Nathan replaced the shared skew override on the six non-EUR majors on 12-03 and is monitoring (7-day verdict); EURUSD skew signals changed 12-01. HOLDING FIX processes are gone; Go to drop its OZ adapters. A suspicious MINT LP feed was noted earlier. IG Fast Path (gold/silver) execution test attempted 2026-12-04, fell back; analysis due for the 12-08 meeting.
+Active, metals-heavy broker client (XAUUSD) on a NYC Compass stack, hands-on and still learning the tooling (Cyprus staff in weekly training). Live threads: Go questioning Mahi's MT4/MT5 analytics connections (12-09/10, awaiting Go decision; MT5 feed reconnected 12-11 after a Go IP change); Nathan owes keep-or-revert on the 12-09 skew edits after a 12-10 escalation showing worse availability/variation; removing _HOLDING markets from visibility (asked 11-26); LP position re-sync (~$30M manual-hedge LP positions in B House; evening adjustments booked 2026-11-12, USDJPY B-to-A move still requested); LP-entity migration to AU venues cut over on 2026-11-02 (Finalto disabled, no AU entity yet); unwinding the _HOLDING books by EOD with LDN help, Radex risk-splitting residue plus an incoming MeanFin flow, and Go's gateway saturation from ~20 channels. Pricing smoothness is the live sensitive item: Kieran complained 2026-12-02 that Go's prices jump more than peers; Nathan replaced the shared skew override on the six non-EUR majors on 12-03 and is monitoring (7-day verdict); EURUSD skew signals changed 12-01. HOLDING FIX processes are gone; Go to drop its OZ adapters. A suspicious MINT LP feed was noted earlier. IG Fast Path (gold/silver) execution test attempted 2026-12-04, fell back; analysis due for the 12-08 meeting.
 
 ## Streams
 
@@ -35,10 +35,10 @@ Next: Nathan to reply keep or revert on the 12-09 edits (unanswered at 12-10 08:
 Refs: https://mahifx.slack.com/archives/C09J1DP2QQH/p1796191232467709 https://mahifx.slack.com/archives/C09J1DP2QQH/p1796270094129579 https://mahifx.slack.com/archives/C09J1DP2QQH/p1796790319840599 https://mahifx.slack.com/archives/CNF3WPNSK/p1796877792762929
 
 ### mt-feed-data — Go questions Mahi's MT4/MT5 trade-manager connections
-status: open · since: 2026-12-09 · last: 2026-12-10
-State: On 2026-12-09 Will Rozet asked whether the MT4/MT5 trade manager connections are used day to day. Nathan said they feed no pricing, routing, execution or hedging, only research and client classification. Kieran pushed back (MT5 is 50% of Go's flow, Mahi had not connected to MT5 for months, what is being done with the data given GDPR). Nathan's 12-10 breakdown: trade reports, balance/equity/margin, positions per server and a user report (registration date, leverage, agent ID, lead source, last login IP, account comment); markups blank. He said Mahi can request data per investigation and it is Go's call to keep the connection live. Will said Go will discuss and reply. Data-access sensitivity at the client.
-Next: Go to decide whether to keep the MT connections live; Mahi to supply specifics if asked.
-Refs: https://mahifx.slack.com/archives/C09J1DP2QQH/p1796856075529729 https://mahifx.slack.com/archives/C09J1DP2QQH/p1796863255402309
+status: open · since: 2026-12-09 · last: 2026-12-11
+State: On 2026-12-11 03:37 UTC Nathan posted in #internal-go that the MT5 analytics feed had been down since 8 Aug: Go moved its MT5 server to a new IP, Mahi's feed was pinned to the old one and failed at every start from the 9 Aug weekly reboot; he updated the IP and it is connected and receiving MT5 trades again (explains Kieran's "not connected for months"). On 2026-12-09 Will Rozet asked whether the MT4/MT5 trade manager connections are used day to day. Nathan said they feed no pricing, routing, execution or hedging, only research and client classification. Kieran pushed back (MT5 is 50% of Go's flow, Mahi had not connected to MT5 for months, what is being done with the data given GDPR). Nathan's 12-10 breakdown: trade reports, balance/equity/margin, positions per server and a user report (registration date, leverage, agent ID, lead source, last login IP, account comment); markups blank. He said Mahi can request data per investigation and it is Go's call to keep the connection live. Will said Go will discuss and reply. Data-access sensitivity at the client.
+Next: Go to decide whether to keep the MT connections live (note Mahi has just reconnected MT5; consider telling Go); Mahi to supply specifics if asked.
+Refs: https://mahifx.slack.com/archives/C09J1DP2QQH/p1796856075529729 https://mahifx.slack.com/archives/C09J1DP2QQH/p1796863255402309 https://mahifx.slack.com/archives/CNF3WPNSK/p1796960233453329
 
 ### lmax-reduce-only — Go asks LMAX_LDN set to reduce only
 status: open · since: 2026-12-08 · last: 2026-12-08
@@ -100,8 +100,8 @@ Next: Mahi (Nathan/Rory) to action Will's USDJPY B-to-A move and confirm the hed
 Refs: https://mahifx.slack.com/archives/C09J1DP2QQH/p1794448433301549 https://mahifx.slack.com/archives/C09J1DP2QQH/p1794525431143559
 
 ### compass-ui-asks — Go ops asks on Compass/Echo UI (audit search, multi-value filters)
-status: open · since: 2026-11-05 · last: 2026-11-10
-State: On 2026-11-10 Erik posted again that he still cannot see history (screenshot, likely the same audit search problem; not stated) and Isaac replied Mahi will look into it. On 2026-11-05 Erik reported the Compass configuration audit search returned nothing for Oct/Nov config edits even after a cache clear (Daria could see edits on the same link; Erik sent a screenshot and Daria said she would look again). Erik also asked for comma-delimited multi-value input in Echo's counterparty filter (28 CP ids); Nathan pointed him to the new Compass yield profiles tab, which supports it.
+status: watching · since: 2026-11-05 · last: 2026-11-10
+State: Downgraded to watching: no activity since 11-10, Mahi owes an answer on audit history. On 2026-11-10 Erik posted again that he still cannot see history (screenshot, likely the same audit search problem; not stated) and Isaac replied Mahi will look into it. On 2026-11-05 Erik reported the Compass configuration audit search returned nothing for Oct/Nov config edits even after a cache clear (Daria could see edits on the same link; Erik sent a screenshot and Daria said she would look again). Erik also asked for comma-delimited multi-value input in Echo's counterparty filter (28 CP ids); Nathan pointed him to the new Compass yield profiles tab, which supports it.
 Next: Mahi (Isaac, Daria) to investigate why Erik still sees no config history.
 Refs: https://mahifx.slack.com/archives/C09J1DP2QQH/p1793908880645829 https://mahifx.slack.com/archives/C09J1DP2QQH/p1794315419688219
 
@@ -127,11 +127,6 @@ Refs: https://mahifx.slack.com/archives/C09J1DP2QQH/p1787846033418999 https://ma
 status: closed · since: 2026-06-09 · last: 2026-10-06 · closed: 2026-12-07
 State: Finalto hedging stopped from 2026-09-01 because its per-LP NOP limit (10m high / 8m low watermark) tripped and stayed tripped (not a config change); Will cut the position. On 2026-10-01 Go put Finalto reducing-only and Shyam adjusted NOP settings; Kate reverted them 10-02 at Mac's request. On 09-28 Mahi cleared a 14.49m over-hedged ISPRIME AUDUSD via arbHedgerSubTrading1 plus an adjustment from B_HEDGING_MANUAL (worked, hedger switched off). USDMXN residual LP positions (09-18): no auto reduce-exposure model, Daria suggested small internalise rules before brokering. On 2026-10-06 Will reported ~70% LMAX_LDN rejection and very little flow; Nathan said hedgers do not rank LPs (best aggregated quote wins; LMAX_LDN gold spread ~8x ISPRIME so rarely competitive) and is investigating the reject rate. No activity since 10-06; closed as stale (LMAX_LDN reject-rate outcome not seen; re-raise if hedging rejects or NOP limits resurface).
 Refs: https://mahifx.slack.com/archives/C09J1DP2QQH/p1788419249269449 https://mahifx.slack.com/archives/C09J1DP2QQH/p1790556017984519 https://mahifx.slack.com/archives/C09J1DP2QQH/p1791253970054589
-
-### mint-inventory-book — Gold inventory hedging and the MINT LP
-status: closed · since: 2026-08-25 · last: 2026-09-21 · closed: 2026-11-26
-State: Go wants Compass to automate hedging excess gold risk above internal limits (inventory book and hedger, possibly an SI-book, plus an unwind hedger); Nathan confirmed a B-book gold hedger to a specific LP is possible. Go onboarded LP MINT CFD (FIX sessions set 2026-09-16). On 09-21 Nathan found MINT's XAUUSD feed looks like a copy of Go's own client price (0.969 mid correlation vs 0.33-0.57 for real LPs, +$0.04 spread, ~6ms lag) and Kieran had described a special relationship where Go can broker at a price they decide; concerns are MINT benefiting from Go's skew and Mahi hedgers picking MINT off. Logged on the wiki; not seen raised with Go in channel. No activity since 09-21; closed as stale (re-raise if MINT feed concern or inventory book resurfaces).
-Refs: https://mahifx.slack.com/archives/C09J1DP2QQH/p1787628603910739 https://mahifx.slack.com/archives/CNF3WPNSK/p1789949763533859
 
 ## Arc
 - 2026-04-23 — All Books tenant profile migration; execution rules use All Books
