@@ -16,7 +16,7 @@ contacts:
   - {name: "Tom McLean", role: "Argamon ops / daily trading monitoring", confidence: low}
   - {name: "Hafiz Mehmood", role: "Argamon back-office / analytics tables", confidence: low}
   - {name: "Maitrya Anupam", role: "Argamon ops (copied on bridge migration)", confidence: low}
-last_catchup: 2026-12-10T08:13:30Z
+last_catchup: 2026-12-11T08:14:00Z
 status: active
 ---
 
@@ -25,11 +25,29 @@ Argamon (Afterprime workspace) is growing beyond FX/XAUUSD into CFD indices via 
 
 ## Streams
 
+### xau-fi-arb-cp-105153 — EA 105153 trying to FI-arb XAU, held by LR
+status: open · since: 2026-11-30 · last: 2026-12-11
+State: Shyam reported on 2026-12-11 that counterparty 105153, an EA, has made up 42% of the Retail Book's XAU volume since 2026-11-30 and trades almost only when the flow-imbalance skew leaves an apparent arb (82% of its volume on the skewed side). LR slips it more than the arb gives, so it nets positive over 28d: skew -$9.0k (-$10.5/M), LR +$25.1k (+$29.1/M), reval positive, skew profitable outside this CP. Skew is left as is to keep the flow; real-time arb protection is on in case it starts arbing profitably.
+Next: Shyam to watch whether the CP starts arbing profitably.
+Refs: https://mahifx.slack.com/archives/C06U76A7ZJR/p1796959390440819
+
+### client-exec-queries — Execution and pricing questions from ops
+status: open · since: 2026-08-17 · last: 2026-12-11
+State: Recurring one-off ops questions. Tom's slippage query (2026-08-17) was last look and AUDUSD signals were smoothed; Sep 3 liquidity reduction on order 042dr11e8ch was picked up by Rory (outcome not seen); the 624ms order book age (2026-09-10) was a timestamp artefact, not stale price. 2026-09-01 pricerInstiLight2 went down after Elan removed skew delegates (Nathan restored it); 2026-10-09 Shyam asked Argamon to raise B2PRIME 3dp XAU invalid-increment rejects with the LP (Argamon said they would). 2026-11-04 Tom asked where the net volume limit config lives after a 600oz XAUUSD trade group was throttled well below the 100,000 base units/ms setting; James pointed to the Execution Rule and distribution.liquidityThrottle.netVolumeLimitingProfile, explaining it is a small amount and most rules use Don't Cancel, which only extends to the max last-look delay on a buy/sell imbalance so trades can be repriced. The Catch-All profile (not Scope) triggered; James advised setting all profiles to Don't Cancel unless flow is very toxic, and Elan agreed. On 2026-11-20 Tom asked why a Toa LDN client buy (order group 042dr11mg3n) was rejected "Internalisation Disabled IoC expired" when external liquidity looked available; Daria found the client order was FOK and no LP in the pool accepts FOKs, and suggested the client send IOCs or enabling top-up on the execution rule so partial fills can be topped up to a full FOK fill. Elan enabled top-up. On 2026-11-26 James forwarded an HRP booking issue (two XAGUSD confirms rejected "No forward route"); Tom said it was his test account for seeing drop values and had already asked HRP to cancel the drops. On 2026-12-10/11 Maitrya asked how penalties applied to a B2Prime XAUUSD fill (order 567543) after a client complained of slippage; Shyam showed last look did not move it (bid 3790.54 on arrival and at the fill 71ms later) and the full 0.95 against published was liquidity reduction alone at its maximum, built up by four 35 oz market sells in under 2.5s.
+Next: Maitrya to confirm the slippage answer is enough; Tom to monitor FOK handling after top-up; Tom to set Catch-All to Don't Cancel; Argamon to raise B2PRIME increments; Rory outcome on the 2026-09-03 liquidity reduction.
+Refs: https://mahifx.slack.com/archives/C06TW3D8NMV/p1786964549641859 https://mahifx.slack.com/archives/C06TW3D8NMV/p1793795725289139 https://mahifx.slack.com/archives/C06TW3D8NMV/p1795704982274269 https://mahifx.slack.com/archives/C06TW3D8NMV/p1796950490068249
+
 ### fill-price-6dp-rounding — VWAP fill at 6dp on multi-level fills
 status: open · since: 2026-12-10 · last: 2026-12-10
 State: Levi reported on 2026-12-10 a USDCAD sell (107605-1, Darwinex giveup via HRP) filled at 6dp while Argamon's FX default is 5dp, so the client's 5dp fill price conflicted with Mahi's. Nathan explained the order swept two book levels (30k at 1.42546, 20k at 1.42538) because Liquidity Reduction on EXCL_STANDARD counts traded volume at 3x with no burst, so a 324k fill 4ms earlier used 972k of 1M; the VWAP 1.425428 was not rounded back to 5dp on that code path. Published prices were 5dp. Nathan raised it with Dev as an edge case; Levi will watch for the fix.
 Next: Dev to round VWAP fills to the instrument's price format on this path.
 Refs: https://mahifx.slack.com/archives/C06TW3D8NMV/p1796865639959769 https://mahifx.slack.com/archives/C06TW3D8NMV/p1796868281067669
+
+### jane-street-ny4 — Jane Street setup on NY4 via Reactive
+status: open · since: 2026-11-23 · last: 2026-12-10
+State: Levi chased Mahi on 2026-11-23 for an update on the Reactive Markets request to set up Jane Street on NY4 (handled by email). Test trades to Jane over NWPB succeeded on 2026-12-01; Shyam will move all HRP Jane usage to NWPB pending confirmation from Jane's side. On 2026-12-01 Levi reported Jane St rejecting GBPCHF orders with "cancelled retry #1: quote not found" (orders eventually filled, not critical): Daria explained that when Compass fully consumes a Jane quote that Jane does not refresh, Reactive cancels further orders at that price while Compass still treats the quote as valid; Mahi will review pool options for excessive cancels. Shyam asked Levi to check with Jane via Reactive whether quotes can be pulled once filled; Levi will raise it. On 2026-12-10 Tom queried four Toa LD cancellations (USDJPY, brokered to Jane via Hidden Road overnight); Rory showed Hidden Road cancelled each attempt "quote not found" because its Jane feed still showed 161.031 after the price stopped being tradeable (22:16:27 to 22:19:04 UTC on 2026-12-09), i.e. a stale price on the Hidden Road Jane feed, and advised Argamon to ask Hidden Road whether it came from Jane or their side.
+Next: Argamon (Tom) to raise the stale Jane feed with Hidden Road; Levi to report Reactive/Jane's answer on pulling filled quotes; Shyam to discuss pool handling with dev; Jane to confirm all good; Shyam to move HRP Jane usage to NWPB.
+Refs: https://mahifx.slack.com/archives/C06TW3D8NMV/p1795423330035409 https://mahifx.slack.com/archives/C06TW3D8NMV/p1796190948199659 https://mahifx.slack.com/archives/C06TW3D8NMV/p1796904946838019
 
 ### eurgbp-price-variation — EURGBP NYC overnight price variation
 status: open · since: 2026-12-09 · last: 2026-12-09
@@ -69,23 +87,11 @@ State: Shyam made a series of pricing config edits on 2026-12-02: the seven XAUU
 Next: Shyam to give the revert condition and merge the Skew watch PR; day-7 verdict from skew-watch.
 Refs: https://mahifx.slack.com/archives/C06U76A7ZJR/p1796223032153579 https://mahifx.slack.com/archives/C06U76A7ZJR/p1796251706463189
 
-### jane-street-ny4 — Jane Street setup on NY4 via Reactive
-status: open · since: 2026-11-23 · last: 2026-12-02
-State: Levi chased Mahi on 2026-11-23 for an update on the Reactive Markets request to set up Jane Street on NY4 (handled by email). Test trades to Jane over NWPB succeeded on 2026-12-01; Shyam will move all HRP Jane usage to NWPB pending confirmation from Jane's side. On 2026-12-01 Levi reported Jane St rejecting GBPCHF orders with "cancelled retry #1: quote not found" (orders eventually filled, not critical): Daria explained that when Compass fully consumes a Jane quote that Jane does not refresh, Reactive cancels further orders at that price while Compass still treats the quote as valid; Mahi will review pool options for excessive cancels. Shyam asked Levi to check with Jane via Reactive whether quotes can be pulled once filled; Levi will raise it.
-Next: Levi to report Reactive/Jane's answer on pulling filled quotes; Shyam to discuss pool handling with dev; Jane to confirm all good; Shyam to move HRP Jane usage to NWPB.
-Refs: https://mahifx.slack.com/archives/C06TW3D8NMV/p1795423330035409 https://mahifx.slack.com/archives/C06TW3D8NMV/p1796190948199659
-
 ### gts-hrp-nwm-mapping — GTS HRP removal and NWM mapping
 status: open · since: 2026-10-27 · last: 2026-11-27
 State: NY Compass was sending orders to GTS_HRP, which is no longer active in HRP (Levi, 2026-10-27). Shyam took GTSX_RCTV_HRP_1/2 out of the NY pools and HRP hedgers. 13 trades (118 oz XAUUSD) were actually executed at GTS via NWM, with drop copies split between HRP and NWM; Argamon will honour and manually book them at NWM, so Compass needed no change (only the LP label differs; per-LP reconciliation vs NWM needs mapping). There is no GTS-via-NWM market in Compass; Mahi offered to set one up if Argamon wants to keep trading GTS through NWM. Separately Levi asked for the NW market data gateway restart to stream GTS_NW_LDN in LD Compass; Daria fixed it and pricing is now visible. GTS has been dark in Argamon NY pricing references and XAUUSD arb protection since 2026-10-27; change CHG-2611-PA7W (Shyam, awaiting approval, weekend window pending in ZD 23769) remaps the Reactive sessions so the GTS LP moves to NatWest PB, to be applied Sun 2026-11-15 05:00-17:00Z during Sunday checks, after which GTS returns to those references once it ticks on sessions 2 and 4. A further change, CHG-2611-9CS8 (Shyam, 2026-11-27, window Fri 27 Nov 01:30Z to Sun 29 Nov 21:00Z), renames the GTS markets to NatWest and adds Jane to the wide lists.
 Next: Approvers to approve CHG-2611-PA7W and agree the weekend window; Shyam to apply it and confirm GTS ticks on sessions 2 and 4; Argamon to say whether it wants a GTS via NWM market in Compass.
 Refs: https://mahifx.slack.com/archives/C06TW3D8NMV/p1793062310809789 https://mahifx.slack.com/archives/C06TW3D8NMV/p1793075092211549 https://mahifx.slack.com/archives/C06U76A7ZJR/p1795742597884209
-
-### client-exec-queries — Execution and pricing questions from ops
-status: open · since: 2026-08-17 · last: 2026-11-26
-State: Recurring one-off ops questions. Tom's slippage query (2026-08-17) was last look and AUDUSD signals were smoothed; Sep 3 liquidity reduction on order 042dr11e8ch was picked up by Rory (outcome not seen); the 624ms order book age (2026-09-10) was a timestamp artefact, not stale price. 2026-09-01 pricerInstiLight2 went down after Elan removed skew delegates (Nathan restored it); 2026-10-09 Shyam asked Argamon to raise B2PRIME 3dp XAU invalid-increment rejects with the LP (Argamon said they would). 2026-11-04 Tom asked where the net volume limit config lives after a 600oz XAUUSD trade group was throttled well below the 100,000 base units/ms setting; James pointed to the Execution Rule and distribution.liquidityThrottle.netVolumeLimitingProfile, explaining it is a small amount and most rules use Don't Cancel, which only extends to the max last-look delay on a buy/sell imbalance so trades can be repriced. The Catch-All profile (not Scope) triggered; James advised setting all profiles to Don't Cancel unless flow is very toxic, and Elan agreed. On 2026-11-20 Tom asked why a Toa LDN client buy (order group 042dr11mg3n) was rejected "Internalisation Disabled IoC expired" when external liquidity looked available; Daria found the client order was FOK and no LP in the pool accepts FOKs, and suggested the client send IOCs or enabling top-up on the execution rule so partial fills can be topped up to a full FOK fill. Elan enabled top-up. On 2026-11-26 James forwarded an HRP booking issue (two XAGUSD confirms rejected "No forward route"); Tom said it was his test account for seeing drop values and had already asked HRP to cancel the drops.
-Next: Tom to monitor FOK handling after top-up; Tom to set Catch-All to Don't Cancel; Argamon to raise B2PRIME increments; Rory outcome on the 2026-09-03 liquidity reduction.
-Refs: https://mahifx.slack.com/archives/C06TW3D8NMV/p1786964549641859 https://mahifx.slack.com/archives/C06TW3D8NMV/p1789022941524499 https://mahifx.slack.com/archives/C06TW3D8NMV/p1793795725289139 https://mahifx.slack.com/archives/C06TW3D8NMV/p1795704982274269
 
 ### centroid-ny-to-pxm — Centroid bridge IP change and NY PXM migration
 status: open · since: 2026-06-09 · last: 2026-11-16
