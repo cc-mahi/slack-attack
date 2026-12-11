@@ -11,14 +11,20 @@ channels:
   mahi-alpha-cap-broker: C09F15FRTAB
 contacts:
   - {name: "Gerard McConnell", role: "ACG Markets — sign-off / Prop side ops contact; queried abnormal rollover prints", confidence: low}
-last_catchup: 2026-12-10T08:12:07Z
+last_catchup: 2026-12-11T08:13:57Z
 status: active
 ---
 
 ## Now
-Alpha is live (first trades 2026-11-09). David Rapp's in-person risk session happened 2026-11-12; Will Carter posted the written summary 2026-11-16 and awaits David's reply (prop-to-broker account list, logins, training call). George (Alpha) got a Compass login and a walkthrough call on 2026-11-30, pending IP whitelist. Cameron Hughes is back (2026-11-25) and relaying a DDoS worry from Rapp. Other follow-up: a backup hedging LP scope. Hedger activation, re-enabling expectedBookStatusOnTimezones and Softs/XNG/XAGEUR spikes remain open. Aug/Sep invoices still a soft overhang.
+Alpha is live (first trades 2026-11-09). David Rapp's in-person risk session happened 2026-11-12; Will Carter posted the written summary 2026-11-16 and awaits David's reply (prop-to-broker account list, logins, training call). George (Alpha) got a Compass login and a walkthrough call on 2026-11-30, pending IP whitelist. Rapp is pressing for resilience decisions (2026-12-10); the backup proposal is approved internally and going to him. Other follow-up: a backup hedging LP scope. Hedger activation, re-enabling expectedBookStatusOnTimezones and Softs/XNG/XAGEUR spikes remain open. Aug/Sep invoices still a soft overhang.
 
 ## Streams
+
+### redundancy-swaps — Redundancy, backup Compass and MT5 resilience
+status: open · since: 2026-10-27 · last: 2026-12-10
+State: On 2026-12-10 Will Carter forwarded Rapp pressing for decisions ASAP: one Compass (broker side) in LD4, backup MT5 in the same place, no backup Compass in another geo, and last Beeks outage relied on T4B stepping in; Alpha is spinning up servers to move off T4B but needs to know when and where. Andrew Morgan then posted the resilience/backup proposal page; Cameron Hughes and Liam Cordelle approved it and it goes to Rapp (Cameron Hughes to DM it). After the Beeks issue Rapp wants redundancy; on 2026-11-27 he forwarded that George wants proper backup in place ASAP and asked Mahi to chat with the team and keep them posted (Cameron Hughes told him Mahi is working out the best solutions). Current setup per Cameron Hughes: MT5 main and backup both sit in Beeks LD4 Slough on one network device, so a Beeks LDN outage takes out MT5 whatever hosts a backup Compass; Compass is one admin and one trading box at Beeks LDN with no second site; Rapp wants main in LD4 with the MT backup elsewhere (Frankfurt) and a backup Compass alongside. Mahi's bridge to the backup MT5 has not been confirmed reconnected since the migration (FastMT "will do later" on 2026-10-30). Andrew Morgan wants the bridge verified on the backup, said Alpha needs MQ backup outside Beeks, and posted a very provisional resilience/backup proposal page (not to be shared yet). The 2026-11-19 hosting decision has three tiers (large dedicated bare metal in two regions, medium bare metal plus virtual standby, small virtual in two regions); Alpha's MT5 backup must sit in the same second region as Mahi's backup box. Still open from earlier: swaps source for crosses Argamon will not price, cross-connect (Beeks says not needed), cost.
+Next: Cameron Hughes to send the approved proposal to Rapp and get a tier and region decision; confirm bridge to backup MT5 reconnected via FastMT; pick tier and second region; scope a backup hedging LP alongside Argamon (ACG has a Velocity account); answer Rapp on swaps and cross-connect.
+Refs: https://mahifx.slack.com/archives/C09FFSWHZ8W/p1793094782250149 https://mahifx.slack.com/archives/C09FFSWHZ8W/p1795776374810539 https://mahifx.slack.com/archives/C09FFSWHZ8W/p1796901547890349 https://mahifx.slack.com/archives/C09FFSWHZ8W/p1796901778413829
 
 ### compass-changes — Compass 26.4 release and Aeron unicast change
 status: open · since: 2026-12-04 · last: 2026-12-04
@@ -44,23 +50,22 @@ State: The 2026-11-12 session with ACG went very well (Will Carter's 2026-11-13 
 Next: David to revert with prop-to-broker account list and a time for more training; Mahi to complete George's IP whitelist and send credentials; George to request a follow-up call; backtest SI and classification on prop accounts; follow up on tiered margin and payrolls value-add; Cameron Hughes still owes Gerard's open items (3 Nov quoting gap, 15 Oct stop-loss follow-ups) on return.
 Refs: https://mahifx.slack.com/archives/C09FFSWHZ8W/p1794236304666409 https://mahifx.slack.com/archives/C09F15FRTAB/p1794826877947969 https://mahifx.slack.com/archives/C09F15FRTAB/p1794829419514859 https://mahifx.slack.com/archives/C09FFSWHZ8W/p1796051771281719
 
-### redundancy-swaps — Redundancy, backup Compass and MT5 resilience
-status: open · since: 2026-10-27 · last: 2026-11-27
-State: After the Beeks issue Rapp wants redundancy; on 2026-11-27 he forwarded that George wants proper backup in place ASAP and asked Mahi to chat with the team and keep them posted (Cameron Hughes told him Mahi is working out the best solutions). Current setup per Cameron Hughes: MT5 main and backup both sit in Beeks LD4 Slough on one network device, so a Beeks LDN outage takes out MT5 whatever hosts a backup Compass; Compass is one admin and one trading box at Beeks LDN with no second site; Rapp wants main in LD4 with the MT backup elsewhere (Frankfurt) and a backup Compass alongside. Mahi's bridge to the backup MT5 has not been confirmed reconnected since the migration (FastMT "will do later" on 2026-10-30). Andrew Morgan wants the bridge verified on the backup, said Alpha needs MQ backup outside Beeks, and posted a very provisional resilience/backup proposal page (not to be shared yet). The 2026-11-19 hosting decision has three tiers (large dedicated bare metal in two regions, medium bare metal plus virtual standby, small virtual in two regions); Alpha's MT5 backup must sit in the same second region as Mahi's backup box. Still open from earlier: swaps source for crosses Argamon will not price, cross-connect (Beeks says not needed), cost.
-Next: Andrew Morgan to finalise the proposal before sharing with Rapp; confirm bridge to backup MT5 reconnected via FastMT; pick tier and second region; scope a backup hedging LP alongside Argamon (ACG has a Velocity account); answer Rapp on swaps and cross-connect.
-Refs: https://mahifx.slack.com/archives/C09FFSWHZ8W/p1793094782250149 https://mahifx.slack.com/archives/C09FFSWHZ8W/p1794566948410859 https://mahifx.slack.com/archives/C09FFSWHZ8W/p1795776374810539
-
 ### ddos-concern — Rapp DDoS worry (context unclear)
 status: open · since: 2026-11-25 · last: 2026-11-25
 State: On 2026-11-25 Cameron Hughes (back from leave) forwarded into the internal channel a message from David Rapp saying he does not want to be discussing it "after the DDOS attack happens and we have a million complaints", and said he is discussing it with Maten. The topic Rapp is pressing is not visible in the window (screenshot only); likely a resilience or exposure concern, possibly tied to redundancy-swaps (the 2026-11-27 backup push suggests it is). Older context not searched.
 Next: Cameron Hughes and Maten to settle a response for Rapp; read the thread context before assuming the subject.
 Refs: https://mahifx.slack.com/archives/C09FFSWHZ8W/p1795624880214399 https://mahifx.slack.com/archives/C09FFSWHZ8W/p1795624918081259
 
-### go-live-testing — Live test trading and go-live readiness
-status: open · since: 2026-04-29 · last: 2026-11-09
-State: Alpha is now live: Cameron Hughes reported the first couple of real trades on 2026-11-09. Before that, Alpha's first live client was meant to activate 2026-10-29; on 2026-11-02 Rapp asked for the hedgers to be activated, then said the flow now seen is real but internal people doing live testing, not yet the first client (Cameron Hughes had asked which). Earlier Rapp said next week after teething issues including charts. Cameron Hughes was setting up analytics alerting on 2026-10-29 ahead of go-live. Argamon told Rapp on 2026-10-06 "I've enabled all instruments and volumes we can consider this live". Cameron Hughes ran manual, hybrid and GUI test trades (FX, metals, indices, CFDs, softs, XCUUSD, metal crosses) with hedger config tweaks (riskQuantisation, quantityDefinition, covariance matrix); all finished 2026-10-13, "systems working as expected". Hedgers are held off (startInOffState) so test trades do not reach Argamon; Argamon moved from Centroid to PXM, order and market-data connections were swapped on 2026-09-29 and PXM creds for position visibility obtained 2026-10-09. Earlier tests were slowed by the client's $1k deposit hitting NOP.
-Next: Cameron Hughes to act on Rapp's request to activate hedgers and re-check monitoring now live flow has started.
-Refs: https://mahifx.slack.com/archives/C09FFSWHZ8W/p1777462009649679 https://mahifx.slack.com/archives/C09FFSWHZ8W/p1793628933742509 https://mahifx.slack.com/archives/C09FFSWHZ8W/p1794236304666409
+### alert-suppression — Monitoring noise before hedgers go on
+status: open · since: 2026-08-17 · last: 2026-09-10
+State: expectedBookStatusOnTimezones was set empty on 2026-08-17 to stop false alerts while hedgers are off and must be switched back on at go-live. On 2026-09-10 a PagerDuty alert for the SYNAPSE_MT5_B and backup sessions was a stopped Windows service on the backup MT5 trade server; Maten restarted it.
+Next: (re-opened 2026-12-11: no signal since 2026-09-10, hedgers not yet confirmed activated) Cameron Hughes to re-enable expectedBookStatusOnTimezones now Alpha is live and hedgers go on.
+Refs: https://mahifx.slack.com/archives/C09FFSWHZ8W/p1786998729725629 https://mahifx.slack.com/archives/C09FFSWHZ8W/p1789031144504449
+
+### dashboard-access — Client dashboard access restored
+status: watching · since: 2026-11-11 · last: 2026-11-11
+State: Client dashboard access was restored 2026-11-11 via a firewall rule (CHG-2611-X6GK, green change) after the host's deny-all required a rule for the outside address; David confirmed it works and will be logged in during the in-person meeting. A paired Beeks SSH request (CHG-2611-MDV9) was aborted after Beeks withdrew it (the address was likely their engineer's remote IP).
+Refs: https://mahifx.slack.com/archives/C09FFSWHZ8W/p1794388590395709 https://mahifx.slack.com/archives/C09FFSWHZ8W/p1794427016536779
 
 ### argamon-shared-chan — Shared Slack channel with Argamon
 status: watching · since: 2026-10-08 · last: 2026-11-03
@@ -73,17 +78,6 @@ status: watching · since: 2026-11-03 · last: 2026-11-03
 State: Rapp asked how Mahi will risk manage prop-based accounts that are given the deposit and can only withdraw PnL. Cameron Hughes replied the best approach is to B-book and optimise the rest, as props usually do, and Rapp is setting up an MT5 group so they can be identified in Compass. Related to the earlier LPOA retail-account grouping.
 Next: Rapp to create the group; Cameron Hughes to tailor execution for it.
 Refs: https://mahifx.slack.com/archives/C09FFSWHZ8W/p1793708733600729 https://mahifx.slack.com/archives/C09FFSWHZ8W/p1793708760060049
-
-### alert-suppression — Monitoring noise before hedgers go on
-status: watching · since: 2026-08-17 · last: 2026-09-10
-State: expectedBookStatusOnTimezones was set empty on 2026-08-17 to stop false alerts while hedgers are off and must be switched back on at go-live. On 2026-09-10 a PagerDuty alert for the SYNAPSE_MT5_B and backup sessions was a stopped Windows service on the backup MT5 trade server; Maten restarted it.
-Next: (watching 2026-12-07: no signal since 2026-09-10, hedgers still not activated) Cameron Hughes to re-enable expectedBookStatusOnTimezones now Alpha is live and hedgers go on.
-Refs: https://mahifx.slack.com/archives/C09FFSWHZ8W/p1786998729725629 https://mahifx.slack.com/archives/C09FFSWHZ8W/p1789031144504449
-
-### dashboard-access — Client dashboard access restored
-status: watching · since: 2026-11-11 · last: 2026-11-11
-State: Client dashboard access was restored 2026-11-11 via a firewall rule (CHG-2611-X6GK, green change) after the host's deny-all required a rule for the outside address; David confirmed it works and will be logged in during the in-person meeting. A paired Beeks SSH request (CHG-2611-MDV9) was aborted after Beeks withdrew it (the address was likely their engineer's remote IP).
-Refs: https://mahifx.slack.com/archives/C09FFSWHZ8W/p1794388590395709 https://mahifx.slack.com/archives/C09FFSWHZ8W/p1794427016536779
 
 ### acg-mt5-sessions — Saturday gateway session hours
 status: watching · since: 2026-10-31 · last: 2026-10-31
@@ -102,6 +96,11 @@ status: watching · since: 2026-10-14 · last: 2026-10-14
 State: Bonnie Cassidy chased again on 2026-10-14: prop and broker August invoices 24 days overdue, September due next week. Andrew asked whether go-live unlocks additional fees and asked Cameron Hughes to raise arrears with multiple ACG contacts. Cameron Hughes told Rapp he wanted the final outstanding bill paid before go-live; Andrew judged that too harsh ("I don't want to disrupt their ability to make more money") and Cameron Hughes retracted it and sent a softer nudge. Rapp replied he would sort it. Broker-side work was unfunded until fees start.
 Next: (watching: payment promised by Rapp, no new signal since 2026-10-14; raised again as a concern 2026-11-13) Cameron Hughes to keep raising arrears with several contacts without gating go-live.
 Refs: https://mahifx.slack.com/archives/C09FFSWHZ8W/p1791965549448229 https://mahifx.slack.com/archives/C09FFSWHZ8W/p1791966476920889 https://mahifx.slack.com/archives/C09FFSWHZ8W/p1791972502451699
+
+### go-live-testing — Live test trading and go-live readiness
+status: closed · since: 2026-04-29 · last: 2026-11-09 · closed: 2026-12-11
+State: Closed: Alpha went live 2026-11-09 (hedger activation tracked in alert-suppression). Cameron Hughes reported the first couple of real trades on 2026-11-09. Before that, Alpha's first live client was meant to activate 2026-10-29; on 2026-11-02 Rapp asked for the hedgers to be activated, then said the flow now seen is real but internal people doing live testing, not yet the first client (Cameron Hughes had asked which). Earlier Rapp said next week after teething issues including charts. Cameron Hughes was setting up analytics alerting on 2026-10-29 ahead of go-live. Argamon told Rapp on 2026-10-06 "I've enabled all instruments and volumes we can consider this live". Cameron Hughes ran manual, hybrid and GUI test trades (FX, metals, indices, CFDs, softs, XCUUSD, metal crosses) with hedger config tweaks (riskQuantisation, quantityDefinition, covariance matrix); all finished 2026-10-13, "systems working as expected". Hedgers are held off (startInOffState) so test trades do not reach Argamon; Argamon moved from Centroid to PXM, order and market-data connections were swapped on 2026-09-29 and PXM creds for position visibility obtained 2026-10-09. Earlier tests were slowed by the client's $1k deposit hitting NOP.
+Refs: https://mahifx.slack.com/archives/C09FFSWHZ8W/p1777462009649679 https://mahifx.slack.com/archives/C09FFSWHZ8W/p1793628933742509 https://mahifx.slack.com/archives/C09FFSWHZ8W/p1794236304666409
 
 ## Arc
 - 2026-04-16 — MT5 group/symbol plan signed off by Rapp and Gerard McConnell; test trades succeeded 2026-04-17.
