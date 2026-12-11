@@ -21,16 +21,29 @@ contacts:
   - {name: "Jem", role: "Argamon exec (also 'Jeremy'); on weekly strategy calls with Elan, Daria and Shyam; surname unknown", confidence: low}
   - {name: "Joanna Theofanous", role: "Argamon ops; no activity seen in window", confidence: low}
   - {name: "Alexander Karnadi", role: "Argamon analytics/reconciliation; no activity seen in window", confidence: low}
-last_catchup: 2026-12-10T08:14:47Z
+last_catchup: 2026-12-11T08:14:51Z
 status: active
 ---
 
 ## Now
 Argamon is the NY retail tenant (Mahi) plus Toa-hosted LDN/CHI/APN1 boxes (insti, hedging, crypto). Weekly calls with Jem/Elan/Daria/Shyam drive the agenda: 500:1 leverage and more risk held, so Mahi runs sims and rolls CFDs/indices into Compass with internalisation and skew.
 Argamon is moving connectivity from Centroid to PrimeXM; the NY4 Cboe X-connect went in over 11-27/29 and Cboe has been connected since 12-01 (test trades pending). Compass 26.4 is on LDN/CHI/APN1; NY was staged for the 10-10/11 weekend restart (outcome unconfirmed).
-On the 12-01 call (68k Nov PnL, best since June) Argamon agreed XAU PSM to prod, tighter LR and G8 cap 500k to 1M; all three went live 12-02 00:58Z. Cboe passive XAU hedging pilot went live 12-03 and is being tuned. Open operational threads: Jane St 'quote not found' rejects via Reactive, CHI hedger breaches/CBOE state mismatches, LDN insti pricer reference-market gap, B2PRIME XAU increment rejects.
+On the 12-01 call (68k Nov PnL, best since June) Argamon agreed XAU PSM to prod, tighter LR and G8 cap 500k to 1M; all three went live 12-02 00:58Z. Cboe passive XAU hedging pilot went live 12-03 and is being tuned. Open operational threads: Jane St 'quote not found' rejects via Reactive, CHI hedger breaches/CBOE state mismatches, LDN insti pricer reference-market gap, stale Jane price on the Hidden Road feed (12-09), and EA 105153 arbing XAU skew but netting positive via LR.
 
 ## Streams
+
+### xau-arb-cp-105153 — EA 105153 FI-arbing XAU price on NY retail, netting positive via LR
+status: open · since: 2026-12-11 · last: 2026-12-11
+State: Shyam found on 12-11 (03:23Z) that CP 105153, an EA, has been 42% of the Retail Book's XAU volume since 30 Nov and trades almost only when FI shows an arb (82% of volume on the skewed side). Skew loses -$9.0k (-$10.5/M) on it but LR gains +$25.1k (+$29.1/M) and reval is positive, so the flow is a net benefit; skew is left as is to keep the flow, with real-time arb on as protection if the CP starts arbing profitably.
+Next: Shyam to watch whether 105153 starts arbing profitably.
+Refs: https://mahifx.slack.com/archives/C06U76A7ZJR/p1796959390440819
+
+
+### b2prime-lr-slippage — B2Prime XAU slippage query: liquidity reduction at maximum
+status: open · since: 2026-12-10 · last: 2026-12-11
+State: Maitrya (23:56Z 12-10) relayed a client complaint about slippage on LDN XAUUSD order 567543 (CLIENTS_B2PRIME), asking whether last look and liquidity reduction combined. Shyam replied (00:54Z 12-11): last look did not move it (bid 3790.54 at arrival and fill, 71 ms apart); the full 0.95 against the published price was liquidity reduction alone at its maximum, built up by four 35 oz market sells in under 2.5 seconds (first two untouched, third lost 0.19). Maitrya thanked him; no further questions.
+Refs: https://mahifx.slack.com/archives/C06TW3D8NMV/p1796946981393749 https://mahifx.slack.com/archives/C06TW3D8NMV/p1796950490068249
+
 
 ### fx-fill-price-dp — Fill VWAP at 6dp vs 5dp FX price format (HRP giveup)
 status: open · since: 2026-12-10 · last: 2026-12-10
@@ -39,16 +52,23 @@ Next: Dev to round average fill price to the instrument price format on this pat
 Refs: https://mahifx.slack.com/archives/C06TW3D8NMV/p1796865639959769 https://mahifx.slack.com/archives/C06TW3D8NMV/p1796868184055809?thread_ts=1796865639.959769
 
 
+### jane-quote-not-found — Jane St GBPCHF rejects via Reactive ("quote not found")
+status: open · since: 2026-12-01 · last: 2026-12-10
+State: On 12-01 Levi reported Jane St (via Reactive, JANE_RCTV_HRP_1) rejecting GBPCHF orders with "cancelled retry #1: quote not found"; they eventually filled. Daria explained a fully consumed Jane quote stays up, Reactive cancels further orders at that price, and Compass keeps sending as the quote was never cancelled; Shyam asked Levi (12-02) to check with Jane via Reactive whether quotes can be pulled once filled. Same signature recurred on LDN 12-09: four CLIENTS_MQ_LDN USDJPY orders brokered to Jane were cancelled "quote not found" (Tom queried 12-10); Rory found Hidden Road, not Jane, cancelled each attempt, because its Jane feed kept showing 161.031 from 22:16:27Z to 22:19:04Z after the price stopped being tradeable, so a stale price on the Hidden Road Jane feed. Tom accepted; raising it with Hidden Road is the suggested next step.
+Next: Levi to raise the consumed-quote behaviour with Reactive and report; Argamon to ask Hidden Road whether the stale Jane price came from Jane or their side; Shyam to ask dev about Mahi-side options.
+Refs: https://mahifx.slack.com/archives/C06TW3D8NMV/p1796163309036039 https://mahifx.slack.com/archives/C06TW3D8NMV/p1796190948199659 https://mahifx.slack.com/archives/C06TW3D8NMV/p1796901574259819
+
+
 ### platform-ops — Toa box housekeeping, config landmines, capacity
 status: open · since: 2026-08-17 · last: 2026-12-10
-State: On 12-10 (02:04Z) Daria got a PagerDuty alert that derivatives expiring early next week still have open positions; no replies yet. Lee restarted the CME gateways in Chicago on 12-08 (22:04Z) to pick up new session creds. CHG-2612-Z4GW (James, self-approved) put Java 25 under every process at the 12-05 weekend reboots; paidGivenProfileProcess on the APN1 box went down 12-06 and was fixed. CHG-2611-Z81H (21 Nov) put Compass 26.4 with in-band Aeron metadata on every market; CHG-2611-9BCQ (21-22 Nov) renamed the LDN/CHI client price streams, with receiver-side config live at weekend restarts and Mahi to check each environment had a live book before the Sunday open. CHI app disk hit 90% (dead EBS model data); 50GB added 10-11. marketDataNado1 on APN1 OOMed 10-28 and 11-04; Toa disabled its PagerDuty and the APN1 box can be stopped. Kraken Futures MD on APN1 down since 10-30 (Kraken's side). Toa has not answered on suppressing roll-time not-ticking alerts (ISAM_NW_LDN, KGI_RCTV_NYC). On 11-12 traderBinance on APN1 went down on an order-breach limit (max breaches 0); Arun is looking into it.
+State: On 12-10 (02:04Z) Daria got a PagerDuty alert that derivatives expiring early next week still have open positions; no replies yet. Lee restarted the CME gateways in Chicago on 12-08 (22:04Z) to pick up new session creds. CHG-2612-Z4GW (James, self-approved) put Java 25 under every process at the 12-05 weekend reboots; paidGivenProfileProcess on the APN1 box went down 12-06 and was fixed. CHG-2611-Z81H (21 Nov) put Compass 26.4 with in-band Aeron metadata on every market; CHG-2611-9BCQ (21-22 Nov) renamed the LDN/CHI client price streams, with receiver-side config live at weekend restarts and Mahi to check each environment had a live book before the Sunday open. CHI app disk hit 90% (dead EBS model data; 50GB added 10-11). marketDataNado1 on APN1 OOMed twice (10-28, 11-04); the APN1 box can be stopped. Kraken Futures MD on APN1 down since 10-30 (Kraken's side). Toa has not answered on suppressing roll-time not-ticking alerts (ISAM_NW_LDN, KGI_RCTV_NYC).
 Next: Toa/Mahi to act on the expiring-derivatives open-position alert; Mahi to check live books Sunday before open after the price-stream rename; Toa to answer on the roll-time not-ticking alerts; stop the APN1 box; watch for Kraken Futures MD recovery on APN1; confirm the leftover EBS model data is actually deleted; unwind multi-region infra from the decommissioned secondary box.
 Refs: https://mahifx.slack.com/archives/C035H1VNCAD/p1791220342201259 https://mahifx.slack.com/archives/C035H1VNCAD/p1793148848983029 https://mahifx.slack.com/archives/C035H1VNCAD/p1793805125223629 https://mahifx.slack.com/archives/C035H1VNCAD/p1796868263920799
 
 
 ### xau-spread-lr-psm — Wider gold spreads via higher LR and PSM beta
 status: open · since: 2026-11-17 · last: 2026-12-09
-State: On the 12-09 call (Shyam's notes, 01:55Z) Jem and Elan were stoked with XAU PSM: Wed to Fri against the previous settings it published 0.09c cheaper and charged +2.13c, about $1.6k value add, and Elan wants the same on Toa. The tighter LR is driving almost all book PnL ($26k of $31k, $16/M vs about $5/M historically) with no client complaints; Jem to review execution this week to confirm he is still happy. Shyam's 12-03 read: about $3/M extra. Shyam is extending the same signal set to the beta XAU markets: the CLIENT_PRICE_BETA_NYC XAU rule got the retail rule's seven entries at 03:17Z on 12-02 (1d read, house perspective: XAUUSD -$0.03 to $0.86/M vs control $0.21 to $0.30/M), and at 20:50Z he set a 60s defensive hold on the six FMR widening entries and moved tightening to PricingModelRelative on the beta retail XAU rule (reads pending). XAU PSM went live in prod and LR was tightened to Toa's settings at 00:58Z on 12-02, as agreed on 12-01 (November 68k PnL, best since June). On 11-17 they agreed they need wider gold spreads to profit on gold; LR was tightened that evening from 500k surplus / 250k per 500ms to 150k / 75k, ramped incrementally. Absorbs the old xauusd-hedging thread.
+State: On the 12-09 call (Shyam's notes, 01:55Z) Jem and Elan were stoked with XAU PSM: Wed to Fri against the previous settings it published 0.09c cheaper and charged +2.13c, about $1.6k value add, and Elan wants the same on Toa. The tighter LR is driving almost all book PnL ($26k of $31k, $16/M vs about $5/M historically) with no client complaints; Jem to review execution this week to confirm he is still happy. Shyam is extending the same signal set to the beta XAU markets: the CLIENT_PRICE_BETA_NYC XAU rule got the retail rule's seven entries at 03:17Z on 12-02 (1d read, house perspective: XAUUSD -$0.03 to $0.86/M vs control $0.21 to $0.30/M), and at 20:50Z he set a 60s defensive hold on the six FMR widening entries and moved tightening to PricingModelRelative on the beta retail XAU rule (reads pending). XAU PSM went live in prod and LR was tightened to Toa's settings at 00:58Z on 12-02, as agreed on 12-01 (November 68k PnL, best since June). Wider gold spreads were agreed 11-17 and LR tightened that evening (500k/250k per 500ms to 150k/75k, ramped). Absorbs xauusd-hedging.
 Next: Shyam to roll the XAU PSM setup out to Toa as Elan asked; Jem to review execution this week.
 Refs: https://mahifx.slack.com/archives/C06U76A7ZJR/p1794887022544449 https://mahifx.slack.com/archives/C06U76A7ZJR/p1796173104204139 https://mahifx.slack.com/archives/C06U76A7ZJR/p1796781356146799
 
@@ -97,8 +117,8 @@ Refs: https://mahifx.slack.com/archives/C06U76A7ZJR/p1787541873458239 https://ma
 
 ### chi-hedgers — Toa CHI hedger breaches and CBOE state mismatches
 status: open · since: 2026-08-03 · last: 2026-12-04
-State: hedgerCBOE1 at Toa CHI keeps going down on PnL firewall breaches (about weekly since 10-30; on 12-04 it tripped repeatedly and Arun raised realisedPnlLimitPerHour from -2.5M to -3.0M, net PnL flat; twice on 12-03 Cameron restarted it at about -3.0M in 24h on HRP_HEDGING_MODEL_CBOE_CHI, clients net flat so the loss sits in the hedging book) and is restarted by whoever is on call; limits keep being raised (11-25 hourly -2m to -2.5m; 11-05 daily to -3M; 11-04 hourly 1.6m to 2.2m; Daria suggests reviewing the sweep config). Toa says the firewalls see only the hedger side, so restart is fine when net PnL is healthy, and limits will be raised further if it continues. ordersCboe1 state mismatches (price 1.32503 vs 1.325) were referred to CBOE via Argamon; Lee had a code fix ready in the week of 09-29. ordersCOMEXMarex1 awaited a fix (09-27).
-Next: Mahi to review the CBOE sweep config and firewall limits (and the 12-03 CBOE hedging-book losses, possibly linked to the new passive hedging); Lee to confirm the CBOE state-mismatch code fix shipped and ordersCOMEXMarex1 fixed.
+State: hedgerCBOE1 at Toa CHI keeps going down on PnL firewall breaches (about weekly since 10-30; on 12-04 it tripped repeatedly and Arun raised realisedPnlLimitPerHour from -2.5M to -3.0M, net PnL flat; twice on 12-03 Cameron restarted it at about -3.0M in 24h on HRP_HEDGING_MODEL_CBOE_CHI, clients net flat so the loss sits in the hedging book) and is restarted by whoever is on call; limits keep being raised (Daria suggests reviewing the sweep config). Toa says the firewalls see only the hedger side, so restart is fine when net PnL is healthy, and limits will be raised further if it continues. ordersCboe1 state mismatches (price 1.32503 vs 1.325) were referred to CBOE via Argamon; Lee had a code fix ready in the week of 09-29.
+Next: Mahi to review the CBOE sweep config and firewall limits (and the 12-03 CBOE hedging-book losses, possibly linked to the new passive hedging); Lee to confirm the CBOE state-mismatch code fix shipped.
 Refs: https://mahifx.slack.com/archives/C035H1VNCAD/p1785757251842839 https://mahifx.slack.com/archives/C035H1VNCAD/p1791982032259119 https://mahifx.slack.com/archives/C035H1VNCAD/p1793838638143019 https://mahifx.slack.com/archives/C035H1VNCAD/p1796415744958849
 
 
@@ -111,28 +131,21 @@ Refs: https://mahifx.slack.com/archives/C06U76A7ZJR/p1796264951401449 https://ma
 
 ### gts-hrp-nwm — HRP LP sessions wound down in favour of NWM/NWPB
 status: open · since: 2026-10-27 · last: 2026-12-03
-State: Shyam repointed the NY pricing config from JANE_RCTV_HRP_1 to JANE_RCTV_NWPB_1 at 21:47Z on 12-02 (arb protection, benchmark and market-width min-spread rules, reference selectors for AUDCAD, EURJPY, USDILS, USDMXN, USDZAR, XAUUSD; CHG-2612-3B6Z, ZD 23870); same Jane stream under the NatWest PB name, 6h read fine. Revert if NWPB_1 stops ticking or spreads shift without market cause. Levi asked on 12-01 (21:51Z) to replace JANE_RCTV_HRP_1 with JANE_RCTV_NWPB_1 in all NY pools after testing it; no reply yet. Test trades to Jane over NWPB (JANE_RCTV_NWPB_1) succeeded early 12-01 (Shyam); all HRP Jane usage moves to NWPB pending Jane confirming their side. On 11-29 Shyam switched GTSX_RCTV_HRP_1 to GTSX_RCTV_NWPB_1 (CHG-2611-9CS8) as GTS no longer arrives over HRP; Toa CHI XTXM moved to NWPB_1 on 11-26. On 10-27 13 trades went to GTS via NWM after NY Compass kept sending to the retired GTS_HRP; Argamon booked them manually under GTSX_RCTV_HRP_1, so reconciliation needs a mapping (no GTS via NWM market in Compass). JPM and HSBC moved to NWPB feeds 10-28.
+State: Shyam repointed the NY pricing config from JANE_RCTV_HRP_1 to JANE_RCTV_NWPB_1 at 21:47Z on 12-02 (arb protection, benchmark and market-width min-spread rules, reference selectors for AUDCAD, EURJPY, USDILS, USDMXN, USDZAR, XAUUSD; CHG-2612-3B6Z, ZD 23870); same Jane stream under the NatWest PB name, 6h read fine. Revert if NWPB_1 stops ticking or spreads shift without market cause. Levi asked on 12-01 (21:51Z) to replace JANE_RCTV_HRP_1 with JANE_RCTV_NWPB_1 in all NY pools after testing it; no reply yet. Test trades over NWPB succeeded early 12-01; all HRP Jane usage moves to NWPB pending Jane confirming. On 11-29 Shyam switched GTSX_RCTV_HRP_1 to GTSX_RCTV_NWPB_1 (CHG-2611-9CS8) as GTS no longer arrives over HRP; Toa CHI XTXM moved to NWPB_1 on 11-26. On 10-27 13 trades went to GTS via NWM after NY Compass kept sending to the retired GTS_HRP; Argamon booked them manually, so reconciliation needs a mapping (no GTS via NWM market in Compass).
 Next: Mahi to replace JANE_RCTV_HRP_1 with NWPB_1 in all pools; GTS to enable NWPB so GTS prices arrive; Mahi to confirm the NY pool changes were applied; Argamon to say whether they want a GTS via NWM market in Compass.
 Refs: https://mahifx.slack.com/archives/C06TW3D8NMV/p1793062310809789 https://mahifx.slack.com/archives/C083GP5F1CL/p1794365783062669 https://mahifx.slack.com/archives/C083GP5F1CL/p1796161881524019 https://mahifx.slack.com/archives/C06U76A7ZJR/p1796273024134399?thread_ts=1796251706.463189
 
 
 ### retail-leverage-risk — Argamon wants 500:1 leverage and to hold more risk
 status: open · since: 2026-08-31 · last: 2026-12-02
-State: The G8 internalisation cap went from 500k to 1M at 00:58Z on 12-02 (agreed on the 12-01 call by Jem and Elan ; about 2k uplift last month, a 2M cap would have lost about 14k in sim, so monitor closely). Shyam signed off the November value-add report on 12-02 (PR 333; email draft still has October labels). Shyam's 11-30 B-book review concluded holding B-book-classified flow longer does not earn more: every option tested loses or depends on direction and a couple of big accounts, and accounts look best just before classification; better levers are gold hedge cost (about $19/M on $3.2B hedged) and pricing. Classification whitelist review is a TODO. Jem wanted to try full B-book for some tags (11-23/24); Shyam to sim SI. On 11-09 Shyam extended the capped internalisation to CNH/ZAR/SGD/MXN (250k cap); Argamon asked for more internalisation and a gold strategy review (losing on reval). Argamon wants 500:1 leverage vs 100:1 now and to hold more risk, with no timeline; open to holding past 500k for soft CPs. G8 cap profile dates from 10-21 (replay +$62k; rollback swaps instrumentToProfileMappings G8-Cap to G8). Argamon also runs a prop-style challenge business outside Compass.
+State: The G8 internalisation cap went from 500k to 1M at 00:58Z on 12-02 (agreed on the 12-01 call by Jem and Elan ; about 2k uplift last month, a 2M cap would have lost about 14k in sim, so monitor closely). Shyam signed off the November value-add report 12-02 (email draft still has October labels). Shyam's 11-30 B-book review concluded holding B-book-classified flow longer does not earn more: every option tested loses or depends on direction and a couple of big accounts, and accounts look best just before classification; better levers are gold hedge cost (about $19/M on $3.2B hedged) and pricing. Classification whitelist review is a TODO. On 11-09 Shyam extended the capped internalisation to CNH/ZAR/SGD/MXN (250k cap); Argamon asked for more internalisation and a gold strategy review (losing on reval). Argamon wants 500:1 leverage vs 100:1 now and to hold more risk, with no timeline; open to holding past 500k for soft CPs. Argamon also runs a prop-style challenge business outside Compass.
 Next: Shyam to monitor the 1M cap, run the classification whitelist review, review gold internalisation strategy and fix the November email draft; William Denny to monitor retail PnL on the cap.
 Refs: https://mahifx.slack.com/archives/C06U76A7ZJR/p1788152543060319 https://mahifx.slack.com/archives/C06U76A7ZJR/p1796075811887899 https://mahifx.slack.com/archives/C06U76A7ZJR/p1796173104204139
 
 
-### jane-quote-not-found — Jane St GBPCHF rejects via Reactive ("quote not found")
-status: open · since: 2026-12-01 · last: 2026-12-02
-State: On 12-01 Levi reported Jane St (via Reactive, JANE_RCTV_HRP_1) rejecting GBPCHF orders with "cancelled retry #1: quote not found"; they eventually filled. Daria explained a fully consumed Jane quote stays up, Reactive cancels further orders at that price, and Compass keeps sending as the quote was never cancelled. Mahi is reviewing pool options to route elsewhere after excessive cancels. Shyam asked Levi on 12-02 to check with Jane via Reactive whether quotes can be pulled once filled (came up last year); Levi will raise it.
-Next: Levi to raise with Reactive and report; Shyam to ask dev about options on the Mahi side.
-Refs: https://mahifx.slack.com/archives/C06TW3D8NMV/p1796163309036039 https://mahifx.slack.com/archives/C06TW3D8NMV/p1796190948199659
-
-
 ### pxm-hrp-dropcopy — PrimeXM drop copy legs vs ATFX aggregate at HRP
 status: open · since: 2026-11-24 · last: 2026-12-01
-State: On 12-01 a manual 1k EURUSD trade to CBOE_HRP_1 (05:49Z) filled but HRP rejected the drop copy with 'No forward route'; Nathan flagged it, Levi found HRP had a mapping issue on their side, booked it, and a second test trade was accepted by HRP, so both sides look good pending Levi's check with HRP and CBOE. The 11-26 XAG/USD rejects were Tom's test. Levi (Argamon) found ARGAMAU trades from the PrimeXM drop copy to HRP via Toa LDN are split into legs while the ATFX side is aggregated, though sums match, and could not see the legs in LDN Compass. Nathan explained on 11-24 that PrimeXM sends each attempt with its own suffix (e.g. 73376-1 and -2 rejected, then -3 and -4 filled at one price) and Compass treats each as an independent order and trade; Compass trade ID maps to HRP Execution ID and Compass order ID to HRP client order ID, so the legs match many-to-one to ATFX's single trade.
+State: On 12-01 a manual 1k EURUSD trade to CBOE_HRP_1 (05:49Z) filled but HRP rejected the drop copy with 'No forward route'; Nathan flagged it, Levi found HRP had a mapping issue on their side, booked it, and a second test trade was accepted by HRP, so both sides look good pending Levi's check with HRP and CBOE. Levi (Argamon) found ARGAMAU trades from the PrimeXM drop copy to HRP via Toa LDN are split into legs while the ATFX side is aggregated, though sums match, and could not see the legs in LDN Compass. Nathan explained on 11-24 that PrimeXM sends each attempt with its own suffix (e.g. 73376-1 and -2 rejected, then -3 and -4 filled at one price) and Compass treats each as an independent order and trade; Compass trade ID maps to HRP Execution ID and Compass order ID to HRP client order ID, so the legs match many-to-one to ATFX's single trade.
 Next: Levi to continue the PrimeXM leg investigation and confirm with HRP and CBOE that Cboe can be considered live.
 Refs: https://mahifx.slack.com/archives/C083GP5F1CL/p1795497703909559 https://mahifx.slack.com/archives/C083GP5F1CL/p1795503640247509?thread_ts=1795497703.909559 https://mahifx.slack.com/archives/C083GP5F1CL/p1796105384633839
 
@@ -146,14 +159,14 @@ Refs: https://mahifx.slack.com/archives/C06U76A7ZJR/p1795748476687579
 
 ### jane-st-ny4 — Reactive Markets setup of Jane Street on NY4
 status: open · since: 2026-11-23 · last: 2026-11-23
-State: On 11-23 Levi chased an email request (Reactive Markets<>Argamon, set up Jane Street on NY4) with no update; Rory King said he would check status and revert. Related to the Jane Street exclusion awaiting NWM sessions in the HRP to NWPB pool change.
+State: On 11-23 Levi chased an email request (Reactive Markets<>Argamon, set up Jane Street on NY4) with no update; Rory King said he would check status and revert.
 Next: Rory King to check status and revert to Levi.
 Refs: https://mahifx.slack.com/archives/C06TW3D8NMV/p1795423330035409 https://mahifx.slack.com/archives/C06TW3D8NMV/p1795425066327019
 
 
 ### roll-fok-topup — FOK market orders cancelled over roll; Allow Top Up enabled
 status: open · since: 2026-11-05 · last: 2026-11-20
-State: On 11-20 Tom McLean asked why an LDN order group was rejected ("Internalisation Disabled IoC expired"): Daria explained the client order was FOK and no LP in the pool accepts FOK, suggested client IOC or Allow Top Up on the execution rule, and Elan enabled top up on LDN that morning. Over roll, FOK market orders were brokered to the LDN pool and cancelled; Allow Top Up on the rollover profile (agreed 11-05) sends IoC and lets the house top up partials, adding book risk. Elan agreed (11-04) to set profiles incl. Catch-All to Don't Cancel.
+State: On 11-20 Tom McLean asked why an LDN order group was rejected ("Internalisation Disabled IoC expired"): Daria explained the client order was FOK and no LP in the pool accepts FOK, suggested client IOC or Allow Top Up on the execution rule, and Elan enabled top up on LDN that morning. Allow Top Up (agreed 11-05) sends IoC and lets the house top up partials, adding book risk. Elan agreed (11-04) to set profiles incl. Catch-All to Don't Cancel.
 Next: Argamon to set Catch-All and other profiles to Don't Cancel as agreed; Mahi to watch book risk from top-ups after the next roll.
 Refs: https://mahifx.slack.com/archives/C083GP5F1CL/p1793839256914529 https://mahifx.slack.com/archives/C06TW3D8NMV/p1793795725289139 https://mahifx.slack.com/archives/C06TW3D8NMV/p1795159478772559
 
@@ -167,21 +180,21 @@ Refs: https://mahifx.slack.com/archives/C06U76A7ZJR/p1794587467071369 https://ma
 
 ### jump-failover — Jump (via OZ) asking about internet failover route
 status: watching · since: 2026-11-09 · last: 2026-11-09
-State: Downgraded to watching: no activity since 11-09 (31d), awaiting Jump/OZ endpoint. Levi says Jump (via OZ) are setting up failover protocols; the current Jump connection runs over the cross-connect. Shyam replied that over the internet the sessions would come from the server's public IP, not the cross-connect one, so Jump may need to confirm its whitelist covers it, and asked for an internet endpoint (host, quote/trade ports, plain TCP vs SSL) so it can be added as a backup host on both sessions. Levi will pass the public IP to Jump and come back with the endpoint.
+State: Downgraded to watching: no activity since 11-09 (31d), awaiting Jump/OZ endpoint. Levi says Jump (via OZ) are setting up failover protocols; the current Jump connection runs over the cross-connect. Shyam noted internet sessions would come from the server's public IP, so Jump must whitelist it, and asked for an endpoint (host, ports, TCP vs SSL) to add as backup host. Levi to pass the IP on and return with the endpoint.
 Next: Levi to get Jump/OZ to confirm the whitelist and supply the internet endpoint; Shyam to add the backup host and test the switch with OZ.
 Refs: https://mahifx.slack.com/archives/C06TW3D8NMV/p1794189940988869 https://mahifx.slack.com/archives/C06TW3D8NMV/p1794192953592729
 
 
 ### lucera-fill-delay — Lucera insti fill report delayed 42ms (HARD_TIMEOUT)
 status: watching · since: 2026-10-18 · last: 2026-11-02
-State: Downgraded to watching: no activity since 11-02 (31d), 42ms cause never reported. Levi (Argamon) saw an EUR/USD Lucera order filled over 120ms after placement and wants the expiry to match Lucera's 90ms. Nathan: the fill was at 80ms in Compass but the execution report went out 42ms later. Counterparty ID on CLIENTS_HRP_LUCERA comes from tag 109, else 1+448 (11-02); Levi to clean up tags with Lucera.
+State: Downgraded to watching: no activity since 11-02 (31d), 42ms cause never reported. Levi (Argamon) saw an EUR/USD Lucera order filled over 120ms after placement and wants the expiry to match Lucera's 90ms. Nathan: fill at 80ms in Compass, execution report 42ms later. Levi to clean up counterparty tags with Lucera (11-02).
 Next: Nathan to find the cause of the 42ms delay before the execution report was sent.
 Refs: https://mahifx.slack.com/archives/C06TW3D8NMV/p1792362870440649 https://mahifx.slack.com/archives/C06TW3D8NMV/p1792375513540999 https://mahifx.slack.com/archives/C06TW3D8NMV/p1793602642195049
 
 
 ### inst-toxic-flow — INST-1 large toxic flow in retail book
 status: watching · since: 2026-10-05 · last: 2026-10-27
-State: Downgraded to watching: no INST-1 discussion since 10-27 (31d). On 11-27 Shyam separately removed whale counterparty 84000303 from the retail fast-hedge whitelist (see fast-hedge-whitelist). INST-1 traded large, toxic volumes in the NY retail book (internalised under "Internalise <500k - INST"), driving most PnL drops; added to the fast-hedge whitelist 10-05, no follow-up. On the 10-27 call Elan agreed INST flow can go to Chi if too toxic.
+State: Downgraded to watching: no INST-1 discussion since 10-27 (31d). On 11-27 Shyam separately removed whale counterparty 84000303 from the retail fast-hedge whitelist (see fast-hedge-whitelist). INST-1 traded large toxic volumes in the NY retail book, driving most PnL drops; added to the fast-hedge whitelist 10-05, no follow-up. On the 10-27 call Elan agreed INST flow can go to Chi if too toxic.
 Next: Shyam to review the effect on retail PnL and decide whether to route INST flow to Chi.
 Refs: https://mahifx.slack.com/archives/C06U76A7ZJR/p1791171597533909 https://mahifx.slack.com/archives/C06U76A7ZJR/p1793068905149339
 
@@ -190,18 +203,6 @@ Refs: https://mahifx.slack.com/archives/C06U76A7ZJR/p1791171597533909 https://ma
 status: watching · since: 2026-10-22 · last: 2026-10-22
 State: On 10-22 8 XAUUSD orders from the AXI-OZOrders session were brokered to UBS, JPM and DB at Toa CHI and got no ack or execution report, so they timed out and clients were sent cancels.
 Refs: https://mahifx.slack.com/archives/C06TW3D8NMV/p1792644401138689 https://mahifx.slack.com/archives/C06TW3D8NMV/p1792646965509099
-
-
-### chi-gold-roll — Toa CHI gold hedging still on Dec contracts after roll to Feb
-status: closed · since: 2026-11-25 · last: 2026-11-25 · closed: 2026-11-26
-State: CHI gold hedging was still on Dec after the market rolled to Feb (11-25 PagerDuty); Toa rolled that day: new gold hedging into Feb, silver to Mar.
-Refs: https://mahifx.slack.com/archives/C035H1VNCAD/p1795582253672819 https://mahifx.slack.com/archives/C035H1VNCAD/p1795605763725059
-
-
-### toa-last-look-hedge — Toa last-look tolerance 0 rejecting Mahi gold hedges
-status: closed · since: 2026-11-02 · last: 2026-11-03 · closed: 2026-11-26
-State: Toa's last-look tolerance of 0 (10-28) cut fill rate from about 40% to 7%; Toa reset it by 11-03 and TOA_CHI went back into gold hedging. Resolved.
-Refs: https://mahifx.slack.com/archives/C06U76A7ZJR/p1793588984698429 https://mahifx.slack.com/archives/C06U76A7ZJR/p1793678514931149
 
 
 ### insti-ldn-pricing — LDN insti pricing indicative / reference markets
