@@ -14,7 +14,7 @@ contacts:
   - {name: "Kate B", role: "Base Markets - client contact (A book hedger, LMAX/Scope accounts, group codes)", confidence: low}
   - {name: "Aytugan Khafizov", role: "FastMT/Tegis - integration contact (Centroid setup, TEM config)", confidence: low}
   - {name: "Anatoly", role: "Base Markets / Tegis - sign-off contact for TEM switch", confidence: low}
-last_catchup: 2026-12-10T08:12:07Z
+last_catchup: 2026-12-11T08:13:56Z
 status: active
 ---
 
@@ -22,6 +22,11 @@ status: active
 Margin call on Base 2026-11-12: Mahi is adjusting positions to clear risk, moving some LP positions SCOPE to LMAX, and the hedger must stay off until Kate Stagg says otherwise. 26Degrees is cancelling XAUUSD hedger orders sent at 2dp (1dp suspected limit). Tegis (Base's main flow) is paused for algo testing: hybridHedgerC1 is off and being removed from hiera (Tegis recoding its algo, expects to trade again in January), and Tegis now wants only a FIX 4.4 price feed from Mahi while trading through MT5's own API (agreed 2026-10-20; Mahi sent pricing connection details 2026-10-21, whitelisted Base's IPs 2026-10-28; swapping one IP at Base's 2026-11-02 request, still pending after Alex chased 2026-11-06). Base has decommissioned MT4; Mahi has asked to remove the MT4 bridge connections. Two LMAX_2 fills Base placed outside Compass (AUDUSD, XAGUSD) need Compass positions corrected. XAU hedging on the A book was retuned 2026-10-08 after repeated overnight PnL drops from account 111125, and brokered-XAU slippage is being monitored after the $20/M markup was removed.
 
 ## Streams
+
+### xagusd-scope-step — XAGUSD hedging rejects from SCOPE; 50oz step added
+status: open · since: 2026-12-11 · last: 2026-12-11
+State: Shyam Hari saw XAGUSD hedging rejects from Scope (25oz IoCs, not a 50oz increment; PagerDuty incident) and added a 50oz step for XAGUSD on SCOPE_B under CHG-2612-SJJM on 2026-12-11. Same shape as the 1dp quantity-precision issue in 26degrees-xau-qty.
+Refs: https://mahifx.slack.com/archives/C09D05EPCTV/p1796951204124679
 
 ### hbarusd-pricing — Base added HBARUSD; Mahi enabling pricing
 status: open · since: 2026-12-03 · last: 2026-12-03
@@ -47,18 +52,18 @@ State: Rory King reported 2026-11-12 that 26Degrees cancelled XAUUSD hedger trad
 Next: Base (Kate) to confirm the 1dp limit; Rory to change quantity precision and restart hedgers.
 Refs: https://mahifx.slack.com/archives/C09D8V41JAG/p1794472494169219 https://mahifx.slack.com/archives/C09D8V41JAG/p1794474722274159
 
-### tegis-mt5-api — Tegis moving to MT5 API trading with Mahi price feed only
-status: open · since: 2026-04-29 · last: 2026-11-10
-State: Direct-API ask began 2026-04-29 (Alex asked about piping trades off MT4/MT5; Mahi has FIX but no margin or credit checks). Call held 2026-09-04: Tegis wanted off the MT5 EA/copy-trading setup, Mahi gave no timelines. On 2026-10-14 Alex said Tegis will trade via MT5's API (MT5 handles balances, rejections, no coverage account) and need only pricing from Mahi. Kate Stagg replied Mahi can give a FIX 4.4 price connection plus a conformance environment to build against; internally she asked whether Tegis could take prices from MT5's API since Mahi has no API clients today. Tegis's proposed workflow (FIX 4.4 pricing to its algo, orders via MT5 API into a Base MT5 account, hedging via Mahi into LMAX as today) was posted in the client channel and Kate Stagg accepted it 2026-10-20: the only change on Mahi's side is the new pricing connection. Kate Stagg posted the FIX pricing connection details in the client channel on 2026-10-21 (credentials are in that message; not copied here). FastMT (Aytugan) also asked whether the Mahi gateway executes orders initiated from MT5 Manager (Dealer); Kate Stagg confirmed it is supported.
-Whitelisting: Tegis first had connection timeouts 2026-10-27; Alex gave two static IPs, Kate Stagg confirmed them dedicated and Mahi whitelisted on port 9022 on 2026-10-28. On 2026-11-02 Alex asked to drop one IP (no longer in use) and add a new one, and chased on 2026-11-04 ("this should be final"); Kate Stagg acknowledged 2026-11-04 and will request it and confirm; Alex chased again 2026-11-06 asking to be told when the whitelisting is done. On 2026-11-10 Kate Stagg asked Alex to get a traceroute from Tegis (109.161.57.211) to Mahi's pricing endpoint, suggesting connectivity is still failing; no confirmation yet that Tegis is connected and receiving prices.
-Next: Alex/Tegis to supply the traceroute; Mahi (Kate Stagg) to swap the whitelisted IP and confirm; Tegis to connect to the price feed.
-Refs: https://mahifx.slack.com/archives/C09D05EPCTV/p1777470115067619 https://mahifx.slack.com/archives/C09D8V41JAG/p1788345375042849 https://mahifx.slack.com/archives/C09D8V41JAG/p1792572631430259 https://mahifx.slack.com/archives/C09D8V41JAG/p1794318831741919
-
 ### tegis-book-pause — Tegis C book warehoused while Tegis tests algo/API
 status: watching · since: 2026-05-18 · last: 2026-12-01
 State: Pause stands while Tegis recodes its algo; on 2026-12-01 Kate Stagg relayed from Base's Kate that Tegis expects to start trading again in January. Tegis flow runs through the Compass-managed C book hedged to LMAX (positions migrated 2026-06-29; VIP zero-spread prices via CLIENT_PRICE_VIP_LDN routed to C_CLIENTS). Tegis closed out positions around 2026-10-02 to change algos, and on 2026-10-13 asked for the book to be warehoused while they test. Kate Stagg turned off hybridHedgerC1 with startInOffState=TRUE, then said she is stopping it and removing it from hiera; it must not be turned on until testing is done and positions are flat.
 Next: Tegis to confirm go-live in January; re-add hybridHedgerC1 to hiera then.
 Refs: https://mahifx.slack.com/archives/C09D05EPCTV/p1782780254069969 https://mahifx.slack.com/archives/C09D05EPCTV/p1791885596379839 https://mahifx.slack.com/archives/C09D05EPCTV/p1791886158813629 https://mahifx.slack.com/archives/C09D05EPCTV/p1796121144906819
+
+### tegis-mt5-api — Tegis moving to MT5 API trading with Mahi price feed only
+status: watching · since: 2026-04-29 · last: 2026-11-10
+State: Downgraded to watching (no activity since 2026-11-10; Tegis paused until about January per tegis-book-pause). Direct-API ask began 2026-04-29 (Alex asked about piping trades off MT4/MT5; Mahi has FIX but no margin or credit checks). Call held 2026-09-04: Tegis wanted off the MT5 EA/copy-trading setup, Mahi gave no timelines. On 2026-10-14 Alex said Tegis will trade via MT5's API (MT5 handles balances, rejections, no coverage account) and need only pricing from Mahi. Kate Stagg replied Mahi can give a FIX 4.4 price connection plus a conformance environment to build against; internally she asked whether Tegis could take prices from MT5's API since Mahi has no API clients today. Tegis's proposed workflow (FIX 4.4 pricing to its algo, orders via MT5 API into a Base MT5 account, hedging via Mahi into LMAX as today) was posted in the client channel and Kate Stagg accepted it 2026-10-20: the only change on Mahi's side is the new pricing connection. Kate Stagg posted the FIX pricing connection details in the client channel on 2026-10-21 (credentials are in that message; not copied here). FastMT (Aytugan) also asked whether the Mahi gateway executes orders initiated from MT5 Manager (Dealer); Kate Stagg confirmed it is supported.
+Whitelisting: Tegis first had connection timeouts 2026-10-27; Alex gave two static IPs, Kate Stagg confirmed them dedicated and Mahi whitelisted on port 9022 on 2026-10-28. On 2026-11-02 Alex asked to drop one IP (no longer in use) and add a new one, and chased on 2026-11-04 ("this should be final"); Kate Stagg acknowledged 2026-11-04 and will request it and confirm; Alex chased again 2026-11-06 asking to be told when the whitelisting is done. On 2026-11-10 Kate Stagg asked Alex to get a traceroute from Tegis (109.161.57.211) to Mahi's pricing endpoint, suggesting connectivity is still failing; no confirmation yet that Tegis is connected and receiving prices.
+Next: Alex/Tegis to supply the traceroute; Mahi (Kate Stagg) to swap the whitelisted IP and confirm; Tegis to connect to the price feed.
+Refs: https://mahifx.slack.com/archives/C09D05EPCTV/p1777470115067619 https://mahifx.slack.com/archives/C09D8V41JAG/p1788345375042849 https://mahifx.slack.com/archives/C09D8V41JAG/p1792572631430259 https://mahifx.slack.com/archives/C09D8V41JAG/p1794318831741919
 
 ### partial-ab-book-split — Partial A / partial B book risk split by counterparty tag
 status: watching · since: 2026-10-29 · last: 2026-11-02
