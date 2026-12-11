@@ -21,7 +21,7 @@ contacts:
   - {name: "Keshav Woottum", role: "ops — yield simulations, reporting", confidence: low}
   - {name: "George Moore", role: "ops — LP test-trade liaison, sim data", confidence: low}
   - {name: "Justin", role: "Exinity exec — CFD licence / commercial", confidence: low}
-last_catchup: 2026-12-10T08:12:19Z
+last_catchup: 2026-12-11T08:12:05Z
 status: active
 ---
 
