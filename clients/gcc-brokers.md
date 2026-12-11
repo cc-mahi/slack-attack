@@ -15,7 +15,7 @@ contacts:
   - {name: Layan, role: "GCC ops; posts daily Finalto gold fills asking Compass adjustment", confidence: low}
   - {name: Carl Tannous, role: "GCC ops; closes positions, escalates Finalto unresponsiveness", confidence: low}
   - {name: Khalil, role: "senior GCC contact above Youssef; pushed $70k compensation demand after 2026-05-15 XAGUSD incident", confidence: low}
-last_catchup: 2026-12-10T08:12:19Z
+last_catchup: 2026-12-11T08:13:56Z
 status: active
 ---
 ## Now
@@ -26,10 +26,10 @@ On 11-19 Youssef said GCC's flow looks sharp to its LPs and wants to discuss hed
 ## Streams
 
 ### layan-adjustments — Daily Finalto gold fill reports, Compass adjustment
-status: open · since: 2026-04-30 · last: 2026-12-09
-State: 12-09: AM fix (1,697 oz gold long, Finalto) acknowledged by Rory within a minute; PM fix (470 oz long) confirmed actioned by Cameron Hughes at 16:02 UTC. 12-08 AM fix confirmed done ~2.5h after posting. Almost every weekday ~15:00 UTC GCC ops (Layan, lately Nael) posts a gold long (occasionally short, sometimes silver) filled on Finalto (from 11-20 also Amana) and asks Mahi to adjust Compass; Rory, Cameron Hughes, William or Isaac Dann acknowledges and confirms. Since 11-04 Rory answers "will do" within minutes and usually confirms done same day, though confirmation sometimes lags 1-3 hours. GCC chased missing confirmations on 09-22, 10-07, 10-09, 10-13; none seen on 10-21, 10-27, 10-29, 12-01.
+status: open · since: 2026-04-30 · last: 2026-12-10
+State: 12-10: AM fix (2,112 oz gold long, Finalto) and PM fix (1,757 oz long) both posted by Nael and confirmed done by Rory within 2 minutes. 12-09: AM fix (1,697 oz gold long, Finalto) acknowledged by Rory within a minute; PM fix (470 oz long) confirmed actioned by Cameron Hughes at 16:02 UTC. 12-08 AM fix confirmed done ~2.5h after posting. Almost every weekday ~15:00 UTC GCC ops (Layan, lately Nael) posts a gold long (occasionally short, sometimes silver) filled on Finalto (from 11-20 also Amana) and asks Mahi to adjust Compass; Rory, Cameron Hughes, William or Isaac Dann acknowledges and confirms. Since 11-04 Rory answers "will do" within minutes and usually confirms done same day, though confirmation sometimes lags 1-3 hours. GCC chased missing confirmations on 09-22, 10-07, 10-09, 10-13; none seen on 10-21, 10-27, 10-29, 12-01.
 Next: Rory/ops to confirm the 10-21 gold and silver adjustment and the 10-09 2,572 oz Finalto gold adjustment to Layan; confirm each adjustment in thread same day.
-Refs: https://mahifx.slack.com/archives/C09PNC1MFAA/p1786976522444999 https://mahifx.slack.com/archives/C09PNC1MFAA/p1793117803222009 https://mahifx.slack.com/archives/C09PNC1MFAA/p1796145744628049 https://mahifx.slack.com/archives/C09PNC1MFAA/p1796829913378039
+Refs: https://mahifx.slack.com/archives/C09PNC1MFAA/p1786976522444999 https://mahifx.slack.com/archives/C09PNC1MFAA/p1793117803222009 https://mahifx.slack.com/archives/C09PNC1MFAA/p1796829913378039 https://mahifx.slack.com/archives/C09PNC1MFAA/p1796923373056439
 
 
 ### cmc-lp — CMC market data and order connections
@@ -156,9 +156,8 @@ Next: Rory/Liam to answer Youssef on the standby/failover and server-provisionin
 Refs: https://mahifx.slack.com/archives/C09PNC1MFAA/p1792143095130599 https://mahifx.slack.com/archives/C09QS1NUA80/p1792147398651509 https://mahifx.slack.com/archives/C09QS1NUA80/p1792417622069019 https://mahifx.slack.com/archives/C09QS1NUA80/p1792498517091019
 
 ### platform-ops — Stability, maintenance windows, access
-status: watching · since: 2026-08-23 · last: 2026-10-11
-State: Maintenance moved to Saturday 09:05 UTC (admin) and 09:25 UTC (trading) to fit the LMAX window at 12:00 GMT+3; Youssef agreed the window 09-07 (anything longer must be pre-scheduled with notice to GCC's clients). Liam Cordelle raised the no-weekend-support gap on 09-08 but dropped it as not significant once Rory showed the reboot only moved ~2h; GCC may want weekend support as perps go 24/7. Whitelist for Youssef's additional IP was requested and actioned 10-11.
-Next: revisit weekend support if perps go live.
+status: closed · since: 2026-08-23 · last: 2026-10-11 · closed: 2026-12-11
+State: No activity since 10-11; assumed resolved. Maintenance moved to Saturday 09:05 UTC (admin) and 09:25 UTC (trading) to fit the LMAX window at 12:00 GMT+3; Youssef agreed the window 09-07 (anything longer must be pre-scheduled with notice to GCC's clients). Liam Cordelle raised the no-weekend-support gap on 09-08 but dropped it as not significant once Rory showed the reboot only moved ~2h; GCC may want weekend support as perps go 24/7. Whitelist for Youssef's additional IP was requested and actioned 10-11.
 Refs: https://mahifx.slack.com/archives/C09QS1NUA80/p1787462534322929 https://mahifx.slack.com/archives/C09PNC1MFAA/p1789932675132249 https://mahifx.slack.com/archives/C09PNC1MFAA/p1791751897689189
 
 ### volume-tier — Record volume week, NFP positioning and billing tier
@@ -173,8 +172,7 @@ Refs: https://mahifx.slack.com/archives/C09QS1NUA80/p1788519496962869 https://ma
 
 ### perps-test-misroute — 2026-11-02 XAU-PERP demo test hit live LMAX
 status: closed · since: 2026-11-02 · last: 2026-11-02 · closed: 2026-12-04
-State: No activity since 11-02; assumed resolved (Will resolved it same day). From ~16:33 UTC on 11-02 Isaac Dann saw NOT_ENOUGH_FUNDS rejects on LMAX XAU perps and Rory asked Youssef about unexpected trades from tag 4012 with a sizeable PnL gain. It turned out Will Carter had tested the perps setup on the demo server with the wrong demo account, so orders went to live LMAX (about $5.5k equity lost on LMAX Perps; Will asked that the PnL be waived/written off). GCC confirmed no open LMAX perps position and Mahi flattened the books to undo the PnL spike. Will's review: the perps execution rules lacked their own section and trading account and defaulted to broker-first (agreed behaviour is internalise and hedge), and test trades had no yield profiles to show classifier routing; Isaac added the tag to partyToTradeTypeMapping. Will resolved it at 17:18 UTC: no open risk, system brought in line.
-Next: finish yield profile setup for XAUUSD-PERP; Will to review sign-off and change-management procedures.
+State: No activity since 11-02; assumed resolved. Will Carter's XAU-PERP test on the demo server used a live account, so orders hit live LMAX (about $5.5k equity lost; Will asked for the PnL to be waived). GCC confirmed no open position, Mahi flattened the books, Isaac Dann added the tag to partyToTradeTypeMapping; Will resolved it 17:18 UTC (perps execution rules lacked their own section and defaulted to broker-first).
 Refs: https://mahifx.slack.com/archives/C09PNC1MFAA/p1793637180588499 https://mahifx.slack.com/archives/C09QS1NUA80/p1793639896746729
 
 ### finalto-tag-blacklist — 2026-10-27 tag 4004532 blacklist rejects
