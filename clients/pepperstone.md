@@ -18,7 +18,7 @@ contacts:
   - {name: "Gabriel Bignon", role: "YP/arb, failover breaks", confidence: low}
   - {name: "Tom Smith", role: "tech/ops: DB/IP (not Tom Williams)", confidence: low}
   - {name: "Tom Williams", role: "COO since 2026-08"}
-last_catchup: 2026-12-11T08:12:22Z
+last_catchup: 2026-12-14T08:12:40Z
 status: active
 ---
 
