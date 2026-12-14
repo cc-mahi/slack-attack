@@ -12,7 +12,7 @@ channels:
 contacts:
   - {name: "Gerard McConnell", role: "Alpha Capital, routing / platform / prop-product contact", confidence: low}
   - {name: "Jade", role: "Alpha Capital (last name and role unknown; raised statement of account request 2026-05-22)", confidence: low}
-last_catchup: 2026-12-11T08:12:05Z
+last_catchup: 2026-12-14T08:16:26Z
 status: active
 ---
 
@@ -24,11 +24,11 @@ Billing: Alpha still 4 invoices behind (2026-10-29); Mahi is holding the DX dire
 
 ## Streams
 
-### gw-latency-config-264 — Distribution gateways fail to start on 26.4 (old latencyMonitoring key)
-status: open · since: 2026-12-01 · last: 2026-12-04
-State: Core is staged on 26.4 (change CHG-2612-J25F); Leonardo Borsi told Alpha on 2026-12-04 their Compass upgrade to the latest version is planned for the weekend, monitored over the open. The two distribution gateways fail to start on it because `distribution.node.latencyMonitoring` is still in the old array shape; Justin Young warned (2026-12-01) not to restart them before Saturday's weekly reboot (~08:50Z 2026-12-05). If one is restarted and will not come up, delete the rule on that key and start it again (default monitoring applies). After a gateway runs 26.4 the key can be re-set in the new LatencyMonitoringJSON shape (500 ms critical, 10 s page, same 10 instruments as the old rule, all channels).
-Next: Justin Young / on-call to re-apply the new-schema monitoring once gateways run 26.4; log any restart in the change thread.
-Refs: https://mahifx.slack.com/archives/C0540PPA5ND/p1796127073970159 https://mahifx.slack.com/archives/C070016ND6X/p1796400599063589
+### gw-latency-config-264 — Compass upgrade and distribution gateway latencyMonitoring key
+status: open · since: 2026-12-01 · last: 2026-12-11
+State: Core was staged on 26.4 (CHG-2612-J25F) and the two distribution gateways failed to start on it because `distribution.node.latencyMonitoring` was still in the old array shape. A newer change, CHG-2612-NFNS (Compass 27.1, staged, live at each host's reboot, window 2026-12-11 16:00Z to 2026-12-13 04:05Z), was announced to Alpha on 2026-12-11; it moved to Implemented and verifying on 2026-12-13 with 7 of 8 checks pending, Liam Cordelle to verify by 2026-12-15. Whether the gateways came up cleanly and the key was re-set in the new LatencyMonitoringJSON shape (500 ms critical, 10 s page, same 10 instruments, all channels) is not visible in Slack. Fallback if a gateway will not start: delete the rule on that key and start again.
+Next: Liam Cordelle to finish verification by 2026-12-15; Justin Young / on-call to confirm gateways run with the new-schema monitoring.
+Refs: https://mahifx.slack.com/archives/C0540PPA5ND/p1796127073970159 https://mahifx.slack.com/archives/C06UHTDQ8JF/p1796999371057769
 
 ### ops-trial-plans — Alpha OPS limited-time trial plans on alpha cap prop
 status: open · since: 2026-11-30 · last: 2026-11-30
@@ -41,12 +41,16 @@ status: open · since: 2026-11-27 · last: 2026-11-27
 State: Andrew Morgan met Dave and George (Alpha) on 2026-11-27 and noted Mahi wants to help support their perp platform buildout. Detail of what was agreed is not in Slack; only the one-line note was posted. Sits alongside the arrears and DX platform threads.
 Refs: https://mahifx.slack.com/archives/C06UHTDQ8JF/p1795779679773659
 
+### nov-value-add-report — November 2026 value-add report sent to Alpha
+status: watching · since: 2026-12-11 · last: 2026-12-11
+State: Cameron Hughes posted Alpha's November value-add in the client channel on 2026-12-11: $865.5k on $94.07bn traded ($9.20/M), pricing $522.1k and liquidity reduction $343.3k, linked to a Compass insights page. Client acknowledged with a reaction only. Figures not independently checked; unrelated to the open NFP skew question.
+Refs: https://mahifx.slack.com/archives/C070016ND6X/p1797014675153019
+
 ### cpi-slippage — CPI slippage query and model widening from TOB price-improvement cap
-status: open · since: 2026-11-10 · last: 2026-11-11
-State: Gerard McConnell forwarded CPI slippage queries (account 3019837, trade 112829227), saying slippage was well below tick data. Daria Horton traced the model widening to `Maximal Price Improvement Pips On Tob` configured at 50 pips in the signal config; if Alpha wants tighter pricing the tolerance should rise significantly, using MWMS/BMSL for intentional widening, and XAUUSD skew could move to composite rather than base-spread relative. She ran two sims (baseline vs no TOB cap) and a Price Forensics view; results not read in this window.
+status: watching · since: 2026-11-10 · last: 2026-11-11
+State: Gerard McConnell forwarded CPI slippage queries (account 3019837, trade 112829227), saying slippage was well below tick data. Daria Horton traced the model widening to `Maximal Price Improvement Pips On Tob` configured at 50 pips in the signal config; if Alpha wants tighter pricing the tolerance should rise significantly, using MWMS/BMSL for intentional widening, and XAUUSD skew could move to composite rather than base-spread relative. She ran two sims (baseline vs no TOB cap) and a Price Forensics view; results not read in this window. No Slack activity since 2026-11-11; downgraded to watching.
 Next: Cameron Hughes to review the sims and reply to Gerard; decide on the cap change.
 Refs: https://mahifx.slack.com/archives/C08A4RJMQMP/p1794321119855439 https://mahifx.slack.com/archives/C06UHTDQ8JF/p1794365254125719
-
 
 ### nfp-value-add — NFP release value-add figures and client message
 status: watching · since: 2026-11-06 · last: 2026-11-06
@@ -104,3 +108,4 @@ Refs: https://mahifx.slack.com/archives/C06UHTDQ8JF/p1789378377294579 https://ma
 - 2026-09-08 — Invoice arrears escalated (ACG Markets, ACG Broker)
 - 2026-09-21 — Alpha planned go-live with its own broker
 - 2026-12-04 — Compass 26.4 upgrade announced to Alpha for the weekend
+- 2026-12-11 — Compass 27.1 upgrade announced to Alpha for the weekend
