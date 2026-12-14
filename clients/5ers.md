@@ -18,13 +18,19 @@ contacts:
   - {name: "Constantinos P", role: "5ers trading ops — pricing/execution checks", confidence: low}
   - {name: "Kirill Oleskevic", role: "YourBourse support — shared channel tickets", confidence: low}
   - {name: "Valter Timanov", role: "YourBourse — MT5 filtration / bridge diagnostics", confidence: low}
-last_catchup: 2026-12-11T08:12:05Z
+last_catchup: 2026-12-14T08:14:00Z
 status: active
 ---
 ## Now
-CHURN RISK: Yaniv said on 2026-10-20 he wants to give 3 months' notice (Beeks incidents, unnamed cheaper rival). On 2026-11-10 Kate's call with him: the rival presented its test results, 5ers plan to go live with it on a group soon, and his priority is now seamless failover (the rival claims no pricing break if a feed drops); 11-17 YourBourse confirmed it can do automatic pricing/execution failover and Kate plans an AWS backup server. Mahi's October funded-gold skew PnL was $461k vs the rival's $240k; Mahi offered a side-by-side on an MT5 group. CPI hero moment posted 11-10 ($44/M vs $16.63/M average); adaptive sized skew is live. Beeks still owes RCAs; CHG-2611-SR0F backup-link rebuild (11-07) result not seen. 57 single stocks loaded but paused (11-19: Yaniv will use B2Broker pricing, volumes tiny). LMAX market-data feed down since 10-31 (ACCESS_DENIED).
+CHURN RISK: Yaniv said on 2026-10-20 he wants to give 3 months' notice (Beeks incidents, unnamed cheaper rival). On 2026-11-10 Kate's call with him: the rival presented its test results, 5ers plan to go live with it on a group soon, and his priority is now seamless failover (the rival claims no pricing break if a feed drops); 11-17 YourBourse confirmed it can do automatic pricing/execution failover and Kate plans an AWS backup server. Mahi's October funded-gold skew PnL was $461k vs the rival's $240k; Mahi offered a side-by-side on an MT5 group. CPI hero moment posted 11-10 ($44/M vs $16.63/M average); adaptive sized skew is live. Beeks still owes RCAs; CHG-2611-SR0F backup-link rebuild (11-07) result not seen. 57 single stocks loaded but paused (11-19: Yaniv will use B2Broker pricing, volumes tiny). LMAX market-data feed down since 10-31 (ACCESS_DENIED). 12-12: London linked to its AWS backup (backup setup and failover test pending); Echo firehose down since 12-11 so 5ers trades are missing from Echo.
 
 ## Streams
+
+### echo-firehose-1211 — Echo firehose down, 5ers trades missing from Echo
+status: open · since: 2026-12-11 · last: 2026-12-12
+State: Since Fri 2026-12-11 23:04Z London's connection to the Echo eu-west-2 prod firehose times out, so 5ers trades are missing from Echo. It started before the 12-12 backup-link reboot, so not caused by it. Unknown whether other clients are affected.
+Next: Needs an owner Monday 12-14; check whether other clients are affected.
+Refs: https://mahifx.slack.com/archives/C079M09MGGP/p1797112024115349
 
 ### java25-change-1203 — Compass Java 25 move at weekend reboots
 status: open · since: 2026-12-03 · last: 2026-12-03
@@ -45,10 +51,10 @@ Next: Kate to keep feeding the impact into value-add.
 Refs: https://mahifx.slack.com/archives/C07AQJS4E80/p1793124677300249 https://mahifx.slack.com/archives/C079M09MGGP/p1795605633334949
 
 ### failover-ask-1110 — Yaniv's seamless-failover priority
-status: open · since: 2026-11-10 · last: 2026-11-24
-State: Yaniv says failover is now what matters most: the rival (pricing only) claims no break in pricing if a feed cuts out, and he values no drop-outs over a perfect solution given reputation, compensation and staff-time risk. Kate is unsure execution failover can be seamless through the YB bridge, since 5ers must change execution location manually; if the issue is A-book to B-book switching, she floated Mahi central in eu-west-2 as a failover A-book location, removing the reliance on Beeks. Kate told Yaniv she would check internally. On 2026-11-17 Kate asked YourBourse about automatic failover; YB confirmed both pricing and A-book execution failover are possible: per symbol a primary LP plus up to three ranked backups, triggered when all primaries stop quoting for a configured timeout (default 15s), with automatic failback after a configured stable delay (default 60s). Caveat: failover is driven by loss of pricing only, so a venue that keeps quoting but rejects fills is not auto-switched. Kate's plan is a backup server in AWS; she is tracking progress in a thread in #internal-5ers. On 2026-11-24 Kate told Yaniv the FIX connections are 1:1 so the backup server needs an additional pricing FIX connection; Yaniv speaks to Mert about it on 11-25.
-Next: Yaniv to get the extra pricing FIX connection for the backup server (Mert, 11-25); Kate/Andrew/Liam to finalise the failover proposal (AWS backup server, YB auto failover config, cTrader price failover) and reply to Yaniv.
-Refs: https://mahifx.slack.com/archives/C079M09MGGP/p1794330870581919 https://mahifx.slack.com/archives/C0AUF6LBZ0Q/p1794912506679589 https://mahifx.slack.com/archives/C079M09MGGP/p1795529366239079
+status: open · since: 2026-11-10 · last: 2026-12-12
+State: 2026-12-12 (Isaac, CHG-2612-GZ0A): London is now linked to its AWS backup, London healthy and primary, config replicates both ways. Backup still needs its own eu-west-2 setup (sessions, notifications, S3 folder, Echo 5ers.EUW2), restAdmin cannot finish starting there (no reference data), security group (mahi-infra #184) and a failover test with 5ers and YourBourse. Earlier: Yaniv says failover is now what matters most: the rival (pricing only) claims no break in pricing if a feed cuts out, and he values no drop-outs over a perfect solution given reputation, compensation and staff-time risk. Kate is unsure execution failover can be seamless through the YB bridge, since 5ers must change execution location manually; if the issue is A-book to B-book switching, she floated Mahi central in eu-west-2 as a failover A-book location, removing the reliance on Beeks. Kate told Yaniv she would check internally. On 2026-11-17 Kate asked YourBourse about automatic failover; YB confirmed both pricing and A-book execution failover are possible: per symbol a primary LP plus up to three ranked backups, triggered when all primaries stop quoting for a configured timeout (default 15s), with automatic failback after a configured stable delay (default 60s). Caveat: failover is driven by loss of pricing only, so a venue that keeps quoting but rejects fills is not auto-switched. Kate's plan is a backup server in AWS; she is tracking progress in a thread in #internal-5ers. On 2026-11-24 Kate told Yaniv the FIX connections are 1:1 so the backup server needs an additional pricing FIX connection; Yaniv speaks to Mert about it on 11-25.
+Next: finish the backup's eu-west-2 setup and run a failover test with 5ers and YourBourse; Yaniv to get the extra pricing FIX connection for the backup server (Mert, 11-25); Kate/Andrew/Liam to finalise the failover proposal (AWS backup server, YB auto failover config, cTrader price failover) and reply to Yaniv.
+Refs: https://mahifx.slack.com/archives/C079M09MGGP/p1794330870581919 https://mahifx.slack.com/archives/C0AUF6LBZ0Q/p1794912506679589 https://mahifx.slack.com/archives/C079M09MGGP/p1795529366239079 https://mahifx.slack.com/archives/C079M09MGGP/p1797112024115349
 
 ### ctrader-rejects-1104 — cTrader rejections, Mid Distance Check
 status: open · since: 2026-11-04 · last: 2026-11-16
@@ -57,30 +63,13 @@ Next: Watch for a new order from 5054365 to confirm the fix; 5ers to re-raise if
 Refs: https://mahifx.slack.com/archives/C07AQJS4E80/p1793804704737239 https://mahifx.slack.com/archives/C07AQJS4E80/p1793806043573839 https://mahifx.slack.com/archives/C07AQJS4E80/p1794818929896019
 
 ### lmax-md-down-1031 — LMAX market data feed rejected since 2026-10-31
-status: open · since: 2026-11-11 · last: 2026-11-11
-State: Arun found while on the NIC work that the LMAX FIX market-data session (fixMarketData1 on 5ers-ln-trading-1) has been down since Sat 2026-10-31: LMAX rejects every login from 5ers' account with ACCESS_DENIED, which looks like an account change on LMAX's side. Impact on pricing not stated.
-Next: Kate to raise with Yaniv / 5ers and get the LMAX account status restored.
-Refs: https://mahifx.slack.com/archives/C079M09MGGP/p1794390260435229
-
-### cpi-value-add-1110 — CPI 2026-11-10 value-add moment
-status: open · since: 2026-11-10 · last: 2026-11-10
-State: Kate posted to 5ers (16:10 GMT) the funded-book gold result for the half hour around CPI: LR and skew ~$8.7k on $197M, $44/M vs $16.63/M Aug-Oct average (LR $14.03/M vs $9.60/M; skew $30.07/M vs $7.03/M, mostly in the first quarter hour), with Compass Yield Profiles and Price Forensics links. Yaniv appreciated the post-news reporting on the call.
-Refs: https://mahifx.slack.com/archives/C07AQJS4E80/p1794327049343299
-
-### crypto-sat-break-1107 — Crypto pricing gap during Saturday reboot
-status: open · since: 2026-11-09 · last: 2026-11-09
-State: Andreas asked why crypto pricing stopped 22:45-00:00 Cyprus time on Saturday 2026-11-07. Rory: it is Mahi's weekly Saturday reboot (FIX sessions closed 20:50-22:00 UTC, fixed in UTC, same every week); the apparent shift is the clock change. 5ers' server break (23:50-01:00 on GMT+2) is an hour late now, so prices stopped before their break and trading only resumed at 01:00 although Mahi priced from 00:00. Rory asked 5ers to move the Saturday crypto break to 22:50-00:00 GMT+2 for winter and revert in March; daily 23:55-00:05 break is fine. Rory also offered a Mahi backup-server connection if crypto should price through the window.
-Next: Andreas to change the break (and remind in March) or take up the backup-server option.
-Refs: https://mahifx.slack.com/archives/C07AQJS4E80/p1794231664793559 https://mahifx.slack.com/archives/C07AQJS4E80/p1794248083595669
-
-### nfp-value-add-1106 — NFP 2026-11-06 value-add moment
-status: open · since: 2026-11-06 · last: 2026-11-06
-State: Will's automated NFP sweep first read 5ers LR as ~$21k and skew as zero, then corrected for a 4x volume overcount (13:30-13:33 UTC: LR $5.2k on $126M, $41/M; gold $49/M vs ~$4.8/M the hour before; fleet rank 4th of 13 behind Infinox, IC and Alpha Capital). Kate found the skew-zero reading was an artefact: the skew counter updates only every 5-8 minutes, so the window fell between updates; skew is on (+$2,040 at 13:37:58), and Will fixed the skill. Kate challenged the LR dollar figure and published to 5ers (16:20 GMT) the funded-book gold result over the half hour around the number: ~$6k on $157M, $38/M vs a $16.63/M Aug-Oct average (LR $21.50/M, skew $16.80/M vs $7.03/M), with Compass Yield Profiles and Price Forensics links, offering a call. Kate also noted drop copies may not be coming through.
-Next: Kate to follow up if 5ers ask for the call; check the drop-copy gap; Will's proposed skew-on replay sim is moot given skew is live (no owner named).
-Refs: https://mahifx.slack.com/archives/C079M09MGGP/p1793978272170219 https://mahifx.slack.com/archives/C079M09MGGP/p1793980160428339 https://mahifx.slack.com/archives/C07AQJS4E80/p1793982051354099
+status: open · since: 2026-11-11 · last: 2026-12-12
+State: 2026-12-12 (Isaac): still refused, LMXBLM market data ACCESS_DENIED every 30s since at least 12-09 with no logon all week; asked Kate whether the session should still exist. Earlier: Arun found while on the NIC work that the LMAX FIX market-data session (fixMarketData1 on 5ers-ln-trading-1) has been down since Sat 2026-10-31: LMAX rejects every login from 5ers' account with ACCESS_DENIED, which looks like an account change on LMAX's side. Impact on pricing not stated.
+Next: Kate to confirm whether the LMAX session should still exist, then raise with Yaniv / 5ers or retire it.
+Refs: https://mahifx.slack.com/archives/C079M09MGGP/p1794390260435229 https://mahifx.slack.com/archives/C079M09MGGP/p1797112024115349
 
 ### nic-degradation-0925 — 2026-09-25 stale pricing + cTrader drop, Beeks NIC
-status: open · since: 2026-09-25 · last: 2026-11-04
+status: watching · since: 2026-09-25 · last: 2026-11-04
 State: 2026-09-25 5ers saw delayed prices / extreme slippage on MT5 via the XC and cTrader dropped; cause was a degraded optic on 5ers-ln-trading-1's primary NIC (Beeks). Beeks' manual failover to the backup NIC left the box unreachable ~38 min (backup switchport never had VLANs; cTrader has no failover at 5ers). On 2026-09-28 the server rebooted mid-flow while Beeks were on the console: Mahi's logs show a SIGINT (Ctrl-Alt-Del) from a Beeks console session (beeksadmin, tty1) and no Mahi user action, but Beeks deny it and have not yet answered the reboot / why-degradation-wasn't-flagged questions (NOCINT-848378; Gavin's 10-02 reply on NOCINT-847123 was unhelpful and Inald re-asked). That day Mahi briefly sat idle believing it was blocked on Beeks' logical change for the primary; Beeks said the backup is fine to use, so flow resumed on it. 5ers moved funded flow to B-book from 09-25 and returned to Mahi 2026-09-29; incident report sent 09-29, committing only to better latency monitoring and earlier provider detection. Optic replaced 09-26 and clean since; server still on the backup NIC. The switch to primary (Sat 10 Oct, agreed by Andreas 10-05) was rescheduled on 10-09 to "next weekend" (~17 Oct), window TBC (CHG-2610-B5YC). Arun's post-change check script is on the server (links, errors/drops, pings, named sessions up); Beeks to fail back to the backup if it fails; Yaniv wants post-change monitoring.
 Update 2026-11-04: Liam posted CHG-2611-SR0F awaiting approval: Beeks rebuild the backup network link (NOCINT-847123) Sat 2026-11-07 21:00-22:00Z, all sessions drop briefly; Kate is the Mahi contact.
 Next: Beeks to confirm the new window (tickets NOCINT-847123, 848128, 848378) and answer the reboot/late-detection questions; Kate to re-confirm timing with 5ers; Arun to brief Beeks on the script and record the change via /change-record.
@@ -100,8 +89,25 @@ State: Andreas asked for ~55 US/EU single stocks and they were part of the reten
 Next: nothing pending unless 5ers revive the request; Andrew may want a KB/upsell article on stock capacity.
 Refs: https://mahifx.slack.com/archives/C07AQJS4E80/p1790672163941279 https://mahifx.slack.com/archives/C07AQJS4E80/p1793808948669859 https://mahifx.slack.com/archives/C079M09MGGP/p1795087873745739
 
+### cpi-value-add-1110 — CPI 2026-11-10 value-add moment
+status: closed · since: 2026-11-10 · last: 2026-11-10 · closed: 2026-12-14
+State: Closed: no activity since 2026-11-10; moment delivered to client, assumed resolved. Earlier: Kate posted to 5ers (16:10 GMT) the funded-book gold result for the half hour around CPI: LR and skew ~$8.7k on $197M, $44/M vs $16.63/M Aug-Oct average (LR $14.03/M vs $9.60/M; skew $30.07/M vs $7.03/M, mostly in the first quarter hour), with Compass Yield Profiles and Price Forensics links. Yaniv appreciated the post-news reporting on the call.
+Refs: https://mahifx.slack.com/archives/C07AQJS4E80/p1794327049343299
+
+### crypto-sat-break-1107 — Crypto pricing gap during Saturday reboot
+status: closed · since: 2026-11-09 · last: 2026-11-09 · closed: 2026-12-14
+State: Closed: no activity since 2026-11-09; assumed resolved or 5ers adjusted the break. Earlier: Andreas asked why crypto pricing stopped 22:45-00:00 Cyprus time on Saturday 2026-11-07. Rory: it is Mahi's weekly Saturday reboot (FIX sessions closed 20:50-22:00 UTC, fixed in UTC, same every week); the apparent shift is the clock change. 5ers' server break (23:50-01:00 on GMT+2) is an hour late now, so prices stopped before their break and trading only resumed at 01:00 although Mahi priced from 00:00. Rory asked 5ers to move the Saturday crypto break to 22:50-00:00 GMT+2 for winter and revert in March; daily 23:55-00:05 break is fine. Rory also offered a Mahi backup-server connection if crypto should price through the window.
+Next: Andreas to change the break (and remind in March) or take up the backup-server option.
+Refs: https://mahifx.slack.com/archives/C07AQJS4E80/p1794231664793559 https://mahifx.slack.com/archives/C07AQJS4E80/p1794248083595669
+
+### nfp-value-add-1106 — NFP 2026-11-06 value-add moment
+status: closed · since: 2026-11-06 · last: 2026-11-06 · closed: 2026-12-14
+State: Closed: no activity since 2026-11-06; moment delivered to client, assumed resolved. Earlier: Will's automated NFP sweep first read 5ers LR as ~$21k and skew as zero, then corrected for a 4x volume overcount (13:30-13:33 UTC: LR $5.2k on $126M, $41/M; gold $49/M vs ~$4.8/M the hour before; fleet rank 4th of 13 behind Infinox, IC and Alpha Capital). Kate found the skew-zero reading was an artefact: the skew counter updates only every 5-8 minutes, so the window fell between updates; skew is on (+$2,040 at 13:37:58), and Will fixed the skill. Kate challenged the LR dollar figure and published to 5ers (16:20 GMT) the funded-book gold result over the half hour around the number: ~$6k on $157M, $38/M vs a $16.63/M Aug-Oct average (LR $21.50/M, skew $16.80/M vs $7.03/M), with Compass Yield Profiles and Price Forensics links, offering a call. Kate also noted drop copies may not be coming through.
+Next: Kate to follow up if 5ers ask for the call; check the drop-copy gap; Will's proposed skew-on replay sim is moot given skew is live (no owner named).
+Refs: https://mahifx.slack.com/archives/C079M09MGGP/p1793978272170219 https://mahifx.slack.com/archives/C079M09MGGP/p1793980160428339 https://mahifx.slack.com/archives/C07AQJS4E80/p1793982051354099
+
 ### xc-order-cancels — Funded XC limit-order cancels and rejects
-status: watching · since: 2026-09-11 · last: 2026-10-13
+status: closed · since: 2026-09-11 · last: 2026-10-13 · closed: 2026-12-14
 State: YB reprices client limit orders at the bridge off its own TOB (SEND_ORIGINAL_REQUEST_PRICE defaults to false), so Mahi's LR/Mid Distance Check cancelled them as off market (YB-flagged 2026-09-09 XAUUSD IOCs, LIQUIDITY_VIOLATION; acct 11207 looping GBPUSD limits from 2026-10-08, also classified arbitrageur so on continuity-pool pricing; up to half of orders cancelled 7-9 Oct, 64-85%/h worst, fills 48-69%). Linos approved the change 2026-10-09; YB set SEND_ORIGINAL_REQUEST_PRICE=TRUE and restarted the LM that evening (Shyam only announced it internally 10-11). Fills were ~99% on 12-13 Oct; ~0.5% still cancelled off market (100-300/day, 8 accounts). Kate asked YB 10-12 for market orders (40=1) and keep the flag TRUE; Andreas agreed 10-13 ("proceed as you suggested"); YB's 10-13 reply says MT5 flow is already market, including triggered TP/limits, and the remaining 40=2 limits come from the 5ers Trade Server flow, asking for confirmation; YB ticket stays open until the order type is agreed. Andrew Morgan (internal) backs market orders and asked for off-market tracking. Isaac moved Mid Distance Check negative on Custom 2 / toxic / B Book rules 2026-09-16 after USDJPY closes were rejected (Will told Linos 09-22 it was fixed).
 Watching: no activity since 2026-10-13; fills were ~99% after the fix.
 Next: Kate/5ers to answer YB's 10-13 question (Trade Server flow to market) and YB to action it; keep SEND_ORIGINAL_REQUEST_PRICE=TRUE meanwhile.
