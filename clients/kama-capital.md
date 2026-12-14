@@ -16,7 +16,7 @@ contacts:
   - {name: "Jad Hayek", role: "ops / access, whitelisting, Compass users"}
   - {name: "Mahmoud Kleit", role: "built Kama's swap sync tool; on holiday as of 2026-10-09", confidence: low}
   - {name: "Sammy (xrigroup)", role: "third-party consultant helping Kama on SI and tags; pushes SI", confidence: low}
-last_catchup: 2026-12-11T08:12:05Z
+last_catchup: 2026-12-14T08:14:58Z
 status: active
 ---
 
@@ -24,6 +24,12 @@ status: active
 Live Compass-managed A Book on XAUUSD (plus HFT and Kama Securities flow); pilot ended 5 Nov and Kama signed the new terms (3-month rolling, volume tiers, futures/CFDs at no extra cost) on 20 Nov. SI parked by Kama (5 Nov) to get CFDs and futures live first: futures in the client DB since 6 Nov (verification due 10 Nov, no result seen), Velocity live in the hedger for FX/XAG/oil, Kama quantity limits applied and test trades passed 12 Nov; on 18 Nov CFD test trades on the skewed, non-skewed and HFT feeds routed correctly and futures tests are next. All markups removed 6 Nov. Open: FX Edge fill delays, GBPCAD/EURGBP rejects, NOP null-check fix deploy, PXM timeout handling.
 
 ## Streams
+
+### compass-26-4-upgrade — Compass 26.4 release to Kama
+status: open · since: 2026-12-11 · last: 2026-12-13
+State: Compass 26.4 (CHG-2612-C6M3, Liam) was staged to go live at the weekend reboot (window 11 Dec 14:00Z to 13 Dec 03:45Z) and Liam told Kama on 11 Dec. By 13 Dec it was marked implemented with 11 of 15 checks pending. hybridHedgerCFD1 did not restart after the 12 Dec 05:36Z patch reboot (first start on 26.4 with Java 25: could not allocate the 2048M heap, node 0 out of huge pages); Noel started it at 06:47Z and all processes run, but node 0 is down to 570 free huge pages, so any node 0 restart is a risk (same cause as gomarkets).
+Next: Liam to verify by 16 Dec; watch node 0 huge pages.
+Refs: https://mahifx.slack.com/archives/C0B6FMU96G2/p1796995465800949 https://mahifx.slack.com/archives/C0B6FMU96G2/p1797059050621139
 
 ### futures-cfd-onboarding — Futures and CFDs added to Kama's Compass
 status: open · since: 2026-10-29 · last: 2026-12-04
@@ -70,7 +76,7 @@ Next: Kama to say whether they want a higher per-counterparty throttle; Kate/Isa
 Refs: https://mahifx.slack.com/archives/C0B7T6S6D0C/p1793354921588429 https://mahifx.slack.com/archives/C0C1L6G37HN/p1795626757877579
 
 ### xau-execution-style — Broker vs Broker First, HFT book and markup
-status: open · since: 2026-09-21 · last: 2026-11-13
+status: watching · since: 2026-09-21 · last: 2026-11-13
 State: A 21 Sep cancel burst led to Kama moving all A_CLIENTS to Broker First (29 Sep). HFT flow got its own book and hedgers (30 Sep); markups of $20/M HFT and $10/M A Book internalised flow were agreed 1 Oct and set via MultiChannelConfig 2 Oct. On 17 Nov Kate removed the MCC rules routing toxic A-book flow to a default channel (Broker First no longer set). On 30 Sep Kate asked Kama to turn off PXM sweep/boost so each A-book order arrives whole; Ali was confirming with PXM and no outcome is visible. On 15 Oct Kama asked for Broker (not Broker First) over high-impact news; Moe set twilight and roll flow to Broker. Execution rules cannot be day-specific; a bare '*' in counterparty criteria matches none. On 21 Oct FOK orders (21:00-23:00 UTC) expired as no HFT-channel LP accepted FOK; Kate set reference.marketSupport.FOK across the board. Kama staff edited distribution.executionRules repeatedly (22 Oct to 13 Nov; content not visible). The agreed $20/M and $10/M markups were removed on 6 Nov (see markup-removal).
 Next: Mahi to confirm whether news criteria can be added to execution rules.
 Refs: https://mahifx.slack.com/archives/C0B7T6S6D0C/p1790009143944299 https://mahifx.slack.com/archives/C0C1L6G37HN/p1793098819391439 https://mahifx.slack.com/archives/C0C1L6G37HN/p1794578047239229
@@ -130,33 +136,24 @@ Next: Downgraded to watching (no activity since 16 Oct). Kate to finish instrume
 Refs: https://mahifx.slack.com/archives/C0B6FMU96G2/p1792160321472259 https://mahifx.slack.com/archives/C0B6FMU96G2/p1792165670366029
 
 ### xauusd-skew-signals — B Book XAUUSD skew tuning
-status: watching · since: 2026-10-08 · last: 2026-10-14
-State: B Book XAUUSD skew was about -$0.35/M for 1-8 Oct because FI optimisation parties included CLIENTS_LDN (INSTI-priced, never skewed). Kate switched the skew signal to IFM, then limited optimisation parties to B_CLIENTS_LDN (8 Oct). Skew since was +$1.61/M over 9, 12 and 13 Oct (+$528 on $329M; early). On 14 Oct she moved the signal from IFM to flow-price-thresh (57.7% volume correct, $675 potential vs IFM 51.0%, $424).
-Next: Downgraded to watching (no activity since 14 Oct). Kate to keep reviewing; a before/after backtest was planned.
+status: closed · since: 2026-10-08 · last: 2026-10-14 · closed: 2026-12-14
+State: B Book XAUUSD skew was about -$0.35/M for 1-8 Oct because FI optimisation parties included CLIENTS_LDN (INSTI-priced, never skewed). Kate switched the skew signal to IFM, then limited optimisation parties to B_CLIENTS_LDN (8 Oct). Skew since was +$1.61/M over 9, 12 and 13 Oct (+$528 on $329M; early). On 14 Oct she moved the signal from IFM to flow-price-thresh (57.7% volume correct, $675 potential vs IFM 51.0%, $424). Closed: no activity since last date; assumed resolved.
 Refs: https://mahifx.slack.com/archives/C0B6FMU96G2/p1791471223806789 https://mahifx.slack.com/archives/C0B6FMU96G2/p1791965822602239
 
 ### weekend-risk-carry — Friday close hedging did not clear risk
-status: watching · since: 2026-10-12 · last: 2026-10-13
-State: Compass book carried risk over the 9-10 Oct weekend (about $23k PnL bump on open). Cause: a Broker First top-up just before close (the unfilled 280oz of client 43795's 1,000oz sell at 20:56 UTC) could not be hedged because LP liquidity had dried up; Friday_Close tried and got no fill, and the hedger sold the 280oz at Sunday's open (22:01-22:02 UTC). The weekly hybrid-diagnostic missed dormant rules. Kama prefer Broker First to avoid cancels and client rebate claims (Moe does not want to pass cancels to LPs). On 15 Oct Moe set twilight and roll flow to Broker.
-Next: Downgraded to watching (no activity since 13 Oct). Shyam's PR (MahiProduct #126) adding dormant-rule and weekend-carry checks awaits Will's approval; Kate to find a way to avoid carry without day-specific execution rules; check the 16 Oct Friday close to see whether twilight Broker removes the carry.
+status: closed · since: 2026-10-12 · last: 2026-10-13 · closed: 2026-12-14
+State: Compass book carried risk over the 9-10 Oct weekend (about $23k PnL bump on open). Cause: a Broker First top-up just before close (the unfilled 280oz of client 43795's 1,000oz sell at 20:56 UTC) could not be hedged because LP liquidity had dried up; Friday_Close tried and got no fill, and the hedger sold the 280oz at Sunday's open (22:01-22:02 UTC). The weekly hybrid-diagnostic missed dormant rules. Kama prefer Broker First to avoid cancels and client rebate claims (Moe does not want to pass cancels to LPs). On 15 Oct Moe set twilight and roll flow to Broker. Closed: no activity since last date; assumed resolved.
 Refs: https://mahifx.slack.com/archives/C0B6FMU96G2/p1791798684555499
 
 ### fx-hedge-swaps — Hedging crosses in drivers vs swap cost
-status: watching · since: 2026-10-09 · last: 2026-10-09
-State: Moe says Kama loses on swaps because Compass hedges crosses in the drivers (EURJPY example) and wants hedging in the same currency as the client trade. Kate pushed back (drivers avoid the cross spread; only a loss if risk is held several nights). Peer data: Kama's FX major and JPY swap points are about half the network median, while gold swap is second widest. Moe agreed to inventory-skewed swaps (feasible: the analytics bridge saves swap points daily); Mahmoud (swap sync tool) is on holiday and will do it on return.
-Next: Parked while Mahmoud is away (no activity since 9 Oct). Kate to raise swap skewing with Moe; follow up when Mahmoud is back.
+status: closed · since: 2026-10-09 · last: 2026-10-09 · closed: 2026-12-14
+State: Moe says Kama loses on swaps because Compass hedges crosses in the drivers (EURJPY example) and wants hedging in the same currency as the client trade. Kate pushed back (drivers avoid the cross spread; only a loss if risk is held several nights). Peer data: Kama's FX major and JPY swap points are about half the network median, while gold swap is second widest. Moe agreed to inventory-skewed swaps (feasible: the analytics bridge saves swap points daily); Mahmoud (swap sync tool) is on holiday and will do it on return. Closed: no activity since last date; assumed resolved.
 Refs: https://mahifx.slack.com/archives/C0B6FMU96G2/p1791544461594299
 
 ### xpd-pricing — XPDUSD price jumps between LP levels
-status: watching · since: 2026-10-09 · last: 2026-10-09
-State: XPDUSD published mid jumped between two LP price levels 10-40bp apart (worst 8 Oct). Kate changed reference.referencePriceMarketSelectors so XPD prices off SCOPE_KL only, applied at weekend restarts. No PnL impact so far (140 XPD fills, about $28M since 8 Sep).
-Next: Check XPD price variation after the weekend restart.
+status: closed · since: 2026-10-09 · last: 2026-10-09 · closed: 2026-12-14
+State: XPDUSD published mid jumped between two LP price levels 10-40bp apart (worst 8 Oct). Kate changed reference.referencePriceMarketSelectors so XPD prices off SCOPE_KL only, applied at weekend restarts. No PnL impact so far (140 XPD fills, about $28M since 8 Sep). Closed: no activity since last date; assumed resolved.
 Refs: https://mahifx.slack.com/archives/C0B6FMU96G2/p1791557308635619
-
-### pilot-commercials — Pilot end and post-pilot terms
-status: closed · since: 2026-09-10 · last: 2026-11-20 · closed: 2026-11-23
-State: Kama signed the new post-pilot terms on 20 Nov, 11 minutes after receipt (Bonnie, internal). Terms were the draft Compass Services Agreement (3-month rolling, volume tiers, futures and CFDs at no extra cost). Whether Kama Securities MT5 and the new A/HFT books count toward the bands was not visible in Slack.
-Refs: https://mahifx.slack.com/archives/C0B6FMU96G2/p1789029069493129 https://mahifx.slack.com/archives/C0B6FMU96G2/p1795166660229179
 
 ### beeks-multicast — Beeks multicast/IGMP issue and false PnL alerts
 status: closed · since: 2026-09-28 · last: 2026-10-07 · closed: 2026-12-07
