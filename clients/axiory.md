@@ -14,16 +14,28 @@ contacts:
   - {name: "Roman", role: "Axiory main commercial/relationship contact (no surname confirmed)", confidence: low}
   - {name: "Magda", role: "Axiory, possibly attending Cyprus event alongside Roman", confidence: low}
   - {name: "Jan", role: "Axiory TY office, data/ops requests (surname unknown)", confidence: low}
-last_catchup: 2026-12-11T08:12:05Z
+last_catchup: 2026-12-14T08:14:58Z
 status: active
 ---
 
 ## Now
-Live Compass client (LDN + TKY, PXM books). Compass 26.3 to 26.4 upgrade went to the weekend restart of 10-10/11; completion not confirmed in Slack.
+Live Compass client (LDN + TKY, PXM books). Compass 26.4 release (CHG-2612-C6M3) went live at the 12-12/13 weekend restart and is in verification (due 12-16). cTrader Manager API login for Mahi reporting broke after that restart; awaiting new password from Purple.
 Kate Stagg is actively tuning skew config from the weekly skew-health runs. CFD billing credit ($25k) was agreed internally in Aug; issuance not confirmed.
 Client channel was quiet until 11-26, when Axiory asked for XAUJPY to be added with skew; Kate accepted.
 
 ## Streams
+
+### ctrader-mgr-api-auth — Mahi reporting login rejected by Axiory cTrader server
+status: open · since: 2026-12-13 · last: 2026-12-14
+State: Since the 12-12 weekly restart Axiory's cTrader server rejects Mahi's Manager API login with AUTHENTICATION_FAILED (reported by Shyam Hari). Trading is unaffected; cTrader trades since Sunday's open are missing from Mahi reporting. Roman Komurka cc'd the Purple Technology group and Adam Foltyn said a new password will be shared soon.
+Next: Purple/Axiory to send the new password; Mahi to update the login and confirm reporting catches up.
+Refs: https://mahifx.slack.com/archives/C06KHNQQYMR/p1797203925632459 https://mahifx.slack.com/archives/C06KHNQQYMR/p1797229197079699
+
+### compass-26-4-upgrade — Compass 26.3 to 26.4 upgrade (LDN + TKY)
+status: open · since: 2026-10-08 · last: 2026-12-13
+State: The 10-09 approval never showed a confirmed restart. A fresh change CHG-2612-C6M3 (Compass 26.4 release) was approved 12-11 by James Furness, staged to go live at the weekly reboot in the window Fri 12-11 14:00Z to Sun 12-13 03:45Z, and Liam told the client on 12-11. By 12-13 it was marked implemented and verifying, with 11 of 15 checks pending. Earlier note: Axiory sets no PSM adjustment parameters, so prices widen/tighten by one increment on PSM-W/PSM-T signals; Liam accepted that.
+Next: Liam to complete verification by Wed 12-16; watch the cTrader login issue is unrelated to the upgrade.
+Refs: https://mahifx.slack.com/archives/C06KQT6EU3W/p1791483332472299 https://mahifx.slack.com/archives/C06KQT6EU3W/p1797170750953679
 
 ### infra-change-notices — Infra and network change windows affecting Axiory
 status: open · since: 2026-10-08 · last: 2026-12-03
@@ -42,12 +54,6 @@ State: Pauline Cajkova (Purple Technology, on Axiory's side) said they are addin
 Next: Kate to configure XAUJPY and skew; confirm back to client.
 Refs: https://mahifx.slack.com/archives/C06KHNQQYMR/p1795691597779439 https://mahifx.slack.com/archives/C06KHNQQYMR/p1795691626303149
 
-### compass-26-4-upgrade — Compass 26.3 to 26.4 upgrade (LDN + TKY)
-status: watching · since: 2026-10-08 · last: 2026-10-09
-State: Downgraded to watching (no Slack activity for 38d; restart outcome never posted). Change CHG-2610-6A7S staged Fri 10-09, live at the weekend restart; approved at RC #7224. Axiory sets neither PSM adjustment-widening nor tightening parameters, so from restart prices widen/tighten by one increment on PSM-W/PSM-T signals in LDN and TKY; Liam decided to let that go on. Client was told 10-09 and is being monitored over the open. Infra main moved to LDN + TKY ahead of staging (CHG-2610-WP2T, self-approved).
-Next: confirm the restart landed cleanly (nothing posted yet); close if still silent at 60d.
-Refs: https://mahifx.slack.com/archives/C06KQT6EU3W/p1791483332472299 https://mahifx.slack.com/archives/C06KHNQQYMR/p1791543782667709
-
 ## Arc
 - 2026-04-27 — LD4 pricing broke at open (LDN dist channel internalisation market overridden to CLIENT_PRICE_TKY via WAN replication, 04-20); restored, `_z` symbols back on MAHI pricing by 05-02
 - 2026-05-22 — GBPAUD arb (acct 2040811) on LDN; skew turned off on GBPAUD everywhere, arb detection deployed to riskPath 05-26
@@ -56,3 +62,4 @@ Refs: https://mahifx.slack.com/archives/C06KQT6EU3W/p1791483332472299 https://ma
 - 2026-07-22 — CFD billing over-charge found; corrected volumes and $25k credit agreed by 08-03
 - 2026-08-28 — Kate's skew-health changes on TKY and LDN
 - 2026-10-09 — Compass 26.4 approved for the weekend restart
+- 2026-12-13 — Compass 26.4 re-staged (CHG-2612-C6M3), implemented and verifying
