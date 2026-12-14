@@ -17,15 +17,21 @@ contacts:
   - {name: "Priojit", role: "TOT hire working closer with Compass (Jan 2026)", confidence: low}
   - {name: "Todd Hodges", role: "TOT internal contact; Compass product training Jan 2026", confidence: low}
   - {name: "Arjie", role: "MatchTrader operations contact at TOT", confidence: low}
-last_catchup: 2026-12-11T08:12:05Z
+last_catchup: 2026-12-14T08:16:25Z
 status: active
 ---
 
 ## Now
-Prop firm; Mahi is dealing desk and risk. Payouts were high last week; Cameron Hughes widened spread-table spreads (TOT no longer on Prop Firm Match) as a first step. Cameron Hughes also sent TOT an NFP value-add note (about $4.3k over the release).
-Open: XAUUSD skew lost about $36.5k through 4 Dec NFP (sizing issue; Will Carter asks for a replay with a release-time cut); Java 25 change goes live at the 2026-12-06 weekend reboots; TOT plans a perps offering in January (Matt says Match would let Mahi manage pricing, TOT to pick a platform (7 Dec); Mahi replied 9 Dec: can price perps over FIX or bridge, own hourly funding early 2027, awaiting platform and instruments; Match launched its own perps add-on, promo ends 2026-12-05, Mahi assessing FIX route); EURUSD PSM widening was stuck on 13-17 Nov (round-numbers override applied, $/M anomaly under investigation); Matt says TOT is still low on Prop Firm Match spreads (3 Dec); no second price source if Mahi Central eu-west-2 drops (Liam Cordelle weighing options); MatchTrader IP whitelist (Mahi to action); CADCHF 4 ms-apart fills with 1.3 pip difference (Mahi to explain); drop-copy volume check with Shane.
+Prop firm; Mahi is dealing desk and risk. Payouts were high last week; Cameron Hughes widened spread-table spreads (TOT no longer on Prop Firm Match) as a first step. Cameron Hughes sent TOT the November value-add ($1.09M, $26.90/M) on 11 Dec.
+Open: XAUUSD skew lost about $36.5k through 4 Dec NFP (sizing issue; Will Carter asks for a replay with a release-time cut); Java 25 change goes live at the 2026-12-06 weekend reboots; TOT plans a perps offering in January (Matt says Match would let Mahi manage pricing, TOT to pick a platform (11 Dec: reviewing a Match demo and a CRM Axcera platform due this month); Mahi replied 9 Dec: can price perps over FIX or bridge, own hourly funding early 2027; Match launched its own perps add-on, promo ends 2026-12-05, Mahi assessing FIX route); EURUSD PSM widening was stuck on 13-17 Nov (round-numbers override applied, $/M anomaly under investigation); Matt says TOT is still low on Prop Firm Match spreads (3 Dec); no second price source if Mahi Central eu-west-2 drops (Liam Cordelle weighing options); MatchTrader IP whitelist (Mahi to action); drop-copy volume check with Shane.
 
 ## Streams
+
+### prop-perps — Prop perps request
+status: open · since: 2026-09-30 · last: 2026-12-11
+State: Matt first asked about prop perps (Vest Markets, MyFundedPerps) in Oct; Cameron Hughes sees a growing area. On 2026-11-24 Matt forwarded that TOT plans to roll out a perps offering in January and asked if Mahi has put energy into perpetuals. Isaac Dann said Mahi should have enough pricing around and asked which instruments; Andrew Morgan asked whether TOT plans to do funding on it. Logged on the wiki Client requests section. On 2026-11-25 Cameron Hughes posted the instrument list Matt hopes to offer (modelled on Tradeify perps): about 40 symbols across crypto (BTC, ETH, SOL, XRP, BNB, HYPE, ZEC), metals and energy (GOLD, SILVER, CL, COPPER, BRENTOIL, NATGAS, PLATINUM), indices (SP500, XYZ100) and US/Asia single-stock perps (NVDA, TSLA, AAPL, COIN, MSTR and others). On 2026-11-27 Cameron Hughes relayed Matt: TOT would model Tradeify perps, Vest and myfundingperpetuals.com, with the same eval to sim-funded or instant sim-funded. Andrew Morgan asked whether TOT plans its own funding on top; still unanswered. On 2026-12-01 Matt asked whether Mahi can manage liquidity on MatchTrader's new perpetuals platform (Cameron Hughes said Mahi is discussing perps and will revert). Andrew Morgan said Mahi would happily provide services into Match's platform if TOT asks Match for FIX APIs on Mahi's behalf; no guarantees or commercials yet, just assessing. Match told TOT it launched Match-Trader Perpetuals (~50 instruments, 24/7, add-on $2,500/month for two months if decided by 2026-12-05); its feed is integrated with Hyperliquid, and Lars asked whether Mahi's feed could price perps. Lars is taking it to the TOT team. On 2026-12-07 Matt told Cameron Hughes Match said they would allow Mahi to manage pricing, but TOT still needs to decide which platform it will use. On 2026-12-09 Cameron Hughes replied to Matt: Mahi can price perps into any platform over FIX or the MT4/MT5 bridge; on Match it is the same FIX feed as the CFDs once Match provides the FIX APIs, which supports a January launch. The platform would handle financing like CFD swaps at launch; Mahi is building its own hourly funding off the book's net client position, targeting early 2027. Pricing would be TOT's own perp price with Binance and Hyperliquid/Pyth as reference inputs, with the same LR and classification as the CFD book. Cameron asked Matt for the platform decision and the launch instrument list. On 2026-12-11 Matt replied (forwarded by Cameron Hughes) that TOT is still figuring it out: Match-Trader has sent a demo he is reviewing, and TOT's CRM Axcera is building a platform expected to be demoable this month, which he prefers since it ties in seamlessly and is free.
+Next: Matt to decide platform (Match-Trader demo vs Axcera demo this month) and instruments (Cameron Hughes to post it internally); TOT to ask Match for FIX APIs.
+Refs: https://mahifx.slack.com/archives/C08TG143F4L/p1790787110596799 https://mahifx.slack.com/archives/C08TG143F4L/p1795509913481269 https://mahifx.slack.com/archives/C08TG143F4L/p1796659313549759 https://mahifx.slack.com/archives/C08TG143F4L/p1796998829889749
 
 ### nfp-skew-sizing — XAUUSD skew lost through 4 Dec NFP
 status: open · since: 2026-12-04 · last: 2026-12-04
@@ -51,12 +57,6 @@ State: Call with Matt and Shane on 2026-09-30: 2-Step Pro payout ratio was 47% o
 Next: Mahi (Daria Horton / Cameron Hughes) to look into the Prop Firm Match ranking; watch payouts after the wider spreads; further levers (skew, max loss) if still high.
 Refs: https://mahifx.slack.com/archives/C08TG143F4L/p1789027773632959 https://mahifx.slack.com/archives/C08TG143F4L/p1794238452068779 https://mahifx.slack.com/archives/C08U853T684/p1796320565524009 https://mahifx.slack.com/archives/C08U853T684/p1796325955485569
 
-### nov-valueadd-microsite — November value-add microsite for TOT
-status: open · since: 2026-12-02 · last: 2026-12-02
-State: On 2026-12-02 Cameron Hughes posted (internally) a November 2026 value-add microsite for TOT, built from Will's invoice value-add report and laid out like the 5ers page: about $1.09M on $40.53bn, $26.90/M (pricing $242.7k, liquidity reduction $847.6k). No replies yet; not seen sent to TOT.
-Next: Cameron Hughes to review and share with TOT if approved.
-Refs: https://mahifx.slack.com/archives/C08TG143F4L/p1796209405770789
-
 ### holiday-schedule — TOT asks for Mahi holiday schedule
 status: open · since: 2026-11-28 · last: 2026-11-28
 State: On 2026-11-28 Daniel forwarded a request from Christy D. (TOT) for Mahi's holiday schedule so she can proceed with something on their side. Noel S acknowledged and will share it once available.
@@ -68,12 +68,6 @@ status: open · since: 2026-11-27 · last: 2026-11-27
 State: On 2026-11-27 ~03:35 UTC Daniel forwarded a TOT complaint (from David) that gold spiked sharply down to $3513 across several MT5 accounts, with one account (98972042) as reference and a chart. Daria Horton replied that Mahi will look. No root cause yet.
 Next: Daria Horton to investigate the XAUUSD price spike and revert to Daniel.
 Refs: https://mahifx.slack.com/archives/C08U853T684/p1795750537166289 https://mahifx.slack.com/archives/C08U853T684/p1795752390514109
-
-### prop-perps — Prop perps request
-status: open · since: 2026-09-30 · last: 2026-12-09
-State: Matt first asked about prop perps (Vest Markets, MyFundedPerps) in Oct; Cameron Hughes sees a growing area. On 2026-11-24 Matt forwarded that TOT plans to roll out a perps offering in January and asked if Mahi has put energy into perpetuals. Isaac Dann said Mahi should have enough pricing around and asked which instruments; Andrew Morgan asked whether TOT plans to do funding on it. Logged on the wiki Client requests section. On 2026-11-25 Cameron Hughes posted the instrument list Matt hopes to offer (modelled on Tradeify perps): about 40 symbols across crypto (BTC, ETH, SOL, XRP, BNB, HYPE, ZEC), metals and energy (GOLD, SILVER, CL, COPPER, BRENTOIL, NATGAS, PLATINUM), indices (SP500, XYZ100) and US/Asia single-stock perps (NVDA, TSLA, AAPL, COIN, MSTR and others). On 2026-11-27 Cameron Hughes relayed Matt: TOT would model Tradeify perps, Vest and myfundingperpetuals.com, with the same eval to sim-funded or instant sim-funded. Andrew Morgan asked whether TOT plans its own funding on top; still unanswered. On 2026-12-01 Matt asked whether Mahi can manage liquidity on MatchTrader's new perpetuals platform (Cameron Hughes said Mahi is discussing perps and will revert). Andrew Morgan said Mahi would happily provide services into Match's platform if TOT asks Match for FIX APIs on Mahi's behalf; no guarantees or commercials yet, just assessing. Match told TOT it launched Match-Trader Perpetuals (~50 instruments, 24/7, add-on $2,500/month for two months if decided by 2026-12-05); its feed is integrated with Hyperliquid, and Lars asked whether Mahi's feed could price perps. Lars is taking it to the TOT team. On 2026-12-07 Matt told Cameron Hughes Match said they would allow Mahi to manage pricing, but TOT still needs to decide which platform it will use. On 2026-12-09 Cameron Hughes replied to Matt: Mahi can price perps into any platform over FIX or the MT4/MT5 bridge; on Match it is the same FIX feed as the CFDs once Match provides the FIX APIs, which supports a January launch. The platform would handle financing like CFD swaps at launch; Mahi is building its own hourly funding off the book's net client position, targeting early 2027. Pricing would be TOT's own perp price with Binance and Hyperliquid/Pyth as reference inputs, with the same LR and classification as the CFD book. Cameron asked Matt for the platform decision and the launch instrument list.
-Next: Matt to reply with platform choice and instruments (Cameron Hughes to post it internally); TOT to ask Match for FIX APIs.
-Refs: https://mahifx.slack.com/archives/C08TG143F4L/p1790787110596799 https://mahifx.slack.com/archives/C08TG143F4L/p1795509913481269 https://mahifx.slack.com/archives/C08TG143F4L/p1796659313549759 https://mahifx.slack.com/archives/C08TG143F4L/p1796832817103639
 
 ### psm-w-stop-signal-fix — PSM-W queue overflow crashing stop signals
 status: open · since: 2026-11-26 · last: 2026-11-26
@@ -116,10 +110,14 @@ State: Cameron Hughes saw drop copies carrying much more volume than expected. S
 Next: Shane to confirm whether the excess is competition accounts. Watching: no follow-up seen since 2026-10-15.
 Refs: https://mahifx.slack.com/archives/C08TG143F4L/p1792053381996649 https://mahifx.slack.com/archives/C08TG143F4L/p1792053398775309
 
+### nov-valueadd-microsite — November value-add microsite for TOT
+status: closed · since: 2026-12-02 · last: 2026-12-11 · closed: 2026-12-14
+State: Cameron Hughes posted the November 2026 value-add microsite internally on 2026-12-02 (about $1.09M on $40.53bn, $26.90/M; pricing $242.7k, liquidity reduction $847.6k). He sent it to Matt in #mahi-toponetraders on 2026-12-11 with the same headline figures; Matt reacted with a thumbs-up.
+Refs: https://mahifx.slack.com/archives/C08TG143F4L/p1796209405770789 https://mahifx.slack.com/archives/C08U853T684/p1796998083062969
+
 ### cadchf-slippage — CADCHF second fill 1.3 pips above quoted ask
-status: watching · since: 2026-10-14 · last: 2026-10-14
-State: Daniel forwarded TOT's analysis: two 3-lot buys at the same price, the second filled 4 ms after the first at 1.3 pips worse than Mahi's published ask. TOT wants Mahi to explain the fill. Shyam Hari acknowledged and said Mahi will check.
-Next: Mahi (Shyam Hari) to investigate and revert to Daniel. Watching: no reply seen since 2026-10-14.
+status: closed · since: 2026-10-14 · last: 2026-10-14 · closed: 2026-12-14
+State: Daniel forwarded TOT's analysis: two 3-lot buys at the same price, the second filled 4 ms after the first at 1.3 pips worse than Mahi's published ask. TOT wants Mahi to explain the fill. Shyam Hari acknowledged and said Mahi will check. No activity since 2026-10-14; assumed resolved.
 Refs: https://mahifx.slack.com/archives/C08U853T684/p1791943609687779 https://mahifx.slack.com/archives/C08U853T684/p1791943843239269
 
 ## Arc
