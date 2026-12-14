@@ -21,13 +21,13 @@ contacts:
   - {name: "Jem", role: "Argamon exec (also 'Jeremy'); on weekly strategy calls with Elan, Daria and Shyam; surname unknown", confidence: low}
   - {name: "Joanna Theofanous", role: "Argamon ops; no activity seen in window", confidence: low}
   - {name: "Alexander Karnadi", role: "Argamon analytics/reconciliation; no activity seen in window", confidence: low}
-last_catchup: 2026-12-11T08:14:51Z
+last_catchup: 2026-12-14T08:16:25Z
 status: active
 ---
 
 ## Now
 Argamon is the NY retail tenant (Mahi) plus Toa-hosted LDN/CHI/APN1 boxes (insti, hedging, crypto). Weekly calls with Jem/Elan/Daria/Shyam drive the agenda: 500:1 leverage and more risk held, so Mahi runs sims and rolls CFDs/indices into Compass with internalisation and skew.
-Argamon is moving connectivity from Centroid to PrimeXM; the NY4 Cboe X-connect went in over 11-27/29 and Cboe has been connected since 12-01 (test trades pending). Compass 26.4 is on LDN/CHI/APN1; NY was staged for the 10-10/11 weekend restart (outcome unconfirmed).
+Argamon is moving connectivity from Centroid to PrimeXM; the NY4 Cboe X-connect went in over 11-27/29 and Cboe has been connected since 12-01 (test trades pending). Compass 26.4 is on LDN/CHI/APN1; NY went live at the 12-12/13 weekend restart (CHG-2612-C6M3), verification pending.
 On the 12-01 call (68k Nov PnL, best since June) Argamon agreed XAU PSM to prod, tighter LR and G8 cap 500k to 1M; all three went live 12-02 00:58Z. Cboe passive XAU hedging pilot went live 12-03 and is being tuned. Open operational threads: Jane St 'quote not found' rejects via Reactive, CHI hedger breaches/CBOE state mismatches, LDN insti pricer reference-market gap, stale Jane price on the Hidden Road feed (12-09), and EA 105153 arbing XAU skew but netting positive via LR.
 
 ## Streams
@@ -39,6 +39,13 @@ Next: Shyam to watch whether 105153 starts arbing profitably.
 Refs: https://mahifx.slack.com/archives/C06U76A7ZJR/p1796959390440819
 
 
+### axi-ld-excl-deep — Axi XAUUSD subscriptions failing on Toa LDN (no EXCL_DEEP/Axi session)
+status: open · since: 2026-12-11 · last: 2026-12-13
+State: On 12-11 Tom said Axi's LD XAUUSD subscriptions were failing; Rory explained EXCL_DEEP exists only in Toa CHI (Axi's only session is AXI-OZ there) and LD has no Axi session or logon attempts. James agreed to add it and Tom asked for it; on 12-13 (12:45Z) James posted the LDN EXCL_DEEP client-connection config for AXI-LDN.
+Next: Tom/Axi to confirm the LD subscriptions now work.
+Refs: https://mahifx.slack.com/archives/C06TW3D8NMV/p1796982848428279 https://mahifx.slack.com/archives/C06TW3D8NMV/p1797165914866529?thread_ts=1796982848.428279
+
+
 ### b2prime-lr-slippage — B2Prime XAU slippage query: liquidity reduction at maximum
 status: open · since: 2026-12-10 · last: 2026-12-11
 State: Maitrya (23:56Z 12-10) relayed a client complaint about slippage on LDN XAUUSD order 567543 (CLIENTS_B2PRIME), asking whether last look and liquidity reduction combined. Shyam replied (00:54Z 12-11): last look did not move it (bid 3790.54 at arrival and fill, 71 ms apart); the full 0.95 against the published price was liquidity reduction alone at its maximum, built up by four 35 oz market sells in under 2.5 seconds (first two untouched, third lost 0.19). Maitrya thanked him; no further questions.
@@ -46,10 +53,10 @@ Refs: https://mahifx.slack.com/archives/C06TW3D8NMV/p1796946981393749 https://ma
 
 
 ### fx-fill-price-dp — Fill VWAP at 6dp vs 5dp FX price format (HRP giveup)
-status: open · since: 2026-12-10 · last: 2026-12-10
-State: On 12-10 (01:20Z) Levi reported a USDCAD fill for a HRP giveup client at 6dp (1.425428) while Argamon's FX default is 5dp, so the client-reported price conflicted; he asked to lock FX prices at 5dp. Nathan explained a 4ms-earlier 324k sell used 972k of the 1M Liquidity Reduction allowance (3x, no burst) on EXCL_STANDARD, so the next 50k sell filled 30k at 1.42546 and 20k at 1.42538; on that code path the VWAP is not rounded back to 5dp. Raised with Dev; Levi accepted and will watch for the fix.
+status: open · since: 2026-12-10 · last: 2026-12-14
+State: Nathan logged the 5dp/6dp rounding fix on the Argamon wiki 12-14 (06:45Z). On 12-10 (01:20Z) Levi reported a USDCAD fill for a HRP giveup client at 6dp (1.425428) while Argamon's FX default is 5dp, so the client-reported price conflicted; he asked to lock FX prices at 5dp. Nathan explained a 4ms-earlier 324k sell used 972k of the 1M Liquidity Reduction allowance (3x, no burst) on EXCL_STANDARD, so the next 50k sell filled 30k at 1.42546 and 20k at 1.42538; on that code path the VWAP is not rounded back to 5dp. Raised with Dev; Levi accepted and will watch for the fix.
 Next: Dev to round average fill price to the instrument price format on this path.
-Refs: https://mahifx.slack.com/archives/C06TW3D8NMV/p1796865639959769 https://mahifx.slack.com/archives/C06TW3D8NMV/p1796868184055809?thread_ts=1796865639.959769
+Refs: https://mahifx.slack.com/archives/C06TW3D8NMV/p1796865639959769 https://mahifx.slack.com/archives/C06U76A7ZJR/p1797230755458309
 
 
 ### jane-quote-not-found — Jane St GBPCHF rejects via Reactive ("quote not found")
@@ -60,22 +67,22 @@ Refs: https://mahifx.slack.com/archives/C06TW3D8NMV/p1796163309036039 https://ma
 
 
 ### platform-ops — Toa box housekeeping, config landmines, capacity
-status: open · since: 2026-08-17 · last: 2026-12-10
-State: On 12-10 (02:04Z) Daria got a PagerDuty alert that derivatives expiring early next week still have open positions; no replies yet. Lee restarted the CME gateways in Chicago on 12-08 (22:04Z) to pick up new session creds. CHG-2612-Z4GW (James, self-approved) put Java 25 under every process at the 12-05 weekend reboots; paidGivenProfileProcess on the APN1 box went down 12-06 and was fixed. CHG-2611-Z81H (21 Nov) put Compass 26.4 with in-band Aeron metadata on every market; CHG-2611-9BCQ (21-22 Nov) renamed the LDN/CHI client price streams, with receiver-side config live at weekend restarts and Mahi to check each environment had a live book before the Sunday open. CHI app disk hit 90% (dead EBS model data; 50GB added 10-11). marketDataNado1 on APN1 OOMed twice (10-28, 11-04); the APN1 box can be stopped. Kraken Futures MD on APN1 down since 10-30 (Kraken's side). Toa has not answered on suppressing roll-time not-ticking alerts (ISAM_NW_LDN, KGI_RCTV_NYC).
-Next: Toa/Mahi to act on the expiring-derivatives open-position alert; Mahi to check live books Sunday before open after the price-stream rename; Toa to answer on the roll-time not-ticking alerts; stop the APN1 box; watch for Kraken Futures MD recovery on APN1; confirm the leftover EBS model data is actually deleted; unwind multi-region infra from the decommissioned secondary box.
-Refs: https://mahifx.slack.com/archives/C035H1VNCAD/p1791220342201259 https://mahifx.slack.com/archives/C035H1VNCAD/p1793148848983029 https://mahifx.slack.com/archives/C035H1VNCAD/p1793805125223629 https://mahifx.slack.com/archives/C035H1VNCAD/p1796868263920799
+status: open · since: 2026-08-17 · last: 2026-12-13
+State: CHG-2612-C6M3 (Compass 26.4 on NY) was approved 12-11 and staged to go live at the weekend restart; by 12-13 (14:05Z) it was implemented and verifying, 11 of 15 checks pending, Liam to verify by 12-16. On 12-10 (02:04Z) Daria got a PagerDuty alert that derivatives expiring early next week still have open positions; no replies yet. Lee restarted the CME gateways in Chicago on 12-08 (22:04Z) to pick up new session creds. CHG-2612-Z4GW put Java 25 under every process at the 12-05 reboots. CHG-2611-9BCQ (21-22 Nov) renamed the LDN/CHI client price streams. CHI app disk hit 90% (50GB added 10-11); the APN1 box can be stopped. Toa has not answered on suppressing roll-time not-ticking alerts.
+Next: Liam to verify CHG-2612-C6M3 by 12-16; Toa/Mahi to act on the expiring-derivatives open-position alert; Toa to answer on the roll-time not-ticking alerts; stop the APN1 box.
+Refs: https://mahifx.slack.com/archives/C035H1VNCAD/p1791220342201259 https://mahifx.slack.com/archives/C035H1VNCAD/p1793148848983029 https://mahifx.slack.com/archives/C035H1VNCAD/p1793805125223629 https://mahifx.slack.com/archives/C06U76A7ZJR/p1797170750643079?thread_ts=1796995457.857369
 
 
 ### xau-spread-lr-psm — Wider gold spreads via higher LR and PSM beta
 status: open · since: 2026-11-17 · last: 2026-12-09
-State: On the 12-09 call (Shyam's notes, 01:55Z) Jem and Elan were stoked with XAU PSM: Wed to Fri against the previous settings it published 0.09c cheaper and charged +2.13c, about $1.6k value add, and Elan wants the same on Toa. The tighter LR is driving almost all book PnL ($26k of $31k, $16/M vs about $5/M historically) with no client complaints; Jem to review execution this week to confirm he is still happy. Shyam is extending the same signal set to the beta XAU markets: the CLIENT_PRICE_BETA_NYC XAU rule got the retail rule's seven entries at 03:17Z on 12-02 (1d read, house perspective: XAUUSD -$0.03 to $0.86/M vs control $0.21 to $0.30/M), and at 20:50Z he set a 60s defensive hold on the six FMR widening entries and moved tightening to PricingModelRelative on the beta retail XAU rule (reads pending). XAU PSM went live in prod and LR was tightened to Toa's settings at 00:58Z on 12-02, as agreed on 12-01 (November 68k PnL, best since June). Wider gold spreads were agreed 11-17 and LR tightened that evening (500k/250k per 500ms to 150k/75k, ramped). Absorbs xauusd-hedging.
+State: On the 12-09 call (Shyam's notes, 01:55Z) Jem and Elan were stoked with XAU PSM: Wed to Fri against the previous settings it published 0.09c cheaper and charged +2.13c, about $1.6k value add, and Elan wants the same on Toa. The tighter LR is driving almost all book PnL ($26k of $31k, $16/M vs about $5/M historically) with no client complaints; Jem to review execution this week to confirm he is still happy. Shyam is extending the same signal set to the beta XAU markets: the CLIENT_PRICE_BETA_NYC XAU rule got the retail rule's seven entries at 03:17Z on 12-02, and at 20:50Z he set a 60s defensive hold on the six FMR widening entries and moved tightening to PricingModelRelative on the beta retail XAU rule (reads pending). XAU PSM went live in prod and LR was tightened to Toa's settings at 00:58Z on 12-02, as agreed on 12-01 (November 68k PnL, best since June). Absorbs xauusd-hedging.
 Next: Shyam to roll the XAU PSM setup out to Toa as Elan asked; Jem to review execution this week.
 Refs: https://mahifx.slack.com/archives/C06U76A7ZJR/p1794887022544449 https://mahifx.slack.com/archives/C06U76A7ZJR/p1796173104204139 https://mahifx.slack.com/archives/C06U76A7ZJR/p1796781356146799
 
 
 ### cboe-maker-session — Argamon requesting Cboe ECN Maker session
 status: open · since: 2026-11-05 · last: 2026-12-09
-State: On the 12-09 call Shyam said Cboe hedging fills and yields have not been good, as resting orders get picked off on fast moves, so he is removing the Cboe hedging rule for now; Elan is to ask Cboe to flag the tags Argamon hedges on so they are not picked off (as on Toa), and Shyam will put the rule back once that is in place. Earlier, on 12-04 Shyam switched the pull-away signal for Cboe passive hedging from OR-IMI-IMS to SIGN-ADAPT-IMI (about 250 vs 17,000 direction flips/hr; +28 vs +6 $/M mid move its way at 1s over 20 trading days) and will monitor markouts. The CBOE-TOB profile broke the parquet writer Lambda 12-02 to 12-03; fixed, no data lost. Cboe XAU hedging pilot went live by 12-03 00:21Z: a new passive CboePassive rule on the HRP hybrid hedger rests up to 75 oz once gold risk is 27 oz+, joining Cboe's best bid/offer without crossing, only on the side the OR-IMI-IMS signal allows, with a 4 orders/s throttle; first fill (53 oz) was +$64/M at inception and -$126/M by 500ms, so Shyam is monitoring and tuning. Cboe metals trade in whole ounces. Beeks' X-connect went in over 11-27/29 (NOCINT-863225); Cboe connected since 12-01 and stable after a 11-30 market data flap.
+State: On the 12-09 call Shyam said Cboe hedging fills and yields have not been good, as resting orders get picked off on fast moves, so he is removing the Cboe hedging rule for now; Elan is to ask Cboe to flag the tags Argamon hedges on so they are not picked off (as on Toa), and Shyam will put the rule back once that is in place. On 12-04 Shyam switched its pull-away signal from OR-IMI-IMS to SIGN-ADAPT-IMI (far fewer direction flips). Cboe XAU hedging pilot went live by 12-03 00:21Z: a new passive CboePassive rule on the HRP hybrid hedger rests up to 75 oz once gold risk is 27 oz+, joining Cboe's best bid/offer without crossing, only on the side the OR-IMI-IMS signal allows, with a 4 orders/s throttle. Cboe metals trade in whole ounces. Beeks' X-connect went in over 11-27/29 (NOCINT-863225); Cboe connected since 12-01 and stable after a 11-30 market data flap.
 Next: Elan to ask Cboe to flag the hedging tags; Shyam to restore the Cboe hedging rule after that; Levi checking with HRP and CBOE whether it can be called live.
 Refs: https://mahifx.slack.com/archives/C083GP5F1CL/p1793840550520559 https://mahifx.slack.com/archives/C083GP5F1CL/p1796169443252949 https://mahifx.slack.com/archives/C06U76A7ZJR/p1796781356146799
 
@@ -103,16 +110,16 @@ Refs: https://mahifx.slack.com/archives/C06TW3D8NMV/p1796652810265119 https://ma
 
 ### pxm-centroid-migration — Argamon moving connectivity from Centroid to PrimeXM
 status: open · since: 2026-07-21 · last: 2026-12-06
-State: On 12-06 Shyam saw the LDN Centroid FIX sessions down since 12-05 (Beeks cross-connect gateway unreachable, NOCINT-864802 raised); Toa said they are expected down because the Centroid sessions were removed from config, so the move off Centroid is progressing on LDN. Centroid has been poor and Elan has spent months negotiating a PrimeXM deal; the Mahi bridge was pitched but Argamon needs margin and reporting, which Mahi lacks. Levi is to set PXM to pass through all slippage (10-08 price-improvement mismatch). The Centroid IP changed on 10-21 outside the Beeks cross-connect range (NOCINT-856420, ZD 23672); Centroid must advertise the new IP. No Centroid move date yet.
+State: On 12-06 Shyam saw the LDN Centroid FIX sessions down since 12-05 (Beeks cross-connect gateway unreachable, NOCINT-864802 raised); Toa said they are expected down because the Centroid sessions were removed from config, so the move off Centroid is progressing on LDN. Argamon chose PrimeXM over the Mahi bridge (needs margin and reporting). Levi is to set PXM to pass through all slippage (10-08 price-improvement mismatch). The Centroid IP changed on 10-21 outside the Beeks cross-connect range (NOCINT-856420, ZD 23672); Centroid must advertise the new IP. No Centroid move date yet.
 Next: Levi to apply the PXM passthrough setting and report; Beeks to confirm cross-connect changes for the new Centroid IP; Tom to supply a Centroid move date.
 Refs: https://mahifx.slack.com/archives/C06TW3D8NMV/p1784590345336939 https://mahifx.slack.com/archives/C06TW3D8NMV/p1792647126311719 https://mahifx.slack.com/archives/C06U76A7ZJR/p1793206534345309 https://mahifx.slack.com/archives/C035H1VNCAD/p1796597024940109
 
 
 ### cfd-indices-rollout — CFDs and indices into Compass (NY4)
-status: open · since: 2026-08-24 · last: 2026-12-04
-State: On 12-04 (04:17Z) Shyam raised maxVar on CFDs from 300 to 1000 as flow looks softer: est. 10% less hedging and +$1.7/M on internalised flow (about $100-150/wk). On 11-26 Shyam raised CFD skew (DOW, NDX, SPX, G30) from 0.35 to 0.45 of the benchmark spread, est. $150/week uplift, to be watched for arbing; the flow-price-thresh signal looks optimal. Indices moved from Jump STP to Compass 09-10/11, with CFD internalisation from 09-23 and skew sizing 0.25x to 0.35x on 10-08. A "Broker CFDs - Large" rule brokers trades above $500k.
-Next: Shyam to monitor arbing at 0.45x and the maxVar 1000 effect; Daria to see whether PSM suits indices.
-Refs: https://mahifx.slack.com/archives/C06U76A7ZJR/p1787541873458239 https://mahifx.slack.com/archives/C06U76A7ZJR/p1789003323456489 https://mahifx.slack.com/archives/C06U76A7ZJR/p1791422519718139 https://mahifx.slack.com/archives/C06U76A7ZJR/p1796357864343209
+status: open · since: 2026-08-24 · last: 2026-12-14
+State: On 12-06 (21:03Z) Shyam raised the CFD flow-price-thresh adjustment (DOWUSD, G30EUR, NDXUSD, SPXUSD) from 0.45 to 0.5 of benchmark spread; the 12-14 skew-watch 7d read shows skew capture held ($0.39/M vs control falling $0.37 to $0.10/M) but NDXUSD availability fell 90.1% to 37.9% and p95 spread rose (DOWUSD $30 to $150/M, NDXUSD $34 to $67/M), partly maybe coverage or market; keep-or-revert is Shyam's call, and Daria's 12-07 minimum-spread edit overlaps the window. On 12-04 (04:17Z) Shyam raised maxVar on CFDs from 300 to 1000 as flow looks softer: est. 10% less hedging and +$1.7/M on internalised flow (about $100-150/wk). On 11-26 Shyam raised CFD skew (DOW, NDX, SPX, G30) from 0.35 to 0.45 of the benchmark spread, est. $150/week uplift, to be watched for arbing; the flow-price-thresh signal looks optimal. Indices moved from Jump STP to Compass 09-10/11, with CFD internalisation from 09-23 and skew sizing 0.25x to 0.35x on 10-08. A "Broker CFDs - Large" rule brokers trades above $500k.
+Next: Shyam to decide keep or revert on the 0.5x change; monitor the maxVar 1000 effect; Daria to see whether PSM suits indices.
+Refs: https://mahifx.slack.com/archives/C06U76A7ZJR/p1787541873458239 https://mahifx.slack.com/archives/C06U76A7ZJR/p1789003323456489 https://mahifx.slack.com/archives/C06U76A7ZJR/p1791422519718139 https://mahifx.slack.com/archives/C06U76A7ZJR/p1797212674477839
 
 
 ### chi-hedgers — Toa CHI hedger breaches and CBOE state mismatches
@@ -124,21 +131,21 @@ Refs: https://mahifx.slack.com/archives/C035H1VNCAD/p1785757251842839 https://ma
 
 ### ny-order-cancels — Cancel volume from XAU signal pull-away
 status: open · since: 2026-12-03 · last: 2026-12-03
-State: On 12-03 (02:29Z) Shyam found NY was sending many order cancels and raised the signal pull-away hold from 50ms to 3s to cut orders and cancels. Daria (05:30Z) pointed to a monitoring.orderRejects.externalOrders override to suppress cancel alerts for "cancel request was processed successfully". Shyam also has MahiProduct PR 340 open (unable to merge) to make Skew watch stop reading beta prices, to stop the noisy routine posts.
-Next: Shyam to watch cancel volume; Shyam to get PR 340 merged.
+State: On 12-03 (02:29Z) Shyam found NY was sending many order cancels and raised the signal pull-away hold from 50ms to 3s to cut orders and cancels. Daria (05:30Z) pointed to a monitoring.orderRejects.externalOrders override to suppress cancel alerts for "cancel request was processed successfully". 
+Next: Shyam to watch cancel volume.
 Refs: https://mahifx.slack.com/archives/C06U76A7ZJR/p1796264951401449 https://mahifx.slack.com/archives/C06U76A7ZJR/p1796275830857659?thread_ts=1796264951.401449
 
 
 ### gts-hrp-nwm — HRP LP sessions wound down in favour of NWM/NWPB
 status: open · since: 2026-10-27 · last: 2026-12-03
-State: Shyam repointed the NY pricing config from JANE_RCTV_HRP_1 to JANE_RCTV_NWPB_1 at 21:47Z on 12-02 (arb protection, benchmark and market-width min-spread rules, reference selectors for AUDCAD, EURJPY, USDILS, USDMXN, USDZAR, XAUUSD; CHG-2612-3B6Z, ZD 23870); same Jane stream under the NatWest PB name, 6h read fine. Revert if NWPB_1 stops ticking or spreads shift without market cause. Levi asked on 12-01 (21:51Z) to replace JANE_RCTV_HRP_1 with JANE_RCTV_NWPB_1 in all NY pools after testing it; no reply yet. Test trades over NWPB succeeded early 12-01; all HRP Jane usage moves to NWPB pending Jane confirming. On 11-29 Shyam switched GTSX_RCTV_HRP_1 to GTSX_RCTV_NWPB_1 (CHG-2611-9CS8) as GTS no longer arrives over HRP; Toa CHI XTXM moved to NWPB_1 on 11-26. On 10-27 13 trades went to GTS via NWM after NY Compass kept sending to the retired GTS_HRP; Argamon booked them manually, so reconciliation needs a mapping (no GTS via NWM market in Compass).
+State: Shyam repointed the NY pricing config from JANE_RCTV_HRP_1 to JANE_RCTV_NWPB_1 at 21:47Z on 12-02 (arb protection, benchmark and market-width min-spread rules, reference selectors for AUDCAD, EURJPY, USDILS, USDMXN, USDZAR, XAUUSD; CHG-2612-3B6Z, ZD 23870); same Jane stream under the NatWest PB name, 6h read fine. Revert if NWPB_1 stops ticking or spreads shift without market cause. Levi asked on 12-01 (21:51Z) to replace JANE_RCTV_HRP_1 with JANE_RCTV_NWPB_1 in all NY pools after testing it; no reply yet. On 11-29 GTSX_RCTV_HRP_1 moved to GTSX_RCTV_NWPB_1 (CHG-2611-9CS8) as GTS no longer arrives over HRP. On 10-27 13 trades went to GTS via NWM after NY Compass kept sending to the retired GTS_HRP; Argamon booked them manually, so reconciliation needs a mapping (no GTS via NWM market in Compass).
 Next: Mahi to replace JANE_RCTV_HRP_1 with NWPB_1 in all pools; GTS to enable NWPB so GTS prices arrive; Mahi to confirm the NY pool changes were applied; Argamon to say whether they want a GTS via NWM market in Compass.
 Refs: https://mahifx.slack.com/archives/C06TW3D8NMV/p1793062310809789 https://mahifx.slack.com/archives/C083GP5F1CL/p1794365783062669 https://mahifx.slack.com/archives/C083GP5F1CL/p1796161881524019 https://mahifx.slack.com/archives/C06U76A7ZJR/p1796273024134399?thread_ts=1796251706.463189
 
 
 ### retail-leverage-risk — Argamon wants 500:1 leverage and to hold more risk
 status: open · since: 2026-08-31 · last: 2026-12-02
-State: The G8 internalisation cap went from 500k to 1M at 00:58Z on 12-02 (agreed on the 12-01 call by Jem and Elan ; about 2k uplift last month, a 2M cap would have lost about 14k in sim, so monitor closely). Shyam signed off the November value-add report 12-02 (email draft still has October labels). Shyam's 11-30 B-book review concluded holding B-book-classified flow longer does not earn more: every option tested loses or depends on direction and a couple of big accounts, and accounts look best just before classification; better levers are gold hedge cost (about $19/M on $3.2B hedged) and pricing. Classification whitelist review is a TODO. On 11-09 Shyam extended the capped internalisation to CNH/ZAR/SGD/MXN (250k cap); Argamon asked for more internalisation and a gold strategy review (losing on reval). Argamon wants 500:1 leverage vs 100:1 now and to hold more risk, with no timeline; open to holding past 500k for soft CPs. Argamon also runs a prop-style challenge business outside Compass.
+State: The G8 internalisation cap went from 500k to 1M at 00:58Z on 12-02 (agreed on the 12-01 call by Jem and Elan ; about 2k uplift last month, a 2M cap would have lost about 14k in sim, so monitor closely). Shyam signed off the November value-add report 12-02 (email draft still has October labels). Shyam's 11-30 B-book review concluded holding B-book-classified flow longer does not earn more: every option tested loses or depends on direction and a couple of big accounts, and accounts look best just before classification; better levers are gold hedge cost (about $19/M on $3.2B hedged) and pricing. Classification whitelist review is a TODO; capped internalisation extended to CNH/ZAR/SGD/MXN (250k) on 11-09. Argamon wants 500:1 leverage vs 100:1 now and to hold more risk, with no timeline; open to holding past 500k for soft CPs. Argamon also runs a prop-style challenge business outside Compass.
 Next: Shyam to monitor the 1M cap, run the classification whitelist review, review gold internalisation strategy and fix the November email draft; William Denny to monitor retail PnL on the cap.
 Refs: https://mahifx.slack.com/archives/C06U76A7ZJR/p1788152543060319 https://mahifx.slack.com/archives/C06U76A7ZJR/p1796075811887899 https://mahifx.slack.com/archives/C06U76A7ZJR/p1796173104204139
 
