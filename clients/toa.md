@@ -10,7 +10,7 @@ channels:
   internal-toa-ops: C035H1VNCAD
   toa-nado-shared: C09RGU1T1GE
 contacts: []
-last_catchup: 2026-12-11T08:12:05Z
+last_catchup: 2026-12-14T08:12:40Z
 status: active
 ---
 
