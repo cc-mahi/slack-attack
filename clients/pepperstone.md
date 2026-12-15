@@ -18,14 +18,25 @@ contacts:
   - {name: "Gabriel Bignon", role: "YP/arb, failover breaks", confidence: low}
   - {name: "Tom Smith", role: "tech/ops: DB/IP (not Tom Williams)", confidence: low}
   - {name: "Tom Williams", role: "COO since 2026-08"}
-last_catchup: 2026-12-14T08:12:40Z
+last_catchup: 2026-12-15T08:13:10Z
 status: active
 ---
 
 ## Now
-XBTUSD arb rotation (12-03, ~-$42.8k): Andrew's new-account arb gates agreed to try (switch-on unconfirmed); XBT skew cap/review owed; Analytics tickets 23949/23950. Perps hybrid built a gold long, HRP_GOLDI_NYC selling it (Stephen's OK owed); false -$82.5k PnL alert from a frozen XAU mark. XAU PSM proposal sent 12-09 (MK reviewing); FX upload3 to Dynamic Arb awaiting file. Owed: FX SI report, GBPUSD FI loss look, 26D-Toxic whitelist answer, XBT/XET cross. Crypto LDN admin kernel and UBS LDN X-Connect open. CFD licence steps to USD 45k/month; procurement contests the USD 1,500 day rate.
+NDX buys cancelled 12-09 for a ~70 ms blank price over a failover session (explained 12-14); XETXBT now priced on beta models. XBTUSD arb rotation (12-03, ~-$42.8k): Andrew's new-account arb gates agreed to try (switch-on unconfirmed); XBT skew cap/review owed; Analytics tickets 23949/23950. Perps hybrid built a gold long, HRP_GOLDI_NYC selling it (Stephen's OK owed); false -$82.5k PnL alert from a frozen XAU mark. XAU PSM proposal sent 12-09 (MK reviewing); FX upload3 to Dynamic Arb awaiting file. Owed: FX SI report, GBPUSD FI loss look, 26D-Toxic whitelist answer, XBT/XET cross. Crypto LDN admin kernel and UBS LDN X-Connect open. CFD licence steps to USD 45k/month; procurement contests the USD 1,500 day rate.
 
 ## Streams
+
+### cfd-ndx-failover-cancels — NDX buys cancelled for no price on a failover session into NY
+status: open · since: 2026-12-14 · last: 2026-12-15
+State: Reece asked 12-14 why two NDX buys (10.6 and 3.3, 21:41:05Z on 12-09) from one account were cancelled. Rory: 26Degrees and Velocity both pulled NDX quotes in a 200-point drop, leaving Mahi's price blank for ~70 ms; the orders arrived inside that gap, over the client's LDN bridge failover session into NY (271 ms against a normal 34 ms) and at send time a live price had size to fill both. Reece thanked him 12-15; no follow-up asked.
+Refs: https://mahifx.slack.com/archives/C06AR8MT8NT/p1797259529832169?thread_ts=1797259529.832169&cid=C06AR8MT8NT https://mahifx.slack.com/archives/C06AR8MT8NT/p1797320532247789?thread_ts=1797259529.832169&cid=C06AR8MT8NT
+
+### crypto-yield-psm — Crypto yields down; PSM scoping for XBTUSD/XETUSD
+status: open · since: 2026-10-06 · last: 2026-12-14
+State: 12-14 Daria: XETXBT is being priced on the beta LDN and beta NYC models in the crypto env. 12-06 she asked where the XBT/XET cross got to; no setup had started. 12-02 Reece asked why XBTUSD spreads hit 15-20; Isaac: the shape working as designed, day average $8.96 vs $15 before; Reece satisfied. 11-29 the client-approved $9 XBTUSD PSM shape went live on NYC and LDN; Nathan confirmed 11-30 min $5.00, average ~$9.05.
+Next: Isaac to monitor production against the beta numbers and report to MK; Isaac to send MK PnL/spread numbers for PSM variants; XETUSD still to scope; Isaac to say whether the XBT/XET cross hit blockers.
+Refs: https://mahifx.slack.com/archives/C033K2P0RPT/p1791285982179839 https://mahifx.slack.com/archives/C033K2P0RPT/p1797282409025389
 
 ### ust-reference-price — UST priced off a single B2C2 reference, exploited
 status: open · since: 2026-12-11 · last: 2026-12-11
@@ -62,12 +73,6 @@ status: open · since: 2026-12-08 · last: 2026-12-08
 State: 12-08 MK asked whether a CP-pool fill with markup from execution rules (not channels) should show under Echo's commission column, or whether it is reserved for channel markups. Cameron Hughes replied he is checking.
 Next: Cameron Hughes to answer MK.
 Refs: https://mahifx.slack.com/archives/C06AR8MT8NT/p1796715386733959 https://mahifx.slack.com/archives/C06AR8MT8NT/p1796716465948269
-
-### crypto-yield-psm — Crypto yields down; PSM scoping for XBTUSD/XETUSD
-status: open · since: 2026-10-06 · last: 2026-12-07
-State: 12-06 Daria asked where the XBT/XET cross got to; no setup started. 12-02 Reece asked why XBTUSD spreads hit 15-20; Isaac: the shape working as designed, day average $8.96 vs $15 before; Reece satisfied. 11-29 the client-approved $9 XBTUSD PSM shape went live on NYC and LDN; Nathan confirmed 11-30 min $5.00, average ~$9.05.
-Next: Isaac to monitor production against the beta numbers and report to MK; Isaac to send MK PnL/spread numbers for PSM variants; XETUSD still to scope; Isaac to say whether the XBT/XET cross hit blockers.
-Refs: https://mahifx.slack.com/archives/C033K2P0RPT/p1791285982179839 https://mahifx.slack.com/archives/C033K2P0RPT/p1796602066926459
 
 ### cfd-pricing-feeds — CFD feed gaps, reference-market changes and indicative alerts
 status: open · since: 2026-09-22 · last: 2026-12-07
@@ -159,12 +164,6 @@ State: RCA: oneZero LD4 hub went silent ~6 min from 03:17Z Sat 11-14 after two E
 Next: Engineering to decide breach behaviour (degrade vs terminate, configurable); infra with oneZero on the hub outage and a backup endpoint; review the 30s heartbeat; Daria to leave a bigger gap between regional restarts.
 Refs: https://mahifx.slack.com/archives/C033K2P0RPT/p1794798340059999 https://mahifx.slack.com/archives/C033K2P0RPT/p1794798470888159?thread_ts=1794798340.059999&cid=C033K2P0RPT
 
-### nfp-value-add — NFP value-add draft for Pepperstone, figures corrected
-status: open · since: 2026-11-06 · last: 2026-11-11
-State: Isaac 11-11: XAUUSD B Book FI 25.1 $/M, LR 2.3 $/M (12:00-17:00Z); Will's 11-06 figures overstated ~3x; FX skew slightly negative, omitted.
-Next: Will/Daria to review the corrected figures (was due 2026-11-09) and send to Tom and Tammas; skew-health check on the negative FX skew.
-Refs: https://mahifx.slack.com/archives/C033K2P0RPT/p1793976769629449 https://mahifx.slack.com/archives/C033K2P0RPT/p1794397891032079
-
 ### baml-ioc-cancels — BAML cancelling NZDUSD hedge IoCs at a displayed price
 status: watching · since: 2026-12-07 · last: 2026-12-08
 State: BAML cancelled 12 NZDUSD hedge IoCs 22:54-23:10Z on 12-07, 7 declined at a price BAML kept displaying; risk was cleared elsewhere, so nothing wrong on the Mahi side.
@@ -189,30 +188,21 @@ State: Procurement objected to the SOW day rate rising from USD 1,000 to 1,500; 
 Next: Bonnie to send/revise the reply to Lisa; Liam to review the draft.
 Refs: https://mahifx.slack.com/archives/C033K2P0RPT/p1792657103153339 https://mahifx.slack.com/archives/C033K2P0RPT/p1792688981792389
 
-### java4shell-stopgap — Java4Shell JVM-flag stopgap restarts on NY and admin servers
-status: closed · since: 2026-11-18 · last: 2026-11-18 · closed: 2026-11-30
-State: merged into compass-26-4-upgrade.
-Refs: https://mahifx.slack.com/archives/C033K2P0RPT/p1795005886462009
+### nfp-value-add — NFP value-add draft for Pepperstone, figures corrected
+status: closed · since: 2026-11-06 · last: 2026-11-11 · closed: 2026-12-15
+State: no activity since 11-11; assumed resolved. Isaac 11-11: XAUUSD B Book FI 25.1 $/M, LR 2.3 $/M (12:00-17:00Z); Will's 11-06 figures overstated ~3x; FX skew slightly negative, omitted.
+Next: Will/Daria to review the corrected figures (was due 2026-11-09) and send to Tom and Tammas; skew-health check on the negative FX skew.
+Refs: https://mahifx.slack.com/archives/C033K2P0RPT/p1793976769629449 https://mahifx.slack.com/archives/C033K2P0RPT/p1794397891032079
 
 ### crypto-hedger-tag — Counterparty tag 1003 on crypto hedgers in the FX environment
 status: closed · since: 2026-11-16 · last: 2026-11-17 · closed: 2026-12-04
 State: merged into crypto-hedging.
 Refs: https://mahifx.slack.com/archives/C06AR8MT8NT/p1794846344426819
 
-### compass-tob-qty — Quantity display in the new Compass top-of-book view
-status: closed · since: 2026-11-17 · last: 2026-11-17 · closed: 2026-11-30
-State: answered by William (hover shows quantity); assumed resolved.
-Refs: https://mahifx.slack.com/archives/C06AR8MT8NT/p1794922777524659
-
 ### crypto-restart-window — Agreed restart slots for crypto; HRP NOP limit cut
 status: closed · since: 2026-11-14 · last: 2026-11-16 · closed: 2026-12-04
 State: merged into crypto-si-hedger-stop.
 Refs: https://mahifx.slack.com/archives/C06AR8MT8NT/p1794776442047159
-
-### gbpjpy-position-break — GBPJPY A-book position mismatch from a 28 Oct cross-book trade
-status: closed · since: 2026-11-13 · last: 2026-11-13 · closed: 2026-11-30
-State: no activity since 2026-11-13; assumed resolved.
-Refs: https://mahifx.slack.com/archives/C06AR8MT8NT/p1794531022323509
 
 ### ton-pricing-gap — No TONUSD quotes since 2026-11-10 (LMAX feed stopped)
 status: closed · since: 2026-11-12 · last: 2026-11-12 · closed: 2026-12-03
@@ -248,11 +238,6 @@ Refs: https://mahifx.slack.com/archives/C033K2P0RPT/p1793856168156919
 status: closed · since: 2026-11-03 · last: 2026-11-04 · closed: 2026-12-07
 State: no activity since 2026-11-04; assumed resolved.
 Refs: https://mahifx.slack.com/archives/C06AR8MT8NT/p1793699237499969
-
-### echo-cfd-ld-parties — LD parties not visible in the CFD Echo
-status: closed · since: 2026-11-03 · last: 2026-11-03 · closed: 2026-11-30
-State: no activity since 2026-11-03; assumed resolved.
-Refs: https://mahifx.slack.com/archives/C06AR8MT8NT/p1793723922411939
 
 ### cfd-hedging — CFD inventory hedger rejections, LP liquidity and risk controls
 status: closed · since: 2026-07-27 · last: 2026-10-13 · closed: 2026-12-09
