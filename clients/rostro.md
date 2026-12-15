@@ -20,7 +20,7 @@ contacts:
   - {name: "Manuel de Cara", role: "Rostro: Pulse/Athena data access", confidence: low}
   - {name: "Sam Steele", role: "Group Chief Strategy Officer at Rostro; commercial counterpart"}
   - {name: "Michael Ayres", role: "senior Rostro contact; named replacement after Lochlan left", confidence: low}
-last_catchup: 2026-12-14T08:16:25Z
+last_catchup: 2026-12-15T08:14:35Z
 status: active
 ---
 
@@ -38,7 +38,7 @@ Refs: https://mahifx.slack.com/archives/C08AQKRU953/p1796998330122789 https://ma
 
 ### chf-pnl-currency-rec — ~1.5M unhedged CHF risk: non-USD PnL netting hides it from the hedger (11 Dec)
 status: open · since: 2026-12-11 · last: 2026-12-11
-State: Alex flagged about 1.5M unhedged CHF risk in the risk-managed books. Positions net to ~+1.3M CHF, but the position service holds ~-1.26M CHF of PnL, so the hedger sees ~0 while LPs (which convert PnL to USD) carry the full amount. Same cause as ATC's NZD/JPY (fixed 7-8 Nov). Kate planned a currency rec over the weekend of 12-13 Dec converting non-USD PnL to USD; it will rebuild until PnL converts to USD automatically. Related to fx-usd-short-pnl (USDCHF weekend position).
+State: Alex flagged about 1.5M unhedged CHF risk in the risk-managed books. Positions net to ~+1.3M CHF, but the position service holds ~-1.26M CHF of PnL, so the hedger sees ~0 while LPs (which convert PnL to USD) carry the full amount. Kate planned a currency rec over the weekend of 12-13 Dec converting non-USD PnL to USD; it will rebuild until PnL converts to USD automatically. Related to fx-usd-short-pnl (USDCHF weekend position).
 Next: Kate: weekend currency rec (confirm done); automatic PnL-to-USD conversion still missing.
 Refs: https://mahifx.slack.com/archives/C08ALS66EDC/p1796987585490529
 
@@ -73,20 +73,20 @@ Next: Scope/IC to confirm relay vs separate book and the LD4 execution readiness
 Refs: https://mahifx.slack.com/archives/C08ALS66EDC/p1796725105282469 https://mahifx.slack.com/archives/C08AQKRU953/p1796747455831329
 
 ### fa-lr-cap-72-tag — Tag 72_0_n/a burst on FA stream: LR capped at $30/M, notional cap ladder
-status: open · since: 2026-12-01 · last: 2026-12-10
-State: 10 Dec: tag 124_0_100149 closes its whole position at once and cost Scope "a little fortune"; most of its orders are small so they never reach the ladder's higher cap, and lowering burst would hit everyone on FA. Kate offered interim counterparty LR for the tag and proposes a separate channel with a higher LR cap, routed via multi channel config (needs an EOD restart). Alex asked if it costs extra given the $200/month sub-book fee; Andrew: BAU, no additional fee. 8 Dec call: Rostro happy to set up ladder LR using the notional cap, to be configured on the FA channel; Kate floated up to $5/M counterparty LR on tags 148_/150_. Earlier: tag 72_0_n/a took 4,800 oz of FA liquidity in 1s at $24/M LR vs the $30/M cap; Mahi backtested a per-channel notional cap ladder (higher LR cap for larger tickets).
+status: open · since: 2026-12-01 · last: 2026-12-14
+State: 14 Dec: tag 124_0_100149 sold $67.4M XAUUSD on FA in 3s (12:09:58-12:10:01 UTC), using up the FA bid's LR allowance; the bid was quoted 12c lower until it refilled at 12:15:27, so the spread went from 8-10c to ~24c while Scope was over its VaR target. Rory: LR cannot be reset manually. 10 Dec: tag 124_0_100149 closes its whole position at once and cost Scope "a little fortune"; most of its orders are small so they never reach the ladder's higher cap, and lowering burst would hit everyone on FA. Kate offered interim counterparty LR for the tag and proposes a separate channel with a higher LR cap, routed via multi channel config (needs an EOD restart). Alex asked if it costs extra given the $200/month sub-book fee; Andrew: BAU, no additional fee. 8 Dec call: Rostro happy to set up ladder LR using the notional cap, to be configured on the FA channel; Kate floated up to $5/M counterparty LR on tags 148_/150_. Earlier: tag 72_0_n/a took 4,800 oz of FA in 1s; Mahi backtested a notional cap ladder (higher LR cap for larger tickets).
 Next: Scope to confirm the separate higher-cap channel and interim counterparty LR for 124_0_100149; Kate to tell Alex no extra fee, set up the ladder LR on the FA channel and find a way to add counterparty LR (tags 148_, 150_) without capping channel LR.
-Refs: https://mahifx.slack.com/archives/C08AQKRU953/p1796121310291529 https://mahifx.slack.com/archives/C08AQKRU953/p1796917787187429
+Refs: https://mahifx.slack.com/archives/C08AQKRU953/p1796121310291529 https://mahifx.slack.com/archives/C08AQKRU953/p1797253759110279
 
 ### si-hedger-clips — SI hedger XAUUSD: trial of 100 oz clips on IC (26 Nov)
 status: open · since: 2026-11-26 · last: 2026-12-10
-State: 10 Dec: backstop kept on normal clips (it must clear risk; firing rose from ~8 to ~117 orders a day). Added orderSpeedScaling 1.4 to VAR-CLEARANCE and moved VAR-CLEARANCE-HIGH priority from -2 to 3 so the small clip rule goes first; hedger bounced. 9 Dec review: IC cost ~$24/M vs ~$30/M before (~$25k saved), clearance roughly unchanged; remaining cost is the high VaR rule (~$70/M) and backstop (~$42/M, ~140 firings a day). IC fill/reject takes ~76ms (likely London-NY); revisit after the LD4 hub. 11 Dec: clip max is 1 lot on the SI hedger, see offbook-fast-clear. Gold clips of 100 oz or less cost ~$15/M on IC vs ~$73/M above.
+State: 10 Dec: backstop kept on normal clips (it must clear risk; firing rose from ~8 to ~117 orders a day). Added orderSpeedScaling 1.4 to VAR-CLEARANCE and moved VAR-CLEARANCE-HIGH priority from -2 to 3 so the small clip rule goes first; hedger bounced. 9 Dec review: IC cost ~$24/M vs ~$30/M before (~$25k saved), clearance roughly unchanged; remaining cost is the high VaR rule (~$70/M) and backstop (~$42/M, ~140 firings a day). IC fill/reject takes ~76ms (likely London-NY); revisit after the LD4 hub. 11 Dec: clip max is 1 lot on the SI hedger, see offbook-fast-clear.
 Next: Kate to watch backstop firing after the changes, then the 50k VaR switch (revert if clearance slows too much); re-measure IC response once LD4 hub is live.
 Refs: https://mahifx.slack.com/archives/C08ALS66EDC/p1795689120574719 https://mahifx.slack.com/archives/C08ALS66EDC/p1796725105282469 https://mahifx.slack.com/archives/C08ALS66EDC/p1796907998313449
 
 ### tag-brokering-xau — Toxic tags brokered on gold (79_16_1502328, 90_15_praxis; 150_0_1102181_100076 on XAUFUT)
 status: open · since: 2026-11-20 · last: 2026-12-08
-State: 8 Dec: Alexandre asked where to broker tags under 173_ (the toxic ones, many of them, plus sharp tags and 98_1_*) to the non rev share pool in XAUUSD; Kate checked and adding 173_* to the existing override will do it, 98_1_* pending in the thread. Earlier: 79_16_1502328 and 90_15_praxis brokered via the SI BOOK execution rule (20 Nov). 23 Nov: 150_0_1102181_100076 on XAUFUT looks like latency arb; green light to broker it, gold only; Kate is setting up a rule.
+State: 8 Dec: Alexandre asked where to broker tags under 173_ (the toxic ones, many of them, plus sharp tags and 98_1_*) to the non rev share pool in XAUUSD; Kate checked and adding 173_* to the existing override will do it, 98_1_* pending in the thread. Earlier: 79_16_1502328, 90_15_praxis brokered via SI BOOK rule (20 Nov). 23 Nov: 150_0_1102181_100076 on XAUFUT looks like latency arb; green light to broker it, gold only; Kate is setting up a rule.
 Next: Kate to add 173_* to the override (and confirm 98_1_*); set up the 150_0_1102181_100076 brokering rule; Alexandre to say CMC or IC.
 Refs: https://mahifx.slack.com/archives/C08AQKRU953/p1795189621971919 https://mahifx.slack.com/archives/C08AQKRU953/p1795450753823659 https://mahifx.slack.com/archives/C08AQKRU953/p1796741967956879
 
