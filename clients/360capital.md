@@ -8,7 +8,7 @@ refs:
   wiki: null                                                 # no ../MahiProduct/wiki/clients/360capital.md
 channels: {}                      # analytics-only; no internal-/mahi-360capital channels exist, signal is cross-channel only
 contacts: []
-last_catchup: 2026-12-14T08:16:26Z
+last_catchup: 2026-12-15T08:14:35Z
 status: active
 ---
 
@@ -18,8 +18,8 @@ Live, analytics-only client with no dedicated Slack channels; Slack signal is in
 ## Streams
 
 ### network-checks — Appears in network-wide cross-client checks
-status: watching · since: 2026-10-14 · last: 2026-10-14
-State: In Will Carter's cross-network check of the CMC SPX/NDX freeze around US CPI (2026-10-14), 360 Capital had no SPX/NDX fills in the window, so it was unaffected. Only Rostro dealt at the stale price.
+status: closed · since: 2026-10-14 · last: 2026-10-14 · closed: 2026-12-15
+State: In Will Carter's cross-network check of the CMC SPX/NDX freeze around US CPI (2026-10-14), 360 Capital had no SPX/NDX fills in the window, so it was unaffected. Only Rostro dealt at the stale price. No activity since 2026-10-14; assumed resolved.
 Refs: https://mahifx.slack.com/archives/C03388U1YG4/p1791987866639159
 
 ## Arc
