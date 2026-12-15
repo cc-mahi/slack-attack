@@ -14,12 +14,12 @@ contacts:
   - {name: "Roman", role: "Axiory main commercial/relationship contact (no surname confirmed)", confidence: low}
   - {name: "Magda", role: "Axiory, possibly attending Cyprus event alongside Roman", confidence: low}
   - {name: "Jan", role: "Axiory TY office, data/ops requests (surname unknown)", confidence: low}
-last_catchup: 2026-12-14T08:14:58Z
+last_catchup: 2026-12-15T08:13:59Z
 status: active
 ---
 
 ## Now
-Live Compass client (LDN + TKY, PXM books). Compass 26.4 release (CHG-2612-C6M3) went live at the 12-12/13 weekend restart and is in verification (due 12-16). cTrader Manager API login for Mahi reporting broke after that restart; awaiting new password from Purple.
+Live Compass client (LDN + TKY, PXM books). Compass 26.4 release (CHG-2612-C6M3) went live at the 12-12/13 weekend restart and is in verification (due 12-16). cTrader Manager API login for Mahi reporting broke after that restart; new password received 12-14 and config updated; reporting recovery unconfirmed.
 Kate Stagg is actively tuning skew config from the weekly skew-health runs. CFD billing credit ($25k) was agreed internally in Aug; issuance not confirmed.
 Client channel was quiet until 11-26, when Axiory asked for XAUJPY to be added with skew; Kate accepted.
 
@@ -27,9 +27,9 @@ Client channel was quiet until 11-26, when Axiory asked for XAUJPY to be added w
 
 ### ctrader-mgr-api-auth — Mahi reporting login rejected by Axiory cTrader server
 status: open · since: 2026-12-13 · last: 2026-12-14
-State: Since the 12-12 weekly restart Axiory's cTrader server rejects Mahi's Manager API login with AUTHENTICATION_FAILED (reported by Shyam Hari). Trading is unaffected; cTrader trades since Sunday's open are missing from Mahi reporting. Roman Komurka cc'd the Purple Technology group and Adam Foltyn said a new password will be shared soon.
-Next: Purple/Axiory to send the new password; Mahi to update the login and confirm reporting catches up.
-Refs: https://mahifx.slack.com/archives/C06KHNQQYMR/p1797203925632459 https://mahifx.slack.com/archives/C06KHNQQYMR/p1797229197079699
+State: Since the 12-12 weekly restart Axiory's cTrader server rejected Mahi's Manager API login with AUTHENTICATION_FAILED (reported by Shyam Hari); trading was unaffected but cTrader trades since Sunday's open were missing from Mahi reporting. On 12-14 Adam Foltyn (Purple) sent new manager passwords via one-time link and Cameron Hughes updated Mahi's config the same morning. No confirmation yet that login works or reporting has caught up.
+Next: Mahi to confirm login succeeds and the missing cTrader trades backfill.
+Refs: https://mahifx.slack.com/archives/C06KHNQQYMR/p1797203925632459 https://mahifx.slack.com/archives/C06KHNQQYMR/p1797239153911309
 
 ### compass-26-4-upgrade — Compass 26.3 to 26.4 upgrade (LDN + TKY)
 status: open · since: 2026-10-08 · last: 2026-12-13
