@@ -11,7 +11,7 @@ channels:
   mahi-alpha-cap-broker: C09F15FRTAB
 contacts:
   - {name: "Gerard McConnell", role: "ACG Markets — sign-off / Prop side ops contact; queried abnormal rollover prints", confidence: low}
-last_catchup: 2026-12-14T08:12:40Z
+last_catchup: 2026-12-15T08:13:59Z
 status: active
 ---
 
@@ -21,10 +21,10 @@ Alpha is live (first trades 2026-11-09). David Rapp's in-person risk session hap
 ## Streams
 
 ### redundancy-swaps — Redundancy, backup Compass and MT5 resilience
-status: open · since: 2026-10-27 · last: 2026-12-10
+status: open · since: 2026-10-27 · last: 2026-12-14
 State: On 2026-12-10 Will Carter forwarded Rapp pressing for decisions ASAP: one Compass (broker side) in LD4, backup MT5 in the same place, no backup Compass in another geo, and last Beeks outage relied on T4B stepping in; Alpha is spinning up servers to move off T4B but needs to know when and where. Andrew Morgan then posted the resilience/backup proposal page; Cameron Hughes and Liam Cordelle approved it and it goes to Rapp (Cameron Hughes to DM it). After the Beeks issue Rapp wants redundancy; on 2026-11-27 he forwarded that George wants proper backup in place ASAP and asked Mahi to chat with the team and keep them posted (Cameron Hughes told him Mahi is working out the best solutions). Current setup per Cameron Hughes: MT5 main and backup both sit in Beeks LD4 Slough on one network device, so a Beeks LDN outage takes out MT5 whatever hosts a backup Compass; Compass is one admin and one trading box at Beeks LDN with no second site; Rapp wants main in LD4 with the MT backup elsewhere (Frankfurt) and a backup Compass alongside. Mahi's bridge to the backup MT5 has not been confirmed reconnected since the migration (FastMT "will do later" on 2026-10-30). Andrew Morgan wants the bridge verified on the backup, said Alpha needs MQ backup outside Beeks, and posted a very provisional resilience/backup proposal page (not to be shared yet). The 2026-11-19 hosting decision has three tiers (large dedicated bare metal in two regions, medium bare metal plus virtual standby, small virtual in two regions); Alpha's MT5 backup must sit in the same second region as Mahi's backup box. Still open from earlier: swaps source for crosses Argamon will not price, cross-connect (Beeks says not needed), cost.
-Next: Cameron Hughes to send the approved proposal to Rapp and get a tier and region decision; confirm bridge to backup MT5 reconnected via FastMT; pick tier and second region; scope a backup hedging LP alongside Argamon (ACG has a Velocity account); answer Rapp on swaps and cross-connect.
-Refs: https://mahifx.slack.com/archives/C09FFSWHZ8W/p1793094782250149 https://mahifx.slack.com/archives/C09FFSWHZ8W/p1795776374810539 https://mahifx.slack.com/archives/C09FFSWHZ8W/p1796901547890349 https://mahifx.slack.com/archives/C09FFSWHZ8W/p1796901778413829
+Next: Will Carter speaks to Rapp 2026-12-15 14:00 UK (agreed with Cameron Hughes on 2026-12-14); Cameron Hughes to send the approved proposal to Rapp and get a tier and region decision; confirm bridge to backup MT5 reconnected via FastMT; pick tier and second region; scope a backup hedging LP alongside Argamon (ACG has a Velocity account); answer Rapp on swaps and cross-connect.
+Refs: https://mahifx.slack.com/archives/C09FFSWHZ8W/p1793094782250149 https://mahifx.slack.com/archives/C09FFSWHZ8W/p1795776374810539 https://mahifx.slack.com/archives/C09FFSWHZ8W/p1796901547890349 https://mahifx.slack.com/archives/C09FFSWHZ8W/p1797261013120139
 
 ### compass-changes — Compass 26.4 release and Aeron unicast change
 status: open · since: 2026-12-04 · last: 2026-12-04
@@ -56,11 +56,12 @@ State: On 2026-11-25 Cameron Hughes (back from leave) forwarded into the interna
 Next: Cameron Hughes and Maten to settle a response for Rapp; read the thread context before assuming the subject.
 Refs: https://mahifx.slack.com/archives/C09FFSWHZ8W/p1795624880214399 https://mahifx.slack.com/archives/C09FFSWHZ8W/p1795624918081259
 
-### alert-suppression — Monitoring noise before hedgers go on
-status: open · since: 2026-08-17 · last: 2026-09-10
-State: expectedBookStatusOnTimezones was set empty on 2026-08-17 to stop false alerts while hedgers are off and must be switched back on at go-live. On 2026-09-10 a PagerDuty alert for the SYNAPSE_MT5_B and backup sessions was a stopped Windows service on the backup MT5 trade server; Maten restarted it.
-Next: (re-opened 2026-12-11: no signal since 2026-09-10, hedgers not yet confirmed activated) Cameron Hughes to re-enable expectedBookStatusOnTimezones now Alpha is live and hedgers go on.
-Refs: https://mahifx.slack.com/archives/C09FFSWHZ8W/p1786998729725629 https://mahifx.slack.com/archives/C09FFSWHZ8W/p1789031144504449
+### invoices-fees — Overdue invoices and additional fees
+status: open · since: 2026-10-14 · last: 2026-10-14
+State: Bonnie Cassidy chased again on 2026-10-14: prop and broker August invoices 24 days overdue, September due next week. Andrew asked whether go-live unlocks additional fees and asked Cameron Hughes to raise arrears with multiple ACG contacts. Cameron Hughes told Rapp he wanted the final outstanding bill paid before go-live; Andrew judged that too harsh ("I don't want to disrupt their ability to make more money") and Cameron Hughes retracted it and sent a softer nudge. Rapp replied he would sort it. Broker-side work was unfunded until fees start.
+Next: (re-opened 2026-12-15: no payment confirmation seen; Aug/Sep still a soft overhang) Cameron Hughes to confirm payment status and keep raising arrears with several contacts without gating go-live.
+Refs: https://mahifx.slack.com/archives/C09FFSWHZ8W/p1791965549448229 https://mahifx.slack.com/archives/C09FFSWHZ8W/p1791966476920889 https://mahifx.slack.com/archives/C09FFSWHZ8W/p1791972502451699
+
 
 ### dashboard-access — Client dashboard access restored
 status: watching · since: 2026-11-11 · last: 2026-11-11
@@ -91,11 +92,12 @@ State: By 2026-10-30 Cameron Hughes reported most open-spike issues resolved via
 Next: (watching: no signal since 2026-10-30, reviewed 2026-11-30) Cameron Hughes to fix Softs, XNG and XAGEUR spikiness and confirm with Rapp.
 Refs: https://mahifx.slack.com/archives/C09FFSWHZ8W/p1790006846789019 https://mahifx.slack.com/archives/C09FFSWHZ8W/p1793285270001749 https://mahifx.slack.com/archives/C09FFSWHZ8W/p1793366099309859
 
-### invoices-fees — Overdue invoices and additional fees
-status: watching · since: 2026-10-14 · last: 2026-10-14
-State: Bonnie Cassidy chased again on 2026-10-14: prop and broker August invoices 24 days overdue, September due next week. Andrew asked whether go-live unlocks additional fees and asked Cameron Hughes to raise arrears with multiple ACG contacts. Cameron Hughes told Rapp he wanted the final outstanding bill paid before go-live; Andrew judged that too harsh ("I don't want to disrupt their ability to make more money") and Cameron Hughes retracted it and sent a softer nudge. Rapp replied he would sort it. Broker-side work was unfunded until fees start.
-Next: (watching: payment promised by Rapp, no new signal since 2026-10-14; raised again as a concern 2026-11-13) Cameron Hughes to keep raising arrears with several contacts without gating go-live.
-Refs: https://mahifx.slack.com/archives/C09FFSWHZ8W/p1791965549448229 https://mahifx.slack.com/archives/C09FFSWHZ8W/p1791966476920889 https://mahifx.slack.com/archives/C09FFSWHZ8W/p1791972502451699
+### alert-suppression — Monitoring noise before hedgers go on
+status: watching · since: 2026-08-17 · last: 2026-09-10
+State: expectedBookStatusOnTimezones was set empty on 2026-08-17 to stop false alerts while hedgers are off and must be switched back on at go-live. On 2026-09-10 a PagerDuty alert for the SYNAPSE_MT5_B and backup sessions was a stopped Windows service on the backup MT5 trade server; Maten restarted it.
+Next: (watching: no signal since 2026-09-10, reviewed 2026-12-15; hedgers not yet confirmed activated) Cameron Hughes to re-enable expectedBookStatusOnTimezones now Alpha is live and hedgers go on.
+Refs: https://mahifx.slack.com/archives/C09FFSWHZ8W/p1786998729725629 https://mahifx.slack.com/archives/C09FFSWHZ8W/p1789031144504449
+
 
 ### go-live-testing — Live test trading and go-live readiness
 status: closed · since: 2026-04-29 · last: 2026-11-09 · closed: 2026-12-11
