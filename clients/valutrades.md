@@ -17,21 +17,38 @@ contacts:
   - {name: "Andri Zamroni", role: "client trading ops — algo settings/limits, yield profiles", confidence: low}
   - {name: "Mohamad Richard", role: "client — Compass/Echo user requests", confidence: low}
   - {name: "Neil Whitehead", role: "client data/tech — backtesting, MySQL/Pulse queries (older lead)", confidence: low}
-last_catchup: 2026-12-14T08:12:57Z
+last_catchup: 2026-12-15T08:12:15Z
 status: active
 ---
 
 ## Now
-Aurora (CME Chicago) Compass instance requested 2026-12-04, deployment by end of January, no quote sent yet. NYC hazelcastNode OOMs at every Sunday restart (4 weeks; 2026-12-06 took signalProxyTx1 down 1h40m): heap raise to 2048 MB needed before next weekend. Compass 27.1 went out at the 2026-12-13 restart (verification due 2026-12-15); a TLS mismatch on the OneZero PTR session was fixed 2026-12-14. 2026-12-10: client asked Liam to revert the algo cutoff (TT cannot do 1 minute); 2026-12-09 OneZero queue limit disconnected the quote session during FOMC profile edits; UAT QB rejects POV (BOLT only).
-Moved to its Indonesia entity PT Surya Anugrah Mulya (2026-11-01). CME early closes (2026-11-26/27) left TT algo orders hanging with no early-close calendar at Mahi; client disabled the Mahi AMB/Surya connections and traded manually, handling still to be agreed. Client queries moving to a replica DB after the 2026-11-20 NYC /tmp incident; Mahi UAT moving to new servers.
-Unexplained LP labelled "Valutrades" on its FEED1 quote session awaits client decision. 2026-12-11: Surya asked for more Compass/Echo access and queried leftover Beeks portal items.
-Active broker client (LDN + NYC, Beeks-hosted): algo routing via TT and QB through OneZero, StoneX/Surya TT, pending bridge-to-production quote (~$5k/month offered 2026-10-12, 1 Jan launch targeted). Very happy per GreySpark call 2026-08-26 but stopped CFD client onboarding globally (2026-09-09).
+2026-12-14: NQ algo orders hit a TT credit-limit reject and looped via OneZero retries until the Surya taker was disconnected (client traded manually); client wants BOLT at 3h duration, test trades 2026-12-15. Compass 27.1 went out 2026-12-13 (verification due 2026-12-15). NYC hazelcastNode OOMs at every Sunday restart: heap to 2048 MB needed before next weekend. Aurora (CME Chicago) Compass instance requested 2026-12-04, no quote sent yet.
+Open with client: revert algo cutoff to prior setting, CME early-close handling, replica-DB move, unexplained "Valutrades" LP on FEED1, Compass/Echo access requests. Moved to Indonesia entity PT Surya Anugrah Mulya (2026-11-01).
+Active broker client (LDN + NYC, Beeks-hosted): algo routing via TT and QB through OneZero; bridge-to-production quote stalled since 2026-10-12. Stopped CFD client onboarding globally (2026-09-09).
 
 ## Streams
 
+### tt-nq-credit-retries — NQ algo orders rejected by TT credit limit, retried in bursts
+status: open · since: 2026-12-14 · last: 2026-12-14
+State: From about 15:05Z on 2026-12-14 NQ (US100) algo orders on the StoneX/Surya TT passthrough were rejected by TT because required credit exceeded the risk group's Span Credit Limit (430142); Liam Cordelle showed the reject is TT's, forwarded by Mahi, but OneZero kept retrying in bursts about once a minute. Graeme Watkins forced a failover by turning off the Mahi connection, then had the Surya-01 taker disconnected from the dashboard; the session logged out at 15:19:44Z and the retries stopped. The desk traded NQ manually and was told to reconnect and align positions.
+Next: Brandon checks the StoneX limits and adds them to the Surya hub; Garry chases client IT to get back to IOC.
+Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1797260845962759 https://mahifx.slack.com/archives/C09HN93T0G2/p1797262133474919
+
+### qb-bolt-params — Client to send BOLT algo orders with duration/volume params
+status: open · since: 2026-12-14 · last: 2026-12-14
+State: On 2026-12-14 Graeme Watkins asked what string to send to use QB BOLT again (3 hour duration, 6% volume cap, passive mode) and posted the QB FIX spec. Liam Cordelle gave the format `BOLT;<mode>;<percentVolume>;<eventPause>;<liquidityAggressThreshold>;<triggerDuration>;<durationMinutes>`, so `BOLT;-1;0.06;_;_;_;180` (all fields required, `_` for default); Mahi's fallback is 60 minutes with QB defaults. Graeme then asked for a 3-hour duration with the same end-of-day logic as TT, and said test trades start 2026-12-15. See qb-uat-pov-rejects for the earlier UAT reject.
+Next: Liam changes the fallback to 3 hours with TT-style end-of-day logic and confirms; client sends test trades 2026-12-15.
+Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1797247264378109 https://mahifx.slack.com/archives/C09HN93T0G2/p1797271754404729
+
+### nyc-tmp-fill-incident — Client DB report filled NYC /tmp, fills not delivered
+status: open · since: 2026-11-20 · last: 2026-12-14
+State: On 2026-11-20 a client markout query (valu.user) filled the NYC master's /tmp, so 39 fills were never reported to the client and 502 HOUSE1PositionHistory rows are missing. Resolved the same day: William Denny booked position adjustments and closed the risk; client agreed and Neil Whitehead said the query will not be run again. Liam Cordelle said client queries move to a replica DB (details posted 2026-11-27); Neil should use yieldprofiles_latest in Pulse. Liam chased again on 2026-12-14 asking the client to switch queries to the replica; Graeme Watkins told Neil to do so and check with Hendra's team. No client confirmation yet.
+Next: client moves all valu.user queries to the replica (valutrades-ny-trading-2, port 3306, same credentials) and confirms; Mahi (Maten Rehimi) then removes valu.user access to the primary; Leonardo checks other parties' persistence gaps; longer term move FIX stores / MariaDB tmpdir off the 4.8G /tmp and consider a max_statement_time limit for valu.user.
+Refs: https://mahifx.slack.com/archives/CP7A1F8BT/p1795160898098069 https://mahifx.slack.com/archives/C09HN93T0G2/p1797242387407109
+
 ### compass-27-1-upgrade — Compass 27.1 release live at weekend restart 2026-12-13
 status: open · since: 2026-12-04 · last: 2026-12-13
-State: Liam Cordelle told the client on 2026-12-11 the environment upgrades this weekend (CHG-2612-NFNS, Compass 27.1, window 2026-12-11 16:00Z to 2026-12-13 04:05Z). Implemented; as of 2026-12-13 15:04Z 7 of 8 verification checks were pending, Liam to verify by 2026-12-15. The 26.4 upgrade of 2026-12-06 is folded in. A post-upgrade TLS disconnect on the OneZero PTR session surfaced 2026-12-14 (see ptr-tls-disconnect).
+State: Liam Cordelle told the client 2026-12-11 of the weekend upgrade (CHG-2612-NFNS, Compass 27.1). Implemented; as of 2026-12-13 15:04Z 7 of 8 verification checks were pending. The 26.4 upgrade of 2026-12-06 is folded in. A post-upgrade TLS disconnect on the OneZero PTR session surfaced 2026-12-14 (see ptr-tls-disconnect).
 Next: Liam completes CHG-2612-NFNS verification by 2026-12-15.
 Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1796998974779879 https://mahifx.slack.com/archives/CP7A1F8BT/p1797174278946919
 
@@ -43,7 +60,7 @@ Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1797085068787519
 
 ### echo-compass-users — Echo/Compass user admin
 status: open · since: 2026-09-01 · last: 2026-12-11
-State: On 2026-12-11 Mohamad Richard (Surya) asked for Compass and Echo access for another Surya account and Daria Horton said yes; not yet confirmed done. Earlier: Slava's credentials (2026-11-04) and Garry's email/overnight password reset (2026-10-26) were promised, not confirmed. 
+State: On 2026-12-11 Mohamad Richard (Surya) asked for Compass and Echo access for another Surya account and Daria Horton said yes; not yet confirmed done. Slava's credentials (2026-11-04) and Garry's email/password reset (2026-10-26) were promised, not confirmed.
 Next: Mahi (Daria Horton) creates and sends the new account's Echo/Compass access; Liam adds Garry's email and resets the overnight password; Daria sends Slava's credentials.
 Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1788234307503689 https://mahifx.slack.com/archives/C09HN93T0G2/p1793767610138899 https://mahifx.slack.com/archives/CSLM3Q8AD/p1796968579153649 https://mahifx.slack.com/archives/CSLM3Q8AD/p1796968686227789
 
@@ -54,7 +71,7 @@ Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1796972144807429 https://ma
 
 ### algo-close-cutoff — Algo orders to TT expire before NY close; 1-minute cutoff being reverted
 status: open · since: 2026-11-23 · last: 2026-12-10
-State: On 2026-12-10 Garry asked Liam to revert the cutoff from 1 minute to its previous configuration because TT confirmed a 1-minute-before-close setting is not possible. History: ScalePOV orders were rejected ("end time must be before market close") on 2026-11-20 and 11-24 with a 2-minute cutoff before the 17:00 NY close; Liam set 1 minute via CHG-2611-WYCS (5 verification checks pending).
+State: On 2026-12-10 Garry asked Liam to revert the cutoff from 1 minute to its previous configuration because TT confirmed a 1-minute-before-close setting is not possible. History: ScalePOV orders rejected ("end time must be before market close") 2026-11-20 and 11-24 with a 2-minute cutoff; Liam set 1 minute via CHG-2611-WYCS (5 checks pending).
 Next: Liam reverts the algo cutoff (CHG-2611-WYCS) to the previous setting and confirms to Garry; Liam still owes the CHG-2611-WYCS verification.
 Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1795423437925179 https://mahifx.slack.com/archives/C09HN93T0G2/p1795607210353599 https://mahifx.slack.com/archives/C09HN93T0G2/p1795694335996299 https://mahifx.slack.com/archives/C09HN93T0G2/p1796879257435559
 
@@ -72,13 +89,13 @@ Refs: https://mahifx.slack.com/archives/CSLM3Q8AD/p1796844286985329
 
 ### aurora-colo-quote — Client asks for Compass in CME Aurora Chicago colocation
 status: open · since: 2026-12-04 · last: 2026-12-07
-State: Graeme Watkins emailed on 2026-12-04 that the AMB hedge fund plans to colocate in CME Aurora (Chicago): vendors by year end, deployment by end of January, March at the latest. He asked for hosting options and costs, a quote for another Compass instance with realtime CME data, a fast binary or FIX price interface, Parquet quote output, execution to CQG/TT/TT Algo/QB Algo, and company-wide plus per-session NOP limits. James Furness replied internally that Mahi is integrated directly with CME (multicast market data free, orders need an EPAM license) and that direct execution may suit better than via CQG/TT. Nathan Burch logged the request on the wiki on 2026-12-07. No client-facing reply or quote seen yet.
+State: Graeme Watkins emailed on 2026-12-04 that the AMB hedge fund plans to colocate in CME Aurora (Chicago): vendors by year end, deployment by end of January, March at the latest. He asked for hosting options and costs and a quote for another Compass instance with realtime CME data, fast price interface, Parquet output, execution to CQG/TT/QB and NOP limits. James Furness replied internally that Mahi is integrated directly with CME (multicast market data free, orders need an EPAM license) and that direct execution may suit better than via CQG/TT. No client-facing reply or quote seen yet.
 Next: Mahi answers Graeme and prices the Aurora instance (hosting, Compass, EPAM license) before year end.
 Refs: https://mahifx.slack.com/archives/CP7A1F8BT/p1796384501479229 https://mahifx.slack.com/archives/CP7A1F8BT/p1796626165756869
 
 ### nyc-hazelcast-oom — NYC hazelcastNode OOM at weekend restart took down signalProxyTx1
 status: open · since: 2026-11-15 · last: 2026-12-06
-State: After the 2026-12-06 Sunday restart hazelcastNode on the NYC trading-2 server hit OutOfMemoryError (1024 MB heap; most of the fleet runs 2048 MB), and during the cluster change the stream-ID allocation reissued a duplicate ID, so signalProxyTx1 shut down and was down 03:54-05:35Z until Noel S restarted it. Markets were closed, no trading impact. The OOM has happened every Sunday for four weeks (15, 22, 29 Nov, 6 Dec); on 29 Nov signalProxyTx1 also needed a second start. London is unaffected. Dev issue: the ID counter went backwards when a member died mid-allocation.
+State: After the 2026-12-06 Sunday restart hazelcastNode on the NYC trading-2 server hit OutOfMemoryError (1024 MB heap; most of the fleet runs 2048 MB), and during the cluster change the stream-ID allocation reissued a duplicate ID, so signalProxyTx1 shut down and was down 03:54-05:35Z until Noel S restarted it. Markets were closed, no trading impact. The OOM has hit every Sunday for four weeks (15 Nov to 6 Dec). London is unaffected. Dev: the ID counter went backwards when a member died mid-allocation.
 Next: Mahi raises NYC hazelcastNode heap to 2048 MB before next weekend (change record, Infra-Deploy, Hazelcast restart); confirm no recent Compass config edits touched signal feeds; Dev looks at the stream-ID counter.
 Refs: https://mahifx.slack.com/archives/CP7A1F8BT/p1796536352959169
 
@@ -89,33 +106,27 @@ Refs: https://mahifx.slack.com/archives/C0C1UHPLZPF/p1796400219100659 https://ma
 
 ### ab-book-queries — A/B book classification requests from overnight team
 status: open · since: 2026-07-08 · last: 2026-12-03
-State: Recurring: the client overnight desk posts "please advise Ac <id>" and a Mahi analyst replies A or B book with a chart, usually within minutes (latest 2026-12-03: Graeme asked about 7 SAM-prefixed accounts, Rory King answered all look A book and interconnected in about 13 min; 2026-11-25 one account was B book). On 2026-11-26 Brandon asked whether the calls are stored for programmatic pull; Shyam Hari said no, each is an analyst's read of markouts and PnL at the time, and Brandon accepted. Andri asked how to read the chart (a house-perspective yield profile); not yet told where the client can view it.
+State: Recurring: the client overnight desk posts "please advise Ac <id>" and a Mahi analyst replies A or B book with a chart, usually within minutes (latest 2026-12-03: Graeme asked about 7 SAM-prefixed accounts, Rory King answered all look A book and interconnected in about 13 min; 2026-11-25 one account was B book). Calls are not stored for programmatic pull (Shyam Hari, 2026-11-26). Andri asked how to read the chart; not yet told where to view it.
 Next: Mahi tells Andri where the yield profile can be viewed (Echo/Compass).
 Refs: https://mahifx.slack.com/archives/CSLM3Q8AD/p1783493649978839 https://mahifx.slack.com/archives/CSLM3Q8AD/p1795784838828099 https://mahifx.slack.com/archives/CSLM3Q8AD/p1796312471810429
 
 ### ldn-mdproxy-dead — LDN marketDataProxy points at a server that no longer runs Compass
 status: open · since: 2026-12-01 · last: 2026-12-01
-State: James Furness found on 2026-12-01 that LDN `marketDataProxy` still targets the old reporting server via a 2020 `always` rule; nothing listens there, so it has received nothing and retries about once a minute (129k refused attempts in 90 days). NYC is unaffected. A coming firewall change and DNS retirement will turn the refusals into timeouts, with no functional change.
+State: James Furness found on 2026-12-01 that LDN `marketDataProxy` still targets the old reporting server via a 2020 `always` rule; nothing listens there, so it has received nothing and retries about once a minute. NYC is unaffected. A coming firewall change will turn the refusals into timeouts, no functional change.
 Next: Mahi removes the 2020 rule and, if LDN needs no proxying, `marketDataProxy` from LDN config via change-record and infra-deploy.
 Refs: https://mahifx.slack.com/archives/CP7A1F8BT/p1796137794341889
 
 ### nov-value-add-report — November value-add report held, not sent
 status: open · since: 2026-12-01 · last: 2026-12-01
-State: Will Carter posted the November 2026 value-add report and client email draft for review on 2026-12-01; rory.king replied "hold" within minutes. October was also held because October LR is below the fixed fee, to be revisited once the hedger figure is in the report.
+State: Will Carter posted the November report and client email draft 2026-12-01; rory.king replied "hold". October was also held (LR below the fixed fee), to be revisited once the hedger figure is in.
 Next: Mahi adds the hedger figure to the report before revisiting sign-off.
 Refs: https://mahifx.slack.com/archives/CP7A1F8BT/p1796117464123359 https://mahifx.slack.com/archives/CP7A1F8BT/p1796118013809759
 
 ### cme-early-close — CME early closes leave TT algo orders hanging
 status: open · since: 2026-11-26 · last: 2026-11-29
-State: On the 2026-11-26 CME early close Mahi sent algo orders expiring after the close; TT/CME rejected them, Mahi relayed a cancel to OneZero and OneZero resubmitted 1 ms later, so orders looped. It repeated from 18:00Z on 2026-11-27 (gold Feb and Nasdaq hanging); Isaac Dann cancelled them and found the three TT gateways clean, and Graeme Watkins disabled the Mahi AMB and Surya connections on the OneZero side so orders chunk while the desk traded manually. On 2026-11-29 a cancelled GCG7-FEB27 order was shown to be a client-side cancel confirmed by TT. No agreed early-closure handling yet.
+State: On the 2026-11-26 CME early close Mahi sent algo orders expiring after the close; TT/CME rejected them, Mahi relayed a cancel to OneZero and OneZero resubmitted 1 ms later, so orders looped. It repeated 2026-11-27 (gold Feb and Nasdaq hanging); Isaac Dann cancelled them and Graeme Watkins disabled the Mahi AMB and Surya connections on the OneZero side so orders chunk while the desk traded manually. No agreed early-closure handling yet.
 Next: Mahi and the client agree how early closures are handled (Mahi has no CME holiday calendar); Mahi decides how to re-enable the AMB and Surya connections.
 Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1795714611396679 https://mahifx.slack.com/archives/C09HN93T0G2/p1795771473573759 https://mahifx.slack.com/archives/C09HN93T0G2/p1795996264798789
-
-### nyc-tmp-fill-incident — Client DB report filled NYC /tmp, fills not delivered
-status: open · since: 2026-11-20 · last: 2026-11-27
-State: On 2026-11-20 a client markout query (valu.user) filled the NYC master's /tmp, so 39 fills were never reported to the client and 502 HOUSE1PositionHistory rows are missing. Resolved the same day: William Denny booked position adjustments and closed the risk; client agreed and Neil Whitehead said the query will not be run again. Liam Cordelle said client queries move to a replica DB (details posted 2026-11-27); Neil should use yieldprofiles_latest in Pulse.
-Next: client moves all valu.user queries to the replica (valutrades-ny-trading-2, port 3306, same credentials) and confirms; Mahi (Maten Rehimi) then removes valu.user access to the primary; Leonardo checks other parties' persistence gaps; longer term move FIX stores / MariaDB tmpdir off the 4.8G /tmp and consider a max_statement_time limit for valu.user.
-Refs: https://mahifx.slack.com/archives/CP7A1F8BT/p1795160898098069 https://mahifx.slack.com/archives/C09HN93T0G2/p1795781646272229
 
 ### stonex-child-execs — Child-order exec reports on StoneX TT connection trigger alerts
 status: open · since: 2026-11-25 · last: 2026-11-26
@@ -125,13 +136,13 @@ Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1795621196455869 https://ma
 
 ### uat-migration — Mahi migrating client UAT environment (us-east-1) to new servers
 status: open · since: 2026-11-25 · last: 2026-12-11
-State: Maten Rehimi asked the client 2026-11-25 to get OneZero UAT and QB to whitelist Mahi's new UAT IP and say which IPs to whitelist for dashboard access; on 2026-11-26 Brandon said OneZero whitelisting was done and asked Mahi to whitelist 108.136.145.119 first. On 2026-12-11 Maten said the Compass UAT rebuild in Mahi's AWS account is nearly done, pending TT testing on the client side; Andrew Morgan asked him to reassure Neil Whitehead (who was chasing it) 1-1, and Liam Cordelle still owes Neil an email reply.
+State: Maten Rehimi asked the client 2026-11-25 to get OneZero UAT and QB to whitelist Mahi's new UAT IP; on 2026-11-26 Brandon said OneZero was done and asked Mahi to whitelist 108.136.145.119. On 2026-12-11 Maten said the Compass UAT rebuild in Mahi's AWS account is nearly done, pending TT testing on the client side; Andrew Morgan asked him to reassure Neil Whitehead (who was chasing it) 1-1, and Liam Cordelle still owes Neil an email reply.
 Next: Maten messages Neil and Liam replies to his email; client completes TT testing on the new UAT; Brandon confirms QB whitelisting.
 Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1795617474509929 https://mahifx.slack.com/archives/CP7A1F8BT/p1796988260306299
 
 ### java25-london — Java 25 upgrade on London servers rolled back
 status: open · since: 2026-11-26 · last: 2026-11-26
-State: Liam Cordelle self-approved change CHG-2611-5FWA (Java 25 on the London servers, the first on CentOS 7, window 12:15-13:30Z on 2026-11-26). Verification failed and the change was rolled back at 14:10Z; no client impact was raised in the channels.
+State: Liam Cordelle's CHG-2611-5FWA (Java 25 on the London servers, first on CentOS 7) failed verification and was rolled back 2026-11-26; no client impact raised.
 Next: Liam decides whether to retry.
 Refs: https://mahifx.slack.com/archives/CP7A1F8BT/p1795694851341679 https://mahifx.slack.com/archives/CP7A1F8BT/p1795702220729089
 
@@ -155,7 +166,7 @@ Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1794894754394429 https://ma
 
 ### profile-recs-creds — Programmatic access to Mahi profile recommendations
 status: open · since: 2026-10-23 · last: 2026-11-17
-State: Brandon asked 2026-10-23 for credentials to pull profile recommendations programmatically. Read-only MySQL access was opened for four client IPs via CHG-2611-68EZ and CHG-2611-E19T (Leonardo Borsi; Liam Cordelle noted GRANTS must be copied too); the grant was missing for 13.218.4.162 on 2026-11-16 and Neil Whitehead acknowledged 2026-11-17. nyc-tmp-fill-incident now moves these queries to a replica.
+State: Brandon asked 2026-10-23 for credentials to pull profile recommendations programmatically. Read-only MySQL access opened for four client IPs via CHG-2611-68EZ and CHG-2611-E19T (Leonardo Borsi); the grant was missing for 13.218.4.162 on 2026-11-16, Neil Whitehead acknowledged 2026-11-17. nyc-tmp-fill-incident now moves these queries to a replica.
 Next: CHG-2611-68EZ and CHG-2611-E19T implemented with GRANTS copied and MySQL access confirmed for all four IPs (Mahi, Shyam Hari / Leonardo Borsi); Mahi confirms to Neil.
 Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1792729759993029 https://mahifx.slack.com/archives/C09HN93T0G2/p1794827657406459 https://mahifx.slack.com/archives/CP7A1F8BT/p1794909021865319 https://mahifx.slack.com/archives/C09HN93T0G2/p1794928110365059
 
@@ -166,7 +177,7 @@ Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1787042749088329 https://ma
 
 ### algo-uat-testing — Algo config strings via TT / QB (UAT then prod)
 status: watching · since: 2026-08-19 · last: 2026-11-08
-State: Watching: no activity since 2026-11-08, when Garry said the client would send algo parameters from its side on 2026-11-09 and asked whether the parameter service is ready in Production; Mahi has not replied. Client sends params in tag 58, Mahi maps to tag 448 (TWAP+, POV, ScalePOV to TT; BOLT to QB); production released about 2026-09-18/21; no params means Mahi config is used, malformed params reject. UAT: TT ScalePOV and QB UAT orders unfilled and client chasing both (see qb-uat-pov-rejects for the 2026-12-10 QB reject).
+State: Watching: no activity since 2026-11-08, when Garry said the client would send algo parameters from its side on 2026-11-09 and asked whether the parameter service is ready in Production; Mahi has not replied. Client sends params in tag 58, Mahi maps to tag 448 (TWAP+, POV, ScalePOV to TT; BOLT to QB); no params means Mahi config is used, malformed params reject. UAT: TT ScalePOV and QB UAT orders unfilled and client chasing both (see qb-uat-pov-rejects for the 2026-12-10 QB reject).
 Next: Mahi confirms to Garry whether the algo parameter service is ready in Production (client sends params 2026-11-09); client raises the TT cancel with TT; Liam answers Graeme on a UAT GUI; client answers Liam on disabling the UAT timeout; client chases TT and QB; Mahi supplies FIX logs on request.
 Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1787128423896719 https://mahifx.slack.com/archives/C09HN93T0G2/p1794135431610409
 
@@ -178,31 +189,31 @@ Refs: https://mahifx.slack.com/archives/CP7A1F8BT/p1793566129040399
 
 ### feed-lp-routing — LP feed routing (B2Broker, JT)
 status: watching · since: 2026-08-12 · last: 2026-10-28
-State: New LPs (JT, GCEX, B2_OZNY4_RETAIL_MARGIN_VT) caused FEED4 disconnections; B2 duplicated on FEED1 and FEED4, resolved 2026-10-05 when Shyam Hari moved the market selector from FEED4 to FEED1. On 2026-10-28 Garry asked Rory what to do to add JT_OZNY4_RETAIL_MARGIN_VT given another LP shares FEED4 with JT; Shyam Hari said Mahi will check. Downgraded to watching: no activity for 33d; Mahi to answer Garry.
+State: New LPs (JT, GCEX, B2) caused FEED4 disconnections; B2 duplicate resolved 2026-10-05 by moving the selector to FEED1. On 2026-10-28 Garry asked Rory what to do to add JT_OZNY4_RETAIL_MARGIN_VT given another LP shares FEED4 with JT; Shyam Hari said Mahi will check. Downgraded to watching: no activity for 33d; Mahi to answer Garry.
 Next: Mahi (Shyam Hari/Rory) answers Garry on how to add the JT market.
 Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1787633651014009 https://mahifx.slack.com/archives/C09HN93T0G2/p1793168593978109
 
 ### support-channel-teams — Client asks about Microsoft Teams support channel
 status: watching · since: 2026-10-27 · last: 2026-10-27
-State: Brandon asked whether Mahi supports Microsoft Teams for support because of a client compliance requirement to possibly switch platforms. Shyam Hari replied Mahi does not support Teams and prefers Slack or email, and asked for more detail on the requirement to take back to the team. No client reply yet. Downgraded to watching: no activity for 31d; Brandon to share the compliance detail.
+State: Brandon asked whether Mahi supports Microsoft Teams for support (client compliance). Shyam Hari said no, Slack or email preferred, and asked for the requirement. No client reply yet. Downgraded to watching: no activity for 31d; Brandon to share the compliance detail.
 Next: Brandon shares the compliance detail; Mahi decides whether to accommodate.
 Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1793071670570599 https://mahifx.slack.com/archives/C09HN93T0G2/p1793072932042059
 
 ### oz-backup-whitelist — Whitelist OneZero hub backup IPs
 status: watching · since: 2026-10-22 · last: 2026-10-23
-State: Brandon asked Mahi to whitelist the OneZero NY Surya and Valutrades hub backup IPs (147.160.249.36, .37) towards Mahi's maker adapters (ports 9010/9011/9034/9035/9037). Maten Rehimi noted the target 10.72.100.38 is private; Brandon traced it to public 192.81.111.24 on 2026-10-23. Maten asked whether the backup connects only when the primary is down, and for telnet confirmation on all ports. Not whitelisted; watching since 2026-10-23, Brandon to answer.
+State: Brandon asked Mahi to whitelist the OneZero NY Surya and Valutrades hub backup IPs (147.160.249.36, .37) towards Mahi's maker adapters; the target is public 192.81.111.24 (traced 2026-10-23). Maten Rehimi asked whether the backup connects only when the primary is down, and for telnet confirmation on all ports. Not whitelisted; watching since 2026-10-23, Brandon to answer.
 Next: Brandon answers Maten (backup behaviour, telnet to 192.81.111.24 on all ports); Mahi then whitelists.
 Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1792659558042959 https://mahifx.slack.com/archives/C09HN93T0G2/p1792746206556109
 
 ### phillip-tt-removal — Remove deactivated Phillip TT connection
 status: watching · since: 2026-10-23 · last: 2026-10-23
-State: Graeme said the client stopped using the Phillip TT connection, which Phillip appears to have deactivated, leaving an error on Compass. Liam Cordelle removed it from Mahi's side on 2026-10-23. Andri then flagged another error screenshot and Liam asked if it was that connection; Graeme asked Brandon to remove the same connection on the OneZero side too. Downgraded to watching: no activity for 31d; Brandon to remove on OneZero side.
+State: Graeme said the client stopped using the Phillip TT connection, which Phillip appears to have deactivated, leaving an error on Compass. Liam Cordelle removed it from Mahi's side on 2026-10-23. Graeme asked Brandon to remove it on the OneZero side too. Downgraded to watching: no activity for 31d; Brandon to remove on OneZero side.
 Next: Brandon removes it on the OneZero side.
 Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1792758756367069 https://mahifx.slack.com/archives/C09HN93T0G2/p1792776666037109
 
 ### lr-setting-location — Client cannot find Liquidity Reduction setting in new screen
 status: watching · since: 2026-10-22 · last: 2026-10-22
-State: Garry also asked whether old-UI Position maps to the new Rate Limit Amount; Isaac Dann confirmed the old refresh quantity and rate are the new rate limit amount and period. Andri Zamroni asked where a setting (screenshot) now lives; Isaac Dann replied that in the new screen, selecting ICDX_MINI shows a configure channel button on the right with a Liquidity Reduction menu. No client confirmation yet. Downgraded to watching: no activity for 32d; client to confirm.
+State: Isaac Dann told Andri Zamroni that selecting ICDX_MINI in the new screen shows a configure channel button with a Liquidity Reduction menu, and that the old refresh quantity and rate are the new rate limit amount and period. No client confirmation yet. Downgraded to watching: no activity for 32d; client to confirm.
 Next: Andri confirms he found it.
 Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1792651200738679 https://mahifx.slack.com/archives/C09HN93T0G2/p1792658285372589
 
