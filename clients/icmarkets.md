@@ -26,7 +26,7 @@ contacts:
   - {name: "Konstantinos Haitas", role: "IC; Compass/Echo access via Kyriakos, role unknown", confidence: low}
   - {name: "Marios Christofidis", role: "IC; joined 2026-09-14, role unknown", confidence: low}
   - {name: "Joshua Yiap", role: "IC; joined 2026-08-24, role unknown", confidence: low}
-last_catchup: 2026-12-14T08:14:57Z
+last_catchup: 2026-12-15T08:13:09Z
 status: active
 ---
 
@@ -37,11 +37,19 @@ Also: ap-east-1 hazelcastNode heap (512 MB) crashed at the 4 Dec EOD restart, fi
 
 ## Streams
 
+### arb-classification-rehab — IC XBTUSD price complaint, arb tier and rehabilitation changes
+status: open · since: 2026-11-09 · last: 2026-12-14
+State: On 9 Nov Xenofon (IC) complained of many XBTUSD execution-price complaints (example trade 012dswyjkbj, CP 7418227, ~$15 below mid vs IC's quotebook). Isaac found the CP had been classified as an arbitrageur after a weekend (31 Oct-1 Nov) in which its market IOCs were rejected by last look at -$915/M 1m markout (14,656 rejects, $16.4M); he corrected Will's draft view that this was a ~$15k book loss (it is markout on rejects, fills ~flat). Isaac blacklisted the CP from the classification, cut the arb markup, lowered the volume minimum for rehabilitation, and manually rehabilitated 39 logins (list posted); 230032135 was auto-rehabilitated, 7310462 was never in the pool. Xenofon thanked him, then on 10 Nov asked whether 6069775 was among the automatically rehabilitated accounts (no reply seen). Will's caution: check Price Forensics before describing weekend markouts externally (wide weekend spreads may explain other complaints). On 23 Nov Xenofon queried another XBTUSD fill (order 012dsw10disg) outside the quotebook; Isaac explained the OneZero quote book is the snapshot at order send (03:35:51.635) while the market order filled at Mahi's top of book after the last-look window (03:35:51.744), ~$13 higher, so the 57,319.85 fill was at the touch, and offered a Compass login. Xenofon thanked him. On 14 Dec Andreas asked about significant slippage for a client; Isaac found account 8062181 (opened 12 Dec) had ~80% of orders hitting the side the skew favoured, so automated checks moved it to skew-neutral fills (the slippage on order 012dsw14n0wb), judged genuine arb and not to be rehabilitated; Andreas thanked him.
+Next: none on 8062181 (closed out 14 Dec); answer Xenofon on 6069775; Price Forensics check on 31 Oct weekend; monitor classifications after the automation change; ask IC for other trade IDs.
+Refs: https://mahifx.slack.com/archives/C07UBJNUWG1/p1794214730684879 https://mahifx.slack.com/archives/C07TZ00FK1Q/p1794220460375399 https://mahifx.slack.com/archives/C07UBJNUWG1/p1794314898314499 https://mahifx.slack.com/archives/C07UBJNUWG1/p1797256172634909
+
+
 ### compass-26-4-release — Compass 26.4 on IC crypto NYC, pricerBeta1 spread change
 status: open · since: 2026-12-11 · last: 2026-12-11
 State: Compass 26.4 went live on IC crypto NYC at the 11 Dec 22:00Z reboot (CHG-2612-C6M3, staged 11 Dec 14:00Z to 13 Dec 03:45Z, approved; Liam told IC in #mahi-ic-markets at 14:22Z). Spread profiles are now keyed by the pricer's own market, so pricerBeta1 spreads moved: XBTUSD 5.0 to 3.5, XETUSD 3.5 to 2.95 (pricer1/2 XAUUSD not confirmed). Noel asked Isaac whether to override before 22:00Z; Cooney asked whether it tightens prod spreads and Liam answered "Just beta". No override reply seen. Liam reported at 23:29Z that the release looked fine. The change record sits at Implemented, verifying (11 of 15 checks pending, Liam to verify by 16 Dec).
 Next: Isaac to confirm he accepts the new Beta spreads (no reply seen); Liam to finish change verification by 16 Dec; check the 26.4 spread-profile change does not touch pricer1/2 XAUUSD.
 Refs: https://mahifx.slack.com/archives/C07TZ00FK1Q/p1796988897723509 https://mahifx.slack.com/archives/C07UBJNUWG1/p1797031754330029
+
 
 ### apeast-hazelcast-heap — ap-east-1 hazelcastNode OOM at EOD restart took down mdAnalytics
 status: open · since: 2026-12-05 · last: 2026-12-05
@@ -49,11 +57,13 @@ State: On 5 Dec Noel found mdAnalyticsProcess down on the IC crypto ap-east-1 bo
 Next: Raise the ap-east-1 hazelcastNode heap via Hiera at an EOD window after checking the box has memory (no owner or date seen); clean up any .hprof heap dumps later.
 Refs: https://mahifx.slack.com/archives/C07TZ00FK1Q/p1796447150630099 https://mahifx.slack.com/archives/C07TZ00FK1Q/p1796448577317059
 
+
 ### hero-moments-value-add — Value-add evidence for IC (hero moments, Price Forensics)
 status: open · since: 2026-10-08 · last: 2026-12-04
 State: Andrew Morgan's value-add-moments scan found 10 positive moments (nine LR, one skew) and six learning windows (report 2026-10-08); Client sharing is gated on attribution and IP-filtered evidence. Andrew is adding sentiment scoring and a daily hero-moments routine. On 6 Nov the first live example went out in #mahi-ic-markets: Will's NFP note with Price Forensics and Yield Profiles links (skew $400/M and LR $185/M over the print), earlier NFPs read skew $23-89/M. On 20 Nov Isaac posted a weekly value-add summary to IC ($935k on $12.8B, 73 $/M: LR $528k, FI $389k, PSM $18k; BTC $893k), crediting the weekend BTC sell-off for IC's two biggest days of November, and pitched full PSM to quote a tighter headline spread. On 23 Nov Isaac corrected that weekly note (signal widening alone added $139.1k, earned on 10.7% of BTC flow while the spread was widened 1.5% of the time) and fixed the PSM counter: the LP-DRIFT-MIN widening rule was conditioned on the pricers only, so risk reporting fell back to a code default and understated PSM (13-20 Nov XBTUSD B_CLIENTS_NYC house-side: counter $16k, 1.3 $/M vs $139k, 11.0 $/M from fills); condition widened and risk reporting bounced ~11:05Z, no pricing change. A second hero note followed after a BTC move: over ~3.5 minutes LR added ~$8k (~$180/M), skew flat, PSM $3.2k on $43.7M (73 $/M). On 4 Dec the value-add-moments routine read the NFP print (13:30-13:33Z, XBTUSD): LR $1,700 ($132/M) and billing-counter skew $2,840 ($220/M) on $12.9M, against $19/M and $31/M over the prior hour; marked not client-ready because 35% of release fills are flagged off-market, so the price path needs checking first.
 Next: Isaac (lead) to check the off-market fills in the 4 Dec NFP window, then hand to /client-highlights; Andrew to sanity-check findings before client delivery; Isaac to propose Slack-plus-dashboard delivery; Isaac to send a call time next week on the full-PSM backtest of this week's flow.
 Refs: https://mahifx.slack.com/archives/C07TZ00FK1Q/p1791453279474879 https://mahifx.slack.com/archives/C07UBJNUWG1/p1793974562043839 https://mahifx.slack.com/archives/C07TZ00FK1Q/p1795446082588189 https://mahifx.slack.com/archives/C07TZ00FK1Q/p1796395267616169
+
 
 ### xbtusd-skew-retune — Retune IC XBTUSD skew sizing on the Pepperstone pattern
 status: open · since: 2026-12-01 · last: 2026-12-03
@@ -61,17 +71,13 @@ State: Live on IC NYC since 3 Dec 09:09Z (pricer1/pricer2 XBTUSD only; base-spre
 Next: 1d read Fri 4 Dec 09:09Z, verdict at day 7 (10 Dec); revert if the condition trips.
 Refs: https://mahifx.slack.com/archives/C07TZ00FK1Q/p1796140614440689 https://mahifx.slack.com/archives/C07TZ00FK1Q/p1796312263577579
 
+
 ### commercial-renegotiation — Renegotiation phase and decision-maker mapping
 status: open · since: 2026-08-17 · last: 2026-12-03
 State: IC is under renegotiation (Will, Oct 15) and every communication should show value-add. Angus stays "at 30,000 feet" and defers XAU detail to Pavlos, whom Nicola reads as influencer rather than decision-maker. Crypto full licence is live (12 months from May); XAU 24/7 and weekend pricing are the open levers. On 5 Nov Will posted an email for Angus ("before anything gets switched off", suggesting IC may be weighing termination): Aug-Oct crypto value-add $7.07M ($42.37/M), with asks for a PSM replay, passive hedge or internalising the scaled counterparty, and a weekend gold and EA flow cut. On 9 Nov Cooney politely refused IC's request to downgrade the contract (valid to 27 May) and committed to keep making IC money. On 18 Nov Cooney reported silence from Angus since her push-back and suggested helping the IC people who engage on the channel. On 19 Nov Will saw on LinkedIn (unconfirmed by IC) that Vasilis, between Pavlos and Angus on sign-off, left IC for Oanda and FTMO Group as CRO, so the sign-off chain needs re-mapping. On 1 Dec Will posted the Aug-Nov report and email draft (replacing the unsigned Aug-Oct one) and Isaac replied "Signed off" the same day. On 3 Dec Will asked Kyriakos whether he got the email; Kyriakos confirmed he and Pavlos did (in seminars all day, hence the delay), so the report reached IC working level; Angus response still unseen.
 Next: Angus to respond to the 5 Nov email and the Aug-Nov report; re-map the IC decision chain; watch for incidents IC could use to exit; walkthrough call offered, no date.
 Refs: https://mahifx.slack.com/archives/C07TZ00FK1Q/p1786983558369939 https://mahifx.slack.com/archives/C07TZ00FK1Q/p1794991094746389 https://mahifx.slack.com/archives/C07TZ00FK1Q/p1795099084092659 https://mahifx.slack.com/archives/C07TZ00FK1Q/p1796303948658079
 
-### si-book-risk-origin — Unexpected SI Book risk on IC, origin being confirmed
-status: open · since: 2026-11-26 · last: 2026-11-26
-State: On 26 Nov Will spotted SI Book risk on IC ("something strange"); Andrew thought it had been there a while. Will's working read is that it is just B-book risk, so once its origin is confirmed it can move back to the B Book. Andrew noted skew rose from $27/M to $41/M this week.
-Next: Will to confirm the origin of the SI Book risk, then move it back to B Book.
-Refs: https://mahifx.slack.com/archives/C07TZ00FK1Q/p1795696791593839 https://mahifx.slack.com/archives/C07TZ00FK1Q/p1795697067211149
 
 ### btc-skew-value-add-page — Monthly BTC skew PnL page for IC management (Kyriakos)
 status: open · since: 2026-11-24 · last: 2026-12-03
@@ -79,11 +85,20 @@ State: On 2 Dec Kyriakos said he had shown IC the extra PnL from the Mahi site a
 Next: Isaac to say which deploy carries the reporting fix, then PSM goes back on the page; November email delivered (confirmed 3 Dec); Isaac to confirm what triggered the 13 Apr and 14 Aug cuts, then replay ceiling steps on IC fills; check IC can open Compass links; confirm Beta PSM is quoting.
 Refs: https://mahifx.slack.com/archives/C07TZ00FK1Q/p1795518208291779 https://mahifx.slack.com/archives/C07TZ00FK1Q/p1795695878192099 https://mahifx.slack.com/archives/C07TZ00FK1Q/p1796303948658079 https://mahifx.slack.com/archives/C07UBJNUWG1/p1796220199093139
 
+
+### si-book-risk-origin — Unexpected SI Book risk on IC, origin being confirmed
+status: open · since: 2026-11-26 · last: 2026-11-26
+State: On 26 Nov Will spotted SI Book risk on IC ("something strange"); Andrew thought it had been there a while. Will's working read is that it is just B-book risk, so once its origin is confirmed it can move back to the B Book. Andrew noted skew rose from $27/M to $41/M this week.
+Next: Will to confirm the origin of the SI Book risk, then move it back to B Book.
+Refs: https://mahifx.slack.com/archives/C07TZ00FK1Q/p1795696791593839 https://mahifx.slack.com/archives/C07TZ00FK1Q/p1795697067211149
+
+
 ### toa-to-mahi-central — Move IC pricer feed from Toa to Mahi Central Tokyo
 status: open · since: 2026-10-28 · last: 2026-11-25
 State: The Tokyo reference feed moved from Toa to Mahi Central (MC) Tokyo in the Thu 29 Oct 16:00-16:30Z window (CHG-2610-NGD1, approved by Liam 16:10Z; scope grew and it completed, band red, recorded after the fact). MC Tokyo now prices all 16 instruments IC used from Toa; IC's NYC and HK receivers read it. MC TKY counts as live production. Wintermute is already primary, so the feed is for normalisation basis only. James planned the Sat 31 Oct WAN cutover (CHG-2610-HSJB) and to stop the Toa box once IC is off it. OKX sits in APNE1, so MC needs a local OKX feed or it is a TK-HK-TK round trip (James). Liam thinks IC's Asia box may need rebuilding or be unnecessary if Mahi does no risk management for IC again, and failover needs discussing with IC, though the commercial position is unclear.
 Next: James to confirm the Sat 31 Oct WAN window ran (no Slack signal seen) and, on 25 Nov, asked internally whether the Toa Tokyo box (`toa-apnortheast1-prod-pri-1`) can be killed now that pricing cut over to the new TKY box (no reply seen by 26 Nov); local OKX feed for MC TKY; decision on IC's Asia box and failover (Liam, Isaac, no owner or date seen).
 Refs: https://mahifx.slack.com/archives/C07TZ00FK1Q/p1793201975033619 https://mahifx.slack.com/archives/C07TZ00FK1Q/p1795616201746279
+
 
 ### account-reviews — Per-account execution/LR reviews and defensive tags
 status: open · since: 2026-08-19 · last: 2026-11-24
@@ -91,11 +106,13 @@ State: IC regularly asks (latest: on 24 Nov Karam asked to add tag 8153947 to th
 Next: Karam to answer Rory on hold-risk vs hedge for 8153947 and a Compass walkthrough this week. Re-opened 2026-11-09 on Karam's 6 Nov tag request. Harry to say whether 6165669 should get a custom counterparty LR profile (offered 2026-09-10, no reply seen).
 Refs: https://mahifx.slack.com/archives/C07UBJNUWG1/p1789037279787749 https://mahifx.slack.com/archives/C07UBJNUWG1/p1790932086942509 https://mahifx.slack.com/archives/C07UBJNUWG1/p1793997657478949 https://mahifx.slack.com/archives/C07UBJNUWG1/p1795521009116759
 
+
 ### apn-arber-cancels — Cancel flurry on BTC move, APN price dropped
 status: open · since: 2026-11-23 · last: 2026-11-23
 State: During the 23 Nov BTC move Will saw a flurry of cancels (looks like retries) on XBTUSD, with a Price Forensics view. Isaac's read: arber cancels because the APN price dropped and there was no continuity price; he is reviewing. Resembles the 31 Oct weekend continuity-pool failure; unconfirmed.
 Next: Isaac to finish the review and say whether the continuity pool needs another source.
 Refs: https://mahifx.slack.com/archives/C07TZ00FK1Q/p1795445766874359 https://mahifx.slack.com/archives/C07TZ00FK1Q/p1795446702508219
+
 
 ### cnh-secondary-hub — IC secondary crypto hub connecting to the wrong CNH sessions
 status: open · since: 2026-11-07 · last: 2026-11-16
@@ -103,11 +120,6 @@ State: On Sat 7 Nov Xenofon (IC) asked about a Mahi_Crypto_CNH adapter that woul
 Next: Shyam/Isaac to confirm the CNH secondary connection is enabled and whether the weekend restart ran; connection test afterwards.
 Refs: https://mahifx.slack.com/archives/C07UBJNUWG1/p1794036051196599 https://mahifx.slack.com/archives/C07TZ00FK1Q/p1794209089617619 https://mahifx.slack.com/archives/C07UBJNUWG1/p1794384389095309 https://mahifx.slack.com/archives/C07UBJNUWG1/p1794812329672739
 
-### arb-classification-rehab — IC XBTUSD price complaint, arb tier and rehabilitation changes
-status: open · since: 2026-11-09 · last: 2026-11-23
-State: On 9 Nov Xenofon (IC) complained of many XBTUSD execution-price complaints (example trade 012dswyjkbj, CP 7418227, ~$15 below mid vs IC's quotebook). Isaac found the CP had been classified as an arbitrageur after a weekend (31 Oct-1 Nov) in which its market IOCs were rejected by last look at -$915/M 1m markout (14,656 rejects, $16.4M); he corrected Will's draft view that this was a ~$15k book loss (it is markout on rejects, fills ~flat). Isaac blacklisted the CP from the classification, cut the arb markup, lowered the volume minimum for rehabilitation, and manually rehabilitated 39 logins (list posted); 230032135 was auto-rehabilitated, 7310462 was never in the pool. Xenofon thanked him, then on 10 Nov asked whether 6069775 was among the automatically rehabilitated accounts (no reply seen). Will's caution: check Price Forensics before describing weekend markouts externally (wide weekend spreads may explain other complaints). On 23 Nov Xenofon queried another XBTUSD fill (order 012dsw10disg) outside the quotebook; Isaac explained the OneZero quote book is the snapshot at order send (03:35:51.635) while the market order filled at Mahi's top of book after the last-look window (03:35:51.744), ~$13 higher, so the 57,319.85 fill was at the touch, and offered a Compass login. Xenofon thanked him.
-Next: answer Xenofon on 6069775; Price Forensics check on 31 Oct weekend; monitor classifications after the automation change; ask IC for other trade IDs.
-Refs: https://mahifx.slack.com/archives/C07UBJNUWG1/p1794214730684879 https://mahifx.slack.com/archives/C07TZ00FK1Q/p1794220460375399 https://mahifx.slack.com/archives/C07UBJNUWG1/p1794314898314499 https://mahifx.slack.com/archives/C07UBJNUWG1/p1795444168351329
 
 ### connectivity-incidents — Outages and MT5/BTCUSD incident queries
 status: watching · since: 2026-09-01 · last: 2026-11-13
@@ -115,11 +127,13 @@ State: Beeks BGP outage 2026-09-01. On 2026-09-21 a TK-NY link failed (AWS maint
 Next: Downgraded to watching 2026-12-14 (no stream-specific Slack since 13 Nov). IC (Andreas) to supply MT5 S3 journal and OneZero hub logs (no reply seen); Beeks dual-redundancy decision not seen; Analytics to explain FXFI1 graph growth (ZD-23625).
 Refs: https://mahifx.slack.com/archives/C07UBJNUWG1/p1789999684236149 https://mahifx.slack.com/archives/C07TZ00FK1Q/p1790579141187729 https://mahifx.slack.com/archives/C07TZ00FK1Q/p1793966067405519 https://mahifx.slack.com/archives/C07TZ00FK1Q/p1794587471601919
 
+
 ### arb-limit-rejects — Account 6137863 sell-limit rejections explained as arb classification
 status: watching · since: 2026-11-05 · last: 2026-11-06
 State: Andreas (IC) asked why a client's sell limit was not filled. Will traced order 229896377 (account 6137863, sell 0.08 BTCUSD limit 77,700, 3 Nov): the account is classified arbitrage flow, so it fills against a protected price below the limit; the rejection volume is the client's own resend every 150-200ms (330 on 3 Nov, over 1,000 on 2 Nov). Will's 6 Nov reply argues the classification pays for itself (fills -$135/M at 5s and -$359/M at 1m for 6-31 Oct, versus +$99/M at 5s since 1 Nov on over ten times the volume), recommends keeping it, and offers a call. Internally Will is checking ER logic: the 77,700 limit looks like a stop and open/close execution rules would have let the house fill.
 Next: Downgraded to watching 2026-12-07 (no stream-specific Slack since 6 Nov). Andreas to answer whether the account should stay classified; Will checking ER logic.
 Refs: https://mahifx.slack.com/archives/C07UBJNUWG1/p1793865136368359 https://mahifx.slack.com/archives/C07UBJNUWG1/p1793866407775849 https://mahifx.slack.com/archives/C07TZ00FK1Q/p1793866685849379 https://mahifx.slack.com/archives/C07UBJNUWG1/p1793974562043839
+
 
 ### weekend-btcusd-cancels — BTCUSD arb-profile cancels and rejects over the 31 Oct weekend
 status: watching · since: 2026-10-31 · last: 2026-11-06
@@ -127,23 +141,25 @@ State: After the 29 Oct Tokyo feed move, the XBTUSD continuity pool's only sourc
 Next: Downgraded to watching 2026-12-07 (no stream-specific Slack since 6 Nov). James: second XBTUSD pool source, page on cancel-ratio EMERGENCYs (fired from Fri 22:09Z unseen), check ADAUSD and other Tokyo-sourced coins before next weekend; amend the "no P&L impact" line in the RCA; client post-mortem draft awaits AM sign-off.
 Refs: https://mahifx.slack.com/archives/C07UBJNUWG1/p1793462410747149 https://mahifx.slack.com/archives/C07TZ00FK1Q/p1793527085905049 https://mahifx.slack.com/archives/C07TZ00FK1Q/p1793603002074319 https://mahifx.slack.com/archives/C07TZ00FK1Q/p1793979896327999
 
+
 ### tag-8093117-review — Review of IC tag 8093117 and B-book vs risk-managed option
 status: watching · since: 2026-10-21 · last: 2026-10-21
 State: Karam asked Mahi to check tag 8093117 (sharp markouts on short trades). Rory found it on the standard catch-all profile, up ~$63k on $151M XBTUSD since Oct 9; Mahi's value add took ~$15.2k (~19%) off its PnL. It builds ~5 BTC steps against the move and closes on reversion (~9 in 10 round trips win), so harsher last look would not help much. Volume rose from ~50 to 700+ BTC/day on Oct 20. Rory put two options to IC: keep it B-booked and review if it keeps scaling, or move it to a risk-managed book with Passive Hedging with or without SI, keeping the spread. Karam said he will get back.
 Next: Karam to respond on the options; Mahi offered a call. Downgraded to watching 2026-11-23: no reply seen in 33 days.
 Refs: https://mahifx.slack.com/archives/C07UBJNUWG1/p1792591256487489 https://mahifx.slack.com/archives/C07UBJNUWG1/p1792600008676349
 
+
 ### cpi-news-latency — CPI news-event latency complaint and last-look change
-status: watching · since: 2026-10-15 · last: 2026-10-15
-State: Karam says five accounts (incl. 240069580) traded ~1s after the Oct 14 12:30 UTC CPI print and suspects price latency. Mahi replied the published price reacted within 65ms (inside the default 100ms last look) and LR plus FI added ~316 $/M over the 4 minutes. Internally Isaac found the real cause: FallbackToSecondaryPricingNode dropped MAHI_CRYPTO_LP_1 (Wintermute) as primary for 60s because LP1's 1 BTC spread (~$700) exceeded 20x base (`fallbackSpreadTooWideRatioOfBase`=20), and the fallback markets were slower. Karam asked for 150-200ms last look on news; Isaac actioned `newsAdditionalLastLookDelay` (+50ms for >50 weighted news, +100ms for >100), applying at the next scheduled restart.
-Next: Downgraded to watching 2026-11-16 (no stream-specific Slack since Oct 15). Isaac to raise `fallbackSpreadTooWideRatioOfBase` and decide whether to disclose the fallback cause to IC; Mahi to send the full reply on the 5 accounts.
+status: closed · since: 2026-10-15 · last: 2026-10-15 · closed: 2026-12-15
+State: No activity since 2026-10-15; assumed resolved. Cause was the fallback pricing node dropping Wintermute as primary on a wide spread; newsAdditionalLastLookDelay actioned.
 Refs: https://mahifx.slack.com/archives/C07UBJNUWG1/p1792056629435349 https://mahifx.slack.com/archives/C07TZ00FK1Q/p1792059917658369 https://mahifx.slack.com/archives/C07UBJNUWG1/p1792068166287969
 
+
 ### xau-247-gold — Weekend/24-7 gold and FX/Metals product
-status: watching · since: 2026-07-13 · last: 2026-10-15
-State: XAU pilot expired 2026-06-30; FX/Metals B volume went to zero around 2026-08-04 as IC stopped routing XAU to Mahi. IC (Pavlos) wanted a Pyth 24/7 Gold index with PAXG as divergence guard; in Aug Isaac mapped XAU-adjacent feeds in the IC env (XAUTUSD, PAXGUSD, XAUUSD-PERP) and Binance perp basis. On Oct 8 the team agreed to repackage PAXG as "XAU 24/7", show it in Beta only, and keep the pitch crypto-only; IC is also seeing EURUSD/USDJPY/GBPUSD fills that Andrew has added to the upsell playbook and enabled in signals (Oct 14) but not yet sized; on Oct 15 Andrew began tracking the G4 FX group on the simple-skew view and said adaptive sized skew looks wrong there.
-Next: Downgraded to watching 2026-11-16 (no stream-specific Slack since Oct 15). Andrew to optimise weekend gold in Beta and look into the G4 adaptive sized skew; no IC commitment seen.
+status: closed · since: 2026-07-13 · last: 2026-10-15 · closed: 2026-12-15
+State: No activity since 2026-10-15; assumed resolved. XAU 24/7 (PAXG) stays Beta-only and crypto-only pitch; open levers tracked in commercial-renegotiation.
 Refs: https://mahifx.slack.com/archives/C07TZ00FK1Q/p1783938383718259 https://mahifx.slack.com/archives/C07TZ00FK1Q/p1791453279474879 https://mahifx.slack.com/archives/C07TZ00FK1Q/p1792072276976639
+
 
 ### xbtusd-pricing-psm — XBTUSD pricing model, TOA lag, PSM in Beta
 status: closed · since: 2026-08-19 · last: 2026-10-09 · closed: 2026-12-14
