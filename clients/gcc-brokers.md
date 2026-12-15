@@ -15,7 +15,7 @@ contacts:
   - {name: Layan, role: "GCC ops; posts daily Finalto gold fills asking Compass adjustment", confidence: low}
   - {name: Carl Tannous, role: "GCC ops; closes positions, escalates Finalto unresponsiveness", confidence: low}
   - {name: Khalil, role: "senior GCC contact above Youssef; pushed $70k compensation demand after 2026-05-15 XAGUSD incident", confidence: low}
-last_catchup: 2026-12-14T08:12:57Z
+last_catchup: 2026-12-15T08:13:09Z
 status: active
 ---
 ## Now
@@ -32,10 +32,10 @@ Next: none stated; watch for recurrence (the bridge hung on reconnect rather tha
 Refs: https://mahifx.slack.com/archives/C09QS1NUA80/p1797150329339399 https://mahifx.slack.com/archives/C09PNC1MFAA/p1797201719930979
 
 ### layan-adjustments — Daily Finalto gold fill reports, Compass adjustment
-status: open · since: 2026-04-30 · last: 2026-12-11
-State: 12-11: PM fix (2,337 oz gold long, Finalto) posted by Nael and confirmed done by Rory within 10 minutes. 12-10: AM fix (2,112 oz gold long, Finalto) and PM fix (1,757 oz long) both posted by Nael and confirmed done by Rory within 2 minutes. 12-09: AM fix (1,697 oz gold long, Finalto) acknowledged by Rory within a minute; PM fix (470 oz long) confirmed actioned by Cameron Hughes at 16:02 UTC. 12-08 AM fix confirmed done ~2.5h after posting. Almost every weekday ~15:00 UTC GCC ops (Layan, lately Nael) posts a gold long (occasionally short, sometimes silver) filled on Finalto (from 11-20 also Amana) and asks Mahi to adjust Compass; Rory, Cameron Hughes, William or Isaac Dann acknowledges and confirms. Since 11-04 Rory answers "will do" within minutes and usually confirms done same day, though confirmation sometimes lags 1-3 hours. GCC chased missing confirmations on 09-22, 10-07, 10-09, 10-13; none seen on 10-21, 10-27, 10-29, 12-01.
+status: open · since: 2026-04-30 · last: 2026-12-14
+State: 12-14: AM fix (1,032 oz gold short, Finalto) and PM fix (1,920 oz long) posted by Nael, Rory replied "will do" to each within minutes (no done-confirmation seen yet). 12-11: PM fix (2,337 oz gold long, Finalto) posted by Nael and confirmed done by Rory within 10 minutes. 12-10: AM fix (2,112 oz gold long, Finalto) and PM fix (1,757 oz long) both posted by Nael and confirmed done by Rory within 2 minutes. 12-09: AM fix (1,697 oz gold long, Finalto) acknowledged by Rory within a minute; PM fix (470 oz long) confirmed actioned by Cameron Hughes at 16:02 UTC. 12-08 AM fix confirmed done ~2.5h after posting. Almost every weekday ~15:00 UTC GCC ops (Layan, lately Nael) posts a gold long (occasionally short, sometimes silver) filled on Finalto (from 11-20 also Amana) and asks Mahi to adjust Compass; Rory, Cameron Hughes, William or Isaac Dann acknowledges and confirms. Since 11-04 Rory answers "will do" within minutes and usually confirms done same day, though confirmation sometimes lags 1-3 hours. GCC chased missing confirmations on 09-22, 10-07, 10-09, 10-13; none seen on 10-21, 10-27, 10-29, 12-01.
 Next: Rory/ops to confirm the 10-21 gold and silver adjustment and the 10-09 2,572 oz Finalto gold adjustment to Layan; confirm each adjustment in thread same day.
-Refs: https://mahifx.slack.com/archives/C09PNC1MFAA/p1786976522444999 https://mahifx.slack.com/archives/C09PNC1MFAA/p1793117803222009 https://mahifx.slack.com/archives/C09PNC1MFAA/p1796829913378039 https://mahifx.slack.com/archives/C09PNC1MFAA/p1797001692368399
+Refs: https://mahifx.slack.com/archives/C09PNC1MFAA/p1786976522444999 https://mahifx.slack.com/archives/C09PNC1MFAA/p1793117803222009 https://mahifx.slack.com/archives/C09PNC1MFAA/p1796829913378039 https://mahifx.slack.com/archives/C09PNC1MFAA/p1797261351016169
 
 
 ### cmc-lp — CMC market data and order connections
@@ -180,11 +180,6 @@ Refs: https://mahifx.slack.com/archives/C09QS1NUA80/p1788519496962869 https://ma
 status: closed · since: 2026-11-02 · last: 2026-11-02 · closed: 2026-12-04
 State: No activity since 11-02; assumed resolved. Will Carter's XAU-PERP demo test used a live account and hit live LMAX (~$5.5k lost, PnL waiver asked); books flattened, tag added to partyToTradeTypeMapping, fixed 17:18 UTC.
 Refs: https://mahifx.slack.com/archives/C09PNC1MFAA/p1793637180588499 https://mahifx.slack.com/archives/C09QS1NUA80/p1793639896746729
-
-### finalto-tag-blacklist — 2026-10-27 tag 4004532 blacklist rejects
-status: closed · since: 2026-10-27 · last: 2026-10-28 · closed: 2026-11-30
-State: No activity since 10-28; assumed resolved. Isaac Dann's blacklist change briefly blocked the client at Finalto (~12:34-12:50 UTC 10-27), then was scoped to hedgers and reverted; Youssef said "keep as is".
-Refs: https://mahifx.slack.com/archives/C09PNC1MFAA/p1793100261800059 https://mahifx.slack.com/archives/C09PNC1MFAA/p1793105234041459 https://mahifx.slack.com/archives/C09QS1NUA80/p1793105896213549 https://mahifx.slack.com/archives/C09PNC1MFAA/p1793223520570629
 
 ## Arc
 - 2026-04-23 — CFD internalisation go-live list proposed; live 2026-05-07
