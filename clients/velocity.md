@@ -15,15 +15,20 @@ contacts:
   - {name: "Richard Holman", role: "Velocity principal: pricing/hedging policy, commercial terms, prospect flow"}
   - {name: "Russell Hewson", role: "Velocity: sim data requests, Echo login"}
   - {name: "Liv Mottershead", role: "Velocity, joined Richard's team 2026-07", confidence: low}
-last_catchup: 2026-12-14T08:16:27Z
+last_catchup: 2026-12-15T08:11:55Z
 status: active
 ---
 ## Now
-12-11 Compass 26.4 upgrade rolled out over the weekend (CHG-2612-C6M3), verifying until 12-16.
 12-11/13 Compass 26.4 upgrade live, verifying to 12-16. 12-10 the tag-level LR off-market fill (885Z66109DA2) is fixed: Will C gave FX a much bigger tag allowance and relaxed the FX throttle; Richard asked to exclude USD from LR (declined, loose tag profile offered) and expects to give the client something back. 12-09 Dan asked to move tag 911 A to Prem; Denny said hold off for more data. Celer FX tags 1067 Prem / 1068 A, USDCHF/USDJPY to follow.
 12-01 Mahi asked Dan for data on a new FX hedging client; Velocity says most wanted FX SI tags are internal/hedge tags and cannot be added. November value-add report in review: Will C and Denny settling on net book PnL plus a volume counterfactual. Fractional XAU on Mahi A still needs a client adapter fix (UAT).
 
 ## Streams
+
+### client-tooling — Access, reports and self-serve requests
+status: open · since: 2026-08-19 · last: 2026-12-14
+State: 12-14 Dan (11:21 UTC) found the yield profile Group By time-in-force only picks up IOC for a client trading market FOK and IOC (TIF is in the CSV); Denny will look. 12-14 evening Daria asked whether no Z40ZAR volume is expected (daily-checks flag); Will C: the client has stopped trading but may return; flag added that no volume some days is expected, review in 3 months. 12-09 Dan asked if yield profile templates can be saved; Denny: closest is saving a yield profile link with the Group By columns and filters. 11-17 dashboard config now loads in a few seconds (Denny); Liam to close Zendesk 23803. 11-12 Dan asked for hourly PnL emails; 11-10 for more classification lookbacks and a ClientId yield-profile column. 11-07 admin server replacement done (CHG-2611-JBJV); MySQL replica rebuild and S3 allowlist removal remain. 11-06 Dan's second markouts set unanswered.
+Next: Denny: fix/answer TIF grouping in yield profiles. Liam: close Zendesk 23803 if dashboard stays fine. Denny: classification lookback options and ClientId column; answer on hourly PnL email. Mahi: average LP spreads by timezone for Dan; answer on sub-tag column and Dan's second markouts set. Inald: Beeks reclaim of old admin box.
+Refs: https://mahifx.slack.com/archives/C05NB72AGR2/p1787118553763069 https://mahifx.slack.com/archives/C05NB72AGR2/p1792064490877339 https://mahifx.slack.com/archives/C05NB72AGR2/p1797247280329919 https://mahifx.slack.com/archives/CPDS0M2KF/p1794913394258619
 
 ### compass-26-4-upgrade — Compass 26.4 release to Velocity's environment
 status: open · since: 2026-12-11 · last: 2026-12-11
@@ -42,12 +47,6 @@ status: open · since: 2026-08-21 · last: 2026-12-09
 State: 12-09 Dan asked to upgrade tag 911 (feed A, client wants tighter pricing) to Prem; Denny (09:39) said volume dropped during the soft weeks, this week looks sharp, hold off until more data; Dan (10:00) will tell the client more data is needed, and asked whether the APAC retail broker behind it has added clients (it does not send sub tags). 12-08 Celer flow: Dan asked if it is only EURUSD/AUDUSD/GBPUSD; Denny asked if live on those, Dan said they were switched on last week then reverted to original pricing after something went wrong; Denny proposed letting EURUSD/AUDUSD/GBPUSD flow build, then adding USDCHF and USDJPY (yield profiles look ok); tags confirmed 1068 A / 1067 PREM. 11-18 Celer select clients switched on the A feed (FX only; Prem tag 1067, A tag 1068, expect 1068; Zendesk 23854); Denny asked for FX majors only, Dan's subscriptions trimmed to 9 pairs after one tag traded USDZAR to the street. 11-16 Will C: Mahi scores each dataset at tradable spread net of hedge, re-checks at one and two weeks live, and gives a Prem, A or not-yet call. 11-11 prospect dataset re-run: Denny +$85.15/M vs Dan's $125.85; unanswered. 11-03 six contra tags for the A feed posted, no reply. Hantec asked for 500oz TOB (09-16); decision not yet communicated.
 Next: Denny: compare Celer live yield profiles vs sim. Mahi: answer Dan on $125.85 vs $85.15. Client: which dataset maps to which tag, whether 1034/371/372/367/1090 gave data. Mahi: assess the six contra tags for A feed. Mahi: reply on the 500oz TOB request; run SB1 FX sim.
 Refs: https://mahifx.slack.com/archives/C05NB72AGR2/p1787309743078989 https://mahifx.slack.com/archives/C05NB72AGR2/p1792062011672689 https://mahifx.slack.com/archives/C05NB72AGR2/p1796809146677239 https://mahifx.slack.com/archives/C05NB72AGR2/p1796810414613069
-
-### client-tooling — Access, reports and self-serve requests
-status: open · since: 2026-08-19 · last: 2026-12-09
-State: 12-09 Dan asked if yield profile templates can be saved; Denny: closest is saving a yield profile link with the Group By columns and filters. 11-17 dashboard config now loads in a few seconds (Denny); Liam to close Zendesk 23803. 11-12 Dan asked for hourly PnL emails; 11-10 for more classification lookbacks and a ClientId yield-profile column. 11-07 admin server replacement done (CHG-2611-JBJV); MySQL replica rebuild and S3 allowlist removal remain. 11-06 Dan's second markouts set unanswered.
-Next: Liam: close Zendesk 23803 if dashboard stays fine. Denny: classification lookback options and ClientId column; answer on hourly PnL email. Mahi: average LP spreads by timezone for Dan; answer on sub-tag column and Dan's second markouts set. Inald: Beeks reclaim of old admin box.
-Refs: https://mahifx.slack.com/archives/C05NB72AGR2/p1787118553763069 https://mahifx.slack.com/archives/C05NB72AGR2/p1792064490877339 https://mahifx.slack.com/archives/C05NB72AGR2/p1796816543507189 https://mahifx.slack.com/archives/CPDS0M2KF/p1794913394258619
 
 ### tag-1107-sng — 1107Z5B99B3A0: hourly SNG reversal flow, winning more of it
 status: open · since: 2026-11-27 · last: 2026-12-02
@@ -151,26 +150,25 @@ State: Downgraded to watching 2026-11-20 (no activity since 10-20). 10-20 Will C
 Next: Will D: data-backed PnL effect at different price levels; fix hedger-vs-interest race.
 Refs: https://mahifx.slack.com/archives/CPDS0M2KF/p1787071381197089 https://mahifx.slack.com/archives/CPDS0M2KF/p1790693863681659 https://mahifx.slack.com/archives/CPDS0M2KF/p1792060203147839 https://mahifx.slack.com/archives/CPDS0M2KF/p1792480630454159
 
-### hedge-lps — Hedging LP set (Argamon, Virtu, ZZ, Kama, others)
-status: watching · since: 2026-08-26 · last: 2026-10-15
-State: Downgraded to watching 2026-11-16 (no activity since 10-15). Argamon, ZZ, SGX/Edgewater in hedging; Virtu (to replace Kama) still being configured by the client. Kama on its institutional channel since 10-02. 10-15 client asked to cut ~16 price layers on hedge LP sessions; Will D agreed to cut to 5.
-Next: Mahi: apply 5-layer cut on hedge sessions. Client: Virtu ready-to-test notice; decision on VELBINT099HS (left live). Mahi: move hedge weight off Kama where possible.
-Refs: https://mahifx.slack.com/archives/C05NB72AGR2/p1787725457576859 https://mahifx.slack.com/archives/C05NB72AGR2/p1789653498837279 https://mahifx.slack.com/archives/C05NB72AGR2/p1792079679596159
-
 ### last-look-slack — Last-look retry and passing client slack back
 status: closed · since: 2026-10-26 · last: 2026-10-29 · closed: 2026-12-01
-State: Closed: no activity since 10-29; assumed resolved. Last look cancels only sharp flow (1133 fill rate ~67%).
+State: Closed: no activity since 10-29; assumed resolved. 
 Refs: https://mahifx.slack.com/archives/C05NB72AGR2/p1793032599037739 https://mahifx.slack.com/archives/C05NB72AGR2/p1793033048353429 https://mahifx.slack.com/archives/C05NB72AGR2/p1793290667230129
 
 ### hedger-reliability — Hedger switched off or crashing
 status: closed · since: 2026-09-04 · last: 2026-10-01 · closed: 2026-12-01
-State: Closed: no activity since 10-01; assumed resolved. Hybrid hedger off (09-04), crashed 09-11 and 10-01.
+State: Closed: no activity since 10-01; assumed resolved.
 Refs: https://mahifx.slack.com/archives/CPDS0M2KF/p1788525147002129 https://mahifx.slack.com/archives/CPDS0M2KF/p1790871377514399
 
 ### metals-break-firm — Gold firm in the metals break off ZZ alone
 status: closed · since: 2026-11-08 · last: 2026-11-09 · closed: 2026-12-10
-State: Closed: no activity since 11-09; assumed resolved. 11-08 CP 460 sold 71 oz XAUUSD into a firm price during the metals break (ZZ streamed firm ticks alone; ~$400 loss); fix was a forced indicative timetable over 17:00-18:00 NY.
+State: Closed: no activity since 11-09; assumed resolved. Fixed by a forced indicative timetable over 17:00-18:00 NY.
 Refs: https://mahifx.slack.com/archives/C05NB72AGR2/p1794181586979739 https://mahifx.slack.com/archives/CPDS0M2KF/p1794187744710969
+
+### hedge-lps — Hedging LP set (Argamon, Virtu, ZZ, Kama, others)
+status: closed · since: 2026-08-26 · last: 2026-10-15 · closed: 2026-12-15
+State: Closed 2026-12-15: no activity since 10-15; assumed resolved. Argamon, ZZ, SGX/Edgewater in hedging; Virtu (to replace Kama) was still being configured. 10-15 client asked to cut ~16 price layers on hedge LP sessions; Will D agreed to cut to 5.
+Refs: https://mahifx.slack.com/archives/C05NB72AGR2/p1787725457576859 https://mahifx.slack.com/archives/C05NB72AGR2/p1789653498837279 https://mahifx.slack.com/archives/C05NB72AGR2/p1792079679596159
 
 ## Arc
 - 2026-01-06 — Contract signed (re-papered 12 Jan), Compass + Echo pilot, $20k minimum plus 50% PnL share
