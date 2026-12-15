@@ -17,13 +17,14 @@ contacts:
   - {name: "Umar Bin Aziz", role: "client ops; execution/pricing incident reporting, needs execution-rule-editor write access", confidence: low}
   - {name: "Clarice Frost", role: "overnight ops (startrader.com)", confidence: low}
   - {name: "Allan Maira", role: "overnight ops (startrader.com)", confidence: low}
-last_catchup: 2026-12-14T08:16:26Z
+last_catchup: 2026-12-15T08:12:30Z
 status: active
 ---
 
 ## Now
 Relationship still fragile after four September incidents (Andrew Morgan promised an improvement review); pricing latency healthy since adaptive was cut 22 Sep, but pricer split, Aeron/CEP fixes and BMSL changes are outstanding. RBF (FINPRIME) white-label is switched off by StarPrime (parent-group politics, no restart date) while Mahi's Stream2 logon attempts still raise false alerts.
 4 Dec NFP cost XAUUSD skew -$75/M on the print (network-wide pattern, skew effectively uncapped on some rules). Day-to-day: Samin's NOP/market edits and hedger restarts, XAG on SI, tag-blacklist problems, and position adjustments; 12 Nov SPXUSD orders rejected under the 0.1 minimum size; 16 Nov UK100 retail quotes filtered at StarPrime hub (kept on Velocity); B_CLIENTS_TIER3 channel set up and test-traded 19 Nov.
+15 Dec PPI: Samin asked for AFLOW rules in broker mode around the release. Index chop on the INST pricers found 14 Dec.
 Samin wants a redundant Compass instance (pricing owed) and is pitching Compass to the parent group; arb hedger now honours position limits (29 Oct).
 
 ## Streams
@@ -33,6 +34,18 @@ status: open · since: 2026-08-17 · last: 2026-12-14
 State: Samin updates NOP limits and execution markets most days (FINIOR/FINALTO most recently; FINALTO again 30 Nov, restart actioned by Isaac Dann within 6 min) and asks Mahi to restart the SI and ARB hedgers by hand; Mahi (Isaac, Shyam Hari, Rory King) restarts within minutes. The XAUUSD ISPRIME limit is hedging.rules.execution.maximumMarketPosition (not dynamic). The arb hedger honours NOP limits, and since 29 Oct Isaac's fix makes it enforce maximumMarketPosition; the XAU arb gates were loosened 30 Oct as an A/B test. A 27 Oct hybridHedgerSI1 crash came from a backstop buy at a venue at its position cap. XAG went live on SI 19 Oct; on 10 Nov ISPRIME was removed from the XAGUSD SI/ARB markets and Nathan Burch removed two ISPRIME_VIP LP-reducing rules and emptied the Cannon whitelists. LP positions are realigned through paired maker/distribution adjustments after Alison Koay sends StarPrime snapshots (routinely done by Shyam, Daria or Isaac within 10-45 min; 23 Nov XAUUSD ISPRIME_VIP +712 and 25 Nov +835 still unconfirmed). On 3 Dec Alison Koay asked to remove maker FINIOR_CAPITAL from the SI and ARB hedgers; Daria removed it from the XAUUSD execution markets and restarted the SI arb, but an order still routed there at 06:38 UTC because an override on the hybrid hedger was missed, and Daria restarted the hybrid with FINIOR_CAPITAL removed (07:32 UTC, Alison acknowledged). On 23 Nov Isaac said arbHedgerSI1 being off was unintended and he would switch it on; Samin wants EURUSD turned on for SI (ready). On 4 Dec Samin asked for three more hedger restarts after ISPRIME NOP changes (Rory King restarted both within 2-3 min on the last), and Alison Koay asked for EURUSD maker and distribution adjustments (ISPRIME_VIP 2,985,000, EDGEWATER 96,927,000) which Isaac Dann actioned in 7 min; Samin then clarified the ISPRIME adjustment belongs on ISPRIME_RETAIL, not ISPRIME_VIP, and it is not visible whether the adjustment was corrected. On 10 Dec Alison asked for an XAUUSD ISPRIME_VIP 2,042 maker and distribution adjustment; Daria Horton confirmed it done in 32 min. On 14 Dec Alison asked for an XAUUSD EDGEWATER -643 maker and distribution adjustment; Daria Horton confirmed it done in 11 min.
 Next: Mahi to confirm the 4 Dec EURUSD ISPRIME adjustment went on ISPRIME_RETAIL as Samin clarified; Mahi to confirm Alison's 23 Nov ISPRIME_VIP +712 and 25 Nov +835 adjustments (maker and distribution) are done; Isaac Dann to confirm arbHedgerSI1 is back on; enable EURUSD on SI; Isaac Dann to keep monitoring the arb A/B test and roll back if edge drops below -3 $/M; Samin to decide whether to switch the arb hedger back on now it respects position limits; Will Carter owes Samin an answer on SI revenue-share mechanics; dev fix so the backstop skips a venue at its position cap; arb LP position reduction still wanted.
 Refs: https://mahifx.slack.com/archives/C096422RPKK/p1786973579898989 https://mahifx.slack.com/archives/C096422RPKK/p1796191916193149 https://mahifx.slack.com/archives/C096422RPKK/p1796381865201489 https://mahifx.slack.com/archives/C096422RPKK/p1797227052854399
+
+### news-brokering — Client switching to broker mode around news
+status: open · since: 2026-09-04 · last: 2026-12-15
+State: On 4 Sep (NFP) Samin switched all execution rules to broker with top-ups on, shifting about 92k VaR into the SI book and an over-hedge swing of about -23k that finished positive after risk was cleared; Isaac Dann's RCA notes Samin knows to turn top-ups off. He switched to broker again on 11 Sep (about $6k, without top-ups) and on 2 Oct (about +$1k), against Mahi's advice, because the exposure is outside his risk appetite; Will Carter noted he was going to broker mode into NFP again on 6 Nov. On 15 Dec (PPI) Samin, away from desk, asked Mahi to move the AFLOW execution rules to broker mode with top-ups off (except the arbitrageurs rule) and reverse them 2-3 minutes after the news, with Alison Koay to remind Mahi near the release; Nathan Burch offered to switch now or nearer the release and Samin chose closer to PPI. A news-specific broker rule is not currently possible.
+Next: Mahi (Nathan Burch) to switch AFLOW rules to broker/top-ups off shortly before the PPI release and reverse 2-3 minutes after; check the outcome of the 6 Nov NFP broker-mode run.
+Refs: https://mahifx.slack.com/archives/C095MJHC68J/p1788535241170629 https://mahifx.slack.com/archives/C096422RPKK/p1797315102152929 https://mahifx.slack.com/archives/C096422RPKK/p1797320983961949
+
+### inst-index-chop — Index price chop on institutional pricers
+status: open · since: 2026-12-14 · last: 2026-12-14
+State: During 26.4 release verification (CHG-2612-C6M3) Liam Cordelle found published prices on the INST pricers (CLIENT_PRICE_INST_LDN / INST_AGG) varying far more than their LPs: median variation Sun 22:00Z to Mon 10:00Z was 188 $/M on NDXUSD (25 the week before) and 58 on G30EUR (11). Not release related; NDXUSD INST daily medians were already 162 on 30 Nov, 296 on 8 Dec, 200 on 9 Dec, while LPs and CLIENT_PRICE_LDN were calmer.
+Next: someone to investigate INST index pricing (/price-variation-health on those markets is the suggested start); no owner named.
+Refs: https://mahifx.slack.com/archives/C095MJHC68J/p1797245040455649
 
 ### compass-26-4-upgrade — Compass 26.4 upgrade over the 12-13 Dec weekend
 status: open · since: 2026-12-11 · last: 2026-12-13
@@ -105,12 +118,6 @@ status: watching · since: 2026-10-29 · last: 2026-11-12
 State: No activity since 12 Nov; downgraded to watching, group meeting outcome not seen. On a 29 Oct call Samin said he is pitching Mahi to the parent group and meets its head in a few weeks. Will Carter notes Samin is winning business from other brokers, has a few things needing explanation, and is asking how optimal pricing is now. Isaac Dann is looking at Insti-optimised FI options. On 12 Nov Bonnie Cassidy shared a trade-press article on StarPrime collaborating with HedgX on institutional risk and dealing capabilities (no discussion).
 Next: Isaac Dann to report on Insti-optimised FI options; support Samin ahead of the group meeting.
 Refs: https://mahifx.slack.com/archives/C095MJHC68J/p1793280003814629 https://mahifx.slack.com/archives/C095MJHC68J/p1793280096631609 https://mahifx.slack.com/archives/C095MJHC68J/p1794477948268379
-
-### news-brokering — Client switching to broker mode around news
-status: watching · since: 2026-09-04 · last: 2026-11-06
-State: No activity since 6 Nov; downgraded to watching. On 4 Sep (NFP) Samin switched all execution rules to broker with top-ups on, shifting about 92k VaR into the SI book and an over-hedge swing of about -23k that finished positive after risk was cleared; Isaac Dann's RCA notes Samin knows to turn top-ups off. He switched to broker again on 11 Sep (about $6k, without top-ups) and on 2 Oct (about +$1k), against Mahi's advice, because the exposure is outside his risk appetite. On 6 Nov Will Carter noted he was going to broker mode into NFP again. A news-specific broker rule is not currently possible.
-Next: check the 6 Nov NFP broker-mode outcome and whether top-ups were off.
-Refs: https://mahifx.slack.com/archives/C095MJHC68J/p1788535241170629 https://mahifx.slack.com/archives/C095MJHC68J/p1790944325652239 https://mahifx.slack.com/archives/C095MJHC68J/p1793969493568759
 
 ### xau-pricing-config — XAUUSD reference pricing and config-change process
 status: watching · since: 2026-08-19 · last: 2026-10-26
