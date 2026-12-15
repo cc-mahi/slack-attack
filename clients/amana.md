@@ -19,7 +19,7 @@ contacts:
   - {name: "Andreas Kleanthous / Mohamad Malkani / Rafik Mansour", role: "ops: futures notices", confidence: low}
   - {name: "Omar Maatouk", role: "ops: pricing / hedging config, LP NOP", confidence: low}
   - {name: "Ali Wehbe / Ahmad Hashem", role: "ops: energy futures specs, reject reports", confidence: low}
-last_catchup: 2026-12-14T08:12:58Z
+last_catchup: 2026-12-15T08:14:00Z
 status: active
 ---
 ## Now
@@ -29,6 +29,11 @@ CMC is rejecting crypto hedge orders: BTC/ADA/SOL small-clip rejects 12-11, then
 
 ## Streams
 
+### uk100-leftover — UK100 min/step and small A CFD House leftover
+status: open · since: 2026-12-14 · last: 2026-12-14
+State: 12-14 Masri asked if UK100 min and increment are 0.01 (A CFD House exposure showed -0.02 and -0.0138). Shyam: LP hedges go in at min/step 0.01, but client orders accept up to 8 decimals; the -0.0138 is one open client buy from 28 Oct, so the house keeps a small leftover after hedging (now short 0.0338 lots, about GBP 370 notional).
+Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1797281079764319 https://mahifx.slack.com/archives/C08SYSMP0EB/p1797282054389729
+
 ### subtag-exec-rules — Execution rules keyed on client subtag
 status: open · since: 2026-12-14 · last: 2026-12-14
 State: 12-14 Nikos asked for Manual Broker Selection Rule conditions on client subtag (login 8008930, tag 1100329, difficult flow). Rory: not possible that way; Amana could send 8008930_1100329 as the counterparty tag to split by subtag, he will check for a concatenation option. Nikos: that would make yield profiles hard to use. Relates to client-tag-passthru.
@@ -36,10 +41,10 @@ Next: Rory to review whether Mahi can concatenate or otherwise rule on the subta
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1797234248543059 https://mahifx.slack.com/archives/C08SYSMP0EB/p1797234592821029
 
 ### crypto-hedger-cmc-stops — Crypto hedger rejects at CMC (IoC cancels, size limits)
-status: open · since: 2026-12-05 · last: 2026-12-13
-State: 12-13 DOGUSD hedge IOC limits at CMC's quoted offer (~109k DOGE, 150k displayed) are rejected 'Order rejected Price'; since 12-12 09:10Z every order of 100k+ (5,000+) rejected, none filled, while BTC/ETH fill at far larger size; Justin reads it as a CMC DOGE size limit and told Amana's NOC to ask CMC (they had already, awaiting reply). 12-11 CMC emailed Amana that small BTC clips in quick succession cause rejections (accounts 39001083, 20139746, 20150074, 30009094); Rory offered an order-rate cap or larger minimum, markouts for the flow look fine; ADAUSD/SOLUSD limit rejects ('Boundary') too, Cameron Hughes offered 2000ms between attempts (was 500ms), Nikos said leave it for now. 12-11 XBTUSD hedger rejects hit 72% (CMC cancels with only '58=Execution'); no Centroid throttling. 12-05 hybridHedgerCrypto1 stopped twice on CMC timeouts.
+status: open · since: 2026-12-05 · last: 2026-12-14
+State: 12-14 Karen flagged many BTCUSD rejects at CMC; Nikos: nothing to do except add more LPs, changing ticket size would affect PnL, and the rejections just force a longer internalisation window, which he does not mind. 12-13 DOGUSD hedge IOC limits at CMC's quoted offer (~109k DOGE, 150k displayed) are rejected 'Order rejected Price'; since 12-12 09:10Z every order of 100k+ (5,000+) rejected, none filled, while BTC/ETH fill at far larger size; Justin reads it as a CMC DOGE size limit and told Amana's NOC to ask CMC (they had already, awaiting reply). 12-11 CMC emailed Amana that small BTC clips in quick succession cause rejections (accounts 39001083, 20139746, 20150074, 30009094); Rory offered an order-rate cap or larger minimum, markouts for the flow look fine; ADAUSD/SOLUSD limit rejects ('Boundary') too, Cameron Hughes offered 2000ms between attempts (was 500ms), Nikos said leave it for now. 12-11 XBTUSD hedger rejects hit 72% (CMC cancels with only '58=Execution'); no Centroid throttling. 12-05 hybridHedgerCrypto1 stopped twice on CMC timeouts.
 Next: Amana to get CMC's answer on the DOGE size limit and the 58=Execution reason; Nikos adding crypto liquidity (GCEX hedging?); Muhammad's question on other crypto LPs open; decide weekend breach-limit override and P&L write-up.
-Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1796961239145959 https://mahifx.slack.com/archives/C08SYSMP0EB/p1797135312825659
+Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1796961239145959 https://mahifx.slack.com/archives/C08SYSMP0EB/p1797236886137459
 
 ### compass-26-4-upgrade — Compass 26.4 release and 12-12 reboot follow-ups
 status: open · since: 2026-12-11 · last: 2026-12-13
@@ -84,10 +89,10 @@ Next: Daria and Isaac to keep or revert each edit.
 Refs: https://mahifx.slack.com/archives/C08T42TMKU3/p1796910950599769 https://mahifx.slack.com/archives/C08T42TMKU3/p1796910950266209
 
 ### futures-expiry-recs — Futures rolls, expiries and position adjustments
-status: open · since: 2026-08-17 · last: 2026-12-09
-State: 12-09 Masri asked for an internal position adjustment on XAUUSD (IG_Centroid +3000 / LMAX_Centroid -3000 at 3753.93); Nikos asked him to confirm book and instrument. 12-06 Mohamad Malkani gave notice that SM7H and NG7G start 12-07, to be activated after EOD. 11-25 GC6Z/SI6Z settlement flattened; BrentOil7H started 11-27. Amana posts expiry/start notices; Mahi zeroes positions at EOD and re-subscribes new contracts.
+status: open · since: 2026-08-17 · last: 2026-12-14
+State: 12-14 Mohamad Malkani gave notice that MiniDow7H, DJ7H, E-MiniSP7H, Nasdaq7H, Russell7H, FT7H and DX7H start 12-15, to be activated after EOD; Shyam acknowledged. 12-09 Masri asked for an internal position adjustment on XAUUSD (IG_Centroid +3000 / LMAX_Centroid -3000 at 3753.93); Nikos asked him to confirm book and instrument. 12-06 Mohamad Malkani gave notice that SM7H and NG7G start 12-07, to be activated after EOD. 11-25 GC6Z/SI6Z settlement flattened; BrentOil7H started 11-27. Amana posts expiry/start notices; Mahi zeroes positions at EOD and re-subscribes new contracts.
 Next: Mahi to action the 12-09 XAUUSD adjustment once Amana confirms the book; Mahi to check futures contract rolls are fully remapped at EOD; Daria to confirm CrudeOilG7 is live.
-Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1786993422025149 https://mahifx.slack.com/archives/C08SYSMP0EB/p1796799893952749
+Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1786993422025149 https://mahifx.slack.com/archives/C08SYSMP0EB/p1797281735405909
 
 ### cp-39001415-lr — Counterparty LR for a bursty XAUUSD client (39001415)
 status: open · since: 2026-11-17 · last: 2026-12-09
@@ -197,7 +202,7 @@ Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1795507614464439
 
 ### crude-futures-pricing — Crude oil futures price missing from CMC, switch to IG
 status: closed · since: 2026-12-02 · last: 2026-12-04 · closed: 2026-12-14
-State: No activity since 12-04; IG now prices all energies as a CMC backup (mapping findings from Kate/Rory unconfirmed).
+State: Quiet since 12-04; assumed resolved.
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1796379483435759
 
 ### dashboard-releases — Dashboard deploys and fixes
@@ -207,32 +212,32 @@ Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1794175624367319
 
 ### fx-hedge-pool-nop — FX exotic hedging pool, NOP and hedger stalls
 status: closed · since: 2026-11-10 · last: 2026-11-13 · closed: 2026-12-14
-State: No activity since 11-13; assumed resolved (LMAX for all FX, 5M NOP on MXN/TRY; open 50k clip question and max-spread alert unconfirmed).
+State: Quiet since 11-13; assumed resolved.
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1794546126185519
 
 ### spread-widening-check — Is the illiquid-hours spread widening still enabled?
 status: closed · since: 2026-11-11 · last: 2026-11-11 · closed: 2026-12-14
-State: No activity since 11-11; assumed resolved (Nikos's question on whether widening and its cap are still on was never answered in-window).
+State: Quiet since 11-11; assumed resolved.
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1794384343189959
 
 ### xpt-xpd-exposure — XPT/XPD A-book exposure stuck (hedger blocked)
 status: closed · since: 2026-11-11 · last: 2026-11-11 · closed: 2026-12-14
-State: No activity since 11-11; cleared that day with a separate XPD/XPT hedging profile (blocked-hedger alerting ask unconfirmed).
+State: Quiet since 11-11; assumed resolved.
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1794400320702809
 
 ### maint-window-move — Moving the weekly maintenance window to Sunday
 status: closed · since: 2026-12-06 · last: 2026-12-10 · closed: 2026-12-11
-State: 12-10 Karen kept the weekly window at Sat 3-4pm DXB (11:00-12:00 UTC) with Mahi support, Mahi sessions down the full hour; Rory confirmed no change this weekend.
+State: 12-10 Karen kept the weekly window at Sat 3-4pm DXB (11:00-12:00 UTC)
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1796911009671609
 
 ### dax-spread-vs-cmc — DAXFUT-Z spread wider than CMC
 status: closed · since: 2026-11-10 · last: 2026-11-10 · closed: 2026-12-11
-State: Nikos said Mahi's DAXFUT-Z client spread is wider than CMC (11-10). No activity since; assumed resolved.
+State: Nikos said Mahi's DAXFUT-Z client spread is wider than CMC (11-10).
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1794297567238929
 
 ### btc-rate-limit-rejects — BTCUSD rate-limit rejects for one account (39000697)
 status: closed · since: 2026-12-03 · last: 2026-12-03 · closed: 2026-12-09
-State: No activity since 12-03; answered (150 orders/s per counterparty limit, one account spamming.
+State: Quiet since 12-03; assumed resolved.
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1796277093709449
 
 ### hedger-swapfree1-down — hybridHedgerSwapfree1 down (PagerDuty)
@@ -242,58 +247,53 @@ Refs: https://mahifx.slack.com/archives/C08T42TMKU3/p1796228132903929
 
 ### gold-hedger-params — Gold B-book hedge/unhedge parameters
 status: closed · since: 2026-11-18 · last: 2026-11-18 · closed: 2026-12-09
-State: No activity since 11-18; answered (hedge above ~15-18M USD XAU notional, unhedge on LP.
+State: Quiet since 11-18; assumed resolved.
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1795016416372829
 
 ### ng-depth-feed — Natgas client depth (TOB only) on the light feed
 status: closed · since: 2026-11-06 · last: 2026-11-06 · closed: 2026-12-09
-State: No activity since 11-06; assumed resolved (CHG-2611-JMEA full client depth set for 11-07, no.
+State: Quiet since 11-06; assumed resolved.
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1793981700994789
 
 ### manual-intervention — Manual risk transfers and desk processes
 status: closed · since: 2026-11-04 · last: 2026-11-05 · closed: 2026-12-09
-State: No activity since 11-05; assumed resolved (manual risk transfer saved ~$177k on 11-04.
+State: Quiet since 11-05; assumed resolved.
 Refs: https://mahifx.slack.com/archives/C08T42TMKU3/p1793865062079869
 
 ### min-size-rejects — Below-minimum reject storms after quantity-rule changes
 status: closed · since: 2026-11-01 · last: 2026-11-04 · closed: 2026-12-09
-State: No activity since 11-04; assumed resolved (CMC crypto minimums vs rules; Nathan reverted).
+State: Quiet since 11-04; assumed resolved.
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1793747127837329
 
 ### dowusd-continuity-gap — DOWUSD price gap and continuity-pool failover
 status: closed · since: 2026-10-30 · last: 2026-11-02 · closed: 2026-12-09
-State: No activity since 11-02; assumed resolved (continuity-pool failover gap fixed by Kate.
+State: Quiet since 11-02; assumed resolved.
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1793602301837479
 
 ### fx-metals-rollout — FX B-book and XPT/XPD go-lives
 status: closed · since: 2026-09-25 · last: 2026-11-02 · closed: 2026-12-09
-State: No activity since 11-02; go-lives done (FX B-book 10-14, MXN onto SI 11-05).
+State: Quiet since 11-02; assumed resolved.
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1793632582556009
 
 ### hp-indices-energies — Indices and energies onto Mahi_A_HP
 status: closed · since: 2026-10-20 · last: 2026-10-29 · closed: 2026-12-09
-State: Quiet since 10-29; assumed resolved (indices/energies live on Mahi_A_HP from 10-20; min/step.
+State: Quiet since 10-29; assumed resolved.
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1793285687915249
 
 ### pricing-load-latency — Pricing model load and latency
 status: closed · since: 2026-08-20 · last: 2026-10-28 · closed: 2026-12-09
-State: Quiet since 10-28; assumed resolved (instrument reduction and throttle work continued in.
+State: Quiet since 10-28; assumed resolved.
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1793198412378569
 
 ### hp-gateway-precision — High-precision (HP2) gateway and quantity precision
 status: closed · since: 2026-08-13 · last: 2026-10-23 · closed: 2026-12-09
-State: Quiet since 10-23; assumed resolved (HP2 gateway 8dp live; 08-23 increment mismatch RCA.
+State: Quiet since 10-23; assumed resolved.
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1792769478527769
 
 ### outage-rcas — Outages with written RCAs
 status: closed · since: 2026-09-05 · last: 2026-10-16 · closed: 2026-12-09
-State: Quiet since 10-16; assumed resolved (09-05, 10-14, 10-16 RCAs written); later outages in.
+State: Quiet since 10-16; assumed resolved.
 Refs: https://mahifx.slack.com/archives/C08T42TMKU3/p1792168920916789
-
-### hedger-execution — Hedger partial-fill crashes and swapfree sizing
-status: closed · since: 2026-08-18 · last: 2026-09-28 · closed: 2026-11-30
-State: No activity since 09-28; assumed resolved (crash fixed 08-23; rules re-tuned 09-28).
-Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1790584111487529
 
 ### fx-bbook-roll-pnl — FX B-book PnL differs Friday close vs Sunday roll
 status: closed · since: 2026-11-09 · last: 2026-11-09 · closed: 2026-12-10
@@ -302,7 +302,7 @@ Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1794240841128049
 
 ### ibxeur-precision — IBXEUR rejections at Jump (1dp prices)
 status: closed · since: 2026-11-09 · last: 2026-11-09 · closed: 2026-12-10
-State: JUMP_CENTROID accepts only 1dp; Rory agreed a min/step size 1 config change. No activity.
+State: JUMP_CENTROID accepts only 1dp; Rory agreed a min/step size 1 config change.
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1794233939269029
 
 ## Arc
