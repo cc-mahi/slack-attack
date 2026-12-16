@@ -17,12 +17,12 @@ contacts:
   - {name: "Andri Zamroni", role: "client trading ops — algo settings/limits, yield profiles", confidence: low}
   - {name: "Mohamad Richard", role: "client — Compass/Echo user requests", confidence: low}
   - {name: "Neil Whitehead", role: "client data/tech — backtesting, MySQL/Pulse queries (older lead)", confidence: low}
-last_catchup: 2026-12-15T08:12:15Z
+last_catchup: 2026-12-16T08:15:12Z
 status: active
 ---
 
 ## Now
-2026-12-14: NQ algo orders hit a TT credit-limit reject and looped via OneZero retries until the Surya taker was disconnected (client traded manually); client wants BOLT at 3h duration, test trades 2026-12-15. Compass 27.1 went out 2026-12-13 (verification due 2026-12-15). NYC hazelcastNode OOMs at every Sunday restart: heap to 2048 MB needed before next weekend. Aurora (CME Chicago) Compass instance requested 2026-12-04, no quote sent yet.
+2026-12-14: NQ algo orders hit a TT credit-limit reject and looped via OneZero retries until the Surya taker was disconnected (client traded manually); client wants BOLT at 3h duration, test trades 2026-12-15. Compass 27.1 went out 2026-12-13 (verification due 2026-12-15). NYC hazelcastNode OOMs at every Sunday restart: heap to 2048 MB needed before next weekend. Aurora (CME Chicago) Compass instance: proposal looks good to Graeme (2026-12-15), awaiting his hosting-venue feedback.
 Open with client: revert algo cutoff to prior setting, CME early-close handling, replica-DB move, unexplained "Valutrades" LP on FEED1, Compass/Echo access requests. Moved to Indonesia entity PT Surya Anugrah Mulya (2026-11-01).
 Active broker client (LDN + NYC, Beeks-hosted): algo routing via TT and QB through OneZero; bridge-to-production quote stalled since 2026-10-12. Stopped CFD client onboarding globally (2026-09-09).
 
@@ -88,10 +88,10 @@ Next: Mahi dev looks at why rapid profile edits flood the quote queue; Shyam rep
 Refs: https://mahifx.slack.com/archives/CSLM3Q8AD/p1796844286985329
 
 ### aurora-colo-quote — Client asks for Compass in CME Aurora Chicago colocation
-status: open · since: 2026-12-04 · last: 2026-12-07
-State: Graeme Watkins emailed on 2026-12-04 that the AMB hedge fund plans to colocate in CME Aurora (Chicago): vendors by year end, deployment by end of January, March at the latest. He asked for hosting options and costs and a quote for another Compass instance with realtime CME data, fast price interface, Parquet output, execution to CQG/TT/QB and NOP limits. James Furness replied internally that Mahi is integrated directly with CME (multicast market data free, orders need an EPAM license) and that direct execution may suit better than via CQG/TT. No client-facing reply or quote seen yet.
-Next: Mahi answers Graeme and prices the Aurora instance (hosting, Compass, EPAM license) before year end.
-Refs: https://mahifx.slack.com/archives/CP7A1F8BT/p1796384501479229 https://mahifx.slack.com/archives/CP7A1F8BT/p1796626165756869
+status: open · since: 2026-12-04 · last: 2026-12-15
+State: Graeme Watkins emailed on 2026-12-04 that the AMB hedge fund plans to colocate in CME Aurora (Chicago): vendors by year end, deployment by end of January, March at the latest. He asked for hosting options and costs and a quote for another Compass instance with realtime CME data, fast price interface, Parquet output, execution to CQG/TT/QB and NOP limits. James Furness replied internally that Mahi is integrated directly with CME (multicast market data free, orders need an EPAM license) and that direct execution may suit better than via CQG/TT. On 2026-12-15 Andrew Morgan relayed internally Graeme's reply that the proposal looks good at this stage and he is waiting for feedback from hosting venues before next steps, so a proposal reached the client (the proposal itself is not in the channels read).
+Next: client reports back after hosting-venue feedback; Mahi follows up on next steps and the formal quote.
+Refs: https://mahifx.slack.com/archives/CP7A1F8BT/p1796384501479229 https://mahifx.slack.com/archives/CP7A1F8BT/p1797346077200589
 
 ### nyc-hazelcast-oom — NYC hazelcastNode OOM at weekend restart took down signalProxyTx1
 status: open · since: 2026-11-15 · last: 2026-12-06
@@ -171,9 +171,9 @@ Next: CHG-2611-68EZ and CHG-2611-E19T implemented with GRANTS copied and MySQL a
 Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1792729759993029 https://mahifx.slack.com/archives/C09HN93T0G2/p1794827657406459 https://mahifx.slack.com/archives/CP7A1F8BT/p1794909021865319 https://mahifx.slack.com/archives/C09HN93T0G2/p1794928110365059
 
 ### contract-rolls — Futures and CFD rolls announced by client
-status: watching · since: 2026-08-18 · last: 2026-11-24
-State: Client posts FYIs for rolls (USOIL, US100, gold Dec2026 to Feb2027 for AMB and Surya, latest 2026-11-24); Mahi acknowledges. Garry asked on 2026-08-18 whether symbol pricing switches automatically on a roll.
-Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1787042749088329 https://mahifx.slack.com/archives/C09HN93T0G2/p1795540286212189
+status: watching · since: 2026-08-18 · last: 2026-12-16
+State: Client posts FYIs for rolls (USOIL, US100, gold Dec2026 to Feb2027 for AMB and Surya, latest 2026-12-16: USOil Jan to Feb 2027 and US100 Dec 2026 to Mar 2027 for AMB and Surya, acknowledged by Shyam Hari); Mahi acknowledges. Garry asked on 2026-08-18 whether symbol pricing switches automatically on a roll.
+Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1787042749088329 https://mahifx.slack.com/archives/C09HN93T0G2/p1797403489888019
 
 ### algo-uat-testing — Algo config strings via TT / QB (UAT then prod)
 status: watching · since: 2026-08-19 · last: 2026-11-08
@@ -224,7 +224,7 @@ Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1789466674694669 https://ma
 
 ### algo-order-limits — Max order size limits on TT sessions
 status: closed · since: 2026-10-08 · last: 2026-10-12 · closed: 2026-12-14
-State: A 3800-lot gold reject came from a Mahi-side per-contract max; UAT limits removed 2026-10-12 and the client was to decide on prod limits. No activity since 2026-10-12; assumed resolved.
+State: UAT limits removed 2026-10-12; no activity since; assumed resolved.
 Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1791450035281399 https://mahifx.slack.com/archives/C09HN93T0G2/p1791802948207999
 
 ### bridge-commercial — Bridge to production: pricing and scope
@@ -239,22 +239,22 @@ Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1797221174600519 https://ma
 
 ### dashboard-stability — Compass dashboard and admin outages
 status: closed · since: 2026-08-17 · last: 2026-11-05 · closed: 2026-12-11
-State: closed; no open dashboard issue (last: slow NY admin page 2026-11-05, fixed by refresh).
+State: closed; no open item.
 Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1789937493122649 https://mahifx.slack.com/archives/CSLM3Q8AD/p1793838767664399 https://mahifx.slack.com/archives/CSLM3Q8AD/p1793858285175349
 
 ### xau-mini-micro-source — Client queries source of XAUUSD mini/micro pricing
 status: closed · since: 2026-11-03 · last: 2026-11-03 · closed: 2026-12-04
-State: No activity since 2026-11-03; assumed resolved (Daria Horton found no Mahi fault in the XAUUSD mini/micro pricing question).
+State: no activity since 2026-11-03; assumed resolved (no Mahi fault found).
 Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1793686895184259 https://mahifx.slack.com/archives/C09HN93T0G2/p1793689672004209
 
 ### overnight-reconnects — Overnight connection fixes
 status: closed · since: 2026-08-18 · last: 2026-10-25 · closed: 2026-12-11
-State: closed; routine out-of-hours fixes, no open item (last 2026-10-25, found fine).
+State: closed; no open item.
 Refs: https://mahifx.slack.com/archives/CSLM3Q8AD/p1787088431402609 https://mahifx.slack.com/archives/CSLM3Q8AD/p1792962970307259
 
 ### hotspot-pegged — CBOE Hotspot pegged-order integration
 status: closed · since: 2026-09-03 · last: 2026-10-05 · closed: 2026-12-07
-State: No activity since 2026-10-05; assumed dormant. Graeme asked about CBOE Hotspot (ITCH MD plus FIX); mapping text strings to pegged types on Mahi side est. 1-3 days, Andrew Morgan happy to SOW.
+State: no activity since 2026-10-05; assumed dormant (CBOE Hotspot pegged-order SOW offered).
 Refs: https://mahifx.slack.com/archives/CP7A1F8BT/p1788444927995509 https://mahifx.slack.com/archives/CP7A1F8BT/p1791206090832099
 
 ## Arc
