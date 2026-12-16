@@ -26,7 +26,7 @@ contacts:
   - {name: "Konstantinos Haitas", role: "IC; Compass/Echo access via Kyriakos, role unknown", confidence: low}
   - {name: "Marios Christofidis", role: "IC; joined 2026-09-14, role unknown", confidence: low}
   - {name: "Joshua Yiap", role: "IC; joined 2026-08-24, role unknown", confidence: low}
-last_catchup: 2026-12-15T08:13:09Z
+last_catchup: 2026-12-16T08:13:25Z
 status: active
 ---
 
@@ -36,6 +36,13 @@ Aug-Nov value-add report signed off by Isaac 1 Dec; email due first week of Dec.
 Also: ap-east-1 hazelcastNode heap (512 MB) crashed at the 4 Dec EOD restart, fix unscheduled. Open: weekend BTCUSD cancels RCA (skew hit -$110.9K), the 23 Nov cancel flurry (APN price drop), CNH secondary-hub restart unconfirmed, Toa retirement WAN cutover unconfirmed.
 
 ## Streams
+
+### lmax-orders-suspended — Suspended LMAX orders session on IC crypto NY
+status: open · since: 2026-12-15 · last: 2026-12-15
+State: Liam found while checking TLS that the LMAX orders session (fixOrders1) on IC crypto NY has not been logged on since at least 6 Dec: LMAX accepts the connection then logs out with ACCOUNT_SUSPENDED, and Mahi retries every 30s (about 2,900 rejected logons a day). Nothing is broken on Mahi's side. Will confirmed IC does not use the account, so the session can be disabled.
+Next: Liam to disable the session (no confirmation seen).
+Refs: https://mahifx.slack.com/archives/C07TZ00FK1Q/p1797331844156169 https://mahifx.slack.com/archives/C07TZ00FK1Q/p1797331931459569
+
 
 ### arb-classification-rehab — IC XBTUSD price complaint, arb tier and rehabilitation changes
 status: open · since: 2026-11-09 · last: 2026-12-14
