@@ -15,7 +15,7 @@ contacts:
   - {name: Layan, role: "GCC ops; posts daily Finalto gold fills asking Compass adjustment", confidence: low}
   - {name: Carl Tannous, role: "GCC ops; closes positions, escalates Finalto unresponsiveness", confidence: low}
   - {name: Khalil, role: "senior GCC contact above Youssef; pushed $70k compensation demand after 2026-05-15 XAGUSD incident", confidence: low}
-last_catchup: 2026-12-15T08:13:09Z
+last_catchup: 2026-12-16T08:12:08Z
 status: active
 ---
 ## Now
@@ -25,18 +25,35 @@ On 11-19 Youssef said GCC's flow looks sharp to its LPs and wants to discuss hed
 
 ## Streams
 
+### dow-futs-decimals — Finalto rejects Dow futures orders priced to 2dp
+status: open · since: 2026-12-15 · last: 2026-12-15
+State: Finalto rejected Dow futures (US30Z6) hedger orders on 12-15 around 14:35 UTC with "Price tag must not contain more than 1 decimal places" although it prices and fills GCC to 2dp; risk cleared. Rory asked GCC to confirm with Finalto whether it is Dow only or all indices; Nael is checking (Finalto asked for time, timezone and logs, which Rory supplied with a rejected and an accepted example). Meanwhile Rory changed priceFormatPipRelative for Dow futs and restarted the futs hedgers (and bounced hybrid and inst hedgers with LMAX LPR spread-cap rules) so orders go at 1dp.
+Next: Nael to relay Finalto's answer on index price precision.
+Refs: https://mahifx.slack.com/archives/C09PNC1MFAA/p1797345492044319 https://mahifx.slack.com/archives/C09PNC1MFAA/p1797347912835059
+
+### lmax-timeout-1215 — FXCubic order timeouts from LMAX disconnect
+status: open · since: 2026-12-15 · last: 2026-12-15
+State: Nael relayed FXCubic's report that LP MAHI-A timed out on two 20 oz XAUUSD buys (18:50 UTC 12-15; FXCubic marks the LP unstable for 10s). Nathan Burch traced it to LMAX: orders were sent, no response, LMAX closed the connection at 18:51:25 and on reconnect had not received them; both were cancelled on Mahi's side and LMAX orders have filled since. Nael thanked him; closed out with the client.
+Refs: https://mahifx.slack.com/archives/C09PNC1MFAA/p1797361729352529 https://mahifx.slack.com/archives/C09PNC1MFAA/p1797363379493949
+
+### layan-adjustments — Daily Finalto gold fill reports, Compass adjustment
+status: open · since: 2026-04-30 · last: 2026-12-15
+State: 12-15 AM fix (1,471 oz gold long, Finalto) posted by Nael, Rory confirmed done in 6 minutes; 12-14 AM (1,032 oz short) and PM (1,920 oz long) fixes answered "will do", no done-confirmation seen yet. Almost every weekday ~15:00 UTC (and AM fix) GCC ops (Layan, lately Nael) posts a gold fill (mostly long; occasionally short or silver) on Finalto (from 11-20 also Amana) and asks Mahi to adjust Compass; Rory, Cameron Hughes, William or Isaac Dann acknowledges and confirms, usually same day, sometimes 1-3 hours late. GCC chased missing confirmations on 09-22, 10-07, 10-09, 10-13; none seen on 10-21, 10-27, 10-29, 12-01.
+Next: Rory/ops to confirm the 10-21 gold and silver adjustment and the 10-09 2,572 oz Finalto gold adjustment to Layan; confirm each adjustment in thread same day.
+Refs: https://mahifx.slack.com/archives/C09PNC1MFAA/p1786976522444999 https://mahifx.slack.com/archives/C09PNC1MFAA/p1793117803222009 https://mahifx.slack.com/archives/C09PNC1MFAA/p1796829913378039 https://mahifx.slack.com/archives/C09PNC1MFAA/p1797331615570179
+
+### lr-700106 — LR protection for tag 700106 after 5.2k oz position
+status: open · since: 2026-12-03 · last: 2026-12-15
+State: Fed decision passed; Rory proposed to Youssef and Nael on 12-14 (700106 has paid $116/M in LR since the 3 Dec changes; LR was 100k of 250k total PnL over two weeks) a lower cap in the shape 700124 already has (Asia sessions cap 250 to 150, refill and multiplier unchanged, more in his post), noting wider pricing on deeper layers stays. GCC agreed on 12-15 with a volume multiplier of 1.5x during LDN/NY rather than 1x. 12-08 Rory: GCC up nearly 100k PnL this week, a large chunk from LR and price improvement on 700106, which is ~500M of 1.1bn weekly volume; he offered lowering LR on that tag, but Nael and Youssef want it kept through the Fed decision on 12-09. On 12-03 GCC (Nael) saw tag 700106 holding a 5.2k oz position and asked for the extra LR already applied to tag 700124 in the Asia session to be applied to 700106 immediately, to slip them if they trade it out in size. Rory (16:36 UTC): 700106 LR profile volume multiplier 2x and rate limit 100k to 50k; the channel notional cap change was reverted in favour of raising the global and per-channel LR profiles to 250 so the $/M cap binds at 250 $/M for 700106 and 100 $/M for other counterparty profiles; pricing model spreads for 3k and 5k oz up 50c as clearing that size takes about 45s. Will Carter: "Brilliant".
+On 12-04 700106 traded overnight (a 3.5k oz trade then several ~100 oz orders, sprayed across the book); Will Carter said the extra ~$20/M of LR kept the book above water for long enough (yield profiles linked in thread).
+Next: Rory to confirm the agreed 700106 LR settings are applied; keep watching flow and slippage.
+Refs: https://mahifx.slack.com/archives/C09QS1NUA80/p1796315767406059 https://mahifx.slack.com/archives/C09QS1NUA80/p1796743458312389 https://mahifx.slack.com/archives/C09QS1NUA80/p1797351803883979
+
 ### mt5-dropcopy — MT5 drop copy bridge feed down over the 12-11 weekend
 status: open · since: 2026-12-11 · last: 2026-12-14
 State: The MT5 drop copy FIX session (MahiFXMT5Bridge to GCCMT5Trades, analytics only, no effect on pricing or trading) stopped heartbeating at ~23:39 UTC Fri 12-11 and did not reconnect; Noel S flagged it internally on 12-13 as GCC-side. Nathan Burch told GCC at 21:52 UTC on 12-13 to restart it, then found it is Mahi's own bridge (Windows service "MFX MT5Bridge - GCC Brokers Trades" on the MT Prod box, stuck in "Starting" after a failed reconnect) and restarted it himself; the session is back up. Youssef, minutes before the open and unaware of this connection, asked for clarification and for confirmation that the two FIX connections he cares about were fine (Nathan confirmed both); he then asked what caused it (Nathan: lost connection to GCC's MT5 server seconds after connecting, hung while reconnecting). Nathan posted the restart steps internally for reuse.
 Next: none stated; watch for recurrence (the bridge hung on reconnect rather than retrying).
 Refs: https://mahifx.slack.com/archives/C09QS1NUA80/p1797150329339399 https://mahifx.slack.com/archives/C09PNC1MFAA/p1797201719930979
-
-### layan-adjustments — Daily Finalto gold fill reports, Compass adjustment
-status: open · since: 2026-04-30 · last: 2026-12-14
-State: 12-14: AM fix (1,032 oz gold short, Finalto) and PM fix (1,920 oz long) posted by Nael, Rory replied "will do" to each within minutes (no done-confirmation seen yet). 12-11: PM fix (2,337 oz gold long, Finalto) posted by Nael and confirmed done by Rory within 10 minutes. 12-10: AM fix (2,112 oz gold long, Finalto) and PM fix (1,757 oz long) both posted by Nael and confirmed done by Rory within 2 minutes. 12-09: AM fix (1,697 oz gold long, Finalto) acknowledged by Rory within a minute; PM fix (470 oz long) confirmed actioned by Cameron Hughes at 16:02 UTC. 12-08 AM fix confirmed done ~2.5h after posting. Almost every weekday ~15:00 UTC GCC ops (Layan, lately Nael) posts a gold long (occasionally short, sometimes silver) filled on Finalto (from 11-20 also Amana) and asks Mahi to adjust Compass; Rory, Cameron Hughes, William or Isaac Dann acknowledges and confirms. Since 11-04 Rory answers "will do" within minutes and usually confirms done same day, though confirmation sometimes lags 1-3 hours. GCC chased missing confirmations on 09-22, 10-07, 10-09, 10-13; none seen on 10-21, 10-27, 10-29, 12-01.
-Next: Rory/ops to confirm the 10-21 gold and silver adjustment and the 10-09 2,572 oz Finalto gold adjustment to Layan; confirm each adjustment in thread same day.
-Refs: https://mahifx.slack.com/archives/C09PNC1MFAA/p1786976522444999 https://mahifx.slack.com/archives/C09PNC1MFAA/p1793117803222009 https://mahifx.slack.com/archives/C09PNC1MFAA/p1796829913378039 https://mahifx.slack.com/archives/C09PNC1MFAA/p1797261351016169
-
 
 ### cmc-lp — CMC market data and order connections
 status: open · since: 2026-12-02 · last: 2026-12-07
@@ -44,19 +61,11 @@ State: On 12-07 Liam Cordelle posted CHG-2612-Z5W0 (Compass PR 208: CMC logon br
 Next: Liam to complete verify checks by 12-08 and confirm CMC logon succeeds; GCC to get CMC to confirm credentials if it still rejects.
 Refs: https://mahifx.slack.com/archives/C09PNC1MFAA/p1796169756355199 https://mahifx.slack.com/archives/C09QS1NUA80/p1796654530758639
 
-
 ### beeks-route-1208 — 2026-12-08 Beeks BGP route change dropped GCC FIX sessions
 status: open · since: 2026-12-08 · last: 2026-12-08
 State: Inald Gjoni flagged (17:23 UTC 12-08) a ~25-30s disconnect, noticed by the client: Beeks made a BGP routing change for another IP in GCC's range and an upstream carrier briefly misrouted traffic while it propagated (NOCINT-865146, CHG-2612-NRF1; change record says ~50s, executed 10:19Z). Change record verified and closed 19:06Z. Second Beeks-related drop since the 10-16 outage; no client reply seen.
 Next: Mahi to decide whether to tell Youssef beyond what the client already flagged, given the open ld-network-incident follow-up.
 Refs: https://mahifx.slack.com/archives/C09QS1NUA80/p1796750582335569 https://mahifx.slack.com/archives/C09QS1NUA80/p1796753787338569
-
-### lr-700106 — LR protection for tag 700106 after 5.2k oz position
-status: open · since: 2026-12-03 · last: 2026-12-08
-State: 12-08 Rory: GCC up nearly 100k PnL this week, a large chunk from LR and price improvement on 700106, which is ~500M of 1.1bn weekly volume; he offered lowering LR on that tag, but Nael and Youssef want it kept through the Fed decision on 12-09. On 12-03 GCC (Nael) saw tag 700106 holding a 5.2k oz position and asked for the extra LR already applied to tag 700124 in the Asia session to be applied to 700106 immediately, to slip them if they trade it out in size. Rory (16:36 UTC): 700106 LR profile volume multiplier 2x and rate limit 100k to 50k; the channel notional cap change was reverted in favour of raising the global and per-channel LR profiles to 250 so the $/M cap binds at 250 $/M for 700106 and 100 $/M for other counterparty profiles; pricing model spreads for 3k and 5k oz up 50c as clearing that size takes about 45s. Will Carter: "Brilliant".
-On 12-04 700106 traded overnight (a 3.5k oz trade then several ~100 oz orders, sprayed across the book); Will Carter said the extra ~$20/M of LR kept the book above water for long enough (yield profiles linked in thread).
-Next: revisit 700106 LR level after the 12-09 Fed decision; keep watching flow and slippage.
-Refs: https://mahifx.slack.com/archives/C09QS1NUA80/p1796315767406059 https://mahifx.slack.com/archives/C09QS1NUA80/p1796743458312389
 
 ### compass-26-4-weekend — Compass 26.4 release staged for weekend reboot (CHG-2612-FH05)
 status: open · since: 2026-12-04 · last: 2026-12-04
@@ -102,7 +111,7 @@ Refs: https://mahifx.slack.com/archives/C09QS1NUA80/p1795699496411099
 
 ### futures-contract-roll — UKOFUT-F price gap and futures month mappings
 status: open · since: 2026-10-23 · last: 2026-11-26
-State: On 11-26 01:22 UTC Carl reported UKOIL rejected: Finalto mapping UKOILH7 is LCOH7, which Finalto enabled that day but sends no prices on the Mahi session; Shyam Hari scheduled a resubscribe at the next EOD restart (a manual resubscribe would briefly drop all FINALTO pricing). Same pattern on 11-17: USOIL rejected because Finalto mapping USOILG7 (CLG7, Compass USOFUT-G) was subscribed before Finalto enabled it; Nathan Burch scheduled a resubscribe at the EOD restart and agreed GCC gives advance notice of intra-week contract openings (subscriptions only go out when the Finalto session logs on, normally the weekend restart). On 11-18 Carl flagged new silver contract SIH7, mapped to XAGFUT-H and resubscribed with CLG7. Earlier (10-23): UKOFUT-F had no price (expired LCOF6); Isaac Dann switched it to LCOF7 and proposed rolling all futures mappings (Brent, WTI, gas, metals, indices; still on 2026 contracts) so the two nearest contracts always price together; Nael agreed; needs a short Finalto gateway restart.
+State: 11-26: UKOIL rejected because Finalto mapping UKOILH7 (LCOH7) was enabled that day but sent no prices; Shyam Hari scheduled a resubscribe at the next EOD restart (a manual one drops all FINALTO pricing briefly). Same pattern 11-17 (USOILG7/CLG7, Nathan Burch resubscribed at EOD; GCC to give advance notice of intra-week contract openings) and 11-18 (new silver SIH7 mapped to XAGFUT-H). 10-23: UKOFUT-F had no price (expired LCOF6); Isaac Dann switched to LCOF7 and proposed rolling all futures mappings (still on 2026 contracts) so the two nearest contracts always price together; Nael agreed; needs a short Finalto gateway restart.
 Next: Shyam to confirm LCOH7 pricing after the 11-26 EOD restart; Nathan to confirm CLG7 and SIH7 pricing; Isaac to confirm the broader futures mapping roll is applied.
 Refs: https://mahifx.slack.com/archives/C09PNC1MFAA/p1792744200127579 https://mahifx.slack.com/archives/C09PNC1MFAA/p1794957744613579 https://mahifx.slack.com/archives/C09PNC1MFAA/p1794974329616059 https://mahifx.slack.com/archives/C09PNC1MFAA/p1795656162463219
 
@@ -150,14 +159,14 @@ Next: none stated; watch 700124.
 Refs: https://mahifx.slack.com/archives/C09QS1NUA80/p1794810189330639
 
 ### lmax-perps — LMAX perpetual futures integration (XAUUSD-PERP, BTC)
-status: open · since: 2026-09-05 · last: 2026-11-15
-State: Youssef asked on 09-05 to bring LMAX Perps (separate platform/FIX account, treated as a new LP) into Compass; Mahi needed material FIX/MD changes (deployed in the weekend maintenance window), LMAX conformance was approved by 09-16 (Justin emailed LMAX), a full release went out the weekend of 09-19/20, perps FIX/MD/hedger processes were added 09-25 to 10-01, and Youssef approved 0.1oz test trades which succeeded on 10-01. Depth widened to LMAX's full 6 layers on 10-01. On 10-09 a mapping slip was fixed and Nael's 0.1oz test hedged to LMAX_PERPS; he asked to test BTC perps next. A 10-11 weekend dry run succeeded; hybridHedgerPerps1 and arbHedgerPerps are held off via expectedBookStatus overrides (Rory to revisit the arb hedger this week), so it is not live. On the 10-20 call Rory said perps are more or less ready pending his weekend config and pricing review. On 11-02 ~16:30 UTC an XAU-PERP test on the demo server used a live account and moved PnL; see perps-test-misroute. On 11-15 Shyam Hari set hybridHedgerPerps1 expected book state to off. GCC wants a dedicated channel with wider markups and weekend LR; the Saturday 12:00-13:00 GMT+3 maintenance window is agreed because perps run 24/7.
+status: watching · since: 2026-09-05 · last: 2026-11-15
+State: No Slack activity since 11-15; downgraded to watching (hedgers held off, not live). Youssef asked 09-05 to bring LMAX Perps (separate FIX account, treated as a new LP) into Compass; conformance approved 09-16, release the weekend of 09-19/20, perps FIX/MD/hedger processes added 09-25 to 10-01, 0.1oz test trades succeeded 10-01, BTC perps test next (10-09). hybridHedgerPerps1 and arbHedgerPerps are held off via expectedBookStatus overrides (Shyam Hari set hybrid off again 11-15). On 10-20 Rory said perps were nearly ready pending his config and pricing review; 11-02 demo test misrouted to live LMAX (closed perps-test-misroute). GCC wants a dedicated channel with wider markups and weekend LR; Saturday 12:00-13:00 GMT+3 maintenance is agreed because perps run 24/7.
 Next: Rory to finish config/pricing review, hedger config, BTC-PERP pricing/test and set a go-live date; GCC to fund the perps account.
 Refs: https://mahifx.slack.com/archives/C09PNC1MFAA/p1788610242999719 https://mahifx.slack.com/archives/C09PNC1MFAA/p1790845208134599 https://mahifx.slack.com/archives/C09PNC1MFAA/p1793637180588499 https://mahifx.slack.com/archives/C09QS1NUA80/p1794782597326859
 
 ### ld-network-incident — 2026-10-16 LD networking outage
 status: watching · since: 2026-10-16 · last: 2026-10-20
-State: No Slack activity since 10-20; downgraded to watching with the standby/server-provisioning reply and provider incident report still not visible. On 10-16 at 10:31 BST Liam Cordelle told GCC of a networking incident in Mahi's LD environment and advised failing over if possible. Liam said resolved at 12:30 (GCC confirmed stable 11:55); GCC had switched flow directly to its LPs and disabled Mahi as a provider meanwhile. Nael (12:39) said the connection was down about 2 hours, called it very disappointing after a long stable run, and asked for confirmation before re-enabling Mahi. Liam confirmed at 12:40 that the hosting provider had fixed it and that incident details would follow once the provider supplies them. Youssef (10-16, forwarded 10-19) is unhappy: GCC had fallbacks but as the broker bears the consequences; he recalls being steered to Mahi/Beeks, and now prefers to provision a main and a standby server on GCC's side (ThinkHuge) with Mahi access unchanged, asking whether a standby would have let Mahi fail over. Rory confirmed it was Beeks-related; full operational review promised 10-20.
+State: No Slack activity since 10-20; downgraded to watching, with the standby/server-provisioning reply and provider incident report still not visible. 10-16 Liam Cordelle told GCC of a Beeks-related networking incident in Mahi's LD environment (resolved 12:30 BST); GCC switched flow to its LPs and disabled Mahi for ~2h. Nael called it very disappointing and asked for confirmation before re-enabling Mahi; Youssef is unhappy and prefers GCC-provisioned main and standby servers (ThinkHuge) with Mahi access unchanged, asking whether a standby would have let Mahi fail over. Rory promised a full operational review 10-20.
 Next: Rory/Liam to answer Youssef on the standby/failover and server-provisioning proposal; send the provider's incident report; confirm GCC has re-enabled Mahi.
 Refs: https://mahifx.slack.com/archives/C09PNC1MFAA/p1792143095130599 https://mahifx.slack.com/archives/C09QS1NUA80/p1792147398651509 https://mahifx.slack.com/archives/C09QS1NUA80/p1792417622069019 https://mahifx.slack.com/archives/C09QS1NUA80/p1792498517091019
 
