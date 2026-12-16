@@ -18,16 +18,23 @@ contacts:
   - {name: "Andreas Lykotrafitis", role: "Infinox trading desk (night shift) — Echo training attendee", confidence: low}
   - {name: "Andreas Kazelas", role: "Infinox trading ops — Heavy/No LR and Toxic XAUUSD requests", confidence: low}
   - {name: "Aditya", role: "Infinox product/strategy head — Mahi bridge-deal advocate; reported leaving for RCX 2026-10", confidence: low}
-last_catchup: 2026-12-15T08:14:01Z
+last_catchup: 2026-12-16T08:12:08Z
 status: active
 ---
 
 ## Now
+GER40 pricing was widened then reverted on 12-15 at Infinox's request while Mahi investigates Vantage's TOB.
 Infinox is onboarding FinPrime on its PrimeXM bridge to replace Vantage in Mahi's price pool (12-04); Sadiq owes the stream mapping and instrument list. A Compass upgrade to latest ran over the 12-04/05 weekend.
 Internally Isaac and Andrew want to pivot the stalled crypto-intro deal into a pitch that shows Infinox losing money on its crypto flow; Will's 12-04 NFP value-add (net Mahi levers $113/M) awaits the price-path check. November value-add email still needs Kate's sign-off and sending (Will 12-14); early-Jan QBR to be earmarked.
 Georgia's NAS100 spike ticks (12-09 LP indicative gap) were delivered 12-10; Vantage had ~18min NDXUSD downtime. Gold LR redesign (+$406k/month modelled) still awaits an Infinox answer; Gold3X engine fix before the US clock change is unconfirmed; routine LR / classification requests continue.
 
 ## Streams
+
+### ger40-tob-widen — GER40 pricing vs CFH benchmark
+status: open · since: 2026-12-15 · last: 2026-12-15
+State: On 12-15 Trading Ops asked Mahi to adjust GER40 pricing to match the CFH book, as the Vantage benchmark was too favourable to clients. Kate found Mahi benchmarks Vantage's 0.2 spreads and Infinox lacks the TOB tier, and at Trading Ops' request widened TOB (offered 0.4) at about 13:57 UTC. At 14:10 Georgia asked Mahi to revert all changes made, saying Infinox will revert later, and Kate agreed and is reverting. Why Vantage's TOB differs from Infinox's screenshot is still being investigated.
+Next: Kate to confirm the revert is done and finish the Vantage TOB investigation.
+Refs: https://mahifx.slack.com/archives/C022S6NL82D/p1797342054334919 https://mahifx.slack.com/archives/C022S6NL82D/p1797343853316799
 
 ### oct-value-add-report — Monthly value-add report and email (Oct, now Nov)
 status: open · since: 2026-11-17 · last: 2026-12-14
