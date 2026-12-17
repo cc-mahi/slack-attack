@@ -17,7 +17,7 @@ contacts:
   - {name: "Umar Bin Aziz", role: "client ops; execution/pricing incident reporting, needs execution-rule-editor write access", confidence: low}
   - {name: "Clarice Frost", role: "overnight ops (startrader.com)", confidence: low}
   - {name: "Allan Maira", role: "overnight ops (startrader.com)", confidence: low}
-last_catchup: 2026-12-16T08:12:23Z
+last_catchup: 2026-12-17T08:14:17Z
 status: active
 ---
 
@@ -30,16 +30,22 @@ Samin wants a redundant Compass instance (pricing owed) and is pitching Compass 
 ## Streams
 
 ### si-hedging — SI model, hedger NOP restarts and LP position reconciliation
-status: open · since: 2026-08-17 · last: 2026-12-16
-State: Samin updates NOP limits and execution markets most days (FINIOR/FINALTO most recently; FINALTO again 30 Nov, restart actioned by Isaac Dann within 6 min) and asks Mahi to restart the SI and ARB hedgers by hand; Mahi (Isaac, Shyam Hari, Rory King) restarts within minutes. The XAUUSD ISPRIME limit is hedging.rules.execution.maximumMarketPosition (not dynamic). The arb hedger honours NOP limits, and since 29 Oct Isaac's fix makes it enforce maximumMarketPosition; the XAU arb gates were loosened 30 Oct as an A/B test. A 27 Oct hybridHedgerSI1 crash came from a backstop buy at a venue at its position cap. XAG went live on SI 19 Oct; on 10 Nov ISPRIME was removed from the XAGUSD SI/ARB markets and Nathan Burch removed two ISPRIME_VIP LP-reducing rules and emptied the Cannon whitelists. LP positions are realigned through paired maker/distribution adjustments after Alison Koay sends StarPrime snapshots (routinely done by Shyam, Daria or Isaac within 10-45 min; 23 Nov XAUUSD ISPRIME_VIP +712 and 25 Nov +835 still unconfirmed). On 3 Dec FINIOR_CAPITAL was removed from the SI/ARB hedgers; a missed hybrid-hedger override let one order route there until Daria restarted the hybrid (resolved). On 23 Nov Isaac said arbHedgerSI1 being off was unintended and he would switch it on; Samin wants EURUSD turned on for SI (ready). On 4 Dec Samin asked for three more hedger restarts after ISPRIME NOP changes (Rory King restarted both within 2-3 min on the last), and Alison Koay asked for EURUSD maker and distribution adjustments which Isaac Dann actioned in 7 min; Samin then clarified the ISPRIME adjustment belongs on ISPRIME_RETAIL, not ISPRIME_VIP, and it is not visible whether the adjustment was corrected. Further XAUUSD adjustments on 10 and 14 Dec were confirmed by Daria Horton in 11-32 min. On 16 Dec Samin removed INVAST from the ARB and SI markets with a NOP update and asked for a hedger restart; Shyam Hari restarted both (about 43 min) but had to leave INVAST on the XAUUSD market list for the hybrid hedger, which has INVAST-specific hedging rules and will not start without it (NOP set to 0, no open XAUUSD position there). Samin then made one more NOP change and asked for XAUUSD ISPRIME_VIP 2077, ARGAMON_INSTI_PXM 724 and EDGEWATER -1093 maker and distribution adjustments, which Shyam confirmed done in 34 min.
+status: open · since: 2026-08-17 · last: 2026-12-17
+State: Samin updates NOP limits and execution markets most days (FINIOR/FINALTO most recently; FINALTO again 30 Nov, restart actioned by Isaac Dann within 6 min) and asks Mahi to restart the SI and ARB hedgers by hand; Mahi (Isaac, Shyam Hari, Rory King) restarts within minutes. The arb hedger honours NOP limits, and since 29 Oct Isaac's fix makes it enforce maximumMarketPosition; the XAU arb gates were loosened 30 Oct as an A/B test. XAG went live on SI 19 Oct; on 10 Nov ISPRIME was removed from the XAGUSD SI/ARB markets and Nathan Burch removed two ISPRIME_VIP LP-reducing rules and emptied the Cannon whitelists. LP positions are realigned through paired maker/distribution adjustments after Alison Koay sends StarPrime snapshots (routinely done by Shyam, Daria or Isaac within 10-45 min; 23 Nov XAUUSD ISPRIME_VIP +712 and 25 Nov +835 still unconfirmed). On 3 Dec FINIOR_CAPITAL was removed from the SI/ARB hedgers; a missed hybrid-hedger override let one order route there until Daria restarted the hybrid (resolved). On 23 Nov Isaac said arbHedgerSI1 being off was unintended and he would switch it on; Samin wants EURUSD turned on for SI (ready). On 4 Dec Samin asked for three more hedger restarts after ISPRIME NOP changes (Rory King restarted both within 2-3 min on the last), and Alison Koay asked for EURUSD maker and distribution adjustments which Isaac Dann actioned in 7 min; Samin then clarified the ISPRIME adjustment belongs on ISPRIME_RETAIL, not ISPRIME_VIP, and it is not visible whether the adjustment was corrected. Further XAUUSD adjustments on 10 and 14 Dec were confirmed by Daria Horton in 11-32 min. On 16 Dec Samin removed INVAST from the ARB and SI markets with a NOP update and asked for a hedger restart; Shyam Hari restarted both (about 43 min) but had to leave INVAST on the XAUUSD market list for the hybrid hedger, which has INVAST-specific hedging rules and will not start without it (NOP set to 0, no open XAUUSD position there). Samin then made one more NOP change and asked for XAUUSD ISPRIME_VIP 2077, ARGAMON_INSTI_PXM 724 and EDGEWATER -1093 maker and distribution adjustments, which Shyam confirmed done in 34 min. On 17 Dec Shahid asked for XAUUSD ISPRIME_VIP -1189 and EDGEWATER -643 maker and distribution adjustments; Daria Horton confirmed done in 34 min.
 Next: Mahi to restart hedgers for Samin's second 16 Dec NOP change if not yet done (no reply seen); Mahi to confirm the 4 Dec EURUSD ISPRIME adjustment went on ISPRIME_RETAIL as Samin clarified; Mahi to confirm Alison's 23 Nov ISPRIME_VIP +712 and 25 Nov +835 adjustments (maker and distribution) are done; Isaac Dann to confirm arbHedgerSI1 is back on; enable EURUSD on SI; Isaac Dann to keep monitoring the arb A/B test and roll back if edge drops below -3 $/M; Samin to decide whether to switch the arb hedger back on now it respects position limits; Will Carter owes Samin an answer on SI revenue-share mechanics; dev fix so the backstop skips a venue at its position cap; arb LP position reduction still wanted.
-Refs: https://mahifx.slack.com/archives/C096422RPKK/p1786973579898989 https://mahifx.slack.com/archives/C096422RPKK/p1796381865201489 https://mahifx.slack.com/archives/C096422RPKK/p1797227052854399 https://mahifx.slack.com/archives/C096422RPKK/p1797398443946949
+Refs: https://mahifx.slack.com/archives/C096422RPKK/p1786973579898989 https://mahifx.slack.com/archives/C096422RPKK/p1796381865201489 https://mahifx.slack.com/archives/C096422RPKK/p1797398443946949 https://mahifx.slack.com/archives/C096422RPKK/p1797486775593339
 
 ### news-brokering — Client switching to broker mode around news
 status: open · since: 2026-09-04 · last: 2026-12-15
 State: On 4 Sep (NFP) Samin switched all execution rules to broker with top-ups on, shifting about 92k VaR into the SI book and an over-hedge swing of about -23k that finished positive after risk was cleared; Isaac Dann's RCA notes Samin knows to turn top-ups off. He switched to broker again on 11 Sep (about $6k, without top-ups) and on 2 Oct (about +$1k), against Mahi's advice, because the exposure is outside his risk appetite; Will Carter noted he was going to broker mode into NFP again on 6 Nov. On 15 Dec (PPI) Samin, away from desk, asked Mahi to move the AFLOW execution rules to broker mode with top-ups off (except the arbitrageurs rule) and reverse them 2-3 minutes after the news, with Alison Koay to remind Mahi near the release; Nathan Burch offered to switch now or nearer the release and Samin chose closer to PPI. Alison Koay then posted the request for 13:20 UTC reverting at 13:40; Cameron Hughes actioned it at 13:20 after she asked him to wait until 10 minutes before PPI, confirmed flow was brokered, and reverted at 13:39 (flow internalised again). A news-specific broker rule is not currently possible.
 Next: check the outcome of the 6 Nov NFP broker-mode run.
 Refs: https://mahifx.slack.com/archives/C095MJHC68J/p1788535241170629 https://mahifx.slack.com/archives/C096422RPKK/p1797315102152929 https://mahifx.slack.com/archives/C096422RPKK/p1797341995661809
+
+### price-variation-watch — Whole-book published-price variation rise on 16 Dec
+status: open · since: 2026-12-16 · last: 2026-12-16
+State: The change-verification routine's skew watch escalated on 16 Dec evening: published-price variation up across the whole LDN book at two reads running (1h $43.03/M to $63.10/M, 6h $43.77/M to $72.04/M, against a 25% bound), with availability 100% and spread flat. No unchanged control: the 12:25Z reference.marketInstruments edit (XBTUSD on MAHI_CRYPTO_LP_1), a 14:48Z LOCAL-CRYPTO benchmarkNormalised true to false edit and the day's CHG-2612-CBTW pricer restarts all fall in the window. Billing counter on the book was -$0.09/M on $290m moving to -$0.55/M on $983m over 6h (house perspective). Nothing has been changed; no reply seen.
+Next: Isaac Dann to say whether this is expected from the crypto pricing work or what would trigger a revert; relates to inst-index-chop.
+Refs: https://mahifx.slack.com/archives/C095MJHC68J/p1797447148976159
 
 ### inst-index-chop — Index price chop on institutional pricers
 status: open · since: 2026-12-14 · last: 2026-12-14
@@ -72,10 +78,10 @@ Next: Isaac Dann to re-check why numeric tags keep reaching ISPRIME after restar
 Refs: https://mahifx.slack.com/archives/C096422RPKK/p1785477517683469 https://mahifx.slack.com/archives/C096422RPKK/p1792383801728039 https://mahifx.slack.com/archives/C096422RPKK/p1796018707064589 https://mahifx.slack.com/archives/C096422RPKK/p1796382874282249
 
 ### nov-value-add — November value-add microsite for StarPrime
-status: open · since: 2026-12-02 · last: 2026-12-02
-State: On 2 Dec Cameron Hughes built a November value-add microsite for StarPrime from Will Carter's invoice value-add report: $227.4k on $12.06bn, $18.86/M (pricing $2.4k, liquidity reduction $225.0k). The outage conversation item is left off until the outage summary and the reject-alert question are answered. Isaac Dann also noted NotionalCaps filling a client near the VWAP of its order spam (Price Forensics link posted).
-Next: Cameron Hughes to add the outage item once the outage summary and reject-alert question are answered; share the microsite with Samin.
-Refs: https://mahifx.slack.com/archives/C095MJHC68J/p1796209405271869 https://mahifx.slack.com/archives/C095MJHC68J/p1796202631636189
+status: open · since: 2026-12-02 · last: 2026-12-17
+State: On 16 Dec Cameron Hughes posted the November figures with the microsite link in the client channel (Samin thanked him), but on 17 Dec Will Carter's report-sent sweep still flags the report as not sent and overdue (due 7 Dec) because it was not emailed to the senior contacts with analytics@ copied or recorded via /report-sent. On 2 Dec Cameron Hughes built a November value-add microsite for StarPrime from Will Carter's invoice value-add report: $227.4k on $12.06bn, $18.86/M (pricing $2.4k, liquidity reduction $225.0k). The outage conversation item is left off until the outage summary and the reject-alert question are answered. Isaac Dann also noted NotionalCaps filling a client near the VWAP of its order spam (Price Forensics link posted).
+Next: Cameron Hughes to email the report to the senior contacts with analytics@ copied or record it with /report-sent (overdue); add the outage item once the outage summary and reject-alert question are answered.
+Refs: https://mahifx.slack.com/archives/C095MJHC68J/p1796209405271869 https://mahifx.slack.com/archives/C096422RPKK/p1797415862494839 https://mahifx.slack.com/archives/C095MJHC68J/p1797491317873259
 
 ### toxic-feed-channels — New toxic-flow channels and feed requested by Samin
 status: open · since: 2026-11-23 · last: 2026-11-26
@@ -101,12 +107,6 @@ State: An LR health check on 20 Aug found StarPrime's LR healthy ($5.62/M, rank 
 Next: Mahi to schedule Samin's training session (signals, execution rules, LR) the week of 27 Oct; confirm whether the B_CLIENTS LR change was applied; MahiMain first-trade slippage change.
 Refs: https://mahifx.slack.com/archives/C095MJHC68J/p1787222052913939 https://mahifx.slack.com/archives/C095MJHC68J/p1790478344455159 https://mahifx.slack.com/archives/C095MJHC68J/p1793097688317799 https://mahifx.slack.com/archives/C095MJHC68J/p1795431042887749
 
-### uk100-retail-filter — UK100 quotes on MFX-RETAIL filtered by StarPrime hub
-status: open · since: 2026-11-16 · last: 2026-11-16
-State: On 16 Nov Shahid reported UK100 quotes on the MFX RETAIL distribution channel being filtered out at StarPrime's hub (ask about 10896 against other makers near 10883). William Denny found the channel publishes the continuity pool for UK100, which is Velocity's rate plus a $20/M markup (max spread 1.9), with Velocity pricing higher than ISPRIME/B2PRIME and possibly slow between updates. He offered to re-point pricing to ISPRIME_RETAIL/B2PRIME_RETAIL; after a call Samin said to keep Velocity as it is a differently derived price (indices are derived differently across makers). Shahid removed the filter on their hub; only UKXGBP/UK100 affected.
-Next: none unless Shahid sees filtering recur.
-Refs: https://mahifx.slack.com/archives/C096422RPKK/p1794848501096789 https://mahifx.slack.com/archives/C096422RPKK/p1794856950292639
-
 ### spxusd-min-size — SPXUSD order rejects below minimum trade size
 status: watching · since: 2026-11-12 · last: 2026-11-12
 State: No activity since 12 Nov; downgraded to watching, outcome of Shahid's check unconfirmed. On 12 Nov Shahid reported multiple rejected orders; the sample was a 0.01 SPXUSD sell rejected on DISTRIBUTION_LDN (maximumShowQuantity and quantity TOO_SMALL) because Compass has SPXUSD at a 0.1 minimum in 0.1 steps. Nathan Burch offered to set 0.01 in 0.01 steps; Shahid is checking with his team and mentioned the PXM config.
@@ -131,6 +131,11 @@ State: No activity since 22 Oct; watching for Mahi's pricing reply. On a 22 Oct 
 Next: Mahi to get back to Samin on pricing for a redundant instance.
 Refs: https://mahifx.slack.com/archives/C095MJHC68J/p1792667868134029
 
+### uk100-retail-filter — UK100 quotes on MFX-RETAIL filtered by StarPrime hub
+status: closed · since: 2026-11-16 · last: 2026-11-16 · closed: 2026-12-17
+State: Shahid removed the hub filter on 16 Nov and Samin kept Velocity pricing; no recurrence since.
+Refs: https://mahifx.slack.com/archives/C096422RPKK/p1794848501096789 https://mahifx.slack.com/archives/C096422RPKK/p1794856950292639
+
 ### pricer-load — Pricer CPU/latency, trading-host balance and rejections
 status: closed · since: 2026-08-19 · last: 2026-10-14 · closed: 2026-12-14
 State: No activity since 14 Oct, pricing latency rated OK since 7 Oct; assumed resolved, dev split/BMSL follow-ups never confirmed in channel.
@@ -141,16 +146,6 @@ Refs: https://mahifx.slack.com/archives/C096422RPKK/p1787131381126679 https://ma
 status: closed · since: 2026-09-03 · last: 2026-10-12 · closed: 2026-12-14
 State: No activity since 12 Oct; assumed resolved, RFO/RCA relay never confirmed in channel.
 Refs: https://mahifx.slack.com/archives/C096422RPKK/p1788398257009819 https://mahifx.slack.com/archives/C095MJHC68J/p1788407799564089 https://mahifx.slack.com/archives/C096422RPKK/p1789042170691379 https://mahifx.slack.com/archives/C095MJHC68J/p1791788060698099
-
-### stability-reviews — Client confidence, incident follow-up and improvement review
-status: closed · since: 2026-09-18 · last: 2026-10-02 · closed: 2026-12-02
-State: no activity since 2026-10-02; assumed resolved, review outcome never confirmed in channel.
-Refs: https://mahifx.slack.com/archives/C095MJHC68J/p1789745037600429 https://mahifx.slack.com/archives/C095MJHC68J/p1789906351811219 https://mahifx.slack.com/archives/C096422RPKK/p1790932610630419 https://mahifx.slack.com/archives/C095MJHC68J/p1790950414093199
-
-### weekend-boot-race — Saturday reboot leaves trading-2 processes down until fixed by hand
-status: closed · since: 2026-09-20 · last: 2026-10-02 · closed: 2026-12-02
-State: no activity since 2026-10-02; assumed resolved, start-up retry fix never confirmed.
-Refs: https://mahifx.slack.com/archives/C095MJHC68J/p1789882511519159 https://mahifx.slack.com/archives/C095MJHC68J/p1790945628947149 https://mahifx.slack.com/archives/C095MJHC68J/p1790950414093199
 
 ## Arc
 - 2026-05-13 — Internal: StarPrime is owned by Vantage (David Cooney confirmed).
