@@ -18,13 +18,19 @@ contacts:
   - {name: "Constantinos P", role: "5ers trading ops — pricing/execution checks", confidence: low}
   - {name: "Kirill Oleskevic", role: "YourBourse support — shared channel tickets", confidence: low}
   - {name: "Valter Timanov", role: "YourBourse — MT5 filtration / bridge diagnostics", confidence: low}
-last_catchup: 2026-12-16T08:11:52Z
+last_catchup: 2026-12-17T08:12:50Z
 status: active
 ---
 ## Now
-CHURN RISK: Yaniv said on 2026-10-20 he wants to give 3 months' notice (Beeks incidents, unnamed cheaper rival). On 2026-11-10 Kate's call with him: the rival presented its test results, 5ers plan to go live with it on a group soon, and his priority is now seamless failover (the rival claims no pricing break if a feed drops); 11-17 YourBourse confirmed it can do automatic pricing/execution failover and Kate plans an AWS backup server. Mahi's October funded-gold skew PnL was $461k vs the rival's $240k; Mahi offered a side-by-side on an MT5 group. CPI hero moment posted 11-10 ($44/M vs $16.63/M average); adaptive sized skew is live. Beeks still owes RCAs; CHG-2611-SR0F backup-link rebuild (11-07) result not seen. 57 single stocks loaded but paused (11-19: Yaniv will use B2Broker pricing, volumes tiny). LMAX market-data feed down since 10-31 (ACCESS_DENIED). 12-12: London linked to its AWS backup (backup setup and failover test pending); Echo firehose down since 12-11 so 5ers trades are missing from Echo.
+Live: 12-16 pricing/execution interruption (~15-20 min), Yaron chasing the RCA on 12-17. CHURN RISK: Yaniv said on 2026-10-20 he wants to give 3 months' notice (Beeks incidents, unnamed cheaper rival). On 2026-11-10 Kate's call with him: the rival presented its test results, 5ers plan to go live with it on a group soon, and his priority is now seamless failover (the rival claims no pricing break if a feed drops); 11-17 YourBourse confirmed it can do automatic pricing/execution failover and Kate plans an AWS backup server. Mahi's October funded-gold skew PnL was $461k vs the rival's $240k; Mahi offered a side-by-side on an MT5 group. CPI hero moment posted 11-10 ($44/M vs $16.63/M average); adaptive sized skew is live. Beeks still owes RCAs; CHG-2611-SR0F backup-link rebuild (11-07) result not seen. 57 single stocks loaded but paused (11-19: Yaniv will use B2Broker pricing, volumes tiny). LMAX market-data feed down since 10-31 (ACCESS_DENIED). 12-12: London linked to its AWS backup (backup setup and failover test pending); Echo firehose down since 12-11 so 5ers trades are missing from Echo.
 
 ## Streams
+
+### outage-1216 — 2026-12-16 pricing/execution interruption, RCA owed
+status: open · since: 2026-12-16 · last: 2026-12-17
+State: 2026-12-16 15:36Z Andreas flagged pricing and execution interruption for ~15 minutes (no quotes for ~20); Kate asked him to fail over and said Mahi was investigating urgently. By 15:42Z Constantinos confirmed all good and asked what the issue was; Cameron Hughes said Mahi is putting together an RCA. 2026-12-17 06:43Z Yaron asked Cameron Hughes whether there are conclusions yet. Cause not stated in the client channel; #internal-5ers shows CHG-2612-K4NZ (price feed senders restarted to fix two failing feeds, 22:00Z 12-16, implemented, verify by 12-21), client not named there so link to this incident is unconfirmed.
+Next: Mahi (Cameron Hughes / Kate) to send the RCA to Yaron and Andreas.
+Refs: https://mahifx.slack.com/archives/C07AQJS4E80/p1797435401828419 https://mahifx.slack.com/archives/C07AQJS4E80/p1797489836997049 https://mahifx.slack.com/archives/C079M09MGGP/p1797455509625699
 
 ### failover-ask-1110 — Yaniv's seamless-failover priority
 status: open · since: 2026-11-10 · last: 2026-12-14
@@ -56,12 +62,6 @@ State: Kate rolled out adaptive sized skew in 5ers' environment on 2026-10-27 (s
 Next: Kate to keep feeding the impact into value-add.
 Refs: https://mahifx.slack.com/archives/C07AQJS4E80/p1793124677300249 https://mahifx.slack.com/archives/C079M09MGGP/p1795605633334949
 
-### ctrader-rejects-1104 — cTrader rejections, Mid Distance Check
-status: open · since: 2026-11-04 · last: 2026-11-16
-State: Andreas asked why account 5054365 is rejected on the cTrader connection and attached a rejections spreadsheet. Rory found the trades were cancelled by Mid Distance Check, loosened the checks, and noted the cancelled trades showed sharp short-horizon yield. Andreas acknowledged. On 2026-11-16 Constantinos re-raised it (account 5054365 rejected for weeks); William replied the fix went in after the 11-04 flag and no further orders from that account have arrived since, so they should now fill; Constantinos will tell the client.
-Next: Watch for a new order from 5054365 to confirm the fix; 5ers to re-raise if rejections recur.
-Refs: https://mahifx.slack.com/archives/C07AQJS4E80/p1793804704737239 https://mahifx.slack.com/archives/C07AQJS4E80/p1793806043573839 https://mahifx.slack.com/archives/C07AQJS4E80/p1794818929896019
-
 ### lmax-md-down-1031 — LMAX market data feed rejected since 2026-10-31
 status: open · since: 2026-11-11 · last: 2026-12-12
 State: 2026-12-12 (Isaac): still refused, LMXBLM market data ACCESS_DENIED every 30s since at least 12-09 with no logon all week; asked Kate whether the session should still exist. Earlier: Arun found while on the NIC work that the LMAX FIX market-data session (fixMarketData1 on 5ers-ln-trading-1) has been down since Sat 2026-10-31: LMAX rejects every login from 5ers' account with ACCESS_DENIED, which looks like an account change on LMAX's side. Impact on pricing not stated.
@@ -88,6 +88,11 @@ status: watching · since: 2026-09-29 · last: 2026-11-19
 State: Andreas asked for ~55 US/EU single stocks and they were part of the retention offer. Isaac loaded all 57 into 5ers Compass as reference data on 2026-10-23 (names-only import; he skipped a change record, Liam flagged it, bounce was clean). Naming convention is still undecided (Liam's Finotive pattern vs Andrew's ticker consistency). Support is limited: no dividend, corporate-action or equity-news feed. B2Broker's 5ers session carries no stocks; Kate chased Andreas for symbol mappings (10-27, 11-04). On 2026-11-19 Kate said Yaniv will just use B2Broker's price for now as volumes are very small, so single stocks are paused on our side. Andrew asked whether an Anthropic stock is set up and noted that skipping stocks misses an attraction for some retail traders.
 Next: nothing pending unless 5ers revive the request; Andrew may want a KB/upsell article on stock capacity.
 Refs: https://mahifx.slack.com/archives/C07AQJS4E80/p1790672163941279 https://mahifx.slack.com/archives/C07AQJS4E80/p1793808948669859 https://mahifx.slack.com/archives/C079M09MGGP/p1795087873745739
+
+### ctrader-rejects-1104 — cTrader rejections, Mid Distance Check
+status: closed · since: 2026-11-04 · last: 2026-11-16 · closed: 2026-12-17
+State: Closed: no activity since 2026-11-16; fix in place and assumed resolved. Earlier: Andreas asked why account 5054365 is rejected on the cTrader connection and attached a rejections spreadsheet. Rory found the trades were cancelled by Mid Distance Check, loosened the checks, and noted the cancelled trades showed sharp short-horizon yield. Andreas acknowledged. On 2026-11-16 Constantinos re-raised it (account 5054365 rejected for weeks); William replied the fix went in after the 11-04 flag and no further orders from that account have arrived since, so they should now fill; Constantinos will tell the client.
+Refs: https://mahifx.slack.com/archives/C07AQJS4E80/p1793804704737239 https://mahifx.slack.com/archives/C07AQJS4E80/p1793806043573839 https://mahifx.slack.com/archives/C07AQJS4E80/p1794818929896019
 
 ### cpi-value-add-1110 — CPI 2026-11-10 value-add moment
 status: closed · since: 2026-11-10 · last: 2026-11-10 · closed: 2026-12-14
