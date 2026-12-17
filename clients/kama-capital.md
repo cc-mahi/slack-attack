@@ -16,7 +16,7 @@ contacts:
   - {name: "Jad Hayek", role: "ops / access, whitelisting, Compass users"}
   - {name: "Mahmoud Kleit", role: "built Kama's swap sync tool; on holiday as of 2026-10-09", confidence: low}
   - {name: "Sammy (xrigroup)", role: "third-party consultant helping Kama on SI and tags; pushes SI", confidence: low}
-last_catchup: 2026-12-16T08:11:52Z
+last_catchup: 2026-12-17T08:14:18Z
 status: active
 ---
 
@@ -24,6 +24,12 @@ status: active
 Live Compass-managed A Book on XAUUSD (plus HFT and Kama Securities flow); pilot ended 5 Nov and Kama signed the new terms (3-month rolling, volume tiers, futures/CFDs at no extra cost) on 20 Nov. SI parked by Kama (5 Nov) to get CFDs and futures live first: futures in the client DB since 6 Nov (verification due 10 Nov, no result seen), Velocity live in the hedger for FX/XAG/oil, Kama quantity limits applied and test trades passed 12 Nov; on 18 Nov CFD test trades on the skewed, non-skewed and HFT feeds routed correctly and futures tests are next. All markups removed 6 Nov. Open: FX Edge fill delays, GBPCAD/EURGBP rejects, NOP null-check fix deploy, PXM timeout handling.
 
 ## Streams
+
+### fxedge-delays — FX Edge fill delays and cancels via PXM
+status: open · since: 2026-11-05 · last: 2026-12-17
+State: On 16 Dec the delays came back as a PXM/Edgewater timeout problem. Kate asked Kama (09:43Z) to check order 012drb6p2m (XAUUSD, PXM order 716804): Edgewater accepted in 14ms but the cancel took 3 minutes, so the client leg was cancelled; Mahi sent a 35=F after 5s and never saw the 35=9 reject Ali says PXM returned ("Cannot cancel IOC/FOK order"). Kate asked PXM and Edgewater to explain why the order neither filled nor expired, whether the 09:24:47 cancel was PXM's timeout, and to confirm nothing filled; Ali said he raised it with PXM. Ali then queried 500-2,000ms market-order times: Kate showed every order to the LPs carries a 10ms TTL (10000=10), orders 5594920/5594919 were PXM re-sending to Mahi 11 and 10 times as new attempts (-1, -2...) with each attempt answered in under 250ms, FXEdge AXI fills have been 150ms+ since 02:12Z, and 9xMarkets bursts of 100+ LP orders slowed the LPs. Mahi's FIX spec accepts only IOC or FOK on client orders, no TTL, so the 250ms must be applied in PXM on retries; Kate warned a hard Mahi-side timeout risks an exposed position if the LP order is still live. Ali is chasing PXM on why TTL does not stop retries; on 17 Dec he described his reading of the 35=F flow and Rory said he will reply. Earlier: on 5 Nov Daria asked Kama to check with PXM why order 012drb34aa (GBPNZD, bound for FXEDGE_KL) was acked at once but took 12s to fill, and offered to pull FX Edge from the pool meanwhile; Ali said Kama has issues with orders going to FX Edge and saw high execution times on the Non skewed A provider (quote blocked and max exposure reached on FX Edge). Daria's read of order 4964712: the SOR split it across FX Edge, Scope and Edgewater; FX Edge delayed and cancelled while the SOR kept retrying it until the order was refilled elsewhere; no Compass-side speed issue seen. Ali asked how long the SOR keeps retrying one provider and how that process works; Cameron Hughes said he will gather details. On 25 Nov Kate found A-book orders passed straight to FX Edge were held 670-800ms (usually about 10ms) before filling, and said to raise it with FX Edge (see slippage-gold-drop). On 2 Dec 13:29 UTC Kate reported the cause: FX Edge quotes were throttled to ~250ms (Scope and Edgewater update every 10-20ms), so Mahi's view of their price was stale and many fills came worse than quoted; Ali raised it with FX Edge, which has removed the throttle, and Kate will watch over the next couple of days. No decision yet on removing FX Edge from the pool.
+Next: Kama/Ali to get PXM and Edgewater answers on order 716804 and on TTL and retry behaviour; Rory to reply to Ali's 17 Dec question; Kate to monitor FX Edge fills; Cameron Hughes to answer Ali on SOR retry behaviour; decide whether to pull FX Edge from the pool.
+Refs: https://mahifx.slack.com/archives/C0B7T6S6D0C/p1793859648388519 https://mahifx.slack.com/archives/C0B7T6S6D0C/p1797414201575719 https://mahifx.slack.com/archives/C0B7T6S6D0C/p1797429078253119 https://mahifx.slack.com/archives/C0B7T6S6D0C/p1797490463213189
 
 ### compass-26-4-upgrade — Compass 26.4 release to Kama
 status: open · since: 2026-12-11 · last: 2026-12-13
@@ -48,12 +54,6 @@ status: open · since: 2026-12-03 · last: 2026-12-03
 State: Liam self-approved CHG-2612-SD40 (analytics: fix billed-skew rows, widen tuple column; 3 Dec 14:00-15:00 UTC), implemented 15:07 UTC and now verifying (4 of 4 checks pending, Liam to verify by 7 Dec). At 16:31 UTC Liam deleted analytics.billedSkewProfile.persist on Kama via the admin server, so per-trade billed-skew rows are no longer persisted there until the key is set again.
 Next: Liam to complete verification by 7 Dec.
 Refs: https://mahifx.slack.com/archives/C0B6FMU96G2/p1796305226597559 https://mahifx.slack.com/archives/C0C1L6G37HN/p1796315465821889
-
-### fxedge-delays — FX Edge fill delays and cancels via PXM
-status: open · since: 2026-11-05 · last: 2026-12-02
-State: On 5 Nov Daria asked Kama to check with PXM why order 012drb34aa (GBPNZD, bound for FXEDGE_KL) was acked at once but took 12s to fill, and offered to pull FX Edge from the pool meanwhile; Ali said Kama has issues with orders going to FX Edge and saw high execution times on the Non skewed A provider (quote blocked and max exposure reached on FX Edge). Daria's read of order 4964712: the SOR split it across FX Edge, Scope and Edgewater; FX Edge delayed and cancelled while the SOR kept retrying it until the order was refilled elsewhere; no Compass-side speed issue seen. Ali asked how long the SOR keeps retrying one provider and how that process works; Cameron Hughes said he will gather details. On 25 Nov Kate found A-book orders passed straight to FX Edge were held 670-800ms (usually about 10ms) before filling, and said to raise it with FX Edge (see slippage-gold-drop). On 2 Dec 13:29 UTC Kate reported the cause: FX Edge quotes were throttled to ~250ms (Scope and Edgewater update every 10-20ms), so Mahi's view of their price was stale and many fills came worse than quoted; Ali raised it with FX Edge, which has removed the throttle, and Kate will watch over the next couple of days. No decision yet on removing FX Edge from the pool.
-Next: Kate to monitor FX Edge fills after the throttle removal; Cameron Hughes to answer Ali on SOR retry behaviour; Kama to check FX Edge/PXM side; decide whether to pull FX Edge from the pool.
-Refs: https://mahifx.slack.com/archives/C0B7T6S6D0C/p1793859648388519 https://mahifx.slack.com/archives/C0B6FMU96G2/p1796218161379059
 
 ### lp-pool-expansion — LP pool and hedging markets, KL/KS connectors
 status: open · since: 2026-09-21 · last: 2026-11-30
@@ -130,9 +130,8 @@ Next: Downgraded to watching (no activity since 19 Oct). Moe to ask PXM whether 
 Refs: https://mahifx.slack.com/archives/C0B6FMU96G2/p1791257314493849 https://mahifx.slack.com/archives/C0B7T6S6D0C/p1792409733558559
 
 ### brokered-flow-review — Brokered vs internalised flow review (internal)
-status: watching · since: 2026-10-16 · last: 2026-10-16
-State: Kate's 9-16 Oct review found internalisable brokered flow is mostly roll, twilight and weekend open; roll/twilight brokered XAUUSD kept $14.2/M versus about $1.7/M if internalised, so brokering is right there. CP 100079_n/a was tagged arbitrageur then brokering 7-9 Oct, untagged before 12 Oct; now internalised on Catch-All at about -$71/M at 1m on $99M XAUUSD, watching for re-tag. 40874_30033000 is the only steady internalise candidate (about $1k/week), to watch a couple more weeks.
-Next: Downgraded to watching (no activity since 16 Oct). Kate to finish instrument/timezone/CP breakdown; watch 100079_n/a re-tagging and 40874_30033000.
+status: closed · since: 2026-10-16 · last: 2026-10-16 · closed: 2026-12-17
+State: No activity since 16 Oct; assumed resolved. Kate's 9-16 Oct review found internalisable brokered flow is mostly roll, twilight and weekend open; roll/twilight brokered XAUUSD kept $14.2/M versus about $1.7/M if internalised, so brokering is right there. CP 100079_n/a was tagged arbitrageur then brokering 7-9 Oct, untagged before 12 Oct; now internalised on Catch-All at about -$71/M at 1m on $99M XAUUSD, watching for re-tag. 40874_30033000 is the only steady internalise candidate (about $1k/week), to watch a couple more weeks.
 Refs: https://mahifx.slack.com/archives/C0B6FMU96G2/p1792160321472259 https://mahifx.slack.com/archives/C0B6FMU96G2/p1792165670366029
 
 ### xauusd-skew-signals — B Book XAUUSD skew tuning
@@ -164,16 +163,6 @@ Refs: https://mahifx.slack.com/archives/C0B6FMU96G2/p1790597791892939 https://ma
 status: closed · since: 2026-09-23 · last: 2026-10-05 · closed: 2026-12-07
 State: Kama Securities MT5 A and B clients were routed to Compass on 23 Sep (Cameron Hughes saw no rejects). On 2 Oct infra added clientDistributionGatewayOZ3 and InstOZ4 for 10 extra distribution connections for Kama's OZ hub, copying the PXM setup. On 5 Oct Arun saw all ten OZ FIX sessions unconnected; Kate confirmed they are not live yet (OZ is new to Kama, credentials issued) and turned monitoring off until they connect. Closed: no activity since 5 Oct; re-enable OZ session monitoring if Kama connects.
 Refs: https://mahifx.slack.com/archives/C0B7T6S6D0C/p1790147027559829 https://mahifx.slack.com/archives/C0B6FMU96G2/p1791200801834109
-
-### scope-price-latency — Hedge-fund client blames Scope price latency for win-rate drop
-status: closed · since: 2026-10-01 · last: 2026-10-01 · closed: 2026-12-01
-State: From Kate's 1 Oct call notes: one of Kama's clients, an aggregating hedge fund that sends weekly stats, saw Kama's win rate fall from 27% to 17% in a week and attributes it to latency in Scope's price. At the time Kama passed Scope's price straight through (Scope was the only market in price formation and the hedging pool). No follow-up seen. Pool since widened beyond Scope. Closed: no activity; assumed resolved.
-Refs: https://mahifx.slack.com/archives/C0B6FMU96G2/p1790858811618719
-
-### limit-order-deviation — Limit order deviation (tag 10001)
-status: closed · since: 2026-09-25 · last: 2026-09-28 · closed: 2026-12-01
-State: Kama pass limit-order deviation in tag 10001, which is not in Mahi's FIX spec; Mahi expects it baked into price (tag 44). Moe explained on 25 Sep that PXM sets the limit price from Kama's TOB (not the client's limit) and sends a deviation, so Compass should respect limit plus/minus deviation and allow worse fills up to it; this also explains Scope limit rejects. William noted price improvement is off on all A_CLIENTS rules and has a cap setting. No decision on honouring it visible. Closed: no activity; assumed resolved.
-Refs: https://mahifx.slack.com/archives/C0B7T6S6D0C/p1790332508870719 https://mahifx.slack.com/archives/C0B6FMU96G2/p1790598299904109
 
 ## Arc
 - 2026-06-02 — Deal accepted; pilot agreement signed 2026-06-08
