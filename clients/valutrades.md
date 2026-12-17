@@ -17,7 +17,7 @@ contacts:
   - {name: "Andri Zamroni", role: "client trading ops — algo settings/limits, yield profiles", confidence: low}
   - {name: "Mohamad Richard", role: "client — Compass/Echo user requests", confidence: low}
   - {name: "Neil Whitehead", role: "client data/tech — backtesting, MySQL/Pulse queries (older lead)", confidence: low}
-last_catchup: 2026-12-16T08:15:12Z
+last_catchup: 2026-12-17T08:16:24Z
 status: active
 ---
 
@@ -35,10 +35,10 @@ Next: Brandon checks the StoneX limits and adds them to the Surya hub; Garry cha
 Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1797260845962759 https://mahifx.slack.com/archives/C09HN93T0G2/p1797262133474919
 
 ### qb-bolt-params — Client to send BOLT algo orders with duration/volume params
-status: open · since: 2026-12-14 · last: 2026-12-14
-State: On 2026-12-14 Graeme Watkins asked what string to send to use QB BOLT again (3 hour duration, 6% volume cap, passive mode) and posted the QB FIX spec. Liam Cordelle gave the format `BOLT;<mode>;<percentVolume>;<eventPause>;<liquidityAggressThreshold>;<triggerDuration>;<durationMinutes>`, so `BOLT;-1;0.06;_;_;_;180` (all fields required, `_` for default); Mahi's fallback is 60 minutes with QB defaults. Graeme then asked for a 3-hour duration with the same end-of-day logic as TT, and said test trades start 2026-12-15. See qb-uat-pov-rejects for the earlier UAT reject.
-Next: Liam changes the fallback to 3 hours with TT-style end-of-day logic and confirms; client sends test trades 2026-12-15.
-Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1797247264378109 https://mahifx.slack.com/archives/C09HN93T0G2/p1797271754404729
+status: open · since: 2026-12-14 · last: 2026-12-17
+State: On 2026-12-14 Graeme Watkins asked what string to send to use QB BOLT again (3 hour duration, 6% volume cap, passive mode) and posted the QB FIX spec. Liam Cordelle gave the format `BOLT;<mode>;<percentVolume>;<eventPause>;<liquidityAggressThreshold>;<triggerDuration>;<durationMinutes>`, so `BOLT;-1;0.06;_;_;_;180` (all fields required, `_` for default); Mahi's fallback is 60 minutes with QB defaults. Graeme then asked for a 3-hour duration with the same end-of-day logic as TT, and said test trades start 2026-12-15; on 2026-12-17 he reported a couple of QB test trades executed and looking ok. See qb-uat-pov-rejects for the earlier UAT reject.
+Next: Liam double-checks the QB test trades before the client does more (and confirms the 3-hour fallback with TT-style end-of-day logic).
+Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1797247264378109 https://mahifx.slack.com/archives/C09HN93T0G2/p1797494857579379
 
 ### nyc-tmp-fill-incident — Client DB report filled NYC /tmp, fills not delivered
 status: open · since: 2026-11-20 · last: 2026-12-14
