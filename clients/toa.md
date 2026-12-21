@@ -10,7 +10,7 @@ channels:
   internal-toa-ops: C035H1VNCAD
   toa-nado-shared: C09RGU1T1GE
 contacts: []
-last_catchup: 2026-12-17T08:12:35Z
+last_catchup: 2026-12-21T08:17:10Z
 status: active
 ---
 
@@ -20,6 +20,12 @@ Main threads: the CBOE hedger on CHI keeps tripping its PnL firewall (six trips 
 Several Argamon-raised issues arrive as forwards from `mahi-argamon-operations`, which is not in this dossier's channels.
 
 ## Streams
+
+### pnl-var-alerting — PnL-drop, VaR, not-ticking and pricer alert noise
+status: open · since: 2026-06-25 · last: 2026-12-20
+State: HRP_CLIENTS_NET PnL-drop alerts recur on LDN. James raised `monitoring.pnlDrop` limits on 2026-08-11 because Toa is running more risk. Leonardo flagged a -16,953 in 8 minutes drop on 09-11 with no follow-up. The 08-27 high-VaR alert was CHI and had cleared. On 08-31 Justin asked for auto-resolve on cleared-risk alerts, and James pointed at MXC-66. No tuning change after the 08-11 limit rise. On 2026-11-02 Daria said not-ticking alerts fire regularly around roll for ISAM_NW_LDN (down about 16:20-18:00 NY) and KGI_RCTV_NYC (about 16:50-18:15 NY) and asked whether to extend the alert threshold or disable monitoring for them; one thumbs-up, no decision seen. On 12-20 Daria said PagerDuty alerts fire each market open for the pricers in Args LDN and CHI; the only config change she can see since the last pricer restarts is an LR change by Elan, and she asked whether to expect them weekly or treat them as false alarms (not urgent, no reply yet).
+Next: answer Daria on the weekly open-time pricer alerts; Toa/Mahi to answer Daria on extending or disabling the ISAM/KGI not-ticking alerts; MXC-66 for auto-resolve.
+Refs: https://mahifx.slack.com/archives/C035H1VNCAD/p1782371422081669 https://mahifx.slack.com/archives/C035H1VNCAD/p1788162803181199 https://mahifx.slack.com/archives/C035H1VNCAD/p1793662534164719 https://mahifx.slack.com/archives/C035H1VNCAD/p1797809134555449
 
 ### expiring-open-positions — PagerDuty alert: open positions on derivatives expiring early next week
 status: open · since: 2026-12-10 · last: 2026-12-10
@@ -63,12 +69,6 @@ State: On 11-26 Maten flagged four XAG/USD forward trades (value date 2026-11-30
 Next: James to follow up on the forwarded report (route for XAG forwards).
 Refs: https://mahifx.slack.com/archives/C035H1VNCAD/p1795702942965179 https://mahifx.slack.com/archives/C035H1VNCAD/p1795703704149239
 
-### pnl-var-alerting — PnL-drop, VaR and not-ticking alert noise
-status: watching · since: 2026-06-25 · last: 2026-11-02
-State: HRP_CLIENTS_NET PnL-drop alerts recur on LDN. James raised `monitoring.pnlDrop` limits on 2026-08-11 because Toa is running more risk. Leonardo flagged a -16,953 in 8 minutes drop on 09-11 with no follow-up. The 08-27 high-VaR alert was CHI and had cleared. On 08-31 Justin asked for auto-resolve on cleared-risk alerts, and James pointed at MXC-66. No tuning change after the 08-11 limit rise. On 2026-11-02 Daria said not-ticking alerts fire regularly around roll for ISAM_NW_LDN (down about 16:20-18:00 NY) and KGI_RCTV_NYC (about 16:50-18:15 NY) and asked whether to extend the alert threshold or disable monitoring for them; one thumbs-up, no decision seen.
-Next: Toa/Mahi to answer Daria on extending or disabling the ISAM/KGI not-ticking alerts; MXC-66 for auto-resolve. Downgraded to watching: no activity for 32 days.
-Refs: https://mahifx.slack.com/archives/C035H1VNCAD/p1782371422081669 https://mahifx.slack.com/archives/C035H1VNCAD/p1788162803181199 https://mahifx.slack.com/archives/C035H1VNCAD/p1789134750585619 https://mahifx.slack.com/archives/C035H1VNCAD/p1793662534164719
-
 ### insti-indicative-pricing — LDN insti pricing indicative after EBS decommission and around rolls
 status: watching · since: 2026-08-17 · last: 2026-11-01
 State: EBS decommission removed `EBS_IMP_CHI`, which LDN insti pricing relied on, so insti FX went indicative; the EBS feed is now killed. During rolls CBOE_HR_LDN is the main reference and CBOE liquidity can be too thin for a stable price (Elan was to ask CBOE). Ops muted alerts via `monitoring.pricing.suppressAlertsDuring` and Lee removed SINGAPORE_MONDAY. James: CLIENT_PRICE_INSTI_LDN may be indicative because it is the only model without index reference-price fallback ("rather no price than a degraded price"). 2026-10-15 Nathan Burch asked whether 6A/6B/6E/6J/6M/6N/6S/6Z, GC, MGC, SI and SIL Dec-26 futures should be priced: LDN pricerInsti reference markets changed, and no base spreads exist on CHI or LDN insti. Lee replied that they are not published to clients but are available via CME/COMEX. On 2026-11-01 Daria restarted the Argamon LDN prices and pricerInsti1 raised `marketData.pricing.modelError` (unable to create 12 of 35 pricing models, all no-reference-price markets, same as the 10-15 case); she asked whether those instruments should be removed.
@@ -76,9 +76,8 @@ Next: Downgraded to watching: no activity for 31 days. Toa/Argamon to answer whe
 Refs: https://mahifx.slack.com/archives/C035H1VNCAD/p1787002323906439 https://mahifx.slack.com/archives/C035H1VNCAD/p1787003951012219 https://mahifx.slack.com/archives/C035H1VNCAD/p1792028629227619 https://mahifx.slack.com/archives/C035H1VNCAD/p1793571986506049
 
 ### arg-chi-disk — Argamon CHI /app/fx/apps/mahifx at 90%
-status: watching · since: 2026-10-05 · last: 2026-10-11
-State: Disk alert on 2026-10-05. Most space is model weights under `common/var`, plus EBS data that James said can be deleted. On 10-11 Nathan extended the volume by 50GB (422GB of 470GB, about 90%, down to about 80%) rather than the 200GB first proposed. Watching because EBS data deletion and model-weight growth are not confirmed.
-Next: someone to delete the EBS data.
+status: closed · since: 2026-10-05 · last: 2026-10-11 · closed: 2026-12-21
+State: No activity since 2026-10-11; assumed resolved after the volume extension. Disk alert on 2026-10-05. Most space is model weights under `common/var`, plus EBS data that James said can be deleted. On 10-11 Nathan extended the volume by 50GB (422GB of 470GB, about 90%, down to about 80%) rather than the 200GB first proposed. 
 Refs: https://mahifx.slack.com/archives/C035H1VNCAD/p1791220309661789 https://mahifx.slack.com/archives/C035H1VNCAD/p1791711442423979
 
 ### argamon-relays — Argamon-raised issues relayed from mahi-argamon-operations
