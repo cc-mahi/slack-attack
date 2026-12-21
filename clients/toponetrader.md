@@ -17,7 +17,7 @@ contacts:
   - {name: "Priojit", role: "TOT hire working closer with Compass (Jan 2026)", confidence: low}
   - {name: "Todd Hodges", role: "TOT internal contact; Compass product training Jan 2026", confidence: low}
   - {name: "Arjie", role: "MatchTrader operations contact at TOT", confidence: low}
-last_catchup: 2026-12-17T08:12:35Z
+last_catchup: 2026-12-21T08:19:17Z
 status: active
 ---
 
@@ -76,9 +76,9 @@ Next: Liam Cordelle to verify by 2026-12-07.
 Refs: https://mahifx.slack.com/archives/C08TG143F4L/p1795711037084959 https://mahifx.slack.com/archives/C08TG143F4L/p1795712946592629
 
 ### psm-eurusd-widening — EURUSD PSM widening stuck on
-status: open · since: 2026-11-13 · last: 2026-11-17
+status: watching · since: 2026-11-13 · last: 2026-11-17
 State: Daria Horton found PSM widened EURUSD on almost every sample from 2026-11-13 ~15:00 UTC to 2026-11-17 21:20 UTC (~54 trading hours vs a normal 20-30%), caused by the `round-numbers` input to PSM-W giving 1.1000 a 50-pip approach zone while price sat inside it. A client-wide registry override (`maxTiers: 3`, 5-pip zone) went live 2026-11-17 21:20 with the signalProcessFI1 restart (XAUUSD loses its $5 zone around $100 levels); two stale 2025 rules blocking imports were fixed first. Widening stays on until EURUSD moves >5 pips from 1.1000. Widened-period yield averaged 45-53 $/M from 16 Nov vs ~20 before, more than the cap explains, so still under investigation. Daria asked Andrew Morgan to review.
-Next: Daria Horton to check widened share over 2026-11-18 session and explain the $/M excess; Andrew Morgan to review.
+Next: Daria Horton to explain the $/M excess; Andrew Morgan to review. Watching: no follow-up seen since 2026-11-17 (override live).
 Refs: https://mahifx.slack.com/archives/C08TG143F4L/p1794951032551019
 
 ### nfp-valueadd-post — Cameron Hughes' NFP value-add note to TOT
@@ -99,15 +99,13 @@ Next: Mahi (Cameron Hughes) to whitelist the IP and confirm to Lars. Watching: n
 Refs: https://mahifx.slack.com/archives/C08U853T684/p1793098034378779 https://mahifx.slack.com/archives/C08U853T684/p1793098073453029
 
 ### prop-network-showcase — Mahi to show TOT its prop-network work
-status: watching · since: 2026-10-21 · last: 2026-10-21
-State: The 2026-10-21 check-in call was cancelled by Shane (kept in the calendar if needed); Cameron Copland was on leave. Will Carter said Mahi will pull together what it is working on for its prop network and show TOT over the next week.
-Next: Will Carter / Mahi to send the prop-network material to Shane. Watching: no follow-up seen since 2026-10-21.
+status: closed · since: 2026-10-21 · last: 2026-10-21 · closed: 2026-12-21
+State: The 2026-10-21 check-in call was cancelled by Shane (kept in the calendar if needed); Cameron Copland was on leave. Will Carter said Mahi will pull together what it is working on for its prop network and show TOT over the next week. No activity since 2026-10-21; assumed resolved or dropped.
 Refs: https://mahifx.slack.com/archives/C08U853T684/p1792585285879989 https://mahifx.slack.com/archives/C08U853T684/p1792585333046689
 
 ### drop-copy-volume — Drop-copy volume exceeds expected volume
-status: watching · since: 2026-10-15 · last: 2026-10-15
-State: Cameron Hughes saw drop copies carrying much more volume than expected. Shane (TOT) thinks the extra accounts are "competition" accounts not sent to Mahi, and is double-checking.
-Next: Shane to confirm whether the excess is competition accounts. Watching: no follow-up seen since 2026-10-15.
+status: closed · since: 2026-10-15 · last: 2026-10-15 · closed: 2026-12-21
+State: Cameron Hughes saw drop copies carrying much more volume than expected. Shane (TOT) thinks the extra accounts are "competition" accounts not sent to Mahi, and is double-checking. No activity since 2026-10-15; assumed resolved.
 Refs: https://mahifx.slack.com/archives/C08TG143F4L/p1792053381996649 https://mahifx.slack.com/archives/C08TG143F4L/p1792053398775309
 
 ### nov-valueadd-microsite — November value-add microsite for TOT
