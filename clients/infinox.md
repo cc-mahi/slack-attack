@@ -18,17 +18,29 @@ contacts:
   - {name: "Andreas Lykotrafitis", role: "Infinox trading desk (night shift) — Echo training attendee", confidence: low}
   - {name: "Andreas Kazelas", role: "Infinox trading ops — Heavy/No LR and Toxic XAUUSD requests", confidence: low}
   - {name: "Aditya", role: "Infinox product/strategy head — Mahi bridge-deal advocate; reported leaving for RCX 2026-10", confidence: low}
-last_catchup: 2026-12-17T08:14:18Z
+last_catchup: 2026-12-21T08:15:42Z
 status: active
 ---
 
 ## Now
-GER40 pricing was widened then reverted on 12-15 at Infinox's request while Mahi investigates Vantage's TOB.
+GER40 pricing was widened then reverted on 12-15 at Infinox's request while Mahi investigates Vantage's TOB. Vantage and B2Broker XCore streams carry identical prices (12-17); Infinox to confirm assignments before any change.
 Infinox is onboarding FinPrime on its PrimeXM bridge to replace Vantage in Mahi's price pool (12-04); Sadiq owes the stream mapping and instrument list. A Compass upgrade to latest ran over the 12-04/05 weekend.
 Internally Isaac and Andrew want to pivot the stalled crypto-intro deal into a pitch that shows Infinox losing money on its crypto flow; Will's 12-04 NFP value-add (net Mahi levers $113/M) awaits the price-path check. November value-add email still needs Kate's sign-off and sending (Will 12-14); early-Jan QBR to be earmarked.
 Georgia's NAS100 spike ticks (12-09 LP indicative gap) were delivered 12-10; Vantage had ~18min NDXUSD downtime. Gold LR redesign (+$406k/month modelled) still awaits an Infinox answer; Gold3X engine fix before the US clock change is unconfirmed; routine LR / classification requests continue.
 
 ## Streams
+
+### lp-stream-dup — Identical Vantage and B2Broker XCore streams
+status: open · since: 2026-12-17 · last: 2026-12-17
+State: On 12-17 at 13:41 UTC Kate told Infinox that Mahi_B2broker_Stream and Mahi_Vantage_Stream over XCore carry identical timestamps, prices and sizes on every tick compared (gold, EURUSD, NAS100, GER40, WTI, BTC), so both likely point at the same source. Mahi uses both streams in pricing; she asked Infinox to confirm the LP assigned to each and not to change anything yet, since an unprepared source change could shift BTC/ETH price levels and some spreads. No reply seen.
+Next: Infinox to confirm which LP each stream carries; Mahi then plans the change with them.
+Refs: https://mahifx.slack.com/archives/C022S6NL82D/p1797514888239879
+
+### echo-access-request — Echo access for a new Infinox user
+status: open · since: 2026-12-17 · last: 2026-12-17
+State: On 12-17 Trading Ops asked for Echo access for a new Infinox user; Rory agreed and recommended Compass Yield Profiles and Price Forensics instead, since Echo's functionality now lives in Compass and will be updated more. Trading Ops then asked Rory to send credentials to that user (12:58 UTC); no completion seen.
+Next: Rory to provision access and send credentials.
+Refs: https://mahifx.slack.com/archives/C022S6NL82D/p1797509174654659 https://mahifx.slack.com/archives/C022S6NL82D/p1797512336793389
 
 ### lr-profile-ops — Routine LR / execution-profile moves
 status: open · since: 2026-05-12 · last: 2026-12-16
