@@ -12,7 +12,7 @@ channels:
 contacts:
   - {name: "Gerard McConnell", role: "Alpha Capital, routing / platform / prop-product contact", confidence: low}
   - {name: "Jade", role: "Alpha Capital (last name and role unknown; raised statement of account request 2026-05-22)", confidence: low}
-last_catchup: 2026-12-17T08:12:35Z
+last_catchup: 2026-12-21T08:12:01Z
 status: active
 ---
 
@@ -53,6 +53,12 @@ status: open · since: 2026-11-27 · last: 2026-11-27
 State: Andrew Morgan met Dave and George (Alpha) on 2026-11-27 and noted Mahi wants to help support their perp platform buildout. Detail of what was agreed is not in Slack; only the one-line note was posted. Sits alongside the arrears and DX platform threads.
 Refs: https://mahifx.slack.com/archives/C06UHTDQ8JF/p1795779679773659
 
+### dash-notif-clear — Dashboard notification history clear to free DB disk
+status: watching · since: 2026-12-17 · last: 2026-12-20
+State: Change CHG-2612-RH95 (Arun Patel responsible, Cameron Hughes informed) planned to clear dashboard notification history to free DB disk, 2026-12-17 16:00-16:30Z; approved by Liam Cordelle, rescheduled to 2026-12-18 10:00Z, then aborted on 2026-12-20. Reason not visible in Slack; the underlying DB disk pressure may remain.
+Next: Arun Patel to say whether it is re-planned.
+Refs: https://mahifx.slack.com/archives/C06UHTDQ8JF/p1797518508164429 https://mahifx.slack.com/archives/C06UHTDQ8JF/p1797775803022989
+
 ### nov-value-add-report — November 2026 value-add report sent to Alpha
 status: watching · since: 2026-12-11 · last: 2026-12-11
 State: Cameron Hughes posted Alpha's November value-add in the client channel on 2026-12-11: $865.5k on $94.07bn traded ($9.20/M), pricing $522.1k and liquidity reduction $343.3k, linked to a Compass insights page. Client acknowledged with a reaction only. Figures not independently checked; unrelated to the open NFP skew question.
@@ -77,10 +83,10 @@ Next: Prop challenge sim; internal brief from Andrew.
 Refs: https://mahifx.slack.com/archives/C06UHTDQ8JF/p1793319742085789 https://mahifx.slack.com/archives/C06UHTDQ8JF/p1793320150310079
 
 ### invoices-arrears — ACG Markets and ACG Broker invoices overdue
-status: watching · since: 2026-09-08 · last: 2026-10-29
-State: As of 2026-10-29 Alpha is still 4 invoices behind; Bonnie Cassidy asked David Cooney to ask George when they will be paid and David said he will message George. Earlier: Alpha futures business hit by Ninja Trader cancelling on a day's notice; challenge sales fell sharply and Alpha goes live with its own broker 21 Sept. George (Alpha) promised arrears cleared by end of September; as of 2026-10-06 Nicole Vivian confirmed 83k and 6k received clearing July, August still overdue, September bill not due until 20 Oct. Outstanding on 2026-10-05 was ACG Markets 249,815 and ACG Broker 19,632 before those payments. Nicole wants to see payments before extending product offering. No Slack activity since 2026-10-29; downgraded to watching.
-Next: David Cooney to chase George on payment timing.
-Refs: https://mahifx.slack.com/archives/C06UHTDQ8JF/p1788856330954559 https://mahifx.slack.com/archives/C06UHTDQ8JF/p1790720761202929 https://mahifx.slack.com/archives/C06UHTDQ8JF/p1793285424733629
+status: watching · since: 2026-09-08 · last: 2026-12-18
+State: On 2026-12-18 David Rapp (ACG Markets) asked in the client channel that future invoices go to the invoicing mailbox because the accounts mailbox is being retired; Cameron Hughes said he will forward it to finance. Payment status since 2026-10-29 is not visible in Slack. As of 2026-10-29 Alpha is still 4 invoices behind; Bonnie Cassidy asked David Cooney to ask George when they will be paid and David said he will message George. Earlier: Alpha futures business hit by Ninja Trader cancelling on a day's notice; challenge sales fell sharply and Alpha goes live with its own broker 21 Sept. George (Alpha) promised arrears cleared by end of September; as of 2026-10-06 Nicole Vivian confirmed 83k and 6k received clearing July, August still overdue, September bill not due until 20 Oct. Outstanding on 2026-10-05 was ACG Markets 249,815 and ACG Broker 19,632 before those payments. Nicole wants to see payments before extending product offering. No Slack activity since 2026-10-29; downgraded to watching.
+Next: David Cooney to chase George on payment timing; Cameron Hughes to pass the new invoicing address to finance.
+Refs: https://mahifx.slack.com/archives/C06UHTDQ8JF/p1788856330954559 https://mahifx.slack.com/archives/C06UHTDQ8JF/p1793285424733629 https://mahifx.slack.com/archives/C070016ND6X/p1797593127781349
 
 ## Arc
 - 2026-06-07 — Compass upgraded to latest version over the weekend
