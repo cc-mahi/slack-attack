@@ -16,7 +16,7 @@ contacts:
   - {name: Alexandru Malanca, role: NAGA Operations}
   - {name: Paris Stephanou, role: NAGA Operations}
   - {name: Andrei Vieru, role: NAGA Operations}
-last_catchup: 2026-12-17T08:12:35Z
+last_catchup: 2026-12-21T08:15:41Z
 status: active
 ---
 
@@ -35,19 +35,19 @@ Next: NAGA to revert with feedback (Adrian Prodan), on a pilot, and on flagging 
 Refs: https://mahifx.slack.com/archives/C0C8WBNM464/p1791882666358299 https://mahifx.slack.com/archives/C0C8WBNM464/p1793730313438089 https://mahifx.slack.com/archives/C0C8WA6FAKA/p1794330406188829 https://mahifx.slack.com/archives/C0C8WBNM464/p1796132454168009
 
 ### xau-valueadd-sims — XAUUSD B-book value-add sims and report
-status: watching · since: 2026-10-09 · last: 2026-10-15
-State: No activity since 2026-10-15; downgraded to watching pending NAGA feedback. Quarter (Jul-Sep) of 432k NAGA B-book gold fills run through Python SI model. Headline SI 2h (12.5c hedge) is $1.45m vs $2.66m hold-everything, with much better risk (drawdown -$158k after the risk fix). Counterparty classification run daily (M2M 1212) drops SI to $1.09m with lower risk; 2026-10-15 figures compare full B-book, SI, and SI plus classifications (slightly lower PnL, better risk profile). Andrew Morgan's position: leave classification out of the client analysis until it shows a positive effect. Reconciliation of Java SI vs Python found and fixed an End-mark bug; full-quarter matched comparison still running.
+status: closed · since: 2026-10-09 · last: 2026-10-15 · closed: 2026-12-21
+State: No activity since 2026-10-15; closed (watching >60d), sims delivered in the read-out and awaiting NAGA feedback under naga-client-report. Quarter (Jul-Sep) of 432k NAGA B-book gold fills run through Python SI model. Headline SI 2h (12.5c hedge) is $1.45m vs $2.66m hold-everything, with much better risk (drawdown -$158k after the risk fix). Counterparty classification run daily (M2M 1212) drops SI to $1.09m with lower risk; 2026-10-15 figures compare full B-book, SI, and SI plus classifications (slightly lower PnL, better risk profile). Andrew Morgan's position: leave classification out of the client analysis until it shows a positive effect. Reconciliation of Java SI vs Python found and fixed an End-mark bug; full-quarter matched comparison still running.
 Next: Shyam/Cameron Hughes rerun SI on per-trade classifier tags (class lists differed: broker $523m vs $360m); Compass engine sim 721 (one week) still running; Java #799 vs Python $1.45m not yet a matched comparison.
 Refs: https://mahifx.slack.com/archives/C0C8WA6FAKA/p1791550292600169 https://mahifx.slack.com/archives/C0C8WA6FAKA/p1791948615791079 https://mahifx.slack.com/archives/C0C8WA6FAKA/p1792035103557469
 
 ### yp-sims-central — Prospect yield-profile sims in Mahi Central
-status: watching · since: 2026-10-13 · last: 2026-10-14
-State: Prospect YP sims now visible in Mahi Central (Athena-backed, faster than Echo RDS). Sub-counterparty classification was missing; Arun fixed it 2026-10-14 and sims started after 5pm on 2026-10-13 carry the fix. Echo RDS to be retired once Athena is trusted.
+status: closed · since: 2026-10-13 · last: 2026-10-14 · closed: 2026-12-21
+State: No activity since 2026-10-14; closed (watching >60d, tooling fix done). Prospect YP sims now visible in Mahi Central (Athena-backed, faster than Echo RDS). Sub-counterparty classification was missing; Arun fixed it 2026-10-14 and sims started after 5pm on 2026-10-13 carry the fix. Echo RDS to be retired once Athena is trusted.
 Refs: https://mahifx.slack.com/archives/C0C8WA6FAKA/p1791897832365549 https://mahifx.slack.com/archives/C0C8WA6FAKA/p1791966489414859
 
 ### naga-competitive-context — Presto investment and competitive context
-status: watching · since: 2026-10-09 · last: 2026-10-14
-State: NAGA secured $8m with Presto (quant firm) and MDream as strategic investors. Andrew Morgan asked NAGA directly on the 2026-10-14 call; they said Presto is just an investor, not doing anything operationally. Internally there is concern Presto's arrival raises the bar for results.
+status: closed · since: 2026-10-09 · last: 2026-10-14 · closed: 2026-12-21
+State: No activity since 2026-10-14; closed (watching >60d). NAGA secured $8m with Presto (quant firm) and MDream as strategic investors. Andrew Morgan asked NAGA directly on the 2026-10-14 call; they said Presto is just an investor, not doing anything operationally. Internally there is concern Presto's arrival raises the bar for results.
 Refs: https://mahifx.slack.com/archives/C0C8WA6FAKA/p1791558758023999 https://mahifx.slack.com/archives/C0C8WA6FAKA/p1791994264035769
 
 ## Arc
