@@ -26,7 +26,7 @@ contacts:
   - {name: "Konstantinos Haitas", role: "IC; Compass/Echo access via Kyriakos, role unknown", confidence: low}
   - {name: "Marios Christofidis", role: "IC; joined 2026-09-14, role unknown", confidence: low}
   - {name: "Joshua Yiap", role: "IC; joined 2026-08-24, role unknown", confidence: low}
-last_catchup: 2026-12-17T08:12:35Z
+last_catchup: 2026-12-21T08:15:42Z
 status: active
 ---
 
@@ -36,6 +36,13 @@ Aug-Nov value-add report signed off by Isaac 1 Dec; email due first week of Dec.
 Also: ap-east-1 hazelcastNode heap (512 MB) crashed at the 4 Dec EOD restart, fix unscheduled. Open: weekend BTCUSD cancels RCA (skew hit -$110.9K), the 23 Nov cancel flurry (APN price drop), CNH secondary-hub restart unconfirmed, Toa retirement WAN cutover unconfirmed.
 
 ## Streams
+
+### stale-ask-oz-quotebook — Stale 13:07 ask levels in IC's OZ quote book (Giannis)
+status: open · since: 2026-12-20 · last: 2026-12-21
+State: On 20 Dec Giannis (IC, new in channel) asked why the ask side on an order was from 13:07 rather than near the order time. Daria replied 21 Dec: the asks match what Compass published at 13:07:57.888; the price kept updating (the screenshot bid is from 22:05:20.812, the same update as Mahi's live offer, and the order filled at that offer, 1490.68). Her read is that the 13:07 ask levels stayed in the OneZero quote book instead of being replaced.
+Next: Giannis to ask OZ why those levels were not cleared and whether FIX logs exist (no reply seen).
+Refs: https://mahifx.slack.com/archives/C07UBJNUWG1/p1797784849577129 https://mahifx.slack.com/archives/C07UBJNUWG1/p1797819006703829
+
 
 ### lmax-orders-suspended — Suspended LMAX orders session on IC crypto NY
 status: open · since: 2026-12-15 · last: 2026-12-15
@@ -121,10 +128,11 @@ Next: Isaac to finish the review and say whether the continuity pool needs anoth
 Refs: https://mahifx.slack.com/archives/C07TZ00FK1Q/p1795445766874359 https://mahifx.slack.com/archives/C07TZ00FK1Q/p1795446702508219
 
 
+
 ### cnh-secondary-hub — IC secondary crypto hub connecting to the wrong CNH sessions
-status: open · since: 2026-11-07 · last: 2026-11-16
+status: watching · since: 2026-11-07 · last: 2026-11-16
 State: On Sat 7 Nov Xenofon (IC) asked about a Mahi_Crypto_CNH adapter that would not connect on IC's secondary hub. Justin found its settings were copied from the primary (primary CompIDs, refused), then duplicate-login and sequence errors followed because two makers shared the same secondary CompIDs; Isaac's review (9 Nov): the secondary hub already existed and the primary was never changed; he issued dedicated secondary CNH sessions (live after a Mahi restart, window left to IC). On 10-11 Nov Aliki asked for two IPs to be whitelisted; Isaac said none needed (same routing as NY secondary) and IC agreed to a weekend restart. On 16 Nov Aliki asked whether the CNH connection was enabled on the secondary; Shyam said he will check, so the restart is unconfirmed.
-Next: Shyam/Isaac to confirm the CNH secondary connection is enabled and whether the weekend restart ran; connection test afterwards.
+Next: Downgraded to watching 2026-12-21 (no stream-specific Slack since 16 Nov). Shyam/Isaac to confirm the CNH secondary connection is enabled and whether the weekend restart ran; connection test afterwards.
 Refs: https://mahifx.slack.com/archives/C07UBJNUWG1/p1794036051196599 https://mahifx.slack.com/archives/C07TZ00FK1Q/p1794209089617619 https://mahifx.slack.com/archives/C07UBJNUWG1/p1794384389095309 https://mahifx.slack.com/archives/C07UBJNUWG1/p1794812329672739
 
 
@@ -150,9 +158,8 @@ Refs: https://mahifx.slack.com/archives/C07UBJNUWG1/p1793462410747149 https://ma
 
 
 ### tag-8093117-review — Review of IC tag 8093117 and B-book vs risk-managed option
-status: watching · since: 2026-10-21 · last: 2026-10-21
-State: Karam asked Mahi to check tag 8093117 (sharp markouts on short trades). Rory found it on the standard catch-all profile, up ~$63k on $151M XBTUSD since Oct 9; Mahi's value add took ~$15.2k (~19%) off its PnL. It builds ~5 BTC steps against the move and closes on reversion (~9 in 10 round trips win), so harsher last look would not help much. Volume rose from ~50 to 700+ BTC/day on Oct 20. Rory put two options to IC: keep it B-booked and review if it keeps scaling, or move it to a risk-managed book with Passive Hedging with or without SI, keeping the spread. Karam said he will get back.
-Next: Karam to respond on the options; Mahi offered a call. Downgraded to watching 2026-11-23: no reply seen in 33 days.
+status: closed · since: 2026-10-21 · last: 2026-10-21 · closed: 2026-12-21
+State: No reply since 2026-10-21; assumed resolved. Tag stayed on the standard profile (B-book vs risk-managed options put to IC, Karam never answered).
 Refs: https://mahifx.slack.com/archives/C07UBJNUWG1/p1792591256487489 https://mahifx.slack.com/archives/C07UBJNUWG1/p1792600008676349
 
 
@@ -170,8 +177,8 @@ Refs: https://mahifx.slack.com/archives/C07TZ00FK1Q/p1783938383718259 https://ma
 
 ### xbtusd-pricing-psm — XBTUSD pricing model, TOA lag, PSM in Beta
 status: closed · since: 2026-08-19 · last: 2026-10-09 · closed: 2026-12-14
-State: Aug stale-price pickoff (NYC price lagged LP1 ~250ms via TOA) fixed by higher last look, signal widening and pricing off WM/LP1 on the TOA basis from 27 Aug. PSM went live on Beta 2026-10-09 (target average ~$4 vs $5 in production). No activity since; PSM continues in hero-moments-value-add, xbtusd-skew-retune and compass-26-4-release.
-Next: Unowned side items: CME feed (Databento); Cameron Hughes's two tickets (never-ticking NYC feed subscriptions; FI signal squeeze gating).
+State: Aug stale-price pickoff fixed by higher last look, signal widening and WM/LP1 pricing on the TOA basis (27 Aug). PSM live on Beta from 2026-10-09. No activity since; continues in hero-moments-value-add and xbtusd-skew-retune.
+Next: Unowned: CME feed (Databento); Cameron Hughes's two tickets (NYC feed subscriptions, FI squeeze gating).
 Refs: https://mahifx.slack.com/archives/C07TZ00FK1Q/p1787651304260879 https://mahifx.slack.com/archives/C07UBJNUWG1/p1787652712657649 https://mahifx.slack.com/archives/C07TZ00FK1Q/p1791548828363299 https://mahifx.slack.com/archives/C07TZ00FK1Q/p1791562343910779
 
 ## Arc
