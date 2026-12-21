@@ -14,7 +14,7 @@ contacts:
   - {name: "Roman", role: "Axiory main commercial/relationship contact (no surname confirmed)", confidence: low}
   - {name: "Magda", role: "Axiory, possibly attending Cyprus event alongside Roman", confidence: low}
   - {name: "Jan", role: "Axiory TY office, data/ops requests (surname unknown)", confidence: low}
-last_catchup: 2026-12-17T08:12:35Z
+last_catchup: 2026-12-21T08:14:11Z
 status: active
 ---
 
@@ -42,17 +42,16 @@ status: open · since: 2026-10-08 · last: 2026-12-03
 State: Informational change notices land in the internal channel with Kate Stagg listed as Axiory owner. Latest: Liam Cordelle's self-approved Compass admin-tier update (PR #132, stops configMismatch alert noise) ran 2026-12-03 10:15-11:45Z and was verified and closed the same day. Earlier windows (PrimeXM LD4 port upgrade 10-10, Beeks link move 10-17, AWS LD_SEC takedown 10-22) are past.
 Refs: https://mahifx.slack.com/archives/C06KQT6EU3W/p1791494708657249 https://mahifx.slack.com/archives/C06KQT6EU3W/p1796291936685519
 
-### value-add-report — Monthly value-add report and client email
-status: open · since: 2026-12-01 · last: 2026-12-01
-State: Will Carter posted the November 2026 value-add report and email draft (rolled forward from Kate's reviewed October draft) in the internal channel. Awaiting Kate Stagg's "signed off" or "hold" reply in the thread; once signed off, Kate sends the email to the senior contacts in the first week of the month.
-Next: Kate to review and reply; then send to the client.
-Refs: https://mahifx.slack.com/archives/C06KQT6EU3W/p1796117425322599
-
 ### xaujpy-setup — XAUJPY instrument add with skew
 status: open · since: 2026-11-26 · last: 2026-11-26
 State: Pauline Cajkova (Purple Technology, on Axiory's side) said they are adding XAUJPY to their offering and asked Mahi to set it up and apply skew to the pricing. Kate Stagg agreed to set it up. No timeline or config details posted yet.
 Next: Kate to configure XAUJPY and skew; confirm back to client.
 Refs: https://mahifx.slack.com/archives/C06KHNQQYMR/p1795691597779439 https://mahifx.slack.com/archives/C06KHNQQYMR/p1795691626303149
+
+### value-add-report — Monthly value-add report and client email
+status: closed · since: 2026-12-01 · last: 2026-12-18 · closed: 2026-12-21
+State: November 2026 report was walked through with Roman on 4 Dec and sent to him on Slack by Kate Stagg; recorded in the ledger on 12-18 after Will Carter's overdue reminder. Next month's report restarts the cycle.
+Refs: https://mahifx.slack.com/archives/C06KQT6EU3W/p1796117425322599 https://mahifx.slack.com/archives/C06KQT6EU3W/p1797590163873699
 
 ## Arc
 - 2026-04-27 — LD4 pricing broke at open (LDN dist channel internalisation market overridden to CLIENT_PRICE_TKY via WAN replication, 04-20); restored, `_z` symbols back on MAHI pricing by 05-02
