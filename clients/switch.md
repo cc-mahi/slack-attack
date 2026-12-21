@@ -14,7 +14,7 @@ contacts:
   - {name: Dom Gilbert, role: "Think Huge (Switch parent) - COO/shareholder; drives hosting cost questions"}
   - {name: Paul Pintiliescu, role: "Think Huge - infrastructure/CTO-side; asks hardware questions"}
   - {name: Brandon, role: "Think Huge - infrastructure lead (US west coast)"}
-last_catchup: 2026-12-17T08:12:35Z
+last_catchup: 2026-12-21T08:17:09Z
 status: active
 ---
 
@@ -24,8 +24,8 @@ Prospect, contract unsigned. Switch had cold feet on 2026-10-26 over skew/FI num
 ## Streams
 
 ### mnda-ip-coverage — No NDA with Switch covering sims and mechanism
-status: open · since: 2026-10-26 · last: 2026-11-16
-State: Andrew found the Introducer Agreement binds the introducer, not the prospect, and "confidential information" is undefined, so nothing stops Switch rebuilding its own skew. Bonnie confirmed on 2026-10-28 there is no MNDA in place and offered to send one (customer is Mahi's, not the IB's), and is getting legal opinion too. On 2026-10-29 she sent Sammy an MNDA for Switch to review, with details guessed from Switch's website as Sammy did not reply. Will thinks an NDA is needed directly with Switch even via the IB, and is waiting on Andrew's counter work before going back to Switch. Mahi has no NDA with FinPrime either. On 2026-11-16 Bonnie asked for any update from Sammy; Will said radio silence on his side and Bonnie will see if Sammy replies to her. No MNDA reply from Switch in the 18 days since it was sent.
+status: watching · since: 2026-10-26 · last: 2026-11-16
+State: No activity since 2026-11-16 (and none 2026-12-17..2026-12-21); watching for Switch's MNDA reply. Andrew found the Introducer Agreement binds the introducer, not the prospect, and "confidential information" is undefined, so nothing stops Switch rebuilding its own skew. Bonnie confirmed on 2026-10-28 there is no MNDA in place and offered to send one (customer is Mahi's, not the IB's), and is getting legal opinion too. On 2026-10-29 she sent Sammy an MNDA for Switch to review, with details guessed from Switch's website as Sammy did not reply. Will thinks an NDA is needed directly with Switch even via the IB, and is waiting on Andrew's counter work before going back to Switch. Mahi has no NDA with FinPrime either. On 2026-11-16 Bonnie asked for any update from Sammy; Will said radio silence on his side and Bonnie will see if Sammy replies to her. No MNDA reply from Switch in the 18 days since it was sent.
 Next: Switch/Sammy to review and return the MNDA (party details unconfirmed; chase via Bonnie); Andrew's counter work; Protected IP to be named as a class in future agreements.
 Refs: https://mahifx.slack.com/archives/C0C7QB281J6/p1793042795810709 https://mahifx.slack.com/archives/C0C7QB281J6/p1793203037567439 https://mahifx.slack.com/archives/C0C7QB281J6/p1793284717969209 https://mahifx.slack.com/archives/C0C7QB281J6/p1794823857777629
 
@@ -42,9 +42,8 @@ Next: Will to review latest commercials and respond to Sammy; Will to pull FI su
 Refs: https://mahifx.slack.com/archives/C0C7QB281J6/p1791454134051789 https://mahifx.slack.com/archives/C0C7QB281J6/p1791465957208229 https://mahifx.slack.com/archives/C0C7QB281J6/p1792584843864439 https://mahifx.slack.com/archives/C0C7QB281J6/p1792663788281489
 
 ### hosting-non-beeks — Switch self-hosting Compass outside Beeks
-status: watching · since: 2026-10-08 · last: 2026-10-09
-State: No activity since 2026-10-09; watching until Think Huge answers. Switch/Think Huge want to host Compass on Think Huge infra rather than Beeks. Liam offered it as possible but costed: one-off $2,000 per hosting provider plus $500 per server per month, x-connect to Beeks still needed for central market data and signals, UDP multicast, jumbo frames and private connectivity required. Standard Beeks setup for scope (1 admin, 2 trading) is about GBP 4,242 pm, billed separately. Think Huge asked whether Intel is mandatory (Liam: not mandatory, but low-latency tuning is Intel-specific and would need rework on AMD) and which DC Mahi uses with Beeks (LD4/LD5, NY4, TY3; would co-locate near the client's bridge provider).
-Next: Think Huge to respond on hosting option and DC; Mahi awaiting their choice.
+status: closed · since: 2026-10-08 · last: 2026-10-09 · closed: 2026-12-21
+State: No activity since 2026-10-09; closed as stale (assumed superseded, no Think Huge reply in 73d). Switch/Think Huge want to host Compass on Think Huge infra rather than Beeks. Liam offered it as possible but costed: one-off $2,000 per hosting provider plus $500 per server per month, x-connect to Beeks still needed for central market data and signals, UDP multicast, jumbo frames and private connectivity required. Standard Beeks setup for scope (1 admin, 2 trading) is about GBP 4,242 pm, billed separately. Think Huge asked whether Intel is mandatory (Liam: not mandatory, but low-latency tuning is Intel-specific and would need rework on AMD) and which DC Mahi uses with Beeks (LD4/LD5, NY4, TY3; would co-locate near the client's bridge provider).
 Refs: https://mahifx.slack.com/archives/C0C7N7CGC7Q/p1791459538072239 https://mahifx.slack.com/archives/C0C7N7CGC7Q/p1791535547310089
 
 ## Arc
