@@ -19,7 +19,7 @@ contacts:
   - {name: "Orpheas Paphitis", role: "client — acknowledged channel/book changes 2026-08", confidence: low}
   - {name: "Regina", role: "client ops — Centroid bridge / FIX session incidents (older context)", confidence: low}
   - {name: "David", role: "client ops — execution-rule / pricing-model questions (older context)", confidence: low}
-last_catchup: 2026-12-21T08:15:42Z
+last_catchup: 2026-12-22T08:14:52Z
 status: active
 ---
 
@@ -28,6 +28,11 @@ Active, metals-heavy broker (XAUUSD) on a NYC Compass stack, hands-on and still 
 Also open: LP position re-sync and _HOLDING market cleanup after the 11-02 AU-entity LP cutover, Radex risk-splitting residue, gateway saturation from ~20 channels.
 
 ## Streams
+
+### spread-network-compare — Go likes the new network spread comparison
+status: open · since: 2026-12-22 · last: 2026-12-22
+State: On 2026-12-22 Will Rozet told the channel the network comparison for spreads Mahi added is very insightful; Shyam thanked him. No follow-up ask seen.
+Refs: https://mahifx.slack.com/archives/C09J1DP2QQH/p1797907468170279 https://mahifx.slack.com/archives/C09J1DP2QQH/p1797907573635419
 
 ### ig-demo-stream — IG DEMO / Fast Path price stream for latency comparison
 status: open · since: 2026-10-22 · last: 2026-12-18
@@ -145,11 +150,6 @@ Refs: https://mahifx.slack.com/archives/C09J1DP2QQH/p1794853780078349 https://ma
 status: closed · since: 2026-08-27 · last: 2026-10-15 · closed: 2026-12-15
 State: No activity since 10-15; closed as stale (effect of numberOfCEPThreads change not seen; re-raise if gateway saturation or last-look release timing resurfaces). Isaac created B_FX_20_METAL_50 and A20_FX_20_METAL_50 markup channels and recommended rolling regional books back into B_CLIENTS_NYC. On 2026-10-14 Isaac and Nathan found the gateway saturated (~20 channels on one CEP thread, last-look releases past their window); on 10-15 Isaac set numberOfCEPThreads to 2 (pending EOD restart) and switched sharding to counterparty mode.
 Refs: https://mahifx.slack.com/archives/C09J1DP2QQH/p1787846033418999 https://mahifx.slack.com/archives/CNF3WPNSK/p1792075782283879
-
-### lp-hedging-limits — LP hedging behaviour, NOP limits, clearing positions
-status: closed · since: 2026-06-09 · last: 2026-10-06 · closed: 2026-12-07
-State: Finalto hedging stopped 2026-09-01 on its per-LP NOP limit; Finalto went reducing-only 10-01 and NOP edits were reverted 10-02. A 14.49m over-hedged ISPRIME AUDUSD was cleared 09-28. On 2026-10-06 Will reported ~70% LMAX_LDN rejection and very little flow; Nathan said hedgers do not rank LPs (best aggregated quote wins; LMAX_LDN gold spread ~8x ISPRIME so rarely competitive) and is investigating the reject rate. No activity since 10-06; closed as stale (LMAX_LDN reject-rate outcome not seen; re-raise if hedging rejects or NOP limits resurface).
-Refs: https://mahifx.slack.com/archives/C09J1DP2QQH/p1788419249269449 https://mahifx.slack.com/archives/C09J1DP2QQH/p1790556017984519 https://mahifx.slack.com/archives/C09J1DP2QQH/p1791253970054589
 
 ## Arc
 - 2026-04-23 — All Books tenant profile migration; execution rules use All Books
