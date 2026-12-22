@@ -17,16 +17,22 @@ contacts:
   - {name: "Andri Zamroni", role: "client trading ops — algo settings/limits, yield profiles", confidence: low}
   - {name: "Mohamad Richard", role: "client — Compass/Echo user requests", confidence: low}
   - {name: "Neil Whitehead", role: "client data/tech — backtesting, MySQL/Pulse queries (older lead)", confidence: low}
-last_catchup: 2026-12-21T08:19:16Z
+last_catchup: 2026-12-22T08:15:32Z
 status: active
 ---
 
 ## Now
-2026-12-14: NQ algo orders hit a TT credit-limit reject and looped via OneZero retries until the Surya taker was disconnected (client traded manually); client wants BOLT at 3h duration, test trades 2026-12-15. Compass 27.1 went out 2026-12-13 (verification due 2026-12-15). NYC hazelcastNode OOMs at every Sunday restart: heap to 2048 MB needed before next weekend. Aurora (CME Chicago) Compass instance: proposal looks good to Graeme (2026-12-15), awaiting his hosting-venue feedback.
+2026-12-22: Surya may need an extra FIX trade session (TT Algo Straits vs UBS flow), cost check pending. Open from 2026-12-14: NQ algo credit-limit reject loop on TT/OneZero, BOLT 3h duration, Compass 27.1 verification, NYC hazelcastNode OOM at Sunday restarts (heap to 2048 MB). Aurora (CME Chicago) Compass proposal looks good to Graeme; awaiting hosting-venue feedback.
 Open with client: revert algo cutoff to prior setting, CME early-close handling, replica-DB move, unexplained "Valutrades" LP on FEED1, Compass/Echo access requests. Moved to Indonesia entity PT Surya Anugrah Mulya (2026-11-01).
 Active broker client (LDN + NYC, Beeks-hosted): algo routing via TT and QB through OneZero; bridge-to-production quote stalled since 2026-10-12. Stopped CFD client onboarding globally (2026-09-09).
 
 ## Streams
+
+### surya-trade-session — Client may need an extra FIX trade session from Surya hub
+status: open · since: 2026-12-22 · last: 2026-12-22
+State: On 2026-12-22 Slava (Surya) said an extra trade session from the Surya hub to Mahi may be needed (not confirmed) and asked about cost and whether to request it over Slack or email. Daria Horton said either channel works and Mahi will review for cost; Slava replied the session separates TT Algo Straits flow from UBS and can use the existing pricing sessions.
+Next: Mahi (Daria) confirms any cost; client confirms whether it needs the session.
+Refs: https://mahifx.slack.com/archives/CSLM3Q8AD/p1797915379269849 https://mahifx.slack.com/archives/CSLM3Q8AD/p1797923308773659
 
 ### ab-book-queries — A/B book classification requests from overnight team
 status: open · since: 2026-07-08 · last: 2026-12-17
@@ -204,9 +210,8 @@ Next: Brandon removes it on the OneZero side.
 Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1792758756367069 https://mahifx.slack.com/archives/C09HN93T0G2/p1792776666037109
 
 ### lr-setting-location — Client cannot find Liquidity Reduction setting in new screen
-status: watching · since: 2026-10-22 · last: 2026-10-22
-State: Isaac Dann told Andri Zamroni that selecting ICDX_MINI in the new screen shows a configure channel button with a Liquidity Reduction menu, and that the old refresh quantity and rate are the new rate limit amount and period. No client confirmation yet. Downgraded to watching: no activity for 32d; client to confirm.
-Next: Andri confirms he found it.
+status: closed · since: 2026-10-22 · last: 2026-10-22 · closed: 2026-12-22
+State: Isaac Dann pointed Andri Zamroni to the configure channel / Liquidity Reduction menu on ICDX_MINI; no client reply since 2026-10-22; assumed resolved.
 Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1792651200738679 https://mahifx.slack.com/archives/C09HN93T0G2/p1792658285372589
 
 ### ptr-tls-disconnect — OneZero PTR session rejected Compass TLS after weekend upgrade
@@ -248,11 +253,6 @@ Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1791450035281399 https://ma
 status: closed · since: 2026-08-03 · last: 2026-10-12 · closed: 2026-12-14
 State: Bridge-to-production quote (up to $5k/month) relayed 2026-10-12; client targeted a 1 Jan launch with sign-off by mid-Nov. No sign-off or reply seen since 2026-10-12; assumed stalled, reopen if the client revives it.
 Refs: https://mahifx.slack.com/archives/CP7A1F8BT/p1785744760869439 https://mahifx.slack.com/archives/CP7A1F8BT/p1791798007442899
-
-### hotspot-pegged — CBOE Hotspot pegged-order integration
-status: closed · since: 2026-09-03 · last: 2026-10-05 · closed: 2026-12-07
-State: no activity since 2026-10-05; assumed dormant (CBOE Hotspot pegged-order SOW offered).
-Refs: https://mahifx.slack.com/archives/CP7A1F8BT/p1788444927995509 https://mahifx.slack.com/archives/CP7A1F8BT/p1791206090832099
 
 ## Arc
 - 2026-05-21 — Both SOWs signed: Scale POV and Quantitative Brokers (QB)
