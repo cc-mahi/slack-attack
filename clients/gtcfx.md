@@ -17,7 +17,7 @@ contacts:
   - {name: John (Jun Yang), role: "GTC - raises pricing-quality issues (XAG quote jumps); has Compass access", confidence: low}
   - {name: Ralich, role: "OneZero - waived OZ per-million fees on GTCFX flow to Mahi; David Cooney's contact", confidence: low}
   - {name: Lochlan, role: "OneZero - internal-only escalation route if OZ fee/support talks stall; not to be shared with GTC", confidence: low}
-last_catchup: 2026-12-21T08:15:43Z
+last_catchup: 2026-12-22T08:15:06Z
 status: active
 ---
 ## Now
@@ -39,11 +39,11 @@ State: November value-add is $6.17M on $550.36bn ($11.21/M; FI/skew $3.85M, LR $
 Next: Andrew/billing to confirm whether pilot months count towards the cl. 2.3 average; billing to reconcile GTC's payment claim with Bonnie's forwarded reply; Mahi to discuss value-add moments with GTC on Tuesday 12-08; Isaac to present the tier to GTC and send the quote once the Fabric answers, AWS figure and DR plan are in.
 Refs: https://mahifx.slack.com/archives/C0AKAPLU78W/p1788950931799769 https://mahifx.slack.com/archives/C0AKAPLU78W/p1794917700995739 https://mahifx.slack.com/archives/C0AKAPLU78W/p1796137973686069 https://mahifx.slack.com/archives/C0AKAPLU78W/p1797577693315449
 
-### scope-b2b-feeds — Scope and B2Broker feeds, CFD go-live next
-status: open · since: 2026-12-15 · last: 2026-12-16
-State: GTC is adding two more feeds alongside the existing connections. Scope: Antreas sent credentials 12-15; Isaac added the session (stream GTC_MAHI_SCOPE for orders and market data, suffix .s, to pick up at EOD) and Antreas confirmed it connected 12-16. B2Broker: credentials sent 12-16 with suffix .b, which will pick up after GTC's bridge restart. Isaac's open question on whether BRN.s and WTI.s also need subscription mappings was unanswered. From the 12-15 call, GTC wants to go live on CFDs next (CL1USD, CO1USD).
-Next: GTC (Antreas) to answer the BRN.s/WTI.s mapping question; Mahi to confirm the B2Broker session after GTC's bridge restart; CFD go-live for CL1USD and CO1USD to be scoped.
-Refs: https://mahifx.slack.com/archives/C0AKRP8C049/p1797330414305769 https://mahifx.slack.com/archives/C0AKRP8C049/p1797405351786979
+### scope-b2b-feeds — Scope and B2Broker feeds, oil pricing from Mahi, CFD go-live next
+status: open · since: 2026-12-15 · last: 2026-12-21
+State: GTC added Scope (stream GTC_MAHI_SCOPE, suffix .s) and B2Broker (suffix .b) sessions; on 12-21 Isaac confirmed both subscribe and work. GTC's goal is to price WTI from Mahi and remove the B2Broker feed; Antreas first said Scope as underlying with B2Broker as benchmark, then (12-21) told Mahi to use Finalto pricing for WTI instead of Scope, and Finalto is the primary for Brent. Isaac has the WTI and Brent models set up pending a restart. Scope market data on XC548<->Q010 (.s) has stopped arriving this week (fine last week; only BRN.s came, never WTI.s); the session is logged on and heartbeating on Mahi's side but still no pricing at 12-21 15:59, and Antreas is checking. CFD go-live (CL1USD, CO1USD) from the 12-15 call is still to be scoped.
+Next: GTC (Antreas) to fix/explain the missing Scope .s market data; Isaac to restart to apply the WTI/Brent models and confirm B2Broker session; Isaac to get target spreads and quantity tiers for oil; CFD go-live to be scoped.
+Refs: https://mahifx.slack.com/archives/C0AKRP8C049/p1797330414305769 https://mahifx.slack.com/archives/C0AKRP8C049/p1797868843735289
 
 ### xau247-ha-hosting — 24/7 XAU extra servers, DR and weekend hosting
 status: open · since: 2026-11-10 · last: 2026-12-15
