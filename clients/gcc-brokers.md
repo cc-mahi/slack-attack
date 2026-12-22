@@ -15,7 +15,7 @@ contacts:
   - {name: Layan, role: "GCC ops; posts daily Finalto gold fills asking Compass adjustment", confidence: low}
   - {name: Carl Tannous, role: "GCC ops; closes positions, escalates Finalto unresponsiveness", confidence: low}
   - {name: Khalil, role: "senior GCC contact above Youssef; pushed $70k compensation demand after 2026-05-15 XAGUSD incident", confidence: low}
-last_catchup: 2026-12-21T08:14:12Z
+last_catchup: 2026-12-22T08:14:50Z
 status: active
 ---
 ## Now
@@ -26,10 +26,10 @@ On 11-19 Youssef said GCC's flow looks sharp to its LPs and wants to discuss hed
 ## Streams
 
 ### layan-adjustments — Daily Finalto gold fill reports, Compass adjustment
-status: open · since: 2026-04-30 · last: 2026-12-18
-State: 12-18 PM fix (320 oz gold short, Finalto) and 12-17 PM fix (1,888 oz gold long) posted by Nael; Rory confirmed done in 2 minutes and about 1 hour respectively. Recent fixes confirmed done same day; 12-14 AM and PM fixes answered "will do", no done-confirmation seen. Almost every weekday ~15:00 UTC (and AM fix) GCC ops (Layan, lately Nael) posts a gold fill (mostly long; occasionally short or silver) on Finalto (from 11-20 also Amana) and asks Mahi to adjust Compass; Rory, Cameron Hughes, William or Isaac Dann acknowledges and confirms, usually same day, sometimes 1-3 hours late. GCC chased missing confirmations on 09-22, 10-07, 10-09, 10-13; none seen on 10-21, 10-27, 10-29, 12-01.
+status: open · since: 2026-04-30 · last: 2026-12-21
+State: 12-21 AM fix (4,862 oz gold long, Finalto) posted by Nael; Rory confirmed done in 8 minutes. 12-18 PM fix (320 oz gold short, Finalto) and 12-17 PM fix (1,888 oz gold long) posted by Nael; Rory confirmed done in 2 minutes and about 1 hour respectively. Recent fixes confirmed done same day; 12-14 AM and PM fixes answered "will do", no done-confirmation seen. Almost every weekday ~15:00 UTC (and AM fix) GCC ops (Layan, lately Nael) posts a gold fill (mostly long; occasionally short or silver) on Finalto (from 11-20 also Amana) and asks Mahi to adjust Compass; Rory, Cameron Hughes, William or Isaac Dann acknowledges and confirms, usually same day, sometimes 1-3 hours late. GCC chased missing confirmations on 09-22, 10-07, 10-09, 10-13; none seen on 10-21, 10-27, 10-29, 12-01.
 Next: Rory/ops to confirm the 10-21 gold and silver adjustment and the 10-09 2,572 oz Finalto gold adjustment to Layan; confirm each adjustment in thread same day.
-Refs: https://mahifx.slack.com/archives/C09PNC1MFAA/p1786976522444999 https://mahifx.slack.com/archives/C09PNC1MFAA/p1796829913378039 https://mahifx.slack.com/archives/C09PNC1MFAA/p1797609637662289
+Refs: https://mahifx.slack.com/archives/C09PNC1MFAA/p1786976522444999 https://mahifx.slack.com/archives/C09PNC1MFAA/p1796829913378039 https://mahifx.slack.com/archives/C09PNC1MFAA/p1797849507285159
 
 ### finalto-execution — Finalto rejections, spikiness and hedger tuning
 status: open · since: 2026-07-29 · last: 2026-12-18
@@ -174,16 +174,6 @@ Refs: https://mahifx.slack.com/archives/C09PNC1MFAA/p1792143095130599 https://ma
 status: closed · since: 2026-11-16 · last: 2026-11-16 · closed: 2026-12-17
 State: No activity since 11-16; assumed resolved. At 05:46:20 UTC on 11-16 CP 700124 sold 3,000 oz XAUUSD into an already falling market; it was internalised and the hedger began selling out within 17 ms across Amana, Finalto and LMAX. Gold fell a further ~$8/oz while the long cleared, flat by 05:46:32, CLIENTS_NET -7.6k in 2 min. The High VaR alert and the Amana cancel-ratio alert (hedger IoCs cancelled in the fast market; Amana still filled 1,900 oz, cancel rate within its normal range) were the same event. Shyam Hari's analysis; no client discussion.
 Refs: https://mahifx.slack.com/archives/C09QS1NUA80/p1794810189330639
-
-### volume-tier — Record volume week, NFP positioning and billing tier
-status: closed · since: 2026-11-06 · last: 2026-11-06 · closed: 2026-12-07
-State: no activity since 11-06; assumed resolved. Record 2bn+ week to 11-06 pointed at the >6bn/mo billing tier; the low-risk/brokering option for NFP was never followed up in Slack.
-Refs: https://mahifx.slack.com/archives/C09QS1NUA80/p1793969013807299 https://mahifx.slack.com/archives/C09QS1NUA80/p1793976030377669
-
-### defensive-feeds — LMAX and Finalto defensive feeds and news hedging
-status: closed · since: 2026-08-19 · last: 2026-11-05 · closed: 2026-12-07
-State: no activity since 11-05; assumed resolved. Tag moves between feeds actioned by Rory/William on request (last 11-05); recurrence reopens as a new stream.
-Refs: https://mahifx.slack.com/archives/C09QS1NUA80/p1788519496962869 https://mahifx.slack.com/archives/C09PNC1MFAA/p1789470718891469 https://mahifx.slack.com/archives/C09PNC1MFAA/p1793024358924139 https://mahifx.slack.com/archives/C09PNC1MFAA/p1793872842787499
 
 ### platform-ops — Stability, maintenance windows, access
 status: closed · since: 2026-08-23 · last: 2026-10-11 · closed: 2026-12-11
