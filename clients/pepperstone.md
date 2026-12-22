@@ -18,14 +18,20 @@ contacts:
   - {name: "Gabriel Bignon", role: "YP/arb, failover breaks", confidence: low}
   - {name: "Tom Smith", role: "tech/ops: DB/IP (not Tom Williams)", confidence: low}
   - {name: "Tom Williams", role: "COO since 2026-08"}
-last_catchup: 2026-12-21T08:17:09Z
+last_catchup: 2026-12-22T08:14:50Z
 status: active
 ---
 
 ## Now
-FX 26.4 release and the Continuity Pool cancel rules went out 12-17 (verify at next roll). Kraken crypto spot was down 12-17 to 12-18 on our stale truststore (fixed; change record and Puppet follow-up owed). XBTUSD arb hedger back on 12-20; LPR added to the perps hedger after Stephen's risk-reducing question. Owed: MK's USDCLP restart answer and CFD first-hour-disable answer, XBT skew cap, Andrew's SI-sim feedback, CC/TAO, GOLDI OK. CFD licence steps to USD 45k/month; day rate contested.
+FX 26.4 release and the Continuity Pool cancel rules went out 12-17 (verify at next roll). Kraken crypto spot was down 12-17 to 12-18 on our stale truststore (fixed; change record and Puppet follow-up owed). XBTUSD arb hedger back on 12-20; LPR added to the perps hedger after Stephen's risk-reducing question. Owed: MK's USDCLP restart answer and CFD first-hour-disable answer, XBT skew cap, Andrew's SI-sim feedback, CC/TAO, GOLDI OK. CFD licence steps to USD 45k/month. FX toxic pool rerouted 12-21 (defensive FX to PB LPs, XAU stays on Invast).
 
 ## Streams
+
+### toxic-pool-routing — FX toxic-pool LP routing: defensive FX to PB LPs, XAU to Invast
+status: open · since: 2026-12-21 · last: 2026-12-21
+State: 12-21 MK asked for the Defensive Invast feed to carry XAUUSD only (gold is where the toxic flow is). Kate changed the toxic pool overrides: all FX, defensive or not, goes to the PB LPs; XAUUSD stays on Invast defensive; toxic silver follows the existing pool route. MK chose to restart now; Kate bounced poolMD and poolSOR ~15:38Z. MK also asked to reroute all FX to SCB for netting; Kate will look. LD FX Advanced toggle question answered (mode setting under the user name).
+Next: Kate to action MK's reroute-all-FX-to-SCB request; Mahi to check the routing after the restart.
+Refs: https://mahifx.slack.com/archives/C06AR8MT8NT/p1797855167717379 https://mahifx.slack.com/archives/C06AR8MT8NT/p1797855273061159 https://mahifx.slack.com/archives/C033K2P0RPT/p1797867479884159
 
 ### perps-pricing — Perp instruments: pricing, hedging cost, new perps
 status: open · since: 2026-06-26 · last: 2026-12-17
@@ -195,9 +201,8 @@ Next: Isaac to compare Crossover markouts once live; Daria/Kate to answer MK on 
 Refs: https://mahifx.slack.com/archives/C033K2P0RPT/p1789365103971619 https://mahifx.slack.com/archives/C06AR8MT8NT/p1793272154618899 https://mahifx.slack.com/archives/C06AR8MT8NT/p1797513816492729
 
 ### dev-day-rate — Pepperstone procurement challenges the USD 1,500 SOW day rate
-status: watching · since: 2026-10-22 · last: 2026-10-22
-State: Procurement objected to the day rate rising from USD 1,000 to 1,500; SOW #4 agreed at 1,250. Bonnie's reply not seen sent.
-Next: Bonnie to send/revise the reply to Lisa; Liam to review the draft.
+status: closed · since: 2026-10-22 · last: 2026-10-22 · closed: 2026-12-22
+State: Procurement objected to the day rate rising from USD 1,000 to 1,500; SOW #4 agreed at 1,250. No Slack activity since 10-22; assumed resolved or handled outside Slack.
 Refs: https://mahifx.slack.com/archives/C033K2P0RPT/p1792657103153339 https://mahifx.slack.com/archives/C033K2P0RPT/p1792688981792389
 
 ### crypto-ldn-admin-kernel — Crypto LDN admin server fails to boot new kernel after patching
@@ -214,21 +219,6 @@ Refs: https://mahifx.slack.com/archives/C06AR8MT8NT/p1796911990818609
 status: closed · since: 2026-11-06 · last: 2026-11-11 · closed: 2026-12-15
 State: no activity since 11-11; assumed resolved. Corrected figures (Isaac 11-11) cut Will's 11-06 numbers ~3x.
 Refs: https://mahifx.slack.com/archives/C033K2P0RPT/p1794397891032079
-
-### arb-list-gap — 78 of 116 latency arbers missing from the B-book dynamic arb list
-status: closed · since: 2026-11-05 · last: 2026-11-06 · closed: 2026-12-07
-State: no activity since 2026-11-06; assumed resolved or superseded by the new-account arb gates (see crypto-a-book-arb).
-Refs: https://mahifx.slack.com/archives/C06AR8MT8NT/p1793857304268939
-
-### polaris-migration — Spot crypto moving from Modulus to Polaris (SOW)
-status: closed · since: 2026-08-21 · last: 2026-11-05 · closed: 2026-12-07
-State: no activity since 2026-11-05; assumed resolved (crypto upgraded to 26.4 on 12-03/04, backup trader unconfirmed).
-Refs: https://mahifx.slack.com/archives/C033K2P0RPT/p1793856168156919
-
-### cfd-equities — Pepperstone CFD equities to be priced by Mahi
-status: closed · since: 2026-11-03 · last: 2026-11-04 · closed: 2026-12-07
-State: no activity since 2026-11-04; assumed resolved.
-Refs: https://mahifx.slack.com/archives/C06AR8MT8NT/p1793699237499969
 
 ### cfd-hedging — CFD inventory hedger rejections, LP liquidity and risk controls
 status: closed · since: 2026-07-27 · last: 2026-10-13 · closed: 2026-12-09
