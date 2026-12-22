@@ -16,7 +16,7 @@ contacts:
   - {name: "Jad Hayek", role: "ops / access, whitelisting, Compass users"}
   - {name: "Mahmoud Kleit", role: "built Kama's swap sync tool; on holiday as of 2026-10-09", confidence: low}
   - {name: "Sammy (xrigroup)", role: "third-party consultant helping Kama on SI and tags; pushes SI", confidence: low}
-last_catchup: 2026-12-21T08:15:42Z
+last_catchup: 2026-12-22T08:14:49Z
 status: active
 ---
 
@@ -171,16 +171,6 @@ Refs: https://mahifx.slack.com/archives/C0B6FMU96G2/p1791544461594299
 status: closed · since: 2026-10-09 · last: 2026-10-09 · closed: 2026-12-14
 State: Closed, no activity since 9 Oct; assumed resolved. XPDUSD now prices off SCOPE_KL only to stop jumps between LP levels.
 Refs: https://mahifx.slack.com/archives/C0B6FMU96G2/p1791557308635619
-
-### beeks-multicast — Beeks multicast/IGMP issue and false PnL alerts
-status: closed · since: 2026-09-28 · last: 2026-10-07 · closed: 2026-12-07
-State: Closed, no activity since 7 Oct; assumed resolved or tracked in Beeks ticket NOCINT-839427 (Zendesk 23343).
-Refs: https://mahifx.slack.com/archives/C0B6FMU96G2/p1790597791892939 https://mahifx.slack.com/archives/C0B6FMU96G2/p1791364219575089
-
-### kama-securities-oz — Kama Securities entity and OZ hub connections
-status: closed · since: 2026-09-23 · last: 2026-10-05 · closed: 2026-12-07
-State: Closed, no activity since 5 Oct. Kama Securities MT5 flow routed 23 Sep; OZ hub FIX sessions not live and monitoring off; re-enable if Kama connects.
-Refs: https://mahifx.slack.com/archives/C0B7T6S6D0C/p1790147027559829 https://mahifx.slack.com/archives/C0B6FMU96G2/p1791200801834109
 
 ## Arc
 - 2026-06-02 — Deal accepted; pilot agreement signed 2026-06-08
