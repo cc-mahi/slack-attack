@@ -17,7 +17,7 @@ contacts:
   - {name: "Umar Bin Aziz", role: "client ops; execution/pricing incident reporting, needs execution-rule-editor write access", confidence: low}
   - {name: "Clarice Frost", role: "overnight ops (startrader.com)", confidence: low}
   - {name: "Allan Maira", role: "overnight ops (startrader.com)", confidence: low}
-last_catchup: 2026-12-21T08:17:10Z
+last_catchup: 2026-12-22T08:15:32Z
 status: active
 ---
 
@@ -42,10 +42,10 @@ Next: Isaac Dann to provide a proper XBTEUR benchmark so the reprice limit can b
 Refs: https://mahifx.slack.com/archives/C095MJHC68J/p1797750063509589
 
 ### si-hedging — SI model, hedger NOP restarts and LP position reconciliation
-status: open · since: 2026-08-17 · last: 2026-12-18
-State: Samin updates NOP limits and execution markets most days and asks Mahi to restart the SI and ARB hedgers by hand; Mahi (Isaac Dann, Shyam Hari, Rory King, Daria Horton) restarts within minutes (18 Dec: both restarted about 5 min after the request). The arb hedger honours NOP limits and, since 29 Oct, maximumMarketPosition; XAU arb gates were loosened 30 Oct as an A/B test. XAG went live on SI 19 Oct; ISPRIME was removed from the XAGUSD SI/ARB markets 10 Nov; FINIOR_CAPITAL was removed from SI/ARB on 3 Dec (a missed hybrid-hedger override let one order route there until restarted). LP positions are realigned through paired maker/distribution adjustments after StarPrime sends snapshots (Alison Koay, Shahid, Samin), routinely done by Shyam, Daria or Isaac within 10-45 min; latest XAUUSD ISPRIME_VIP/ARGAMON_INSTI_PXM/EDGEWATER adjustments confirmed 16 and 17 Dec; 23 Nov ISPRIME_VIP +712 and 25 Nov +835 and the 4 Dec EURUSD ISPRIME adjustment (Samin said it belongs on ISPRIME_RETAIL) remain unconfirmed. On 16 Dec Samin removed INVAST from ARB and SI markets; it stays on the XAUUSD list because the hybrid hedger, with INVAST-specific rules, will not start without it (NOP 0, no open position). On 23 Nov Isaac said arbHedgerSI1 being off was unintended; Samin wants EURUSD turned on for SI.
+status: open · since: 2026-08-17 · last: 2026-12-22
+State: Samin updates NOP limits and execution markets most days and asks Mahi to restart the SI and ARB hedgers by hand; Mahi (Isaac Dann, Shyam Hari, Rory King, Daria Horton) restarts within minutes (18 Dec: both restarted about 5 min after the request). The arb hedger honours NOP limits and, since 29 Oct, maximumMarketPosition; XAU arb gates were loosened 30 Oct as an A/B test. XAG went live on SI 19 Oct; ISPRIME was removed from the XAGUSD SI/ARB markets 10 Nov; FINIOR_CAPITAL was removed from SI/ARB on 3 Dec (a missed hybrid-hedger override let one order route there until restarted). LP positions are realigned through paired maker/distribution adjustments after StarPrime sends snapshots (Alison Koay, Shahid, Samin), routinely done by Shyam, Daria or Isaac within 10-45 min; latest XAUUSD ISPRIME_VIP/ARGAMON_INSTI_PXM/EDGEWATER adjustments confirmed 16 and 17 Dec; 23 Nov ISPRIME_VIP +712 and 25 Nov +835 and the 4 Dec EURUSD ISPRIME adjustment (Samin said it belongs on ISPRIME_RETAIL) remain unconfirmed. On 22 Dec Samin set B2PRIME and STARTRADER_1 to 0 NOP and removed them from ARB/SI/Broker; Daria Horton restarted the hedgers in about 12 min, but hybridHedgerSI1 would not come up because those markets were the only ones whitelisted for market-specific LPR rules, so she deleted those rules and added a backup general LPR rule (pool restarts left for EOD). William Denny booked Samin's 22 Dec XAUUSD maker and distribution adjustments (EDGEWATER -1269, FINIOR_CAPITAL -48, STARTRADER_1 25, B2PRIME_RETAIL 156, FINALTO -500) with the SI hedgers off, confirmed done. On 16 Dec Samin removed INVAST from ARB and SI markets; it stays on the XAUUSD list because the hybrid hedger, with INVAST-specific rules, will not start without it (NOP 0, no open position). On 23 Nov Isaac said arbHedgerSI1 being off was unintended; Samin wants EURUSD turned on for SI.
 Next: Mahi to confirm the 4 Dec EURUSD ISPRIME adjustment went on ISPRIME_RETAIL as Samin clarified; Mahi to confirm Alison's 23 Nov ISPRIME_VIP +712 and 25 Nov +835 adjustments (maker and distribution) are done; Isaac Dann to confirm arbHedgerSI1 is back on; enable EURUSD on SI; Isaac Dann to keep monitoring the arb A/B test and roll back if edge drops below -3 $/M; Samin to decide whether to switch the arb hedger back on now it respects position limits; Will Carter owes Samin an answer on SI revenue-share mechanics; dev fix so the backstop skips a venue at its position cap; arb LP position reduction still wanted.
-Refs: https://mahifx.slack.com/archives/C096422RPKK/p1786973579898989 https://mahifx.slack.com/archives/C096422RPKK/p1796381865201489 https://mahifx.slack.com/archives/C096422RPKK/p1797398443946949 https://mahifx.slack.com/archives/C096422RPKK/p1797585338292829
+Refs: https://mahifx.slack.com/archives/C096422RPKK/p1786973579898989 https://mahifx.slack.com/archives/C096422RPKK/p1796381865201489 https://mahifx.slack.com/archives/C096422RPKK/p1797398443946949 https://mahifx.slack.com/archives/C096422RPKK/p1797923332726179
 
 ### price-variation-watch — Whole-book published-price variation rise on 16 Dec
 status: open · since: 2026-12-16 · last: 2026-12-16
@@ -113,6 +113,12 @@ State: An LR health check on 20 Aug found StarPrime's LR healthy ($5.62/M, rank 
 Next: Mahi to schedule Samin's training session (signals, execution rules, LR) the week of 27 Oct; confirm whether the B_CLIENTS LR change was applied; MahiMain first-trade slippage change.
 Refs: https://mahifx.slack.com/archives/C095MJHC68J/p1787222052913939 https://mahifx.slack.com/archives/C095MJHC68J/p1790478344455159 https://mahifx.slack.com/archives/C095MJHC68J/p1793097688317799 https://mahifx.slack.com/archives/C095MJHC68J/p1795431042887749
 
+### compass-redundancy — Redundant Compass instance for failover
+status: open · since: 2026-10-22 · last: 2026-10-22
+State: No Slack activity since 22 Oct; re-opened at the 60d review because Mahi still owes Samin pricing. On a 22 Oct call Samin said the main thing StarPrime wants is a redundant Compass instance for failover; he wants Compass as StarPrime's trading engine long term and is keen to expand to NYC clients, so a NYC system may fit. Mahi also suggested same-region failover across two providers. Follows the September outages and the request to auto-route around Mahi failures (see stability-reviews).
+Next: Mahi to get back to Samin on pricing for a redundant instance.
+Refs: https://mahifx.slack.com/archives/C095MJHC68J/p1792667868134029
+
 ### spxusd-min-size — SPXUSD order rejects below minimum trade size
 status: watching · since: 2026-11-12 · last: 2026-11-12
 State: No activity since 12 Nov; downgraded to watching, outcome of Shahid's check unconfirmed. On 12 Nov Shahid reported multiple rejected orders; the sample was a 0.01 SPXUSD sell rejected on DISTRIBUTION_LDN (maximumShowQuantity and quantity TOO_SMALL) because Compass has SPXUSD at a 0.1 minimum in 0.1 steps. Nathan Burch offered to set 0.01 in 0.01 steps; Shahid is checking with his team and mentioned the PXM config.
@@ -130,12 +136,6 @@ status: watching · since: 2026-08-19 · last: 2026-10-26
 State: No activity since 26 Oct; downgraded to watching, cause of the 16 Oct widening and roll backtest still unconfirmed. A pricing config change on 19 Aug made pricing spike (merged liquidity tiers) and was reverted; Samin asked that future changes go to BETA first, then PROD, and agreed. A $10 XAUUSD close spread on 20 Aug led to a timezone-scoped sanity-check config; Roll backtest asked, no result visible. On 16 Oct Jay raised an urgent XAUUSD spread widening while Samin was off desk; Liam Cordelle and Cameron Hughes checked, pricing was fine again within about 15 minutes, and Jay asked for a headline on what happened. Cameron promised details; no cause is visible in the channels. On 26 Oct Samin saw CLIENT_PRICE_INST_LDN XAUUSD outputting spreads tighter than base (0.03); Kate Stagg fixed it within the hour: a config setting on the Insti gold model picked up the wrong base spreads after the weekend restart, which Samin tied to a setting he and Isaac Dann had made.
 Next: Mahi (Cameron Hughes) to send Jay/Samin the cause of the 16 Oct widening; Daria Horton to report the roll backtest.
 Refs: https://mahifx.slack.com/archives/C096422RPKK/p1787126774501579 https://mahifx.slack.com/archives/C096422RPKK/p1792144153419059 https://mahifx.slack.com/archives/C096422RPKK/p1792145021644979 https://mahifx.slack.com/archives/C096422RPKK/p1793008562378559
-
-### compass-redundancy — Redundant Compass instance for failover
-status: watching · since: 2026-10-22 · last: 2026-10-22
-State: No activity since 22 Oct; watching for Mahi's pricing reply. On a 22 Oct call Samin said the main thing StarPrime wants is a redundant Compass instance for failover; he wants Compass as StarPrime's trading engine long term and is keen to expand to NYC clients, so a NYC system may fit. Mahi also suggested same-region failover across two providers. Follows the September outages and the request to auto-route around Mahi failures (see stability-reviews).
-Next: Mahi to get back to Samin on pricing for a redundant instance.
-Refs: https://mahifx.slack.com/archives/C095MJHC68J/p1792667868134029
 
 ### uk100-retail-filter — UK100 quotes on MFX-RETAIL filtered by StarPrime hub
 status: closed · since: 2026-11-16 · last: 2026-11-16 · closed: 2026-12-17
