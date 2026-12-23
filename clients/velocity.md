@@ -15,20 +15,20 @@ contacts:
   - {name: "Richard Holman", role: "Velocity principal: pricing/hedging policy, commercial terms, prospect flow"}
   - {name: "Russell Hewson", role: "Velocity: sim data requests, Echo login"}
   - {name: "Liv Mottershead", role: "Velocity, joined Richard's team 2026-07", confidence: low}
-last_catchup: 2026-12-22T08:15:32Z
+last_catchup: 2026-12-23T08:16:30Z
 status: active
 ---
 ## Now
-12-21 Richard asked about thin holiday liquidity; Will C offered lower risk limits and more benchmark widening, Richard to confirm. 12-11/13 Compass 26.4 upgrade live, verifying to 12-16. 12-10 the tag-level LR off-market fill (885Z66109DA2) is fixed: Will C gave FX a much bigger tag allowance and relaxed the FX throttle; Richard asked to exclude USD from LR (declined, loose tag profile offered) and expects to give the client something back. 12-09 Dan asked to move tag 911 A to Prem; Denny said hold off for more data. Celer FX tags 1067 Prem / 1068 A, USDCHF/USDJPY to follow.
+12-22 Will C: client wants MWMS active on Prem from 24 Dec; suggest switching off SI-book risk splitting (Denny). 12-21 Richard asked about thin holiday liquidity; Will C offered lower risk limits and more benchmark widening, Richard to confirm. 12-11/13 Compass 26.4 upgrade live, verifying to 12-16. 12-10 the tag-level LR off-market fill (885Z66109DA2) is fixed: Will C gave FX a much bigger tag allowance and relaxed the FX throttle; Richard asked to exclude USD from LR (declined, loose tag profile offered) and expects to give the client something back. 12-09 Dan asked to move tag 911 A to Prem; Denny said hold off for more data. Celer FX tags 1067 Prem / 1068 A, USDCHF/USDJPY to follow.
 12-15 Mahi tightened SNG gold spreads to win more 1107 flow; Velocity found aggregating Mahi into 1107, Will C asked why. 12-01 Velocity says most wanted FX SI tags are internal/hedge tags and cannot be added. November value-add report in review: Will C and Denny settling on net book PnL plus a volume counterfactual. Fractional XAU on Mahi A still needs a client adapter fix (UAT).
 
 ## Streams
 
 ### holiday-liquidity — Client asks about thin liquidity over the holidays
-status: open · since: 2026-12-21 · last: 2026-12-21
-State: 12-21 08:00 UTC Richard asked whether anything needs thinking about for thin liquidity over the next two weeks (assumes it is automated); Denny (08:02) said Mahi will look into it. Will C (09:00) replied the system adapts naturally but Mahi can lower risk limits and widen spreads beyond that, and (09:06) offered to intensify the market benchmark widening logic towards the end of the week and lower risk limits. Richard said they will discuss internally (does not want to wake up to a big hole) and will let Mahi know.
-Next: Richard: tell Mahi whether to lower risk limits / widen further. Will C/Denny: intensify benchmark widening late in the week if asked.
-Refs: https://mahifx.slack.com/archives/C05NB72AGR2/p1797840005933969 https://mahifx.slack.com/archives/C05NB72AGR2/p1797844378662569
+status: open · since: 2026-12-21 · last: 2026-12-22
+State: 12-22 17:35 UTC Will C (internal) noted the client wants MWMS active on Prem (CLIENT_PRICE_LDN) from 24 Dec onwards and that it would be sensible to switch off risk splitting into the SI Book (Denny tagged). 12-21 08:00 UTC Richard asked whether anything needs thinking about for thin liquidity over the next two weeks (assumes it is automated); Denny (08:02) said Mahi will look into it. Will C (09:00) replied the system adapts naturally but Mahi can lower risk limits and widen spreads beyond that, and (09:06) offered to intensify the market benchmark widening logic towards the end of the week and lower risk limits. Richard said they will discuss internally (does not want to wake up to a big hole) and will let Mahi know.
+Next: Denny: enable MWMS on Prem from 24 Dec and switch off SI-book risk splitting. Richard: tell Mahi whether to lower risk limits / widen further.
+Refs: https://mahifx.slack.com/archives/C05NB72AGR2/p1797840005933969 https://mahifx.slack.com/archives/CPDS0M2KF/p1797960920419559
 
 ### client-tooling — Access, reports and self-serve requests
 status: open · since: 2026-08-19 · last: 2026-12-17
@@ -139,9 +139,8 @@ Next: Mahi: confirm AUDDKK prices after the EOD restart. Client: subscribe and s
 Refs: https://mahifx.slack.com/archives/C05NB72AGR2/p1793199398168089 https://mahifx.slack.com/archives/C05NB72AGR2/p1793298225682449 https://mahifx.slack.com/archives/C05NB72AGR2/p1793596439286539
 
 ### gold-depth-ladder — Tight gold TOB, charge for size, per-session skew
-status: watching · since: 2026-10-23 · last: 2026-10-23
-State: Downgraded to watching 2026-11-23 (no activity since last). Andrew M proposes (internal only) keeping the tight XAUUSD TOB for the first clip and laddering depth so bigger tickets fill wider on VWAP, instead of widening the Prem TOB; Will C's 20 Oct analysis has the 9c Prem channel below hedge cost, with losses in identifiable tags. Jul-Sep half-spread paid on 20-100oz equals the network median, >100oz well above it. Velocity-facing versions use network bands only. Second lever is a per-counterparty/FIX-session flow-momentum skew variant being built in the SkewValueAdd sim, with Velocity a live candidate.
-Next: Mahi: size a depth ladder on Velocity's own flow in sim; score per-session skew once built.
+status: closed · since: 2026-10-23 · last: 2026-10-23 · closed: 2026-12-23
+State: No activity since 2026-10-23; assumed resolved or folded into other streams. Was: Andrew M proposes (internal only) keeping the tight XAUUSD TOB for the first clip and laddering depth so bigger tickets fill wider on VWAP, instead of widening the Prem TOB; Will C's 20 Oct analysis has the 9c Prem channel below hedge cost, with losses in identifiable tags. Jul-Sep half-spread paid on 20-100oz equals the network median, >100oz well above it. Velocity-facing versions use network bands only. Second lever is a per-counterparty/FIX-session flow-momentum skew variant being built in the SkewValueAdd sim, with Velocity a live candidate.
 Refs: https://mahifx.slack.com/archives/CPDS0M2KF/p1792771031124009
 
 ### db-pro — Deutsche Bank Limit Pro passive hedging via Reactive
