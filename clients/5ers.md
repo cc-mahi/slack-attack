@@ -18,13 +18,19 @@ contacts:
   - {name: "Constantinos P", role: "5ers trading ops — pricing/execution checks", confidence: low}
   - {name: "Kirill Oleskevic", role: "YourBourse support — shared channel tickets", confidence: low}
   - {name: "Valter Timanov", role: "YourBourse — MT5 filtration / bridge diagnostics", confidence: low}
-last_catchup: 2026-12-22T08:13:01Z
+last_catchup: 2026-12-23T08:12:20Z
 status: active
 ---
 ## Now
 Live: 12-21 Kate sent 5ers the AWS failover FIX credentials (cTrader and YourBourse) and asked for their IPs to whitelist; YB says the price plan is capped at 5 LPs, so adding the backup needs an upgrade or dropping one. 12-21 the LDN continuity pool was dropped by the EUW2 pool override; Arb rule disabled, fixed. 12-16 pricing/execution outage (15:19-15:41Z) put down to a Beeks fibre fault; client told 12-17, Beeks RCA still owed. 12-18 AWS backup plan changed: Yaniv refused a 4th FIX API, so the backup proxies B2Broker and LPs in via mahi-central; 5ers sign-off on risks and failover credentials/test pending. CHURN RISK: Yaniv said on 2026-10-20 he wants to give 3 months' notice (Beeks incidents, unnamed cheaper rival). On 2026-11-10 Kate's call with him: the rival presented its test results, 5ers plan to go live with it on a group soon, and his priority is now seamless failover (the rival claims no pricing break if a feed drops); 11-17 YourBourse confirmed it can do automatic pricing/execution failover and Kate plans an AWS backup server. Mahi's October funded-gold skew PnL was $461k vs the rival's $240k; Mahi offered a side-by-side on an MT5 group. CPI hero moment posted 11-10 ($44/M vs $16.63/M average); adaptive sized skew is live. Beeks still owes RCAs; CHG-2611-SR0F backup-link rebuild (11-07) result not seen. 57 single stocks loaded but paused (11-19: Yaniv will use B2Broker pricing, volumes tiny). LMAX market-data feed down since 10-31 (ACCESS_DENIED). 12-12: London linked to its AWS backup (backup setup and failover test pending); Echo firehose down since 12-11 so 5ers trades are missing from Echo.
 
 ## Streams
+
+### liq-violation-1221 — Mahi cancelled one account's GBPUSD orders as LIQUIDITY_VIOLATION
+status: open · since: 2026-12-22 · last: 2026-12-23
+State: 2026-12-22 Constantinos asked YB why order 653376537 (account 26390256, 12.5K) failed for over an hour. YB support (Arsenii) found that on 2026-12-21 09:46-10:52Z (GBPUSD sell 1.53 lots) and 11:12-11:32Z (0.62 lots) every order from that account reached Mahi and was immediately cancelled with LIQUIDITY_VIOLATION, while other accounts' GBPUSD orders filled and pricing was available. Constantinos acknowledged 12-23; YB will close the ticket absent a reply. No Mahi response or root cause yet; the window overlaps the 12-21 continuity-pool/EUW2 override incident (13:44Z), but that is not confirmed as related.
+Next: Mahi (Kate) to say why that account was cancelled (Mid Distance Check / LR rule; compare the continuity-pool incident) and answer in the shared channel.
+Refs: https://mahifx.slack.com/archives/C0AUF6LBZ0Q/p1797954816718429 https://mahifx.slack.com/archives/C0AUF6LBZ0Q/p1798010823699499
 
 ### failover-ask-1110 — Yaniv's seamless-failover priority
 status: open · since: 2026-11-10 · last: 2026-12-21
