@@ -19,7 +19,7 @@ contacts:
   - {name: "Orpheas Paphitis", role: "client — acknowledged channel/book changes 2026-08", confidence: low}
   - {name: "Regina", role: "client ops — Centroid bridge / FIX session incidents (older context)", confidence: low}
   - {name: "David", role: "client ops — execution-rule / pricing-model questions (older context)", confidence: low}
-last_catchup: 2026-12-22T08:14:52Z
+last_catchup: 2026-12-23T08:13:56Z
 status: active
 ---
 
@@ -28,6 +28,12 @@ Active, metals-heavy broker (XAUUSD) on a NYC Compass stack, hands-on and still 
 Also open: LP position re-sync and _HOLDING market cleanup after the 11-02 AU-entity LP cutover, Radex risk-splitting residue, gateway saturation from ~20 channels.
 
 ## Streams
+
+### xpdusd-no-price — XPDUSD not priced by Finalto; models restarted onto ISPRIME
+status: open · since: 2026-12-23 · last: 2026-12-23
+State: On 2026-12-23 Daria saw Compass receiving no XPDUSD price from Finalto; internally she said XPDUSD was indicative because adaptive removed ISPRIME earlier in the week and Finalto stopped pricing, with the continuity pool still publishing (no Go impact). She restarted the models at 03:09 UTC to price off ISPRIME again. Mac said Finalto is not quoting it and later that Finalto has XPD and XPT closed for the day (Zurich holidays); he raised it with Finalto directly.
+Next: confirm XPDUSD prices off ISPRIME after the restart; check why adaptive removed ISPRIME for XPDUSD.
+Refs: https://mahifx.slack.com/archives/C09J1DP2QQH/p1797986755251289 https://mahifx.slack.com/archives/CNF3WPNSK/p1797995359765539 https://mahifx.slack.com/archives/C09J1DP2QQH/p1797998001674779
 
 ### spread-network-compare — Go likes the new network spread comparison
 status: open · since: 2026-12-22 · last: 2026-12-22
@@ -143,12 +149,12 @@ Refs: https://mahifx.slack.com/archives/C09J1DP2QQH/p1797547823412819 https://ma
 
 ### var-decomposition — Go asks why B Book VaR peaked at 3.7m
 status: closed · since: 2026-11-16 · last: 2026-11-16 · closed: 2026-12-21
-State: No activity since 11-16; closed as answered (jump is the intraday vol estimate around US data releases, B Book positions unchanged; no follow-up from Erik). Erik asked on 2026-11-16 how to decompose VaR or see why it hit 3.7m at ~12:30 GMT. William Denny answered that B Book positions did not change; the jump is the intraday volatility estimate, highest around the 12:30 and 13:30 GMT US data releases (about 1.5m at 10:00, 3.7m in the 12:00 hour, same pattern daily). The book is mainly long USD and CHF against short EUR, GBP, AUD and JPY, with short EUR the largest VaR contributor. Whether Erik is satisfied was not seen.
+State: Closed as answered, no follow-up since 11-16: Erik asked why B Book VaR hit 3.7m (~12:30 GMT); William Denny said positions were unchanged and the jump is the intraday vol estimate around US data releases (same daily pattern), short EUR the largest contributor.
 Refs: https://mahifx.slack.com/archives/C09J1DP2QQH/p1794853780078349 https://mahifx.slack.com/archives/C09J1DP2QQH/p1794854680815019
 
 ### channel-refactor — Regional channel/book refactor and gateway latency
 status: closed · since: 2026-08-27 · last: 2026-10-15 · closed: 2026-12-15
-State: No activity since 10-15; closed as stale (effect of numberOfCEPThreads change not seen; re-raise if gateway saturation or last-look release timing resurfaces). Isaac created B_FX_20_METAL_50 and A20_FX_20_METAL_50 markup channels and recommended rolling regional books back into B_CLIENTS_NYC. On 2026-10-14 Isaac and Nathan found the gateway saturated (~20 channels on one CEP thread, last-look releases past their window); on 10-15 Isaac set numberOfCEPThreads to 2 (pending EOD restart) and switched sharding to counterparty mode.
+State: Closed as stale (no activity since 10-15; re-raise if gateway saturation or last-look release timing resurfaces). Isaac created B_FX_20_METAL_50 and A20_FX_20_METAL_50 markup channels; gateway saturated (~20 channels on one CEP thread) so numberOfCEPThreads set to 2 and sharding moved to counterparty mode (10-15).
 Refs: https://mahifx.slack.com/archives/C09J1DP2QQH/p1787846033418999 https://mahifx.slack.com/archives/CNF3WPNSK/p1792075782283879
 
 ## Arc
