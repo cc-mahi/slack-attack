@@ -21,7 +21,7 @@ contacts:
   - {name: "Keshav Woottum", role: "ops — yield simulations, reporting", confidence: low}
   - {name: "George Moore", role: "ops — LP test-trade liaison, sim data", confidence: low}
   - {name: "Justin", role: "Exinity exec — CFD licence / commercial", confidence: low}
-last_catchup: 2026-12-22T08:13:01Z
+last_catchup: 2026-12-23T08:12:20Z
 status: active
 ---
 
@@ -31,6 +31,12 @@ A-book gold break (1,128 oz, ~$4.1m, -$250k since 1 Nov) still awaits Exinity's 
 2026-12-19 reboot dropped fixOrders2 and two Insti distribution processes again (admin-1 hazelcast member); Compass 26.4 change record outcome unseen. XBT/ROUTE28, inventory-breach alerts, Centroid FOK, STRDPARTNER RCA still open.
 
 ## Streams
+
+### xaufut-equiv-position — XAUFut shows spot-sized volume on Overview page
+status: open · since: 2026-12-23 · last: 2026-12-23
+State: Mukhammad asked why XAUFut positions show the same volume as spot XAU on the Overview page. Shyam explained the Equivalent Position table repeats the book's total gold exposure on every gold instrument, so it is one exposure, not real futures; B Clients is short about 9,000 oz, only 68 oz in XAUFUT-G. David Cooney added (08:07-08:10Z) that high spot/futures correlation induces the equivalent futures position and the real position is in the book hierarchy.
+Next: none unless Exinity follows up.
+Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1798004443836539 https://mahifx.slack.com/archives/C0456LSHQQK/p1798013419770379
 
 ### contract-notice — Exinity gave notice on the Mahi contract
 status: open · since: 2026-12-21 · last: 2026-12-21
@@ -177,34 +183,33 @@ Next: Christian to confirm USDTHB now ticks; Exinity to say whether spikiness pe
 Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1788299416706969 https://mahifx.slack.com/archives/C0456LSHQQK/p1793997336044029
 
 ### echo-tob-crash — Echo TOB errors on historical dates
-status: watching · since: 2026-11-03 · last: 2026-11-03
-State: [watching: no activity since 2026-11-03] Echo TOB crashes for EURUSD on 2026-10-21 (recent days work); Daria pointed Daniel to Compass price forensics; no root cause.
-Next: Daria to investigate; Daniel to say whether 2026-10-25 also fails.
+status: closed · since: 2026-11-03 · last: 2026-11-03 · closed: 2026-12-23
+State: No activity since 2026-11-03; assumed resolved (no root cause found).
 Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1793686208763259 https://mahifx.slack.com/archives/C0456LSHQQK/p1793686599906029
 
 ### si-insti-hedger-risk — SI Insti XAU hedger sat on risk, position transfer period
 status: closed · since: 2026-11-17 · last: 2026-11-17 · closed: 2026-12-21
-State: No activity since 2026-11-17; assumed resolved. On 2026-11-17 ~18:04Z Matt A urgently asked Mahi to check whether the SI Insti FX hedger …
+State: No activity since 2026-11-17; assumed resolved.
 Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1794938681074289 https://mahifx.slack.com/archives/C0456LSHQQK/p1794939240360569
 
 ### reactive-feed-gap — Reactive LP price feeds stopped, no alerting
 status: closed · since: 2026-11-10 · last: 2026-11-10 · closed: 2026-12-16
-State: No activity since 2026-11-10; assumed resolved. Reactive's 2026-11-09 API incident stopped its routed feeds pricing 15:53Z-17:05Z with …
+State: No activity since 2026-11-10; assumed resolved.
 Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1794292235121349 https://mahifx.slack.com/archives/C040V9LNKT5/p1794309815194049
 
 ### yield-sims-giraffe — Yield simulations on Exinity trade datasets
 status: closed · since: 2026-10-05 · last: 2026-10-20 · closed: 2026-12-21
-State: No activity since 2026-10-20; assumed resolved. On 2026-10-20 Matt sent another UTC+3 sim request (TRAD-2510); Rory to confirm when run …
+State: No activity since 2026-10-20; assumed resolved.
 Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1791216865711639 https://mahifx.slack.com/archives/C0456LSHQQK/p1792509715236449
 
 ### insti-exotics-pricing — Exotic pairs unpriced on Distribution_Insti_LDN
 status: closed · since: 2026-10-15 · last: 2026-10-16 · closed: 2026-12-16
-State: No Exinity reply since 2026-10-16; assumed resolved. Exotics (AUDNOK, AUDSEK etc.) went unpriced on Insti streams after the 21 Aug Hidden Road …
+State: No Exinity reply since 2026-10-16; assumed resolved.
 Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1792107598604319 https://mahifx.slack.com/archives/C0456LSHQQK/p1792111952713259
 
 ### insti-book-moves — Insti routing, tag forwarding and position moves
 status: closed · since: 2026-08-31 · last: 2026-10-12 · closed: 2026-12-16
-State: No activity since 2026-10-12; assumed resolved. On 2026-10-12 Christian asked to move TradersHub (111000023) to A-book at Wedbush; Nathan …
+State: No activity since 2026-10-12; assumed resolved.
 Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1788203770663179 https://mahifx.slack.com/archives/C0456LSHQQK/p1791828427289149
 
 ### velocity-nomura-onboard — Velocity (VTI C2C) and Nomura Elysium onboarding
