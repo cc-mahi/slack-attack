@@ -16,7 +16,7 @@ contacts:
   - {name: "Jad Hayek", role: "ops / access, whitelisting, Compass users"}
   - {name: "Mahmoud Kleit", role: "built Kama's swap sync tool; on holiday as of 2026-10-09", confidence: low}
   - {name: "Sammy (xrigroup)", role: "third-party consultant helping Kama on SI and tags; pushes SI", confidence: low}
-last_catchup: 2026-12-22T08:14:49Z
+last_catchup: 2026-12-23T08:13:55Z
 status: active
 ---
 
@@ -25,17 +25,23 @@ Live Compass-managed A Book on XAUUSD (plus HFT and Kama Securities flow); pilot
 
 ## Streams
 
-### orders-missing-timeout — Orders Ali cannot find in Compass after client timeouts
-status: open · since: 2026-12-21 · last: 2026-12-21
-State: On 21 Dec 07:57 UTC Ali asked Mahi to check two orders he could not find in Compass, where the client got a timeout (screenshot only). William replied at 08:03 that Mahi will look; no findings yet. Daria set connectivity.fix.log_all_messages on Kama at 01:08 UTC the same day (twice; reason not stated, possibly FIX logging for the PXM order investigation in fxedge-delays).
-Next: William to investigate the two orders and reply to Ali.
-Refs: https://mahifx.slack.com/archives/C0B7T6S6D0C/p1797839857954669 https://mahifx.slack.com/archives/C0B7T6S6D0C/p1797840202264209
+### portal-pool-view — Moe cannot find liquidity pool screens on the new portal
+status: open · since: 2026-12-23 · last: 2026-12-23
+State: On 23 Dec Moe asked where Kama can see the liquidity pool and other screens on the new portal and whether they can be shown by default and all screens made visible. William is sending a link and asked which page Moe is on (the liquidity pool view for LIQUIDITY_POOL_LDN, CFD Compass Book).
+Next: William to get Moe the right page and answer whether all screens can be shown by default.
+Refs: https://mahifx.slack.com/archives/C0B7T6S6D0C/p1798010489003949 https://mahifx.slack.com/archives/C0B7T6S6D0C/p1798011861827409
 
 ### hnr-lp-connector — New LP HNR connector request
-status: open · since: 2026-12-20 · last: 2026-12-21
-State: On 20 Dec Ali asked Mahi to add a connector for a new Kama LP (stream and account both MAHI_HNR). Daria acknowledged she will look into it (20:29 UTC) and on 21 Dec 01:49 UTC asked whether it has been enabled on one of the existing connections yet; no answer seen.
-Next: Ali to answer Daria; Mahi to add the connector (adding a market to a pool needs a restart).
-Refs: https://mahifx.slack.com/archives/C0B7T6S6D0C/p1797748326272679 https://mahifx.slack.com/archives/C0B7T6S6D0C/p1797817786477759
+status: open · since: 2026-12-20 · last: 2026-12-22
+State: On 20 Dec Ali asked Mahi to add a connector for a new Kama LP, HonorPro (stream and account MAHI_HNR), to subscribe XAUUSD and XAGUSD on the LLC connection (KL; a new KS FIX later). Kate needs EOD restarts to pick up the new market, asked Ali to confirm the LPs expected live on each connection to avoid overloading it (Ali: FX Edge KL, Scope KL, Velocity KL, Edgewater KS), and edited the market selectors (externalOrder, externalMarketData, reference.externalMarketsSelectors) on 22 Dec 11:20-11:24 UTC. She said market data should be there on 23 Dec so test trades can go that morning; Ali asked for tests on 22 Dec.
+Next: Kate to send HNR test trades on the morning of 23 Dec; after that decide FX Edge in the gold pool (see fxedge-delays).
+Refs: https://mahifx.slack.com/archives/C0B7T6S6D0C/p1797748326272679 https://mahifx.slack.com/archives/C0B7T6S6D0C/p1797938806742259
+
+### fxedge-delays — FX Edge fill delays and cancels via PXM
+status: open · since: 2026-11-05 · last: 2026-12-22
+State: On 22 Dec 14:11 UTC Ali reported another client timeout and session disconnect (order 012dtfwm1k) and asked whether FX Edge delayed the fill. Kate found one 88oz XAUUSD order sent to FX Edge within 4ms and accepted at once, but the fill came back 1.57s later (13:50:14.642; tag 64 says executed 13:50:13.078, so the report was held); Scope orders over the same PXM session returned in 15-20ms. About 3.5% of Mahi's gold orders to FX Edge since 14 Dec took over 250ms, none on other instruments. Kate warned Kama would be left short 88oz at FX Edge if the client had timed out while the fill was passed back. Ali asked for max waves = 1 on FX Edge; Kate said max waves is pool-wide and would not have helped (single order). Her advice: Kama raise it with FX Edge and PXM (ask PXM when it got the exec report: ~13:50:13.08 means PXM, ~13:50:14.64 means FX Edge or the link); if unfixed, pull FX Edge from the gold pool once HNR is tested, but wait since FX Edge fills about a third of Kama's brokered gold and is often best price. Ali said he will go back to them. Same pattern on 21 Dec: two orders Ali could not find in Compass (client timeout) were under order ID with "-1" appended; William found them cancelled after 3 attempts (max wave 3) to FXEDGE_KL, each taking 150-400ms; Mahi retries straight after each cancel, the firewall is 5s, and no liquidity within the limit ends the retries. Earlier: On 16 Dec the delays came back as a PXM/Edgewater timeout problem (order 716804: Edgewater accepted in 14ms, cancel took 3 minutes); Kate showed every LP order carries a 10ms TTL, PXM re-sends retries as new attempts, and Mahi accepts only IOC/FOK with no TTL; Ali is chasing PXM on why TTL does not stop retries and Rory will reply to his 17 Dec question. On 5 Nov a GBPNZD order took 12s to fill as the SOR kept retrying a delayed FX Edge leg (Cameron Hughes to gather SOR retry details). On 2 Dec Kate traced stale fills to FX Edge quotes throttled to ~250ms; Ali raised it and FX Edge removed the throttle. No decision yet on removing FX Edge from the pool.
+Next: Ali to get FX Edge and PXM answers on 5671924 (exec report timing) and report back; Kama/Ali to get PXM and Edgewater answers on order 716804 and on TTL and retry behaviour; Rory to reply to Ali's 17 Dec question; Kate to monitor FX Edge fills; Cameron Hughes to answer Ali on SOR retry behaviour; decide whether to pull FX Edge from the pool.
+Refs: https://mahifx.slack.com/archives/C0B7T6S6D0C/p1793859648388519 https://mahifx.slack.com/archives/C0B7T6S6D0C/p1797414201575719 https://mahifx.slack.com/archives/C0B7T6S6D0C/p1797852043907929 https://mahifx.slack.com/archives/C0B7T6S6D0C/p1797949346828849
 
 ### compass-26-4-upgrade — Compass 26.4 release to Kama
 status: open · since: 2026-12-11 · last: 2026-12-19
@@ -48,12 +54,6 @@ status: open · since: 2026-12-18 · last: 2026-12-18
 State: Will's routine flagged the November report overdue (due 7 Dec). Kate is holding it: 80% of November's LR was the brokered LR that ran 19-25 Nov, and Moe said on 6 Nov no markup of any kind without approval, so LR cannot go on the page; without it the page is skew of $19.2k ($3.51/M on the B book), which does not stand against the fee. December will be the first report; a hold note was added to the spec.
 Next: Kate to produce the December report as the first one.
 Refs: https://mahifx.slack.com/archives/C0B6FMU96G2/p1797577696274309 https://mahifx.slack.com/archives/C0B6FMU96G2/p1797592793433389
-
-### fxedge-delays — FX Edge fill delays and cancels via PXM
-status: open · since: 2026-11-05 · last: 2026-12-17
-State: On 16 Dec the delays came back as a PXM/Edgewater timeout problem. Kate asked Kama (09:43Z) to check order 012drb6p2m (XAUUSD, PXM order 716804): Edgewater accepted in 14ms but the cancel took 3 minutes, so the client leg was cancelled; Mahi sent a 35=F after 5s and never saw the 35=9 reject Ali says PXM returned ("Cannot cancel IOC/FOK order"). Kate asked PXM and Edgewater to explain why the order neither filled nor expired, whether the 09:24:47 cancel was PXM's timeout, and to confirm nothing filled; Ali said he raised it with PXM. Ali then queried 500-2,000ms market-order times: Kate showed every order to the LPs carries a 10ms TTL (10000=10), orders 5594920/5594919 were PXM re-sending to Mahi 11 and 10 times as new attempts (-1, -2...) with each attempt answered in under 250ms, FXEdge AXI fills have been 150ms+ since 02:12Z, and 9xMarkets bursts of 100+ LP orders slowed the LPs. Mahi's FIX spec accepts only IOC or FOK on client orders, no TTL, so the 250ms must be applied in PXM on retries; Kate warned a hard Mahi-side timeout risks an exposed position if the LP order is still live. Ali is chasing PXM on why TTL does not stop retries; on 17 Dec he described his reading of the 35=F flow and Rory said he will reply. Earlier: on 5 Nov an order (GBPNZD) was acked at once but took 12s to fill; the SOR had split it across FX Edge, Scope and Edgewater and kept retrying the delayed FX Edge leg; Ali asked how long the SOR retries one provider and Cameron Hughes said he will gather details. On 25 Nov Kate found A-book orders passed straight to FX Edge were held 670-800ms (usually about 10ms) before filling, and said to raise it with FX Edge (see slippage-gold-drop). On 2 Dec 13:29 UTC Kate reported the cause: FX Edge quotes were throttled to ~250ms (Scope and Edgewater update every 10-20ms), so Mahi's view of their price was stale and many fills came worse than quoted; Ali raised it with FX Edge, which has removed the throttle, and Kate will watch over the next couple of days. No decision yet on removing FX Edge from the pool.
-Next: Kama/Ali to get PXM and Edgewater answers on order 716804 and on TTL and retry behaviour; Rory to reply to Ali's 17 Dec question; Kate to monitor FX Edge fills; Cameron Hughes to answer Ali on SOR retry behaviour; decide whether to pull FX Edge from the pool.
-Refs: https://mahifx.slack.com/archives/C0B7T6S6D0C/p1793859648388519 https://mahifx.slack.com/archives/C0B7T6S6D0C/p1797414201575719 https://mahifx.slack.com/archives/C0B7T6S6D0C/p1797429078253119 https://mahifx.slack.com/archives/C0B7T6S6D0C/p1797490463213189
 
 ### futures-cfd-onboarding — Futures and CFDs added to Kama's Compass
 status: open · since: 2026-10-29 · last: 2026-12-04
@@ -134,6 +134,11 @@ status: watching · since: 2026-10-02 · last: 2026-10-27
 State: On 26-27 Oct Kate asked Kama for LP position snapshots over roll and at EOD; Jad said Kama's set-up cannot split positions into the Compass format, Kate said per-LP is enough since markets are grouped for NOP limits, and Jad sent the 27 Oct EOD file. Nathan compared it with Compass' roll snapshot: instruments missing from the file are flat at that LP (Jad confirmed; e.g. a -29k EURGBP adjustment), plus XPTUSD 86 at Scope; Nathan is applying the adjustments in Compass. Unreconciled positions earlier blocked the hedger (see nop-hedger-outage), so NOP limits were removed. Only apply NOP limits on reconciled positions.
 Next: Downgraded to watching (no activity since 27 Oct). Nathan to finish the Compass position adjustments; Kama to keep sending per-LP snapshots at EOD; agree when NOP limits are re-applied.
 Refs: https://mahifx.slack.com/archives/C0B7T6S6D0C/p1791557796452229 https://mahifx.slack.com/archives/C0B7T6S6D0C/p1793145150334519
+
+### orders-missing-timeout — Orders Ali cannot find in Compass after client timeouts
+status: closed · since: 2026-12-21 · last: 2026-12-21 · closed: 2026-12-23
+State: merged into fxedge-delays.
+Refs: https://mahifx.slack.com/archives/C0B7T6S6D0C/p1797839857954669 https://mahifx.slack.com/archives/C0B7T6S6D0C/p1797852043907929
 
 ### nop-hedger-outage — 19 Oct unhedged XAUUSD, SOR crash, VaR alerting
 status: closed · since: 2026-10-19 · last: 2026-10-21 · closed: 2026-12-21
