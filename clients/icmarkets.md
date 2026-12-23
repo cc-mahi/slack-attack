@@ -26,22 +26,22 @@ contacts:
   - {name: "Konstantinos Haitas", role: "IC; Compass/Echo access via Kyriakos, role unknown", confidence: low}
   - {name: "Marios Christofidis", role: "IC; joined 2026-09-14, role unknown", confidence: low}
   - {name: "Joshua Yiap", role: "IC; joined 2026-08-24, role unknown", confidence: low}
-last_catchup: 2026-12-22T08:14:50Z
+last_catchup: 2026-12-23T08:13:56Z
 status: active
 ---
 
 ## Now
 IC's crypto (XBTUSD) B-book is Mahi's live product; renegotiation is tense (contract to 27 May, downgrade refused 9 Nov, Angus silent, Vasilis left IC 19 Nov), so every reply carries value-add. On 24 Nov Kyriakos asked for monthly BTC skew PnL Jan-Oct for IC management; Will sent a value-add page and Kyriakos called it very helpful.
-Aug-Nov value-add report signed off by Isaac 1 Dec; email due first week of Dec. On 2 Dec Kyriakos asked for a monthly one-pager; November ($3.77M, $74.02/M, PSM held back) went to the shared channel. The Pepperstone-style XBTUSD skew retune went live on IC NYC 3 Dec (replay +40%); 1h and 6h reads are well ahead, verdict at day 7. Internal plan: admit the April skew-ceiling cut (conservative arb settings) and step it back up with replays. Isaac Dann is primary quant lead.
+On 2 Dec Kyriakos asked for a monthly one-pager; November ($3.77M, $74.02/M, PSM held back) went to the shared channel. The Pepperstone-style XBTUSD skew retune went live on IC NYC 3 Dec (replay +40%); 1h and 6h reads are well ahead, verdict at day 7. Plan: admit the April skew-ceiling cut and step it back up with replays. Isaac Dann is primary quant lead.
 Also: ap-east-1 hazelcastNode heap (512 MB) crashed at the 4 Dec EOD restart, fix unscheduled. Open: weekend BTCUSD cancels RCA (skew hit -$110.9K), the 23 Nov cancel flurry (APN price drop), CNH secondary-hub restart unconfirmed, Toa retirement WAN cutover unconfirmed.
 
 ## Streams
 
-### stale-ask-oz-quotebook — Stale 13:07 ETHUSD ask in IC's OZ quote book (Giannis, Xenofon)
-status: open · since: 2026-12-20 · last: 2026-12-21
-State: On 20 Dec Giannis (IC) asked why the ask side on an order was from 13:07 rather than near the order time. Daria (21 Dec) showed the asks match what Compass published at 13:07:57.888 and the order filled at Mahi's live offer (1490.68), so the stale levels look stuck in the OneZero (OZ) quote book; Giannis said IC would check with OZ. Xenofon then asked for the ETHUSD ticks and FIX logs sent to IC's primary hub (mahi_ic_crypto_cnh_quotes) for 13:08 17 Dec to 22:00 18 Dec. Kate found Mahi's quote session stayed up all day with the ask still updating (~46 points by 22:05), and noticed OZ sent orders as BTCUSD/ETHUSD instead of XBTUSD/XETUSD on two sessions 13:08:01-13:12:56 (all rejected, normal by 13:24), a likely OZ symbol-mapping change. She posted every published ETHUSD tick (hourly CSVs); Xenofon had already raised it with OZ. Shyam (20:35Z) said outbound quote messages are not stored, so the CSVs are the full record, and gave session-level evidence: no logout, resend, reject or reset, heartbeats every 60s until the scheduled 22:00 18 Dec logout.
-Next: IC (Giannis, Xenofon) to get OZ's explanation of what changed at 13:08 and why the ask was not rebuilt; no further Mahi action seen.
-Refs: https://mahifx.slack.com/archives/C07UBJNUWG1/p1797784849577129 https://mahifx.slack.com/archives/C07UBJNUWG1/p1797877633997559 https://mahifx.slack.com/archives/C07UBJNUWG1/p1797885316564569
+### stale-ask-oz-quotebook — Stale 13:07 ETHUSD/BTCUSD asks in IC's OZ quote book (Giannis, Xenofon, Joanna)
+status: open · since: 2026-12-20 · last: 2026-12-22
+State: On 20 Dec Giannis (IC) asked why the ask side on an order was from 13:07 rather than near the order time. Daria (21 Dec) showed the asks match what Compass published at 13:07:57.888 and the order filled at Mahi's live offer (1490.68), so the stale levels look stuck in the OneZero (OZ) quote book; Giannis said IC would check with OZ. Xenofon then asked for the ETHUSD ticks and FIX logs sent to IC's primary hub (mahi_ic_crypto_cnh_quotes) for 13:08 17 Dec to 22:00 18 Dec. Kate found Mahi's quote session up all day with the ask still updating, and OZ sending orders as BTCUSD/ETHUSD instead of XBTUSD/XETUSD on two sessions 13:08:01-13:12:56 (all rejected), a likely OZ symbol-mapping change; she posted every published ETHUSD tick; Xenofon had already raised it with OZ. Shyam (20:35Z) said outbound quote messages are not stored, so the CSVs are the full record, and gave session-level evidence: no logout, resend, reject or reset, heartbeats every 60s until the scheduled 22:00 18 Dec logout. On 22 Dec Joanna (IC) reported an apparent negative spread in Mahi tick data; Kate showed it is the same fault on BTCUSD (spread a normal $5 at 22:48:25; the 45,571.34 ask is Mahi's 13:07:58 price stuck in the OZ book; the order filled at the live ask 45,718.44) and noted Mahi filters prevent publishing a negative spread.
+Next: IC (Giannis, Xenofon, Joanna) to get OZ's explanation of what changed at 13:08 and why the ask was not rebuilt, and to ask OZ to add BTCUSD to the ETHUSD case; no further Mahi action seen.
+Refs: https://mahifx.slack.com/archives/C07UBJNUWG1/p1797784849577129 https://mahifx.slack.com/archives/C07UBJNUWG1/p1797877633997559 https://mahifx.slack.com/archives/C07UBJNUWG1/p1797885316564569 https://mahifx.slack.com/archives/C07UBJNUWG1/p1797952469452399
 
 
 ### lmax-orders-suspended — Suspended LMAX orders session on IC crypto NY
@@ -166,20 +166,19 @@ Refs: https://mahifx.slack.com/archives/C07UBJNUWG1/p1792591256487489 https://ma
 ### cpi-news-latency — CPI news-event latency complaint and last-look change
 status: closed · since: 2026-10-15 · last: 2026-10-15 · closed: 2026-12-15
 State: No activity since 2026-10-15; assumed resolved. Cause was the fallback pricing node dropping Wintermute as primary on a wide spread; newsAdditionalLastLookDelay actioned.
-Refs: https://mahifx.slack.com/archives/C07UBJNUWG1/p1792056629435349 https://mahifx.slack.com/archives/C07TZ00FK1Q/p1792059917658369 https://mahifx.slack.com/archives/C07UBJNUWG1/p1792068166287969
+Refs: https://mahifx.slack.com/archives/C07UBJNUWG1/p1792056629435349 https://mahifx.slack.com/archives/C07UBJNUWG1/p1792068166287969
 
 
 ### xau-247-gold — Weekend/24-7 gold and FX/Metals product
 status: closed · since: 2026-07-13 · last: 2026-10-15 · closed: 2026-12-15
 State: No activity since 2026-10-15; assumed resolved. XAU 24/7 (PAXG) stays Beta-only and crypto-only pitch; open levers tracked in commercial-renegotiation.
-Refs: https://mahifx.slack.com/archives/C07TZ00FK1Q/p1783938383718259 https://mahifx.slack.com/archives/C07TZ00FK1Q/p1791453279474879 https://mahifx.slack.com/archives/C07TZ00FK1Q/p1792072276976639
+Refs: https://mahifx.slack.com/archives/C07TZ00FK1Q/p1783938383718259 https://mahifx.slack.com/archives/C07TZ00FK1Q/p1792072276976639
 
 
 ### xbtusd-pricing-psm — XBTUSD pricing model, TOA lag, PSM in Beta
 status: closed · since: 2026-08-19 · last: 2026-10-09 · closed: 2026-12-14
-State: Aug stale-price pickoff fixed by higher last look, signal widening and WM/LP1 pricing on the TOA basis (27 Aug). PSM live on Beta from 2026-10-09. No activity since; continues in hero-moments-value-add and xbtusd-skew-retune.
-Next: Unowned: CME feed (Databento); Cameron Hughes's two tickets (NYC feed subscriptions, FI squeeze gating).
-Refs: https://mahifx.slack.com/archives/C07TZ00FK1Q/p1787651304260879 https://mahifx.slack.com/archives/C07UBJNUWG1/p1787652712657649 https://mahifx.slack.com/archives/C07TZ00FK1Q/p1791548828363299 https://mahifx.slack.com/archives/C07TZ00FK1Q/p1791562343910779
+State: Aug stale-price pickoff fixed by higher last look, signal widening and WM/LP1 pricing on the TOA basis (27 Aug). PSM live on Beta from 2026-10-09. No activity since; continues in hero-moments-value-add and xbtusd-skew-retune. Unowned: CME feed, two Cameron Hughes tickets (NYC feed subs, FI squeeze gating).
+Refs: https://mahifx.slack.com/archives/C07TZ00FK1Q/p1787651304260879 https://mahifx.slack.com/archives/C07TZ00FK1Q/p1791562343910779
 
 ## Arc
 - 2026-05-11 — Crypto full licence contract confirmed signed, 12-month term
