@@ -17,7 +17,7 @@ contacts:
   - {name: "Andri Zamroni", role: "client trading ops — algo settings/limits, yield profiles", confidence: low}
   - {name: "Mohamad Richard", role: "client — Compass/Echo user requests", confidence: low}
   - {name: "Neil Whitehead", role: "client data/tech — backtesting, MySQL/Pulse queries (older lead)", confidence: low}
-last_catchup: 2026-12-22T08:15:32Z
+last_catchup: 2026-12-23T08:14:56Z
 status: active
 ---
 
@@ -29,10 +29,10 @@ Active broker client (LDN + NYC, Beeks-hosted): algo routing via TT and QB throu
 ## Streams
 
 ### surya-trade-session — Client may need an extra FIX trade session from Surya hub
-status: open · since: 2026-12-22 · last: 2026-12-22
-State: On 2026-12-22 Slava (Surya) said an extra trade session from the Surya hub to Mahi may be needed (not confirmed) and asked about cost and whether to request it over Slack or email. Daria Horton said either channel works and Mahi will review for cost; Slava replied the session separates TT Algo Straits flow from UBS and can use the existing pricing sessions.
-Next: Mahi (Daria) confirms any cost; client confirms whether it needs the session.
-Refs: https://mahifx.slack.com/archives/CSLM3Q8AD/p1797915379269849 https://mahifx.slack.com/archives/CSLM3Q8AD/p1797923308773659
+status: open · since: 2026-12-22 · last: 2026-12-23
+State: On 2026-12-22 Slava (Surya) said an extra trade session from the Surya hub to Mahi may be needed (not confirmed) and asked about cost; it separates TT Algo Straits flow from UBS and can use the existing pricing sessions. Internally (2026-12-23) Daria Horton judged it another TT passthrough gateway, free under the one addendum; Liam Cordelle agreed ("I'd probably just do it", might help the CME deal). Andrew Morgan noted Slava is chasing as if it were a done deal.
+Next: Daria tells the client tomorrow (2026-12-24) it is free, if no internal objections.
+Refs: https://mahifx.slack.com/archives/CSLM3Q8AD/p1797915379269849 https://mahifx.slack.com/archives/CP7A1F8BT/p1797996747777569
 
 ### ab-book-queries — A/B book classification requests from overnight team
 status: open · since: 2026-07-08 · last: 2026-12-17
@@ -198,15 +198,13 @@ Next: Brandon shares the compliance detail; Mahi decides whether to accommodate.
 Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1793071670570599 https://mahifx.slack.com/archives/C09HN93T0G2/p1793072932042059
 
 ### oz-backup-whitelist — Whitelist OneZero hub backup IPs
-status: watching · since: 2026-10-22 · last: 2026-10-23
-State: Brandon asked Mahi to whitelist the OneZero NY Surya and Valutrades hub backup IPs (147.160.249.36, .37) towards Mahi's maker adapters; the target is public 192.81.111.24 (traced 2026-10-23). Maten Rehimi asked whether the backup connects only when the primary is down, and for telnet confirmation on all ports. Not whitelisted; watching since 2026-10-23, Brandon to answer.
-Next: Brandon answers Maten (backup behaviour, telnet to 192.81.111.24 on all ports); Mahi then whitelists.
+status: closed · since: 2026-10-22 · last: 2026-10-23 · closed: 2026-12-23
+State: Brandon asked Mahi to whitelist the OneZero NY Surya and Valutrades hub backup IPs (147.160.249.36, .37) towards Mahi's maker adapters; the target is public 192.81.111.24 (traced 2026-10-23). Maten Rehimi asked whether the backup connects only when the primary is down, and for telnet confirmation on all ports. Not whitelisted; no activity since 2026-10-23; closed as assumed resolved/abandoned.
 Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1792659558042959 https://mahifx.slack.com/archives/C09HN93T0G2/p1792746206556109
 
 ### phillip-tt-removal — Remove deactivated Phillip TT connection
-status: watching · since: 2026-10-23 · last: 2026-10-23
-State: Graeme said the client stopped using the Phillip TT connection, which Phillip appears to have deactivated, leaving an error on Compass. Liam Cordelle removed it from Mahi's side on 2026-10-23. Graeme asked Brandon to remove it on the OneZero side too. Downgraded to watching: no activity for 31d; Brandon to remove on OneZero side.
-Next: Brandon removes it on the OneZero side.
+status: closed · since: 2026-10-23 · last: 2026-10-23 · closed: 2026-12-23
+State: Graeme said the client stopped using the Phillip TT connection, which Phillip appears to have deactivated, leaving an error on Compass. Liam Cordelle removed it from Mahi's side on 2026-10-23. Graeme asked Brandon to remove it on the OneZero side too. No activity since 2026-10-23; closed as assumed resolved.
 Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1792758756367069 https://mahifx.slack.com/archives/C09HN93T0G2/p1792776666037109
 
 ### lr-setting-location — Client cannot find Liquidity Reduction setting in new screen
