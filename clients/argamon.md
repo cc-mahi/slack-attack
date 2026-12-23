@@ -16,7 +16,7 @@ contacts:
   - {name: "Tom McLean", role: "Argamon ops / daily trading monitoring", confidence: low}
   - {name: "Hafiz Mehmood", role: "Argamon back-office / analytics tables", confidence: low}
   - {name: "Maitrya Anupam", role: "Argamon ops (copied on bridge migration)", confidence: low}
-last_catchup: 2026-12-22T08:12:48Z
+last_catchup: 2026-12-23T08:12:20Z
 status: active
 ---
 
@@ -24,6 +24,12 @@ status: active
 Argamon (Afterprime workspace) is growing beyond FX/XAUUSD into CFD indices via Jump (brokered, internalisation and skew now on) and is pushing for 500:1 leverage, which Mahi sims do not clearly support. NY Centroid bridge moved to PXM on the weekend of 2026-09-26; Compass 26.4 went on the weekend of 2026-10-10. Retail NY book is weak (2026-12-15: higher leverage off the table for now as more internalisation does not pay): toxic INST-1 flow, XAUUSD news-event hedging cost. On 2026-10-21 the retail FX book moved to a 500k G8 inventory cap (G8-Cap) to support higher leverage; being monitored. On 2026-10-27 Argamon asked for all FX on the new risk model; GTS HRP was pulled from NY pools and hedgers. Toa last-look tolerance 0 (from 2026-10-28) was reset on 2026-11-03 and TOA_CHI is back in gold hedging; on the 2026-11-02 call Argamon asked to extend cap internalisation beyond G8 (250k), explore B-booking soft CPs, and try PSM in beta.
 
 ## Streams
+
+### brokered-lr-eurchf — Brokered LR gave worse client fill than LP fill
+status: open · since: 2026-12-22 · last: 2026-12-23
+State: Tom asked on 2026-12-22 why a EURCHF client sell brokered to GTS (LP fill 0.92570) was filled to the client at 0.92341 while a similar order passed the LP price through. Rory: liquidity reduction applied after the LP fill used the wide internal price at the 17:05 NY reopen, worse than the GTS fill. Rory disabled brokered LR at 15:19Z as a precaution (internalised LR unaffected; Tom fine with it; ZD 24068). Daria found the cause was CLIENT_PRICE_RETAIL_NYC being wide, added GTSX and HSBC as references in arb protection to keep the model price tighter, and re-enabled brokered LR at 21:21Z; whether LR should reference the internal rather than the shown price is still under review. Tom acked 2026-12-23.
+Next: Mahi to finish reviewing whether LR should use the internal price vs the shown price on brokered fills.
+Refs: https://mahifx.slack.com/archives/C06TW3D8NMV/p1797932905645139 https://mahifx.slack.com/archives/C06TW3D8NMV/p1798007623796599
 
 ### gts-hrp-nwm-mapping — GTS HRP removal and NWM mapping
 status: open · since: 2026-10-27 · last: 2026-12-21
@@ -128,18 +134,6 @@ Refs: https://mahifx.slack.com/archives/C06U76A7ZJR/p1796223032153579 https://ma
 status: closed · since: 2026-06-09 · last: 2026-11-16 · closed: 2026-12-21
 State: No activity since 2026-11-16; assumed resolved (Centroid's explanation for the 2026-11-13 stall and the new-IP route change were never confirmed in channel). Argamon NY moved its bridge from Centroid to PXM on the 2026-09-26/27 weekend (ZD 23532; retail dist sessions connected 2026-09-27). The Centroid bridge IP has changed again, to 192.229.22.160 (Tom McLean, 2026-10-21): it sits outside the 192.229.23.x range the Beeks cross-connect route covers, so Centroid must advertise it over the cross-connect. Shyam raised NOCINT-856420 with Beeks and ZD 23672. Tom has no firm date for the move to the new IP (it was due last month). Mahi infra change CHG-2610-HSJB (approved 2026-10-28): Tokyo link cutover on Sat 2026-10-31 10:00-11:00Z will drop Centroid FIX sessions for up to 60 min. On 2026-11-13 Afterprime reported retail MT4/MT5 down for about ten minutes; Rory showed the Centroid bridge retail price connection went quiet at 16:01:02 UTC, Mahi's test request and then the session failed at 16:01:51 for lack of acks, and Centroid did not log back in until 16:11:02 UTC (prices resumed immediately; the retail order session stayed up and nothing restarted on Mahi's side). Nevio will ask Centroid why it stalled and took nine minutes to reconnect. On 2026-11-16 Shyam flagged the Centroid UAT price session (Argamon-Centroid-UAT-Prices) dropping and reconnecting frequently, apparently Centroid UAT falling behind on the stream; live Centroid sessions are fine and Levi is checking with Centroid.
 Refs: https://mahifx.slack.com/archives/C06TW3D8NMV/p1781000635571119 https://mahifx.slack.com/archives/C06U76A7ZJR/p1793206534345309 https://mahifx.slack.com/archives/C06TW3D8NMV/p1794589247435179 https://mahifx.slack.com/archives/C06TW3D8NMV/p1794794780957499
-
-### pxm-ldn-toa — Toa LDN and PXM connectivity
-status: closed · since: 2026-07-21 · last: 2026-10-08 · closed: 2026-12-08
-State: No activity since 2026-10-08; assumed resolved. Toa LDN sessions to Argamon's PXM: ClientID via tag 448/452=3 was configured 2026-07-21; the Toa crypto session to PXM LD lost sequence numbers on 2026-09-20 (reset requested; running over internet pending xconnect). On 2026-10-08 two simultaneous XAUUSD orders showed different fills; Levi found PXM keeps price improvement by default and will configure it to pass all slippage through to the client, then re-enable on 2026-10-09; James agreed PXM should pass orders through unmodified.
-Next: Levi to confirm the PXM config change worked (not seen); xconnect for the crypto session.
-Refs: https://mahifx.slack.com/archives/C06TW3D8NMV/p1784590345336939 https://mahifx.slack.com/archives/C06TW3D8NMV/p1789872139334399 https://mahifx.slack.com/archives/C06TW3D8NMV/p1791464526120859
-
-### retail-toxic-flow — Retail NY book PnL and toxic flow
-status: closed · since: 2026-07-24 · last: 2026-10-05 · closed: 2026-12-08
-State: No activity since 2026-10-05; assumed resolved. Retail NY volume is down roughly 50% month on month (2026-07) and the book has been weak; INST-1 started trading with large, highly toxic volumes and the Internalise <500k - INST rule means Mahi took the hit. Shyam added INST-1 to the Retail Book fast-hedge whitelist on 2026-10-05; weekly PnL was $18k in the week to 2026-08-20 but noted as lucky on XAUUSD moves.
-Next: Watch whether the whitelist reduces the PnL drops.
-Refs: https://mahifx.slack.com/archives/C06U76A7ZJR/p1784863388281539 https://mahifx.slack.com/archives/C06U76A7ZJR/p1791171597533909
 
 ## Arc
 - 2026-06-26 — TraderEvolution discontinued; Argamon retail clients moved to MT5
