@@ -12,17 +12,23 @@ channels:
 contacts:
   - {name: "Gerard McConnell", role: "Alpha Capital, routing / platform / prop-product contact", confidence: low}
   - {name: "Jade", role: "Alpha Capital (last name and role unknown; raised statement of account request 2026-05-22)", confidence: low}
-last_catchup: 2026-12-23T08:12:05Z
+last_catchup: 2026-12-25T08:12:06Z
 status: active
 ---
 
 ## Now
+Skew on prop is temporarily reduced for Christmas (2026-12-24, William Denny); revert due in the new year.
 Prop client mid-build: Alpha is moving to its own broker and Alpha Trader on a DX Trade backend, so routing and platform-scope asks are arriving via Gerard McConnell.
 Open: CPI slippage query from Gerard traced to a 50-pip TOB price-improvement cap (sims run, 2026-11-11); NFP value-add message sent to Alpha (2026-11-06) cites ~$10k skew while internal analysis says skew is off, so it needs a rerun.
-Meeting 2026-11-27 (Andrew Morgan with Dave and George): Mahi wants to support Alpha's perp platform buildout.
-Billing: Alpha still 4 invoices behind (2026-10-29); Mahi is holding the DX direct connection until bills are settled, and Andrew Morgan is preparing a business review plus a tighter-spread proposal alongside the collections chase.
+Perp platform buildout support discussed 2026-11-27. Billing: Alpha still 4 invoices behind (2026-10-29); Mahi is holding the DX direct connection until bills are settled, and Andrew Morgan is preparing a business review plus a tighter-spread proposal alongside the collections chase.
 
 ## Streams
+
+### xmas-skew-reduction — Temporary skew cut on alpha cap prop for Christmas
+status: open · since: 2026-12-24 · last: 2026-12-24
+State: William Denny cut skew on the prop pricers over the Christmas period (12 rules in `pricing.adjustmentSignalParameters`: gold, indices, silver, oil to 0.1x base spread with much lower pip ceilings; FX and the rest on the global rule now skew off; floors zeroed, session overrides removed; widening unchanged). pricer1, pricer2, pricerFunded1 and pricerFunded2 were restarted. Temporary, to return to original settings in the new year; revert by importing the attached original-values file and restarting the same processes.
+Next: William Denny / trading to revert skew in the new year.
+Refs: https://mahifx.slack.com/archives/C06UHTDQ8JF/p1798120906218119
 
 ### archiver-retention-45d — Compass archiver retention set to 45 days, not 90
 status: open · since: 2026-12-14 · last: 2026-12-14
