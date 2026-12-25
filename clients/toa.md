@@ -10,7 +10,7 @@ channels:
   internal-toa-ops: C035H1VNCAD
   toa-nado-shared: C09RGU1T1GE
 contacts: []
-last_catchup: 2026-12-23T08:12:05Z
+last_catchup: 2026-12-25T08:15:11Z
 status: active
 ---
 
@@ -20,6 +20,12 @@ Main threads: the CBOE hedger on CHI keeps tripping its PnL firewall (six trips 
 Several Argamon-raised issues arrive as forwards from `mahi-argamon-operations`, which is not in this dossier's channels.
 
 ## Streams
+
+### reactive-wb-feed-drop — Reactive WB feed sessions dropped 12-24 (Args LDN/CHI)
+status: open · since: 2026-12-24 · last: 2026-12-24
+State: On 12-24 Reactive WB feed connections dropped at ~06:02 UTC; reconnects timed out, then were refused from ~06:06 until restored ~06:20 UTC. Args LDN and CHI were hit, Reactive NY sessions were fine. Daria saw no trading impact on Toa. Cause unknown; Reactive and Beeks are being asked (in the originating channel).
+Next: Reactive/Beeks to say whether they changed or worked on anything at ~06:00 UTC.
+Refs: https://mahifx.slack.com/archives/C035H1VNCAD/p1798094006173249 https://mahifx.slack.com/archives/C035H1VNCAD/p1798094424528029
 
 ### pnl-var-alerting — PnL-drop, VaR, not-ticking and pricer alert noise
 status: open · since: 2026-06-25 · last: 2026-12-20
@@ -79,11 +85,6 @@ Refs: https://mahifx.slack.com/archives/C035H1VNCAD/p1787002323906439 https://ma
 status: closed · since: 2026-10-05 · last: 2026-10-11 · closed: 2026-12-21
 State: No activity since 2026-10-11; assumed resolved after the volume extension. Disk alert on 2026-10-05. Most space is model weights under `common/var`, plus EBS data that James said can be deleted. On 10-11 Nathan extended the volume by 50GB (422GB of 470GB, about 90%, down to about 80%) rather than the 200GB first proposed. 
 Refs: https://mahifx.slack.com/archives/C035H1VNCAD/p1791220309661789 https://mahifx.slack.com/archives/C035H1VNCAD/p1791711442423979
-
-### argamon-relays — Argamon-raised issues relayed from mahi-argamon-operations
-status: closed · since: 2026-08-19 · last: 2026-10-09 · closed: 2026-12-09
-State: No activity since 2026-10-09; assumed resolved. Argamon issues reach this channel as forwards from Daria, William Denny and James. XBTJPY min-size and distribution config was updated (08-19) but Lee found no explicit 0.01 source. On 2026-09-21 Argamon raised an issue that William and James forwarded; its content is not visible in-channel. 2026-10-09 Shyam flagged XAUUSD invalid-increment rejects from B2PRIME, and Lee said he would raise it with Levi in `mahi-argamon-operations`.
-Refs: https://mahifx.slack.com/archives/C035H1VNCAD/p1787118229196849 https://mahifx.slack.com/archives/C035H1VNCAD/p1789997987559629 https://mahifx.slack.com/archives/C035H1VNCAD/p1791507126707139
 
 ## Arc
 - 2025-09 — CVEX wound down (rebranded Pascal/Jetstream).
