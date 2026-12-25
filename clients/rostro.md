@@ -20,13 +20,13 @@ contacts:
   - {name: "Manuel de Cara", role: "Rostro: Pulse/Athena data access", confidence: low}
   - {name: "Sam Steele", role: "Group Chief Strategy Officer at Rostro; commercial counterpart"}
   - {name: "Michael Ayres", role: "senior Rostro contact; named replacement after Lochlan left", confidence: low}
-last_catchup: 2026-12-23T08:15:10Z
+last_catchup: 2026-12-25T08:15:12Z
 status: active
 ---
 
 ## Now
 Relationship under strain: the 14 Oct CMC futures freeze cost ~178k; five pricing-integrity roadmap outcomes lack owners and dates. New commercials signed 11 Nov ($150K repayment settlement over 15 months); Sam Steele meeting to be rebooked. Rostro keeps adding IC sub-account books and wants index hedging at IC by default. Scope reportedly up for sale.
-Recent: 22 Dec: pre-Christmas defensive measures agreed, hedged CFD flow starts going to IC, Mahi change freeze to 2 Jan; 100149 routed to FA_Defensive. 21 Dec: IC index pool tested, CMC to IC flip planned; steering meeting being booked for mid-Jan. 16-21 Dec: Beeks network fault dropped Scope's sessions 16 Dec (RCA still owed, no failover); IC latency and roll arbitrage under review; Beeks added an unannounced ARP persistence script. 15 Dec: IC LD4 futures data gap left $5.5M YM.H27 unhedged.
+Recent: 24 Dec: Kate cut skew, made BMSL/MWMS more active (IC out of benchmark markets), CFD/futures flow to go straight to SI from 3pm, off-book max VaR lowered at 5pm to act as a fast hedging book. 22 Dec: pre-Christmas defensive measures agreed, hedged CFD flow starts going to IC, Mahi change freeze to 2 Jan; 100149 routed to FA_Defensive. 21 Dec: IC index pool tested, CMC to IC flip planned; steering meeting being booked for mid-Jan. 16-21 Dec: Beeks network fault dropped Scope's sessions 16 Dec (RCA still owed, no failover); IC latency and roll arbitrage under review; Beeks added an unannounced ARP persistence script. 15 Dec: IC LD4 futures data gap left $5.5M YM.H27 unhedged.
 
 ## Streams
 
@@ -43,10 +43,10 @@ Next: Kate: chase the Beeks RCA for 16 Dec 15:19-15:41 and update Scope; Scope: 
 Refs: https://mahifx.slack.com/archives/C08AQKRU953/p1797434573537459 https://mahifx.slack.com/archives/C08AQKRU953/p1797858046313749 https://mahifx.slack.com/archives/C08AQKRU953/p1797861510566949
 
 ### xmas-defensive — Pre-Christmas defensive measures, CFD flow to IC, change freeze (22 Dec)
-status: open · since: 2026-12-22 · last: 2026-12-22
-State: 22 Dec call (Kate's notes): BMSL and MWMS rules to be made more active (IC removed from them, as IC keeps tighter spreads), skew reduced, CFD, futures and SI sub-book flow routed straight to the SI book rather than the off book; the FX off book keeps its own hedger. Last Christmas Scope received Christmas Day ticks and a published price was traded: Alexandre to check his feeds, Mahi may set force-indicative config where models use proxied markets. Scope starts sending CFD flow to IC (now matching CMC pricing), hedged flow first. Mahi change freeze runs to 2 Jan; Alexandre will use a temporary solution and revert in the New Year. Connector 114_0 sub setup (Oct) was repurposed for 121_1_/121_9_ (not live), so could be repurposed back; sales sign-off awaited.
-Next: Kate: tweak BMSL/MWMS, check force-indicative config for proxied markets; Alexandre: confirm no Christmas Day ticks; Kate/Alexandre: decide on 114_0 sub setup.
-Refs: https://mahifx.slack.com/archives/C08ALS66EDC/p1797935641126139 https://mahifx.slack.com/archives/C08AQKRU953/p1797953441886259
+status: open · since: 2026-12-22 · last: 2026-12-24
+State: 24 Dec (Kate, internal): skew reduced ahead of the Christmas close; BMSL and MWMS changed (IC removed from benchmark markets, parameters set to trigger more easily); CFD and futures flow routed straight to the SI book from 3pm; Alexandre wants to hold FX risk longer, so at 5pm the off book max VaR is lowered to make it a fast hedging book. Import files to revert each change are in thread. 23 Dec: 121_1_/121_9_ would route to IC_SUBS_7 when live. 22 Dec call (Kate's notes): BMSL and MWMS rules to be made more active (IC removed from them, as IC keeps tighter spreads), skew reduced, CFD, futures and SI sub-book flow routed straight to the SI book rather than the off book; the FX off book keeps its own hedger. Last Christmas Scope received Christmas Day ticks and a published price was traded: Alexandre to check his feeds, Mahi may set force-indicative config where models use proxied markets. Scope starts sending CFD flow to IC (now matching CMC pricing), hedged flow first. Mahi change freeze runs to 2 Jan; Alexandre will use a temporary solution and revert in the New Year. Connector 114_0 sub setup (Oct) was repurposed for 121_1_/121_9_ (not live), so could be repurposed back; sales sign-off awaited.
+Next: Kate: revert the skew, BMSL/MWMS and off-book VaR changes after the freeze (imports ready), check force-indicative config for proxied markets; Alexandre: confirm no Christmas Day ticks; Kate/Alexandre: decide on 114_0 sub setup.
+Refs: https://mahifx.slack.com/archives/C08ALS66EDC/p1797935641126139 https://mahifx.slack.com/archives/C08ALS66EDC/p1798120784226439
 
 ### scope-owen-access — Scope asks for Compass login and spread-config rights for Owen (21 Dec)
 status: open · since: 2026-12-21 · last: 2026-12-21
@@ -56,7 +56,7 @@ Refs: https://mahifx.slack.com/archives/C08AQKRU953/p1797845539638609 https://ma
 
 ### fa-lr-cap-72-tag — Tag 72_0_n/a burst on FA stream: LR capped at $30/M, notional cap ladder
 status: open · since: 2026-12-01 · last: 2026-12-22
-State: 22 Dec: Alexandre asked for the ladder back on the FA stream for 100149 (done 14:01 UTC); Kate: only two of its trades were over the $1M tier, both hit the $250/M cap, adding ~$630 (total LR ~$1.7k, rest mostly 32oz clips too small for the ladder); she is setting up defensive_FA channel LR and routing the counterparty there (the tag builds a position slowly then closes in one go; higher burst, higher caps being simulated). 18 Dec: the FA defensive channel (higher LR caps) is live after EOD restarts; Alexandre agreed to map 124_0_100149 on XAUUSD to it via multi channel config on SCOPE_X_FA (no restart, no extra fee). Interim: the FA ladder LR sits on a dummy override. Kate: since the ladder went live 8 Dec, 100149 slippage averages ~28/M (tickets over 1M pay ~120/M, the rest ~6); 124_0_100139 started 18 Dec with ~1.47M clips at ~35/M. 17 Dec Alexandre asked where the ladder config is ($250/M cap on FA orders over $1M; call offered). 14 Dec: 100149 sold $67.4M XAUUSD on FA in 3s, using up the bid's LR allowance.
+State: 22 Dec: Alexandre asked for the ladder back on the FA stream for 100149 (done 14:01 UTC); Kate: only two of its trades were over the $1M tier, both hit the $250/M cap, adding ~$630 (total LR ~$1.7k, rest mostly 32oz clips too small for the ladder); she is setting up defensive_FA channel LR and routing the counterparty there (the tag builds a position slowly then closes in one go; higher burst, higher caps being simulated). 18 Dec: the FA defensive channel (higher LR caps) is live after EOD restarts; Alexandre agreed to map 124_0_100149 on XAUUSD to it via multi channel config on SCOPE_X_FA (no restart, no extra fee). Interim: the FA ladder LR sits on a dummy override. Kate: since the ladder went live 8 Dec, 100149 slippage averages ~28/M; 124_0_100139 started 18 Dec with ~1.47M clips at ~35/M. 14 Dec: 100149 sold $67.4M XAUUSD on FA in 3s, using up the bid's LR allowance.
 Next: Kate: finish defensive_FA LR setup and route 100149 to it, keep the ladder on the dummy override; Scope: call on the ladder if wanted; Kate: counterparty LR for tags 148_, 150_ without capping channel LR.
 Refs: https://mahifx.slack.com/archives/C08AQKRU953/p1796121310291529 https://mahifx.slack.com/archives/C08AQKRU953/p1797521809253979 https://mahifx.slack.com/archives/C08AQKRU953/p1797589036645809 https://mahifx.slack.com/archives/C08AQKRU953/p1797949845503689
 
@@ -68,13 +68,13 @@ Refs: https://mahifx.slack.com/archives/C08AQKRU953/p1796998330122789 https://ma
 
 ### ic-latency-ref-price — IC_MARKETS latent from ~11:00 UTC 16 Dec; Rostro wants it off the reference price
 status: open · since: 2026-12-17 · last: 2026-12-17
-State: Riz asked Mahi to check IC_MARKETS latency from ~11:00 UTC 16 Dec and, if confirmed, drop it from the reference price and use CMC until fixed; US index futures were hit worst. 17 Dec Riz noted IC_MARKETS is the only reference market for these futures and asked for alerting; Rory will look. No IC latency finding posted yet.
+State: Riz asked Mahi to check IC_MARKETS latency from ~11:00 UTC 16 Dec and, if confirmed, drop it from the reference price and use CMC until fixed; US index futures were hit worst. Riz: IC_MARKETS is the only reference for these futures; asked for alerting (Rory). No IC latency finding posted yet.
 Next: Rory: confirm IC latency, look at alerting, revert; Mahi/Rostro: decide whether to drop IC from the reference price.
 Refs: https://mahifx.slack.com/archives/C08AQKRU953/p1797492406110219 https://mahifx.slack.com/archives/C08AQKRU953/p1797492935895559
 
 ### roll-arb-aud-17dec — GBPAUD/EURAUD roll arbitrage on SCOPE_X_INSTI (16-17 Dec); expired index futures
 status: open · since: 2026-12-17 · last: 2026-12-17
-State: Daria found arbitrage on GBPAUD and EURAUD at the roll: the continuity pool widened bids more than offers, pulling mid off market, then the WSS on SCOPE_X_INSTI tightened offers so the channel quoted below pre-roll prices and 221_0_n traded on it. Alexandre agreed to set the channel indicative and widen max spread 10x overnight, review next day. Scope disabled expired Z contracts on DAX, DOW, NDX, SPX futures; Daria: fine if closed.
+State: Daria found arbitrage on GBPAUD and EURAUD at the roll: continuity pool widened bids more than offers, then the WSS on SCOPE_X_INSTI tightened offers so the channel quoted below pre-roll prices; 221_0_n traded on it. Alexandre agreed to set the channel indicative and widen max spread 10x overnight, review next day. Scope disabled expired Z contracts on DAX, DOW, NDX, SPX futures; Daria: fine if closed.
 Next: Daria: confirm pricing and trading are off for expired Z contracts; Scope/Daria: review the roll settings (indicative style, max spread).
 Refs: https://mahifx.slack.com/archives/C08AQKRU953/p1797542771458699 https://mahifx.slack.com/archives/C08AQKRU953/p1797543922943799
 
@@ -86,7 +86,7 @@ Refs: https://mahifx.slack.com/archives/C08AQKRU953/p1797420684562189 https://ma
 
 ### cmc-futs-dropouts — CMC as sole futures LP: recurring dropouts and rejects
 status: open · since: 2026-08-26 · last: 2026-12-21
-State: CMC is the only LP pricing gold futures (and XAUFUT, indices), so each dropout (25 Aug, 5 Oct, 29 Oct) leaves no price or fill. 16 Dec: Scope's new IC pool for spot indices is set up. 21 Dec: Kate's 0.1 test trades at IC_MARKETS on NDX, G30, DOW, SPX looked fine to Oliver; CMC to IC flip planned 22 Dec. 22 Dec: Scope starts sending hedged CFD flow to IC (see xmas-defensive). 11 Dec: a Scope-side CMC misconfig is fixed but needs a CMC feed bounce at the weekend restarts. 3 Dec: Alexandre wants an index hedging pool with IC default and some tags to CMC.
+State: CMC is the only LP pricing gold futures (and XAUFUT, indices), so each dropout (25 Aug, 5 Oct, 29 Oct) leaves no price or fill. 16 Dec: Scope's new IC pool for spot indices is set up. 21 Dec: Kate's 0.1 test trades at IC_MARKETS on NDX, G30, DOW, SPX looked fine to Oliver; CMC to IC flip planned 22 Dec. 22 Dec: Scope starts sending hedged CFD flow to IC (see xmas-defensive). 11 Dec: Scope-side CMC misconfig fixed, needs a CMC feed bounce at weekend restarts. 3 Dec: Alexandre wants IC default for index hedging, some tags to CMC.
 Next: Kate: check pricing alignment after the CMC to IC index flip; Kate/Alexandre: tag split; Isaac/Kate: GC.Z26 hedge size rounding; Kate: futures brokering-rule changes; Rory: CMC feed bounce at weekend restart.
 Refs: https://mahifx.slack.com/archives/C08AQKRU953/p1787733565831759 https://mahifx.slack.com/archives/C08AQKRU953/p1797438907448269 https://mahifx.slack.com/archives/C08AQKRU953/p1797852633361819
 
@@ -98,7 +98,7 @@ Refs: https://mahifx.slack.com/archives/C08AQKRU953/p1787569899244609 https://ma
 
 ### commercials-reneg — Commercial renegotiation, value-add and relationship
 status: open · since: 2026-08-19 · last: 2026-12-22
-State: 22 Dec: Bonnie says the Sam Steele call was postponed and Oli was then on paternity leave; Oli suggests covering it with Alex at the steering meeting, so Kate will add it to the agenda as a section. 21 Dec: Kate is booking a steering meeting for the 2nd/3rd week of January with Alex; Bonnie asked to be added to the invite. 16 Dec: Rostro runs mainly risk managed books hedged to IC rev share books, small B book. 10 Dec: Scope reportedly up for sale (unconfirmed). 8 Dec: Integral planned in the new year; Kate asked for trade data to sim. New sub books carry a $200/month channel fee. New terms signed 11 Nov, fees discounted by a $150K repayment settlement over 15 months. Sam Steele wants two sessions (crypto tool, equities portfolio tool); 13 Nov meeting postponed. Rostro open to global LR capped at $5/M.
+State: 22 Dec: Bonnie says the Sam Steele call was postponed and Oli was then on paternity leave; Oli suggests covering it with Alex at the steering meeting, so Kate will add it to the agenda as a section. 21 Dec: Kate is booking a steering meeting for the 2nd/3rd week of January with Alex; Bonnie asked to be added to the invite. Rostro runs mainly risk managed books hedged to IC rev share books. 10 Dec: Scope reportedly up for sale (unconfirmed). 8 Dec: Integral planned in the new year. New sub books carry a $200/month channel fee. New terms signed 11 Nov, fees discounted by a $150K repayment settlement over 15 months. Sam Steele wants two sessions (crypto tool, equities portfolio tool); 13 Nov meeting postponed. Rostro open to global LR capped at $5/M.
 Next: Kate to reply signed off or hold on the November value-add report; Rostro to send Integral flow dataset; set up global LR (max $5/M); add the Sam Steele topics (crypto tool, equities portfolio tool) to the steering meeting agenda.
 Refs: https://mahifx.slack.com/archives/C08ALS66EDC/p1787135711511859 https://mahifx.slack.com/archives/C08ALS66EDC/p1796725105282469 https://mahifx.slack.com/archives/C08ALS66EDC/p1797855175108279 https://mahifx.slack.com/archives/C08ALS66EDC/p1797935014165869
 
@@ -122,7 +122,7 @@ Refs: https://mahifx.slack.com/archives/C08ALS66EDC/p1796725105282469 https://ma
 
 ### si-hedger-clips — SI hedger XAUUSD: trial of 100 oz clips on IC (26 Nov)
 status: open · since: 2026-11-26 · last: 2026-12-15
-State: 15 Dec Kate's review (Rostro happy): SI+off book P&L -$137k (-$7.3/M, 2-25 Nov) to +$289k (+$19.7/M, 26 Nov-15 Dec; +$10.9/M without 11 Dec), SI1 gold hedge cost $36/M to $24/M, includes reval and a short window. 10 Dec: backstop kept on normal clips; added orderSpeedScaling 1.4 to VAR-CLEARANCE, VAR-CLEARANCE-HIGH priority -2 to 3, hedger bounced. Remaining cost: high VaR rule (~$70/M), backstop (~$42/M). IC fill/reject ~76ms.
+State: 15 Dec Kate's review (Rostro happy): SI+off book P&L -$137k (-$7.3/M, 2-25 Nov) to +$289k (+$19.7/M, 26 Nov-15 Dec; +$10.9/M without 11 Dec), SI1 gold hedge cost $36/M to $24/M, includes reval and a short window. 10 Dec: backstop kept on normal clips; added orderSpeedScaling 1.4 to VAR-CLEARANCE, VAR-CLEARANCE-HIGH priority -2 to 3, hedger bounced. Remaining cost: high VaR rule ~$70/M, backstop ~$42/M.
 Next: Kate: watch backstop firing; re-measure IC response once LD4 hub is live.
 Refs: https://mahifx.slack.com/archives/C08ALS66EDC/p1795689120574719 https://mahifx.slack.com/archives/C08ALS66EDC/p1796907998313449 https://mahifx.slack.com/archives/C08ALS66EDC/p1797328928166019
 
@@ -134,24 +134,29 @@ Refs: https://mahifx.slack.com/archives/C08ALS66EDC/p1796987585490529
 
 ### tag-brokering-xau — Toxic tags brokered on gold (79_16_1502328, 90_15_praxis; 150_0_1102181_100076 on XAUFUT)
 status: open · since: 2026-11-20 · last: 2026-12-08
-State: 8 Dec: Alexandre asked where to broker tags under 173_ (toxic; plus 98_1_*) to the non rev share pool in XAUUSD; Kate: adding 173_* to the existing override will do it, 98_1_* pending. Earlier: 79_16_1502328, 90_15_praxis brokered via SI BOOK rule (20 Nov); 23 Nov 150_0_1102181_100076 on XAUFUT looks like latency arb, green light to broker it, gold only.
+State: 8 Dec: Alexandre asked where to broker tags under 173_ (toxic; plus 98_1_*) to the non rev share pool in XAUUSD; Kate: adding 173_* to the existing override will do it, 98_1_* pending. Earlier: 79_16_1502328, 90_15_praxis brokered via SI BOOK rule; 150_0_1102181_100076 on XAUFUT looks like latency arb, OK to broker (gold only).
 Next: Kate to add 173_* to the override (and confirm 98_1_*); set up the 150_0_1102181_100076 brokering rule; Alexandre to say CMC or IC.
 Refs: https://mahifx.slack.com/archives/C08AQKRU953/p1795189621971919 https://mahifx.slack.com/archives/C08AQKRU953/p1795450753823659 https://mahifx.slack.com/archives/C08AQKRU953/p1796741967956879
 
 ### fx-usd-short-pnl — 30 Nov FX loss ~17k on SI from USD short, PnL comparison
 status: open · since: 2026-11-30 · last: 2026-12-01
-State: Alexandre reported a ~17k FX loss on 30 Nov on small volume (110M EURUSD) that looks like a short USD position rather than trading, and asked for an FX PnL decomposition page and a way to cut that exposure. Mahi's FX book PnLs include XAUUSD, so show a smaller move. 1 Dec call: Riz thinks some meta markouts were stuck; Kate found Mahi probably held a USDCHF position over the weekend because the Friday_Close hedging rules only had EURCHF, and added USDCHF (digging further).
+State: Alexandre reported a ~17k FX loss on 30 Nov that looks like a short USD position; asked for an FX PnL decomposition. 1 Dec: Kate found a probable weekend USDCHF position (Friday_Close rules only had EURCHF) and added USDCHF.
 Next: Kate to finish the USDCHF/Friday_Close check and reconcile Mahi book PnL with Rostro's figure.
 Refs: https://mahifx.slack.com/archives/C08AQKRU953/p1796062020624779 https://mahifx.slack.com/archives/C08ALS66EDC/p1796125852852559
 
+### rate-limit-reject-23dec — 256 XAUUSD market orders in 200 ms, 106 rejected after 5s (23 Dec)
+status: closed · since: 2026-12-23 · last: 2026-12-23 · closed: 2026-12-25
+State: Alexandre asked why market orders were rejected after 5 seconds. Shyam: 251_0_5192941 sent 256 0.5 oz XAUUSD market orders in ~200 ms at 16:47:43 UTC; the first 150 filled, 106 hit the 150/s per-counterparty rate limit and were rejected on arrival, the 5s being a deliberate reject delay that grows while an account keeps breaching. Alexandre thanked him; answered.
+Refs: https://mahifx.slack.com/archives/C08AQKRU953/p1798052182449669 https://mahifx.slack.com/archives/C08AQKRU953/p1798053692782309
+
 ### cmc-spx-freeze — 14 Oct CMC SPX/NDX freeze, RCA and evidence pack
 status: closed · since: 2026-10-14 · last: 2026-10-20 · closed: 2026-12-23
-State: CMC's SPX price froze 12:18-12:34 UTC 14 Oct while IC and Jump fell ~38 points; loss ~178k. CMC size changes reset the stuck-filter's 10 min clock: upstream failure plus a Mahi protection gap. Andrew put five outcomes on roadmap 7.2-PI-1 to 5 (frozen-price detection, divergence alert, quote pull, hedge availability, Jump/CMC recovery). CMC gave no rebate (20 Oct). Closed quiet 64d; owners/dates for 7.2-PI-1 to 5 never posted in Slack (track on roadmap).
+State: CMC's SPX price froze 12:18-12:34 UTC 14 Oct while IC fell ~38 points; loss ~178k; upstream failure plus a Mahi protection gap. Five outcomes on roadmap 7.2-PI-1 to 5; no CMC rebate. Closed quiet 64d; owners/dates never posted in Slack (track on roadmap).
 Refs: https://mahifx.slack.com/archives/C08AQKRU953/p1791981542846109 https://mahifx.slack.com/archives/C08ALS66EDC/p1792139709277749 https://mahifx.slack.com/archives/C08ALS66EDC/p1792490159068509
 
 ### position-breaks — Position breaks and position recs
 status: watching · since: 2026-09-04 · last: 2026-12-16
-State: 16 Dec: Scope saw a 600k AUDCAD break; Riz traced it to a late Rostro EOD position snapshot (22:03) double-counting trades; no risk, Rostro to fix. 28 Oct Kate booked rev share positions to fix Centroid breaks. 5 Nov: 2k GBPJPY SI break, Rory's question unanswered.
+State: 16 Dec: Scope saw a 600k AUDCAD break; Riz traced it to a late Rostro EOD position snapshot (22:03) double-counting trades; no risk, Rostro to fix. 28 Oct Kate booked rev share positions to fix Centroid breaks.
 Next: Rostro: fix the late EOD snapshot; Oliver to rec CLIENTS_NET; Alexandre to share the GBPJPY coverage position; Cameron to roll out the VaR alerting.
 Refs: https://mahifx.slack.com/archives/C08AQKRU953/p1788504725919689 https://mahifx.slack.com/archives/C08AQKRU953/p1797421157747469 https://mahifx.slack.com/archives/C08AQKRU953/p1797425116952899
 
@@ -175,27 +180,27 @@ Refs: https://mahifx.slack.com/archives/C08AQKRU953/p1788508022729149 https://ma
 
 ### gbp-exposure-20dec — 26.7M GBP exposure query at the 20 Dec open
 status: closed · since: 2026-12-20 · last: 2026-12-21 · closed: 2026-12-21
-State: Luke saw 26.7M GBP exposure on the SI book. Shyam: SI is flat on GBP; the ~26M EURGBP sits on the INV stream in the non rev share book, with the GBP side hedged by selling ~21.4M GBPUSD (mostly Edgewater). Luke saw no GBP trades or PnL and will review internally.
+State: SI flat on GBP; the ~26M EURGBP sits on the INV stream in the non rev share book, hedged via GBPUSD. Luke reviewing internally.
 Refs: https://mahifx.slack.com/archives/C08AQKRU953/p1797808892884189
 
 ### fok-lp-hold-17dec — 7 XAUUSD FOK sells filled 1.87s late (17 Dec 18:15 UTC)
 status: closed · since: 2026-12-18 · last: 2026-12-18 · closed: 2026-12-21
-State: Abdullah asked why seven 1 oz FOKs were acked in 1-2 ms but filled ~1.87s later. Kate: Mahi passed them to the LP within 2-4 ms, the LP held and returned all seven together; nothing queued at Mahi; LP median 74 ms, this was one of two holds over 1s that day.
+State: seven 1 oz FOKs filled ~1.87s after ack; Mahi passed them to the LP within 2-4 ms, the LP held them; nothing queued at Mahi.
 Refs: https://mahifx.slack.com/archives/C08AQKRU953/p1797593156023749
 
 ### si-index-sweep-18dec — SI not hedging NAS100/SP500 above VaR (18 Dec)
 status: closed · since: 2026-12-18 · last: 2026-12-18 · closed: 2026-12-21
-State: Alexandre asked why SI did not hedge NAS100 and SP500 above VaR. Kate: off-book positions were swept into SI at 16:27:42 UTC and hedged immediately (SP500 on CMC in 3 orders, NAS100 222 to 1.3 lots in 6s, last at 16:28:29).
+State: off-book positions swept into SI at 16:27:42 UTC and hedged immediately; explained by Kate.
 Refs: https://mahifx.slack.com/archives/C08AQKRU953/p1797611263014779
 
 ### order-rate-limit — RATE_LIMIT_EXCEEDED reject on Scope SI session (16 Dec)
 status: closed · since: 2026-12-16 · last: 2026-12-16 · closed: 2026-12-17
-State: Rakan queried a reject on a 13:30 UTC XAUUSD order. Kate: per-counterparty cap of 150 new orders/s, adjustable within reason or per counterparty; trading resumes when the rate drops. Question answered.
+State: per-counterparty cap of 150 new orders/s, adjustable; question answered (see rate-limit-reject-23dec).
 Refs: https://mahifx.slack.com/archives/C08AQKRU953/p1797430946854139
 
 ### xaufut-g-twilight — XAUFUT-G layers merge into big TOB qty in Twilight hour (9 Dec)
 status: closed · since: 2026-12-09 · last: 2026-12-09 · closed: 2026-12-17
-State: Nathan explained the Twilight-hour (21:00-22:00 UTC) anti-spoof hold merging layers into a big TOB quantity; no Rostro reply since 9 Dec; assumed accepted.
+State: Twilight-hour (21:00-22:00 UTC) anti-spoof hold merges layers into a big TOB quantity; explained, assumed accepted.
 Refs: https://mahifx.slack.com/archives/C08AQKRU953/p1796857793309629
 
 ### hedger-maxvar-fomc — Scope cut max VaR for FOMC; off-book VaR above the limit (9 Dec)
@@ -205,7 +210,7 @@ Refs: https://mahifx.slack.com/archives/C08AQKRU953/p1796844716835359
 
 ### fok-firewall-breach — 3 Dec FOK orders pending 20+ min after liquidity pool failed to restart
 status: closed · since: 2026-12-07 · last: 2026-12-07 · closed: 2026-12-17
-State: Rory explained 7 Dec: liquidity pool service did not restart cleanly in the 3 Dec break, 13 FOK/IoC orders unacknowledged, none filled; no reply since; assumed accepted.
+State: liquidity pool did not restart cleanly in the 3 Dec break; 13 FOK/IoC orders unacknowledged, none filled; assumed accepted.
 Refs: https://mahifx.slack.com/archives/C08AQKRU953/p1796658234354679
 
 ### vip-fx-quality — VIP FX hedge-fund client: EURUSD/USDJPY slippage and stale quotes
