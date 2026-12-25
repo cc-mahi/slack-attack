@@ -16,7 +16,7 @@ contacts:
   - {name: "Lukas Sedlacek", role: "Fintokei/Purple Technology risk; suspicious-client reviews"}
   - {name: "Kristof Heger", role: "Fintokei/Purple Technology; order-fill queries"}
   - {name: "Roman Komurka", role: "Fintokei/Purple Technology; pricing/skew opinions", confidence: low}
-last_catchup: 2026-12-23T08:12:05Z
+last_catchup: 2026-12-25T08:14:00Z
 status: active
 ---
 
@@ -24,6 +24,12 @@ status: active
 Reduced-spread LS model signed off; z symbols still showed old pricing 2026-11-10 after the first EOD switch (missed config step), second restart promised at 2026-11-10 EOD as Fintokei clients expect it from midnight. MT5 gateway on the main server stopped 2026-10-23 08:33 UTC (no logs, auto-restart now on; fixed MT4/MT5 build sent, deploy pending). LD-environment networking incident on 2026-10-16 (fleet-wide, hosting provider investigating) hit Fintokei connectivity; Liam reported signs of recovery at 10:46 UTC, no RCA or all-clear seen. Live on Compass 26.4 since the 2026-10-11 weekend restart. Mahi is fighting two pricing-skew problems: arbitrageurs exploiting skew flicker (GBPJPY, XBT) and XAU FI performance collapsing from 2026-10-12. Fintokei wants orders to survive LP feed gaps (TTL / last-price execution); Mahi is offering normalisation instead. New MT4 servers now live for z-symbol pricing (2026-11-11); z execution on MT4 pending Fintokei confirming groups. New batch of 63 MT4R/MT5 accounts requested 2026-11-04, change CHG-2611-6248 pending approval.
 
 ## Streams
+
+### skew-signal-revert — skew signal params snapshot and revert file (internal)
+status: open · since: 2026-12-24 · last: 2026-12-24
+State: On 2026-12-24 Kate Stagg posted "current signal params" in #internal-fintokei with a file named fintokei-skew-REVERT-to-24-Dec-values.json, implying a skew/signal config change is planned or in flight with the 24 Dec values as the rollback point. No discussion or explanation in Slack; the content of the change is not visible.
+Next: unclear; check with Kate what change the revert file guards.
+Refs: https://mahifx.slack.com/archives/C08R694QVNX/p1798107367679089 https://mahifx.slack.com/archives/C08R694QVNX/p1798107378684039?thread_ts=1798107367.679089
 
 ### compass-26-4-upgrade — Compass 26.3 to 26.4 and related deploys
 status: open · since: 2026-10-08 · last: 2026-12-05
@@ -67,9 +73,9 @@ No activity since 2026-11-10; assumed resolved.
 Refs: https://mahifx.slack.com/archives/C08R694QVNX/p1793960803618309 https://mahifx.slack.com/archives/C08R694QVNX/p1794241704682899 https://mahifx.slack.com/archives/C08QWKFARDL/p1794291652048219
 
 ### mt5-gateway-outage — MT5 execution bridge stopped on Fintokei main server
-status: watching · since: 2026-10-23 · last: 2026-10-23
-State: The Mahi MT5 gateway service on Fintokei's main MT5 server stopped at 08:33 UTC on 2026-10-23 with no logging before or after (last line 08:33:31, next 08:52:56 on restart); Kristof Heger asked for enhanced logging. Maten Rehimi confirmed the service was down, no MT5 EB deploy had gone to Fintokei recently, and no enhanced logging exists (INFO/DEBUG already on). Bridge had been consolidated from primary+backup services into one service, so both went down together. Fintokei switched the service to auto-restart on failure; Maten sent a fixed build for both MT4/MT5 for deployment as soon as this weekend. Isaac wants a fuller picture before going back to the client.
-Next: (downgraded to watching 2026-11-26, no activity in 34d) Fintokei to deploy fixed MT4/MT5 build; Mahi (Maten/Isaac) to report root cause back to Fintokei.
+status: closed · since: 2026-10-23 · last: 2026-10-23 · closed: 2026-12-25
+State: The Mahi MT5 gateway service on Fintokei's main MT5 server stopped at 08:33 UTC on 2026-10-23 with no logging before or after (last line 08:33:31, next 08:52:56 on restart); Kristof Heger asked for enhanced logging. Maten Rehimi confirmed the service was down, no MT5 EB deploy had gone to Fintokei recently, and no enhanced logging exists (INFO/DEBUG already on). Bridge had been consolidated from primary+backup services into one service, so both went down together. Fintokei switched the service to auto-restart on failure; Maten sent a fixed build for both MT4/MT5 for deployment as soon as this weekend. Isaac wanted a fuller picture before going back to the client.
+No activity since 2026-10-23; assumed resolved.
 Refs: https://mahifx.slack.com/archives/C08QWKFARDL/p1792746330157459 https://mahifx.slack.com/archives/C08R694QVNX/p1792771293748419?thread_ts=1792746534.345579
 
 ### xau-fi-skew-perf — XAU FI performance drop, skew rule changes
