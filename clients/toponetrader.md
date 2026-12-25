@@ -17,15 +17,22 @@ contacts:
   - {name: "Priojit", role: "TOT hire working closer with Compass (Jan 2026)", confidence: low}
   - {name: "Todd Hodges", role: "TOT internal contact; Compass product training Jan 2026", confidence: low}
   - {name: "Arjie", role: "MatchTrader operations contact at TOT", confidence: low}
-last_catchup: 2026-12-23T08:12:05Z
+last_catchup: 2026-12-25T08:15:12Z
 status: active
 ---
 
 ## Now
 Prop firm; Mahi is dealing desk and risk. Payouts were high last week; Cameron Hughes widened spread-table spreads (TOT no longer on Prop Firm Match) as a first step. Cameron Hughes sent TOT the November value-add ($1.09M, $26.90/M) on 11 Dec.
+Skew is temporarily cut to 0.1x spread over Christmas (24 Dec, William Denny; revert in the new year).
 Open: XAUUSD skew lost about $36.5k through 4 Dec NFP (sizing issue; Will Carter asks for a replay with a release-time cut); Java 25 change goes live at the 2026-12-06 weekend reboots; TOT plans a perps offering in January (Matt says Match would let Mahi manage pricing, TOT to pick a platform (11 Dec: reviewing a Match demo and a CRM Axcera platform due this month); Mahi replied 9 Dec: can price perps over FIX or bridge, own hourly funding early 2027; Match launched its own perps add-on, promo ends 2026-12-05, Mahi assessing FIX route); EURUSD PSM widening was stuck on 13-17 Nov (round-numbers override applied, $/M anomaly under investigation); Matt says TOT is still low on Prop Firm Match spreads (3 Dec); no second price source if Mahi Central eu-west-2 drops (Liam Cordelle weighing options); MatchTrader IP whitelist (Mahi to action); drop-copy volume check with Shane.
 
 ## Streams
+
+### xmas-skew-cut — Temporary Christmas skew reduction
+status: open · since: 2026-12-24 · last: 2026-12-24
+State: William Denny cut skew on TOT for the Christmas period on 2026-12-24: all attractive+defensive skew now 0.1x spread (was 0.5x-1.5x), ceilings lowered per asset class (gold 20 to 5 pips, FX 1 to 0.1, BTC 1,000 to 375, others near 0.5-0.1), floors zeroed and session overrides removed; widening unchanged. 8 rules in `pricing.adjustmentSignalParameters`; pricer1 and pricer2 restarted. Temporary; the original file was attached for revert.
+Next: restore original skew settings in the new year (import the attached original-values file, restart pricer1 and pricer2).
+Refs: https://mahifx.slack.com/archives/C08TG143F4L/p1798120219731089
 
 ### prop-perps — Prop perps request
 status: open · since: 2026-09-30 · last: 2026-12-11
