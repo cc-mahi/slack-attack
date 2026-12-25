@@ -16,20 +16,26 @@ contacts:
   - {name: "Tom McLean", role: "Argamon ops / daily trading monitoring", confidence: low}
   - {name: "Hafiz Mehmood", role: "Argamon back-office / analytics tables", confidence: low}
   - {name: "Maitrya Anupam", role: "Argamon ops (copied on bridge migration)", confidence: low}
-last_catchup: 2026-12-23T08:12:20Z
+last_catchup: 2026-12-25T08:12:05Z
 status: active
 ---
 
 ## Now
-Argamon (Afterprime workspace) is growing beyond FX/XAUUSD into CFD indices via Jump (brokered, internalisation and skew now on) and is pushing for 500:1 leverage, which Mahi sims do not clearly support. NY Centroid bridge moved to PXM on the weekend of 2026-09-26; Compass 26.4 went on the weekend of 2026-10-10. Retail NY book is weak (2026-12-15: higher leverage off the table for now as more internalisation does not pay): toxic INST-1 flow, XAUUSD news-event hedging cost. On 2026-10-21 the retail FX book moved to a 500k G8 inventory cap (G8-Cap) to support higher leverage; being monitored. On 2026-10-27 Argamon asked for all FX on the new risk model; GTS HRP was pulled from NY pools and hedgers. Toa last-look tolerance 0 (from 2026-10-28) was reset on 2026-11-03 and TOA_CHI is back in gold hedging; on the 2026-11-02 call Argamon asked to extend cap internalisation beyond G8 (250k), explore B-booking soft CPs, and try PSM in beta.
+Argamon (Afterprime workspace) is growing beyond FX/XAUUSD into CFD indices via Jump (brokered, internalisation and skew now on) and is pushing for 500:1 leverage, which Mahi sims do not clearly support. NY Centroid bridge moved to PXM on the weekend of 2026-09-26; Compass 26.4 went on the weekend of 2026-10-10. Retail NY book is weak (2026-12-15: higher leverage off the table for now as more internalisation does not pay): toxic INST-1 flow, XAUUSD news-event hedging cost. On 2026-10-21 the retail FX book moved to a 500k G8 inventory cap (G8-Cap) to support higher leverage; being monitored. On 2026-10-27 Argamon asked for all FX on the new risk model; GTS HRP was pulled from NY pools and hedgers. Toa last-look tolerance 0 (from 2026-10-28) was reset on 2026-11-03 and TOA_CHI is back in gold hedging; on the 2026-11-02 call Argamon asked to extend cap internalisation beyond G8 (250k), explore B-booking soft CPs, and try PSM in beta.  On 2026-12-24 skew was cut or switched off across most instruments for Christmas (temporary).
 
 ## Streams
 
+### xmas-skew-reduction — Temporary skew cut for Christmas period
+status: open · since: 2026-12-24 · last: 2026-12-24
+State: William Denny reduced skew on Argamon for Christmas on 2026-12-24, temporary until the new year: gold 0.3x to 0.1x LP spread (ceiling 7 to 4 pips, RETAIL 6 to 2); RETAIL indices (NDX, SPX, DOW, G30) skew off with 5-pip ceilings; FX, silver and everything else skew off on main and RETAIL; PASSIVE 0.25x to 0.1x; BENCHMARK stays 0.01x with ceiling 0.1; floors zeroed, session overrides removed, widening unchanged. 17 rules changed in pricing.adjustmentSignalParameters and the pricer, pricerRetail, pricerBenchmark and pricerPassive processes restarted. Revert by importing the attached original-values file and restarting the same processes. This supersedes the CFD skew sizing and index skew settings in the streams below until reverted.
+Next: William/Shyam to restore original skew settings in the new year.
+Refs: https://mahifx.slack.com/archives/C06U76A7ZJR/p1798120909194879
+
 ### brokered-lr-eurchf — Brokered LR gave worse client fill than LP fill
 status: open · since: 2026-12-22 · last: 2026-12-23
-State: Tom asked on 2026-12-22 why a EURCHF client sell brokered to GTS (LP fill 0.92570) was filled to the client at 0.92341 while a similar order passed the LP price through. Rory: liquidity reduction applied after the LP fill used the wide internal price at the 17:05 NY reopen, worse than the GTS fill. Rory disabled brokered LR at 15:19Z as a precaution (internalised LR unaffected; Tom fine with it; ZD 24068). Daria found the cause was CLIENT_PRICE_RETAIL_NYC being wide, added GTSX and HSBC as references in arb protection to keep the model price tighter, and re-enabled brokered LR at 21:21Z; whether LR should reference the internal rather than the shown price is still under review. Tom acked 2026-12-23.
+State: Tom asked on 2026-12-22 why a EURCHF client sell brokered to GTS (LP fill 0.92570) was filled to the client at 0.92341 while a similar order passed the LP price through. Rory: liquidity reduction applied after the LP fill used the wide internal price at the 17:05 NY reopen, worse than the GTS fill. Rory disabled brokered LR at 15:19Z as a precaution (internalised LR unaffected; Tom fine with it; ZD 24068). Daria found the cause was CLIENT_PRICE_RETAIL_NYC being wide, added GTSX and HSBC as references in arb protection to keep the model price tighter, and re-enabled brokered LR at 21:21Z; whether LR should reference the internal rather than the shown price is still under review. Tom acked 2026-12-23. Skew watch then flagged EURGBP/EURHUF published spread up after Daria's 2026-12-23 21:06Z arbProtectionParameters edit; Daria replied it was not from the edit (EURGBP flag is pooling plus the 22:00Z break; EURHUF widened but GTSX/HSBC don't quote it and LMAX widened similarly) and is keeping the change.
 Next: Mahi to finish reviewing whether LR should use the internal price vs the shown price on brokered fills.
-Refs: https://mahifx.slack.com/archives/C06TW3D8NMV/p1797932905645139 https://mahifx.slack.com/archives/C06TW3D8NMV/p1798007623796599
+Refs: https://mahifx.slack.com/archives/C06TW3D8NMV/p1797932905645139 https://mahifx.slack.com/archives/C06TW3D8NMV/p1798007623796599 https://mahifx.slack.com/archives/C06U76A7ZJR/p1798062520280489
 
 ### gts-hrp-nwm-mapping — GTS HRP removal and NWM mapping
 status: open · since: 2026-10-27 · last: 2026-12-21
