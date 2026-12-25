@@ -16,7 +16,7 @@ contacts:
   - {name: "Mio Knights", role: "BrightFunded — trading-surveillance and pricing requests", confidence: low}
   - {name: "Alfredo", role: "BrightFunded — joined channel 2026-10-07, raised GBPUSD Sunday-open abuse review", confidence: low}
   - {name: "Marcelo", role: "BrightFunded — picks up counterparty / free-account (F1KC) data pulls; surname unconfirmed", confidence: low}
-last_catchup: 2026-12-23T08:12:05Z
+last_catchup: 2026-12-25T08:12:53Z
 status: active
 retired_at: null
 retired_reason: null
@@ -26,6 +26,12 @@ retired_reason: null
 Healthy relationship; the live issue is commercial. Mahi proposed a $25k/mo fixed fee (Sep 2026), BF pushed back on 2026-10-06 that Mahi's measured payout reduction is below the proposed bill, and no agreement is visible; at the 2026-11-03 call Mahi showed $70k minimum October payout reduction (3x September) and the 2026-11-06 billing call went badly: Syb will not accept any increase, calls the bill too expensive and cites cheaper rival skew providers (internal summary 2026-11-10; BF counter-figure not yet seen). The 2026-11-06 NFP showed weak LR and skew capture (BF has turned off LR on their side) but the 2026-12-04 NFP was strong ($45/M net Mahi levers, pending off-market fill check). Sunday-open GBPUSD pricing was patched three times after a -$21k FI loss on 2026-09-20 (ladder, MWMS, half-tightest-LP floor live 2026-10-09); BF approved each and agreed to discount the PnL. BF is taking perps to a third-party provider. Monthly call cadence; Cameron Hughes is the day-to-day Mahi owner; Susan Cooney (CEO) wants relationship repair; the 2026-11-26 call with Syb went better: he floated alternatives but wants a long-term deal, and the 2026-12-01 monthly call set a final billing call, held 2026-12-15: Mahi proposed $25k/mo fixed, BF wants 30-day notice instead of 12 months and will return its own number; both aim to sign before year end. On 2026-12-16 Syb offered a flat $22.5k/mo with 30-day notice; internally Mahi is holding its reply until growth terms and a graduation-inclusive payout figure are agreed.
 
 ## Streams
+
+### xmas-skew-cut — Temporary Christmas skew reduction
+status: open · since: 2026-12-24 · last: 2026-12-24
+State: On 2026-12-24 William Denny cut skew on BF for the Christmas period: all attractive+defensive skew is 0.1x spread (was 0.3x-1x), ceilings cut hard per asset class (gold 5 pips, indices/commodities 5, BTC 75, ETH/alts 0.5, FX/silver/other metals 0.1), floors zeroed and session overrides removed, widening unchanged. Nine `pricing.adjustmentSignalParameters` rules changed, pricer1 and pricer2 restarted. Temporary: reverts to original settings in the new year by importing the original-values file he attached and restarting the same processes. Expect lower skew capture over the holiday.
+Next: revert the 9 rules and restart pricer1/pricer2 in the new year (owner not named in Slack).
+Refs: https://mahifx.slack.com/archives/C084G40JXEE/p1798117755831039 https://mahifx.slack.com/archives/C084G40JXEE/p1798117781578449
 
 ### nfp-optimisation — LR and skew capture on NFP
 status: open · since: 2026-11-06 · last: 2026-12-04
@@ -60,24 +66,6 @@ Refs: https://mahifx.slack.com/archives/C08473TFD7Z/p1783419861147459 https://ma
 status: closed · since: 2026-09-21 · last: 2026-10-09 · closed: 2026-12-16
 State: No recurrence since 2026-10-09; assumed resolved (fixes live, BF approved). Background: on 2026-09-20 counterparty 1008081 (small volumes before, then ~$300M arb volume) hit GBPUSD two-way with IoC limits for ~35 min after the open and ended flat in profit (-$21k FI loss); the classifier missed it (positive inception yield) so it was whitelisted as an arber. Reference feeds were 15+ pips wide and disagreeing while Mahi quoted 0.1 pip. Fixes: SINGAPORE_MONDAY ladder widened (GBPUSD 4 pips, EURUSD 1, USDJPY 2; Mio approved 2026-09-23), then MWMS prioritised over ROLL/TWILIGHT/SNGMON and relaxed in liquid hours (backtested). BF (Mio, Alfredo) raised it again on 2026-10-07; Cameron Hughes showed prices were not stale, but the same trader also hit after 22:00 on 27 Sep and 4 Oct when the front reverts to 0.1 pip (2M clips swept the book at 1-1.6 pips). BF agreed to discount the PnL, approved a floor of half the tightest LP on GBPUSD (Sunday open 0.5-1 pip at the top), live 2026-10-09, Alfredo thanked. Isaac Dann also said Mahi will review spread benchmarking.
 Refs: https://mahifx.slack.com/archives/C084G40JXEE/p1789964773380629 https://mahifx.slack.com/archives/C08473TFD7Z/p1791366009839959 https://mahifx.slack.com/archives/C08473TFD7Z/p1791389174262399 https://mahifx.slack.com/archives/C08473TFD7Z/p1791554147761909
-
-
-### sol-ref-selector — SOLUSD pricing freeze on Binance reconnect
-status: closed · since: 2026-10-07 · last: 2026-10-07 · closed: 2026-12-07
-State: No activity since 2026-10-07; assumed resolved. Selector switched to BINANCE|MATCH_TRADE and approved; the underlying Binance latency-filter bug is tracked in ZD #23601.
-Refs: https://mahifx.slack.com/archives/C084G40JXEE/p1791338442138609 https://mahifx.slack.com/archives/C084G40JXEE/p1791386487483589
-
-
-### pfm-ranking — Prop Firm Match spread ranking
-status: closed · since: 2026-05-26 · last: 2026-10-06 · closed: 2026-12-07
-State: No activity since 2026-10-06; assumed resolved. BF rank in the Prop Firm Match table drove tight GBPUSD quoting; the trade-off now shows up under nfp-optimisation.
-Refs: https://mahifx.slack.com/archives/C08473TFD7Z/p1779793894044729 https://mahifx.slack.com/archives/C084G40JXEE/p1790867729276549 https://mahifx.slack.com/archives/C084G40JXEE/p1791300507287019
-
-
-### free-account-billing — Excluding free F1KC accounts from billing
-status: closed · since: 2026-06-01 · last: 2026-10-05 · closed: 2026-12-07
-State: No activity since 2026-10-05; assumed resolved. Free F1KC exclusion produced 3,845 / 3,996 / 4,196 billable users for Jul-Sep; superseded by the fixed-fee discussion in fixed-fee-proposal.
-Refs: https://mahifx.slack.com/archives/C08473TFD7Z/p1780330801690039 https://mahifx.slack.com/archives/C08473TFD7Z/p1787911173849309 https://mahifx.slack.com/archives/C08473TFD7Z/p1788341931661869 https://mahifx.slack.com/archives/C08473TFD7Z/p1791214982915359
 
 
 ## Arc
