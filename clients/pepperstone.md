@@ -18,14 +18,20 @@ contacts:
   - {name: "Gabriel Bignon", role: "YP/arb, failover breaks", confidence: low}
   - {name: "Tom Smith", role: "tech/ops: DB/IP (not Tom Williams)", confidence: low}
   - {name: "Tom Williams", role: "COO since 2026-08"}
-last_catchup: 2026-12-23T08:15:30Z
+last_catchup: 2026-12-25T08:14:12Z
 status: active
 ---
 
 ## Now
-FX 26.4 release and the Continuity Pool cancel rules went out 12-17 (verify at next roll). Kraken crypto spot was down 12-17 to 12-18 on our stale truststore (fixed; change record and Puppet follow-up owed). XBTUSD arb hedger back on 12-20; LPR added to the perps hedger after Stephen's risk-reducing question. Owed: MK's USDCLP restart answer and CFD first-hour-disable answer, XBT skew cap, Andrew's SI-sim feedback, CC/TAO, GOLDI OK. CFD licence steps to USD 45k/month. FX toxic pool rerouted 12-21 (defensive FX to PB LPs, XAU stays on Invast). New 12-22/23: JPXJPY 26D cancels (Diego changed Invast adapter) and BTC cap-cancel explanation sent.
+FX 26.4 release and the Continuity Pool cancel rules went out 12-17 (verify at next roll). Kraken crypto spot was down 12-17 to 12-18 on our stale truststore (fixed; change record and Puppet follow-up owed). XBTUSD arb hedger back on 12-20; LPR added to the perps hedger after Stephen's risk-reducing question. Owed: MK's USDCLP restart answer and CFD first-hour-disable answer, XBT skew cap, Andrew's SI-sim feedback, CC/TAO, GOLDI OK. CFD licence steps to USD 45k/month. FX toxic pool rerouted 12-21 (defensive FX to PB LPs, XAU stays on Invast). Holiday skew cut 12-24 (temporary); MK yields request answered 12-24. New 12-22/23: JPXJPY 26D cancels (Diego changed Invast adapter) and BTC cap-cancel explanation sent.
 
 ## Streams
+
+### fi-skew-tuning — FI/skew/LR sizing and signals across FX, CFD and metals
+status: open · since: 2026-08-18 · last: 2026-12-24
+State: 12-24 Kate cut skew sizes on FX, CFD and crypto (temporary Christmas liquidity precaution; Tom Smith approved, MK wanted CFD included); pricers bounced 12-24. 11-30 Shyam: XAU PSM replay ~$8.6k/day uplift if all NYC gold moved onto it. MK approved promoting HSIHKD, JPXJPY, XAUUSD-F, NDXUSD to the price signal (monitoring).
+Next: restore skew in the new year (revert imports in internal thread); Rory/Nathan to look at the GBPUSD FI loss on the evening of 2026-11-12; Nathan to report on CFD skew.
+Refs: https://mahifx.slack.com/archives/C06AR8MT8NT/p1787060801310749 https://mahifx.slack.com/archives/C06AR8MT8NT/p1798105476647799
 
 ### btc-cap-cancels — BTCUSD A-Pro cancels while the 370 first-level cap showed
 status: open · since: 2026-12-23 · last: 2026-12-23
@@ -157,12 +163,6 @@ State: Daria swapped the Kraken credentials 12-02 for the entity move (connected
 Next: Isaac to post the emergency change record; bring the Kraken truststore under Puppet or point the connectors at the JDK cacerts.
 Refs: https://mahifx.slack.com/archives/C033K2P0RPT/p1796254976411899 https://mahifx.slack.com/archives/C06AR8MT8NT/p1797562323425229 https://mahifx.slack.com/archives/C033K2P0RPT/p1797633513346979
 
-### fi-skew-tuning — FI/skew/LR sizing and signals across FX, CFD and metals
-status: open · since: 2026-08-18 · last: 2026-11-30
-State: 11-30 Shyam: XAU PSM replay ~$8.6k/day uplift if all NYC gold moved onto it. MK approved promoting HSIHKD, JPXJPY, XAUUSD-F, NDXUSD to the price signal (monitoring).
-Next: Rory/Nathan to look at the GBPUSD FI loss on the evening of 2026-11-12; Nathan to report on CFD skew.
-Refs: https://mahifx.slack.com/archives/C06AR8MT8NT/p1787060801310749 https://mahifx.slack.com/archives/C033K2P0RPT/p1796079442850909
-
 ### cfd-session-spreads — CFD custom sessions, BMSL timezone overrides and thin layers
 status: open · since: 2026-11-09 · last: 2026-12-21
 State: MK 12-18 shifted the USDCLP custom timezones back 2 hours on NYC and asked if only a pricer restart is needed; 12-21 she asked whether the changes are in effect after the weekend restarts (both unanswered). 11-09 MK reported wide ASXAUD open spreads, a missing deeper G30EUR layer, broken audit history and G30EUR 0.01 cancels; 11-20 Kate reverted the ASX timezone table. 11-23 MK asked to remove the leftover 22:30-23:00 Sydney entry from Custom 2; no reply yet.
@@ -230,11 +230,6 @@ Refs: https://mahifx.slack.com/archives/C06AR8MT8NT/p1796911990818609
 status: closed · since: 2026-11-06 · last: 2026-11-11 · closed: 2026-12-15
 State: no activity since 11-11; assumed resolved. Corrected figures (Isaac 11-11) cut Will's 11-06 numbers ~3x.
 Refs: https://mahifx.slack.com/archives/C033K2P0RPT/p1794397891032079
-
-### cfd-hedging — CFD inventory hedger rejections, LP liquidity and risk controls
-status: closed · since: 2026-07-27 · last: 2026-10-13 · closed: 2026-12-09
-State: no activity since 2026-10-13; assumed resolved (NG1 hedging stopped 08-06 at a USD 3M trigger).
-Refs: https://mahifx.slack.com/archives/C06AR8MT8NT/p1791898246094219
 
 ## Arc
 - 2023-07-31 — Pepperstone board approves including CFDs
