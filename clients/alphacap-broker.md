@@ -12,14 +12,20 @@ channels:
 contacts:
   - {name: "Chris Demetriou", role: "ACG Markets CRO; joined shared channel 2026-12-18", confidence: low}
   - {name: "Gerard McConnell", role: "ACG Markets — sign-off / Prop side ops contact; queried abnormal rollover prints", confidence: low}
-last_catchup: 2026-12-23T08:12:05Z
+last_catchup: 2026-12-25T08:12:05Z
 status: active
 ---
 
 ## Now
-Alpha is live (first trades 2026-11-09). David Rapp's in-person risk session happened 2026-11-12; Will Carter posted the written summary 2026-11-16 and awaits David's reply (prop-to-broker account list, logins, training call). George (Alpha) got a Compass login and a walkthrough call on 2026-11-30, pending IP whitelist. CFD pricing was rebased on Argamon 2026-12-17/18 (watching thin flow) and ACG's CRO Chris Demetriou is now engaged. Rapp is pressing for resilience decisions (2026-12-10); the backup proposal is approved internally and going to him. Other follow-up: a backup hedging LP scope. Hedger activation, re-enabling expectedBookStatusOnTimezones and Softs/XNG/XAGEUR spikes remain open. Aug/Sep invoices still a soft overhang.
+William Denny cut Alpha's skew to near zero for Christmas on 2026-12-24 (temporary, revert in the new year) and answered Rapp's hedge-check on account 300000069 (hedged at Argamon, house up $30). Alpha is live (first trades 2026-11-09). David Rapp's in-person risk session happened 2026-11-12; Will Carter posted the written summary 2026-11-16 and awaits David's reply (prop-to-broker account list, logins, training call). George (Alpha) got a Compass login and a walkthrough call on 2026-11-30, pending IP whitelist. CFD pricing was rebased on Argamon 2026-12-17/18 (watching thin flow) and ACG's CRO Chris Demetriou is now engaged. Rapp is pressing for resilience decisions (2026-12-10); the backup proposal is approved internally and going to him. Other follow-up: a backup hedging LP scope. Hedger activation, re-enabling expectedBookStatusOnTimezones and Softs/XNG/XAGEUR spikes remain open. Aug/Sep invoices still a soft overhang.
 
 ## Streams
+
+### xmas-skew-cut — Temporary Christmas skew reduction
+status: open · since: 2026-12-24 · last: 2026-12-24
+State: On 2026-12-24 William Denny cut skew on Alpha's broker pricing for the Christmas period: attractive and defensive skew set to 0.1x spread, ceilings lowered (gold 15/25 to 2.5 pips, silver to 0.85, indices and commodities 20 to 5, FX 1 to 0.1), floors zeroed and session overrides removed, widening unchanged (4 rules in pricing.adjustmentSignalParameters). pricer1 restarted; pricer2 could not be restarted yet because SUGARUSD would lose its price: benchmarkNormalised is on for AlphaCFDs with Argamon as benchmark and Argamon has not quoted sugar since 18:00 on 2026-12-23. Revert by importing the original-values file and restarting the same processes.
+Next: William Denny to restart pricer2 once Argamon quotes sugar again; revert skew to original settings in the new year.
+Refs: https://mahifx.slack.com/archives/C09FFSWHZ8W/p1798120902130019 https://mahifx.slack.com/archives/C09FFSWHZ8W/p1798123501936429
 
 ### cfd-benchmark-base — CFD pricing and yields on Argamon base
 status: open · since: 2026-12-17 · last: 2026-12-18
@@ -68,6 +74,11 @@ status: open · since: 2026-11-25 · last: 2026-11-25
 State: On 2026-11-25 Cameron Hughes (back from leave) forwarded into the internal channel a message from David Rapp saying he does not want to be discussing it "after the DDOS attack happens and we have a million complaints", and said he is discussing it with Maten. The topic Rapp is pressing is not visible in the window (screenshot only); likely a resilience or exposure concern, possibly tied to redundancy-swaps (the 2026-11-27 backup push suggests it is). Older context not searched.
 Next: Cameron Hughes and Maten to settle a response for Rapp; read the thread context before assuming the subject.
 Refs: https://mahifx.slack.com/archives/C09FFSWHZ8W/p1795624880214399 https://mahifx.slack.com/archives/C09FFSWHZ8W/p1795624918081259
+
+### acct-300000069-hedge — Rapp check on one account's hedging
+status: watching · since: 2026-12-24 · last: 2026-12-24
+State: Rapp asked (not urgent) whether flow from account 300000069 is being hedged at Argamon as the account steadily profits. William Denny replied it is handled well: client up about $650 since 11 Dec, fully hedged at Argamon, house net +$30; he gave a 14 Dec XAUUSD example. No further reply from Rapp seen.
+Refs: https://mahifx.slack.com/archives/C09F15FRTAB/p1798102399462589 https://mahifx.slack.com/archives/C09F15FRTAB/p1798122768374499
 
 ### dashboard-access — Client dashboard access restored
 status: watching · since: 2026-11-11 · last: 2026-11-11
