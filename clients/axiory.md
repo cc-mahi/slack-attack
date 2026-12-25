@@ -14,7 +14,7 @@ contacts:
   - {name: "Roman", role: "Axiory main commercial/relationship contact (no surname confirmed)", confidence: low}
   - {name: "Magda", role: "Axiory, possibly attending Cyprus event alongside Roman", confidence: low}
   - {name: "Jan", role: "Axiory TY office, data/ops requests (surname unknown)", confidence: low}
-last_catchup: 2026-12-23T08:12:05Z
+last_catchup: 2026-12-25T08:12:54Z
 status: active
 ---
 
@@ -24,6 +24,12 @@ Kate Stagg is actively tuning skew config from the weekly skew-health runs. CFD 
 Client channel was quiet until 11-26, when Axiory asked for XAUJPY to be added with skew; Kate accepted.
 
 ## Streams
+
+### skew-holiday-revert — Skew signal parameters saved for post-holiday revert
+status: open · since: 2026-12-24 · last: 2026-12-24
+State: Kate Stagg posted the current Axiory signal parameter config (file 2-axiory-skew-REVERT-to-24-Dec-values.json) in #internal-axiory so it can be re-imported once liquidity returns to normal after the holiday period. This implies skew settings were changed temporarily for thin liquidity; the changes themselves were not in the channel.
+Next: Kate to re-import the 24-Dec values when liquidity normalises.
+Refs: https://mahifx.slack.com/archives/C06KQT6EU3W/p1798107279752199 https://mahifx.slack.com/archives/C06KQT6EU3W/p1798107291089889
 
 ### ctrader-mgr-api-auth — Mahi reporting login rejected by Axiory cTrader server
 status: open · since: 2026-12-13 · last: 2026-12-14
