@@ -12,7 +12,7 @@ channels:
 contacts:
   - {name: "Chris Demetriou", role: "ACG Markets CRO; joined shared channel 2026-12-18", confidence: low}
   - {name: "Gerard McConnell", role: "ACG Markets — sign-off / Prop side ops contact; queried abnormal rollover prints", confidence: low}
-last_catchup: 2026-12-25T08:12:05Z
+last_catchup: 2026-12-28T08:12:42Z
 status: active
 ---
 
@@ -22,10 +22,10 @@ William Denny cut Alpha's skew to near zero for Christmas on 2026-12-24 (tempora
 ## Streams
 
 ### xmas-skew-cut — Temporary Christmas skew reduction
-status: open · since: 2026-12-24 · last: 2026-12-24
-State: On 2026-12-24 William Denny cut skew on Alpha's broker pricing for the Christmas period: attractive and defensive skew set to 0.1x spread, ceilings lowered (gold 15/25 to 2.5 pips, silver to 0.85, indices and commodities 20 to 5, FX 1 to 0.1), floors zeroed and session overrides removed, widening unchanged (4 rules in pricing.adjustmentSignalParameters). pricer1 restarted; pricer2 could not be restarted yet because SUGARUSD would lose its price: benchmarkNormalised is on for AlphaCFDs with Argamon as benchmark and Argamon has not quoted sugar since 18:00 on 2026-12-23. Revert by importing the original-values file and restarting the same processes.
-Next: William Denny to restart pricer2 once Argamon quotes sugar again; revert skew to original settings in the new year.
-Refs: https://mahifx.slack.com/archives/C09FFSWHZ8W/p1798120902130019 https://mahifx.slack.com/archives/C09FFSWHZ8W/p1798123501936429
+status: open · since: 2026-12-24 · last: 2026-12-25
+State: On 2026-12-24 William Denny cut skew on Alpha's broker pricing for the Christmas period: attractive and defensive skew set to 0.1x spread, ceilings lowered (gold 15/25 to 2.5 pips, silver to 0.85, indices and commodities 20 to 5, FX 1 to 0.1), floors zeroed and session overrides removed, widening unchanged (4 rules in pricing.adjustmentSignalParameters). pricer1 restarted; pricer2 could not be restarted yet because SUGARUSD would lose its price: benchmarkNormalised is on for AlphaCFDs with Argamon as benchmark and Argamon has not quoted sugar since 18:00 on 2026-12-23. Revert by importing the original-values file and restarting the same processes. On 2026-12-25 the change-verification routine posted a 1d skew-watch read on the 14:00Z edit, labelled alphacapital LDN (not the broker): price availability 94% to 32% and spread p95 $100/M to $4,070/M with no unchanged control; likely the Christmas close, unconfirmed, nothing changed. Unclear whether it concerns this edit or a sibling one.
+Next: William Denny to judge the skew-watch read; restart pricer2 once Argamon quotes sugar again; revert skew to original settings in the new year.
+Refs: https://mahifx.slack.com/archives/C09FFSWHZ8W/p1798120902130019 https://mahifx.slack.com/archives/C09FFSWHZ8W/p1798123501936429 https://mahifx.slack.com/archives/C09FFSWHZ8W/p1798210573245499
 
 ### cfd-benchmark-base — CFD pricing and yields on Argamon base
 status: open · since: 2026-12-17 · last: 2026-12-18
@@ -69,16 +69,16 @@ State: The 2026-11-12 session with ACG went very well (Will Carter's 2026-11-13 
 Next: David to revert with prop-to-broker account list and a time for more training; Mahi to complete George's IP whitelist and send credentials; George to request a follow-up call; backtest SI and classification on prop accounts; follow up on tiered margin and payrolls value-add; Cameron Hughes still owes Gerard's open items (3 Nov quoting gap, 15 Oct stop-loss follow-ups) on return.
 Refs: https://mahifx.slack.com/archives/C09FFSWHZ8W/p1794236304666409 https://mahifx.slack.com/archives/C09F15FRTAB/p1794826877947969 https://mahifx.slack.com/archives/C09F15FRTAB/p1794829419514859 https://mahifx.slack.com/archives/C09FFSWHZ8W/p1796051771281719
 
-### ddos-concern — Rapp DDoS worry (context unclear)
-status: open · since: 2026-11-25 · last: 2026-11-25
-State: On 2026-11-25 Cameron Hughes (back from leave) forwarded into the internal channel a message from David Rapp saying he does not want to be discussing it "after the DDOS attack happens and we have a million complaints", and said he is discussing it with Maten. The topic Rapp is pressing is not visible in the window (screenshot only); likely a resilience or exposure concern, possibly tied to redundancy-swaps (the 2026-11-27 backup push suggests it is). Older context not searched.
-Next: Cameron Hughes and Maten to settle a response for Rapp; read the thread context before assuming the subject.
-Refs: https://mahifx.slack.com/archives/C09FFSWHZ8W/p1795624880214399 https://mahifx.slack.com/archives/C09FFSWHZ8W/p1795624918081259
-
 ### acct-300000069-hedge — Rapp check on one account's hedging
 status: watching · since: 2026-12-24 · last: 2026-12-24
 State: Rapp asked (not urgent) whether flow from account 300000069 is being hedged at Argamon as the account steadily profits. William Denny replied it is handled well: client up about $650 since 11 Dec, fully hedged at Argamon, house net +$30; he gave a 14 Dec XAUUSD example. No further reply from Rapp seen.
 Refs: https://mahifx.slack.com/archives/C09F15FRTAB/p1798102399462589 https://mahifx.slack.com/archives/C09F15FRTAB/p1798122768374499
+
+### ddos-concern — Rapp DDoS worry (context unclear)
+status: watching · since: 2026-11-25 · last: 2026-11-25
+State: On 2026-11-25 Cameron Hughes (back from leave) forwarded into the internal channel a message from David Rapp saying he does not want to be discussing it "after the DDOS attack happens and we have a million complaints", and said he is discussing it with Maten. The topic Rapp is pressing is not visible in the window (screenshot only); likely a resilience or exposure concern, possibly tied to redundancy-swaps (the 2026-11-27 backup push suggests it is). Older context not searched. Downgraded to watching 2026-12-28 (no activity in 33d).
+Next: Cameron Hughes and Maten to settle a response for Rapp; read the thread context before assuming the subject.
+Refs: https://mahifx.slack.com/archives/C09FFSWHZ8W/p1795624880214399 https://mahifx.slack.com/archives/C09FFSWHZ8W/p1795624918081259
 
 ### dashboard-access — Client dashboard access restored
 status: watching · since: 2026-11-11 · last: 2026-11-11
@@ -108,11 +108,6 @@ status: watching · since: 2026-09-21 · last: 2026-10-30
 State: By 2026-10-30 Cameron Hughes reported most open-spike issues resolved via MWMS, BMSL and WSS changes; Alpha still flags Softs, XNG and XAGEUR, being looked into. Rapp reported on the 2026-10-27 call that many spiky candles had gone but some remained. Cameron Hughes cut cross widening factors on CLIENT_PRICE_LDN (AUDCAD 10.6 bps vs 276.7 the night before), added ARGAMON back as MWMS benchmark for Metals and AlphaCFDs, switched off XAGUSD benchmark minimum spread, re-firmed metals at 18:00:05 NY, and added WSS caps for 26 uncapped instruments (reset to about 3x LP average spread). Pricers and Beta restarted cleanly; CHFSGD added to AlphaFx. On 2026-10-29 pricers were bounced again to pick up an XAGUSD benchmark minimum spread change and fix indicative pricing. Earlier work (sanity checks, yardsticks, rollover backtests) stands.
 Next: (watching: no signal since 2026-10-30, reviewed 2026-11-30) Cameron Hughes to fix Softs, XNG and XAGEUR spikiness and confirm with Rapp.
 Refs: https://mahifx.slack.com/archives/C09FFSWHZ8W/p1790006846789019 https://mahifx.slack.com/archives/C09FFSWHZ8W/p1793285270001749 https://mahifx.slack.com/archives/C09FFSWHZ8W/p1793366099309859
-
-### go-live-testing — Live test trading and go-live readiness
-status: closed · since: 2026-04-29 · last: 2026-11-09 · closed: 2026-12-11
-State: Closed: Alpha went live 2026-11-09 (hedger activation tracked in alert-suppression). Cameron Hughes reported the first couple of real trades on 2026-11-09. Before that, Alpha's first live client was meant to activate 2026-10-29; on 2026-11-02 Rapp asked for the hedgers to be activated, then said the flow now seen is real but internal people doing live testing, not yet the first client (Cameron Hughes had asked which). Earlier Rapp said next week after teething issues including charts. Cameron Hughes was setting up analytics alerting on 2026-10-29 ahead of go-live. Argamon told Rapp on 2026-10-06 "I've enabled all instruments and volumes we can consider this live". Cameron Hughes ran manual, hybrid and GUI test trades (FX, metals, indices, CFDs, softs, XCUUSD, metal crosses) with hedger config tweaks (riskQuantisation, quantityDefinition, covariance matrix); all finished 2026-10-13, "systems working as expected". Hedgers are held off (startInOffState) so test trades do not reach Argamon; Argamon moved from Centroid to PXM, order and market-data connections were swapped on 2026-09-29 and PXM creds for position visibility obtained 2026-10-09. Earlier tests were slowed by the client's $1k deposit hitting NOP.
-Refs: https://mahifx.slack.com/archives/C09FFSWHZ8W/p1777462009649679 https://mahifx.slack.com/archives/C09FFSWHZ8W/p1793628933742509 https://mahifx.slack.com/archives/C09FFSWHZ8W/p1794236304666409
 
 ### alert-suppression — Monitoring noise before hedgers go on
 status: closed · since: 2026-08-17 · last: 2026-09-10 · closed: 2026-12-21
