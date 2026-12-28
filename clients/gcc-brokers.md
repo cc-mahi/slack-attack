@@ -15,7 +15,7 @@ contacts:
   - {name: Layan, role: "GCC ops; posts daily Finalto gold fills asking Compass adjustment", confidence: low}
   - {name: Carl Tannous, role: "GCC ops; closes positions, escalates Finalto unresponsiveness", confidence: low}
   - {name: Khalil, role: "senior GCC contact above Youssef; pushed $70k compensation demand after 2026-05-15 XAGUSD incident", confidence: low}
-last_catchup: 2026-12-25T08:12:54Z
+last_catchup: 2026-12-28T08:12:41Z
 status: active
 ---
 ## Now
@@ -26,10 +26,10 @@ On 11-19 Youssef said GCC's flow looks sharp to its LPs and wants to discuss hed
 ## Streams
 
 ### broker-only-1224 — GCC goes broker-only into the Christmas early close
-status: open · since: 2026-12-24 · last: 2026-12-24
+status: open · since: 2026-12-24 · last: 2026-12-27
 State: On 12-24 Rory reported Nael confirmed GCC are happy to go broker-only from about 3pm UTC into the early close; Rory enabled it by 15:30 UTC. Earlier (12:14 UTC) he posted a skew config file named as a revert to the 24-Dec values; reason not stated in channel. Internal only.
-Next: Rory to take GCC back from broker-only after the early close (not stated; confirm).
-Refs: https://mahifx.slack.com/archives/C09QS1NUA80/p1798108011830299 https://mahifx.slack.com/archives/C09QS1NUA80/p1798126218595479
+Next: Rory to take GCC back from broker-only after the early close (not stated; confirm). 12-27 23:10 UTC Daria posted only "Reverted the risk management changes" (unspecified; likely the holiday broker-only/risk changes).
+Refs: https://mahifx.slack.com/archives/C09QS1NUA80/p1798108011830299 https://mahifx.slack.com/archives/C09QS1NUA80/p1798126218595479 https://mahifx.slack.com/archives/C09QS1NUA80/p1798413035667069
 
 ### layan-adjustments — Daily Finalto gold fill reports, Compass adjustment
 status: open · since: 2026-04-30 · last: 2026-12-24
@@ -123,20 +123,20 @@ Next: GCC to answer Daria on the stricter LR; Daria to apply LR change if agreed
 Refs: https://mahifx.slack.com/archives/C09QS1NUA80/p1791287464442599 https://mahifx.slack.com/archives/C09QS1NUA80/p1795780920591389 https://mahifx.slack.com/archives/C09QS1NUA80/p1796003293031029
 
 ### xau-sunday-open — Wider XAUUSD size pricing at the Sunday open
-status: open · since: 2026-11-27 · last: 2026-11-27
-State: Rory's change (11-27, change record and change-set linked in his post): from Sunday 11-29 23:00-23:15 UTC only, XAUUSD orders above 1,000 oz price off a wider ladder (2,000 oz $3.00, 3,000 oz $4.00 vs $1.37 / $1.69 today), because 700154's large clips at the open were priced well inside LP full-size prices (22 Nov 2,373 oz clip got $1.33 vs Finalto $3.75, LMAX $6.70). Live via a gold-only timetable override plus a wider SINGAPORE_MONDAY ladder on the two LDN client pricers; pricers restarted one at a time on 11-27. Not discussed with the client in Slack.
+status: watching · since: 2026-11-27 · last: 2026-11-27
+State: No activity since 2026-11-27; downgraded to watching. Rory's change (11-27, change record and change-set linked in his post): from Sunday 11-29 23:00-23:15 UTC only, XAUUSD orders above 1,000 oz price off a wider ladder (2,000 oz $3.00, 3,000 oz $4.00 vs $1.37 / $1.69 today), because 700154's large clips at the open were priced well inside LP full-size prices (22 Nov 2,373 oz clip got $1.33 vs Finalto $3.75, LMAX $6.70). Live via a gold-only timetable override plus a wider SINGAPORE_MONDAY ladder on the two LDN client pricers; pricers restarted one at a time on 11-27. Not discussed with the client in Slack.
 Next: Rory to check 2,000 oz at or above $3.00 at the 11-29 23:00 open and that small sizes look normal; rollback is delete the rule and restart.
 Refs: https://mahifx.slack.com/archives/C09QS1NUA80/p1795797439395129
 
 ### billed-skew-rows — Billed skew rows at GCC vs billing counter
-status: open · since: 2026-11-14 · last: 2026-11-26
-State: GCC is the first install writing per-trade billed skew rows (billedskewprofiles, daily since 11-14). Andrew Morgan's 11-26 reconciliation vs the billing counter: they match on normal days, XAUUSD gap of about $766 at the 11-22 gold reopen (counter blank over the weekend) and an unexplained -$98.94 on 11-25. Andrew ruled billing uses the counter (PRICINGBENCHMARKMIDLIFETIMEPNL) as normal, reopen included; the rows are for slicing skew attribution, not a billing figure. Internal only; no client discussion.
+status: watching · since: 2026-11-14 · last: 2026-11-26
+State: No activity since 2026-11-26; downgraded to watching. GCC is the first install writing per-trade billed skew rows (billedskewprofiles, daily since 11-14). Andrew Morgan's 11-26 reconciliation vs the billing counter: they match on normal days, XAUUSD gap of about $766 at the 11-22 gold reopen (counter blank over the weekend) and an unexplained -$98.94 on 11-25. Andrew ruled billing uses the counter (PRICINGBENCHMARKMIDLIFETIMEPNL) as normal, reopen included; the rows are for slicing skew attribution, not a billing figure. Internal only; no client discussion.
 Next: explain the 11-25 difference; roll out the writer to other installs on the fixed 26.4 build.
 Refs: https://mahifx.slack.com/archives/C09QS1NUA80/p1795699496411099
 
 ### futures-contract-roll — UKOFUT-F price gap and futures month mappings
-status: open · since: 2026-10-23 · last: 2026-11-26
-State: 11-26: UKOIL rejected because Finalto mapping UKOILH7 (LCOH7) was enabled that day but sent no prices; Shyam Hari scheduled a resubscribe at the next EOD restart (a manual one drops all FINALTO pricing briefly). Same pattern 11-17 (USOILG7/CLG7, Nathan Burch resubscribed at EOD; GCC to give advance notice of intra-week contract openings) and 11-18 (new silver SIH7 mapped to XAGFUT-H). 10-23: UKOFUT-F had no price (expired LCOF6); Isaac Dann switched to LCOF7 and proposed rolling all futures mappings (still on 2026 contracts) so the two nearest contracts always price together; Nael agreed; needs a short Finalto gateway restart.
+status: watching · since: 2026-10-23 · last: 2026-11-26
+State: No activity since 2026-11-26; downgraded to watching. 11-26: UKOIL rejected because Finalto mapping UKOILH7 (LCOH7) was enabled that day but sent no prices; Shyam Hari scheduled a resubscribe at the next EOD restart (a manual one drops all FINALTO pricing briefly). Same pattern 11-17 (USOILG7/CLG7, Nathan Burch resubscribed at EOD; GCC to give advance notice of intra-week contract openings) and 11-18 (new silver SIH7 mapped to XAGFUT-H). 10-23: UKOFUT-F had no price (expired LCOF6); Isaac Dann switched to LCOF7 and proposed rolling all futures mappings (still on 2026 contracts) so the two nearest contracts always price together; Nael agreed; needs a short Finalto gateway restart.
 Next: Shyam to confirm LCOH7 pricing after the 11-26 EOD restart; Nathan to confirm CLG7 and SIH7 pricing; Isaac to confirm the broader futures mapping roll is applied.
 Refs: https://mahifx.slack.com/archives/C09PNC1MFAA/p1792744200127579 https://mahifx.slack.com/archives/C09PNC1MFAA/p1794957744613579 https://mahifx.slack.com/archives/C09PNC1MFAA/p1794974329616059 https://mahifx.slack.com/archives/C09PNC1MFAA/p1795656162463219
 
@@ -180,11 +180,6 @@ Refs: https://mahifx.slack.com/archives/C09PNC1MFAA/p1792143095130599 https://ma
 status: closed · since: 2026-11-16 · last: 2026-11-16 · closed: 2026-12-17
 State: No activity since 11-16; assumed resolved. At 05:46:20 UTC on 11-16 CP 700124 sold 3,000 oz XAUUSD into an already falling market; it was internalised and the hedger began selling out within 17 ms across Amana, Finalto and LMAX. Gold fell a further ~$8/oz while the long cleared, flat by 05:46:32, CLIENTS_NET -7.6k in 2 min. The High VaR alert and the Amana cancel-ratio alert (hedger IoCs cancelled in the fast market; Amana still filled 1,900 oz, cancel rate within its normal range) were the same event. Shyam Hari's analysis; no client discussion.
 Refs: https://mahifx.slack.com/archives/C09QS1NUA80/p1794810189330639
-
-### platform-ops — Stability, maintenance windows, access
-status: closed · since: 2026-08-23 · last: 2026-10-11 · closed: 2026-12-11
-State: No activity since 10-11; assumed resolved. Maintenance moved to Saturday 09:05 UTC (admin) and 09:25 UTC (trading) to fit the LMAX window; Youssef agreed 09-07 (longer windows need notice). GCC may want weekend support as perps go 24/7. Youssef's extra IP whitelisted 10-11.
-Refs: https://mahifx.slack.com/archives/C09QS1NUA80/p1787462534322929 https://mahifx.slack.com/archives/C09PNC1MFAA/p1789932675132249 https://mahifx.slack.com/archives/C09PNC1MFAA/p1791751897689189
 
 ### lp-position-split — GCC LP positions split across Finalto/LMAX
 status: closed · since: 2026-11-20 · last: 2026-11-24 · closed: 2026-12-25
