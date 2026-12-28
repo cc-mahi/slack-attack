@@ -13,7 +13,7 @@ channels:
 contacts:
   - {name: David Manoukian, role: "ATC trading/sales lead (Dave M); raises execution and depth issues in #mahi-atc"}
   - {name: Malik Khan, role: "ATC ops/back office; LP and connectivity contact, owns UAT and whitelisting requests"}
-last_catchup: 2026-12-25T08:12:06Z
+last_catchup: 2026-12-28T08:12:42Z
 status: active
 ---
 ## Now
@@ -23,6 +23,12 @@ ATC is a matched-principal broker in a build phase (prop launch, Britannia prime
 Top risk: Mahi-held LP cross positions dwarfed client trades; auditors escalated 11-02, ATC self-reported to the FCA (~11-09/10), the ~USD 10m gap was explained as accumulated hedging P&L, and ~1m CHF stays unexplained. CFD hedgers stayed off after the 11-10 SPX mishap (-$80.5k); the CFD book migration and hedger swap to hybridHedgerCFD1 was done 12-06 and first trades routed correctly (Compass 26.4 also went live at the 12-05/06 reboot); 11-17 a DOW hedger was bounced and reconfigured to clear risk (made P&L, FCA concern).
 
 ## Streams
+
+### fxcm-logon — FXCM market-data FIX logon rejected
+status: open · since: 2026-12-28 · last: 2026-12-28
+State: On 12-28 Daria Horton (Mahi) reported FXCM rejecting the FIX market-data logon (35=5, "user not recognised or password incorrect") for the MD client1 session and asked the team to check credentials with FXCM. No reply seen yet.
+Next: whoever owns the FXCM relationship (likely Malik Khan at ATC) to confirm or reset the MD credentials with FXCM.
+Refs: https://mahifx.slack.com/archives/C04AZM0LPMH/p1798435512266169
 
 ### britannia-triangle-arb — Britannia prime connectivity and triangulation arb flow
 status: open · since: 2026-09-15 · last: 2026-12-22
@@ -66,12 +72,6 @@ status: open · since: 2026-11-10 · last: 2026-12-14
 State: The 2026-11-10 SPX mishap (~15:30 UTC, CFD hedger left on while Cameron Hughes flattened via the GUI; 3,168 SPX bought at Velocity against fake positions, real exposure 137, unwound by 16:20 for a realised -$80.5k; RCA and client report drafted for Will's sign-off) led to the CFD restructure. Position corrections now go only through /position-adjustment-import with hedgers confirmed off; retrospective change records are owed. On 11-17 Rory bounced a hedger after DOW risk would not clear and the DOW then hedged at a profit; which change allowed it is unclear. Cutover done 2026-12-06: COMPASS_CFD_VELOCITY books into A_CFD_CLIENTS_LDN, CFD tenant profile on A_CFD_CLIENTS_NET, hybridHedgerCFD1 replaced hybridHedgerPraxisCFD1, old book nets moved by 31 position-adjustment rows; recs looked good after the old book was flattened 12-09. 77 NY-ID positions in the old books are netted against LDN ones and engineering must clear/merge the NYC/LDN pairs (support ticket, Liam) before CFD_HOUSE_NET can be removed; billing and reports need the new book keys. On 2026-12-14 Cameron Hughes cleaned out the retired CFD config: 61 rules across 20 keys for 9 dead hedger processes, the COMPASS_CFD_PRAXIS and COMPASS_CFD_FINALTO channels and their markup/LR/suppression entries, five old risk control profiles; the CFD B-Book tenant profile now charts off B_CFD_CLIENTS. Leftover B_CFD_*_CLIENTS books and RI_HOUSE were hidden, not deleted. Dead signal process names (signalFinaltoCFD1, signalPraxisCFD1, signalVelocityCFD1, signalProcess1) still need removing. Will wants the CFD structure cleaned up long-term (book per LP, rename hedging procs to hybridCFD1).
 Next: Cameron Hughes to remove the dead signal process names and raise the book-edit hyphen bug with Dev; finish the DB ID clean-up and remove CFD_HOUSE_NET (engineering NY-ID pair clearing, Liam via the support ticket); billing/reports add new book keys; Rory to establish whether midStyle or speed scaling cleared the DOW; Will to plan the CFD book/hedger rename; retrospective change records.
 Refs: https://mahifx.slack.com/archives/C046RNF64VD/p1794325120967939 https://mahifx.slack.com/archives/C046RNF64VD/p1794332098551479 https://mahifx.slack.com/archives/C046RNF64VD/p1796593155774879 https://mahifx.slack.com/archives/C046RNF64VD/p1797268898316779
-
-### compass-27-1 — Compass 27.1 upgrade over the 12-11 weekend
-status: open · since: 2026-12-11 · last: 2026-12-11
-State: Liam notified ATC on 2026-12-11 that their Compass environment upgrades to the latest version over the weekend (CHG-2612-NFNS, Compass 27.1, staged and live at each host's restart, window 11 Dec 16:00Z to 13 Dec 04:05Z, client notice sent). By 12-13 15:04 UTC it was implemented and verifying, with 7 of 8 checks pending.
-Next: Liam to verify the change by Tue 2026-12-15.
-Refs: https://mahifx.slack.com/archives/C04AZM0LPMH/p1796998979590679 https://mahifx.slack.com/archives/C046RNF64VD/p1796999370591959
 
 ### seychelles-uat — Seychelles entity, dev connections and UAT feed
 status: open · since: 2026-05-19 · last: 2026-12-11
@@ -117,8 +117,13 @@ Refs: https://mahifx.slack.com/archives/C046RNF64VD/p1793696634409629 https://ma
 
 ### beeks-firewall-reboot — Beeks firewall reboot maintenance window for ATC
 status: closed · since: 2026-11-19 · last: 2026-11-19 · closed: 2026-12-21
-State: No activity since 2026-11-19; assumed resolved. On 2026-11-19 Malik forwarded Beeks NOCINT-861756 (firewall reboot maintenance window, 15/11/2026 as stated) pending Beeks' CAB approval, and assumed Mahi handles ATC servers in the ecosystem except the MT5 server that ATC IT manages. Will told him that should be fine and asked Liam to confirm; Liam will speak to Will on 11-20.
+State: No activity since 2026-11-19; assumed resolved (Beeks NOCINT-861756 firewall reboot window).
 Refs: https://mahifx.slack.com/archives/C046RNF64VD/p1795110016057249 https://mahifx.slack.com/archives/C046RNF64VD/p1795110234856299
+
+### compass-27-1 — Compass 27.1 upgrade over the 12-11 weekend
+status: closed · since: 2026-12-11 · last: 2026-12-11 · closed: 2026-12-28
+State: Upgrade implemented 12-13; verification due 12-15, no activity since; assumed complete.
+Refs: https://mahifx.slack.com/archives/C04AZM0LPMH/p1796998979590679 https://mahifx.slack.com/archives/C046RNF64VD/p1796999370591959
 
 ## Arc
 - 2026-05-13 — SI disabled after losing every month Feb-May; volumes down sharply, ATC under financial stress
