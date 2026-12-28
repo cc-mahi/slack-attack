@@ -19,12 +19,12 @@ contacts:
   - {name: "Andreas Kleanthous / Mohamad Malkani / Rafik Mansour", role: "ops: futures notices", confidence: low}
   - {name: "Omar Maatouk", role: "ops: pricing / hedging config, LP NOP", confidence: low}
   - {name: "Ali Wehbe / Ahmad Hashem", role: "ops: energy futures specs, reject reports", confidence: low}
-last_catchup: 2026-12-25T08:12:05Z
+last_catchup: 2026-12-28T08:14:00Z
 status: active
 ---
 ## Now
 Migrating everything onto Mahi in stages; Nikos drives, escalates fast. Beeks ARP fault recurred Sat 12-19 (~35 min down); Liam chasing Beeks for a permanent fix. Daily 22:00-22:05 UTC FX hedge break added; VIX/Russell test hedging. Jump NOP raised to 30M after the 12-21 JPXJPY position.
-12-22 Amana moved the rest of the FX (position import under way) and wants a Crypto-specific LR; 12-23 Hadeel awaiting confirmation that new futures symbols are live.
+12-22 Amana moved the rest of the FX (position import under way) and wants a Crypto-specific LR; 12-23 Hadeel awaiting confirmation that new futures symbols are live; 12-27 BrentOil7J subscribed ahead of its 12-28 start. 12-28 Hadeel asked in #mahi-amana "can we proceed with this change" (unspecified; no reply yet).
 12-23 the 23:00 UTC silver-reopen spike was traced to LP 11 settings and reverted; 12-24 skew params reverted to 24-Dec values after skew-watch flags (whole-book spread p50 $76/M to $227/M).
 Open: Beeks fix, NOP-utilisation alert, swapfree gold hedge cost, LR on 39001415, HSI/IT40 move to B book (wait for open), November value-add report overdue.
 
@@ -79,10 +79,10 @@ Next: William to report back on an 80% NOP-utilisation alert.
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1797839306084339 https://mahifx.slack.com/archives/C08SYSMP0EB/p1797847959073459
 
 ### futures-expiry-recs — Futures rolls, expiries and position adjustments
-status: open · since: 2026-08-17 · last: 2026-12-24
-State: 12-24 Rafik flagged settlement on NG7F Jan and BrentOil7G Dec and asked for all positions to be zeroed; William said will do. 12-21 Futures W Book PnL (-755 vs +31): new DAXFUT-H was valued in the DAX cash index until the weekend riskReportingCore1 restart, overstating PnL by $786 (William). 12-21 Masri's XAUUSD adjustment (IG_Centroid +4000 / CMC_Centroid -4000 at 3650.42) imported by William with A-book hedgers off. 12-17 expiring Dec index futures and CrudeOilF7 flattened; CrudeOilH7 live. 12-09 Masri's XAUUSD adjustment (IG +3000 / LMAX -3000 at 3753.93) unconfirmed.
+status: open · since: 2026-08-17 · last: 2026-12-27
+State: 12-27 Malkani: new BrentOil7J starts 12-28, to be activated post EOD; Daria applying the subscription via CHG-2612-E4G5 (Sun 22:00Z, approved/done), NOC checks passed. 12-24 Rafik flagged settlement on NG7F Jan and BrentOil7G Dec and asked for all positions to be zeroed; William said will do. 12-21 Futures W Book PnL (-755 vs +31): new DAXFUT-H was valued in the DAX cash index until the weekend riskReportingCore1 restart, overstating PnL by $786 (William). 12-21 Masri's XAUUSD adjustment (IG_Centroid +4000 / CMC_Centroid -4000 at 3650.42) imported by William with A-book hedgers off. 12-17 expiring Dec index futures and CrudeOilF7 flattened; CrudeOilH7 live. 12-09 Masri's XAUUSD adjustment (IG +3000 / LMAX -3000 at 3753.93) unconfirmed.
 Next: William to confirm NG7F/BrentOil7G zeroed; Mahi to confirm the 12-09 XAUUSD adjustment is superseded or still owed; Mahi to check futures contract rolls are fully remapped at EOD; Daria to confirm CrudeOilG7 is live.
-Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1786993422025149 https://mahifx.slack.com/archives/C08SYSMP0EB/p1798131698962719
+Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1786993422025149 https://mahifx.slack.com/archives/C08SYSMP0EB/p1798401456100219
 
 ### beeks-arp-outage — Bridge cut off by Beeks gateway ARP fault (12-05, 12-19)
 status: open · since: 2026-12-05 · last: 2026-12-20
@@ -175,26 +175,26 @@ Next: Rory to re-enable IG for XAGUSD A-book hedging; Nikos to answer Kate; Dari
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1793784345213029 https://mahifx.slack.com/archives/C08SYSMP0EB/p1796050379848259
 
 ### cbook-opposite-lps — Opposite C-book exposure across LPs
-status: open · since: 2026-11-27 · last: 2026-11-27
-State: 11-27 Masri reported opposite C-book positions on different LPs. Isaac will clean up hedging rules (add LPR, simplify index markets); Nikos is closing opposing AEX/IBX/ASX and CMC legs, leaving JUMP on.
+status: watching · since: 2026-11-27 · last: 2026-11-27
+State: No activity since 11-27; downgraded to watching. 11-27 Masri reported opposite C-book positions on different LPs. Isaac will clean up hedging rules (add LPR, simplify index markets); Nikos is closing opposing AEX/IBX/ASX and CMC legs, leaving JUMP on.
 Next: Isaac to clean up the indices hedging rules (LPR, markets).
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1795777977973039 https://mahifx.slack.com/archives/C08SYSMP0EB/p1795784088985829
 
 ### fx-crosses-async — Async for FX crosses on the A book
-status: open · since: 2026-11-26 · last: 2026-11-26
-State: 11-26 Nikos asked whether Async for FX crosses (A book) is just directing flow to the A book; Isaac: yes, routing and hedging are set up. Moving a client needs an Amana repoint plus a B-to-A position adjustment. No one moving yet.
+status: watching · since: 2026-11-26 · last: 2026-11-26
+State: No activity since 11-26; downgraded to watching. 11-26 Nikos asked whether Async for FX crosses (A book) is just directing flow to the A book; Isaac: yes, routing and hedging are set up. Moving a client needs an Amana repoint plus a B-to-A position adjustment. No one moving yet.
 Next: Amana to decide whether and when to move clients.
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1795693557738829 https://mahifx.slack.com/archives/C08SYSMP0EB/p1795697787990009
 
 ### client-tag-passthru — Client login tag for CMC dynamic logins
-status: open · since: 2026-09-28 · last: 2026-11-25
-State: 11-25 Isaac: tag 58 is stored as Comment in yieldprofiles only for B_CLIENTS_LDN and SWAPFREE_CLIENTS_LDN, not B_FX_CLIENTS_LDN, so Nikos found no per-tag markouts. Amana wants CMC dynamic logins on tag 109 echoed; not returned today. Tag 58 sub-login live for one client since 11-03. 12-14 Nikos asked for execution rules on client subtag (login 8008930, tag 1100329); Rory: only if Amana sends it concatenated as counterparty tag, which hurts yield profiles.
+status: watching · since: 2026-09-28 · last: 2026-11-25
+State: No activity since 11-25; downgraded to watching. 11-25 Isaac: tag 58 is stored as Comment in yieldprofiles only for B_CLIENTS_LDN and SWAPFREE_CLIENTS_LDN, not B_FX_CLIENTS_LDN, so Nikos found no per-tag markouts. Amana wants CMC dynamic logins on tag 109 echoed; not returned today. Tag 58 sub-login live for one client since 11-03. 12-14 Nikos asked for execution rules on client subtag (login 8008930, tag 1100329); Rory: only if Amana sends it concatenated as counterparty tag, which hurts yield profiles.
 Next: Rory to check concatenation; Mahi to say if tag 109 can be returned; Amana to extend tag 58 to more clients/instruments.
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1790602136754039 https://mahifx.slack.com/archives/C08SYSMP0EB/p1795602679174819
 
 ### gateway-split — Distribution gateway split (dist3 / HP dist4)
-status: open · since: 2026-10-23 · last: 2026-11-25
-State: 11-25 Isaac called the instrument split complete and began dropping the gateway throttle from 1/10ms to 1/8ms (aiming 1/5ms or 2/10ms). FX/Metals stay on dist1/HP dist2; rest on dist3/HP dist4. Karen's throttle question open.
+status: watching · since: 2026-10-23 · last: 2026-11-25
+State: No activity since 11-25; downgraded to watching. 11-25 Isaac called the instrument split complete and began dropping the gateway throttle from 1/10ms to 1/8ms (aiming 1/5ms or 2/10ms). FX/Metals stay on dist1/HP dist2; rest on dist3/HP dist4. Karen's throttle question open.
 Next: Rory to answer Karen; Isaac to remove migrated symbols from dist1/HP dist2 at an EOD restart and keep stepping the throttle down.
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1792765304547529 https://mahifx.slack.com/archives/C08T42TMKU3/p1795598397306789
 
@@ -239,11 +239,6 @@ status: closed · since: 2026-12-11 · last: 2026-12-13 · closed: 2026-12-21
 State: 26.4 live at the 12-12 reboot; echoFirehoseTx1 Java 25 start failure fixed 12-13; NOC checks passed. Done.
 Refs: https://mahifx.slack.com/archives/C08T42TMKU3/p1796989118771879 https://mahifx.slack.com/archives/C08T42TMKU3/p1797197823069259
 
-### maint-window-move — Moving the weekly maintenance window to Sunday
-status: closed · since: 2026-12-06 · last: 2026-12-10 · closed: 2026-12-11
-State: 12-10 Karen kept the weekly window at Sat 3-4pm DXB (11:00-12:00 UTC)
-Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1796911009671609
-
 ### crude-futures-pricing — Crude oil futures price missing from CMC, switch to IG
 status: closed · since: 2026-12-02 · last: 2026-12-04 · closed: 2026-12-14
 State: Quiet since 12-04; assumed resolved.
@@ -278,11 +273,6 @@ Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1794384343189959
 status: closed · since: 2026-11-11 · last: 2026-11-11 · closed: 2026-12-14
 State: Quiet since 11-11; assumed resolved.
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1794400320702809
-
-### dax-spread-vs-cmc — DAXFUT-Z spread wider than CMC
-status: closed · since: 2026-11-10 · last: 2026-11-10 · closed: 2026-12-11
-State: Nikos said Mahi's DAXFUT-Z client spread is wider than CMC (11-10).
-Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1794297567238929
 
 ### dashboard-releases — Dashboard deploys and fixes
 status: closed · since: 2026-08-26 · last: 2026-11-08 · closed: 2026-12-14
