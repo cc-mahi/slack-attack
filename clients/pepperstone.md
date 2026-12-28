@@ -18,7 +18,7 @@ contacts:
   - {name: "Gabriel Bignon", role: "YP/arb, failover breaks", confidence: low}
   - {name: "Tom Smith", role: "tech/ops: DB/IP (not Tom Williams)", confidence: low}
   - {name: "Tom Williams", role: "COO since 2026-08"}
-last_catchup: 2026-12-25T08:14:12Z
+last_catchup: 2026-12-28T08:13:49Z
 status: active
 ---
 
@@ -220,11 +220,6 @@ Refs: https://mahifx.slack.com/archives/C033K2P0RPT/p1792657103153339 https://ma
 status: closed · since: 2026-11-29 · last: 2026-12-02 · closed: 2026-12-21
 State: no activity since 12-02; assumed resolved or tracked in Zendesk 23922 / Beeks NOCINT-863876 (ln-admin-1 booted the old kernel; avoid restarts until Beeks rebuilds the image).
 Refs: https://mahifx.slack.com/archives/C033K2P0RPT/p1795993130227019 https://mahifx.slack.com/archives/C06AR8MT8NT/p1796232313795039
-
-### lmax-unknown-fills — Unbooked LMAX fills on crypto LDN spot account
-status: closed · since: 2026-11-24 · last: 2026-12-10 · closed: 2026-12-11
-State: unbooked LMAX fills on crypto LDN spot are Pepperstone treasury moving funds; Tom Smith confirmed 12-10 and Inald agreed to filter the unhandledTradeReport alerts.
-Refs: https://mahifx.slack.com/archives/C06AR8MT8NT/p1796911990818609
 
 ### nfp-value-add — NFP value-add draft for Pepperstone, figures corrected
 status: closed · since: 2026-11-06 · last: 2026-11-11 · closed: 2026-12-15
