@@ -17,16 +17,24 @@ contacts:
   - {name: "Andri Zamroni", role: "client trading ops — algo settings/limits, yield profiles", confidence: low}
   - {name: "Mohamad Richard", role: "client — Compass/Echo user requests", confidence: low}
   - {name: "Neil Whitehead", role: "client data/tech — backtesting, MySQL/Pulse queries (older lead)", confidence: low}
-last_catchup: 2026-12-25T08:15:12Z
+last_catchup: 2026-12-28T08:13:50Z
 status: active
 ---
 
 ## Now
+2026-12-28: Surya (Slava) wants a simulated XAUUSD yield profile for a fill-at-TOB rule on orders <=5 lots, urgent; Isaac Dann on it.
 2026-12-25: algo orders cancelled again at the 12-24 early close (RCM-X end-time reject); client taking it to TT. 2026-12-22: Surya may need an extra FIX trade session (TT Algo Straits vs UBS flow), cost check pending. Open from 2026-12-14: NQ algo credit-limit reject loop on TT/OneZero, BOLT 3h duration, Compass 27.1 verification, NYC hazelcastNode OOM at Sunday restarts (heap to 2048 MB). Aurora (CME Chicago) Compass proposal looks good to Graeme; awaiting hosting-venue feedback.
 Open with client: revert algo cutoff to prior setting, CME early-close handling, replica-DB move, unexplained "Valutrades" LP on FEED1, Compass/Echo access requests. Moved to Indonesia entity PT Surya Anugrah Mulya (2026-11-01).
 Active broker client (LDN + NYC, Beeks-hosted): algo routing via TT and QB through OneZero; bridge quote stalled since 2026-10-12.
 
 ## Streams
+
+### xau-tob-sim — Client asks for simulated yield on XAUUSD top-of-book fill rule
+status: open · since: 2026-12-28 · last: 2026-12-28
+State: 2026-12-28 Slava (Surya) asked for a simulated yield profile on historical trades (file of 2026-12-24 Hub trades attached) for a rule filling XAUUSD orders up to 5 lots entirely at top-of-book price; larger orders unchanged. Isaac Dann said Mahi will simulate; Slava asked for results within the hour.
+Next: Isaac Dann / Mahi run the simulation and report back (client wants it within about an hour of 08:09 UTC).
+Refs: https://mahifx.slack.com/archives/CSLM3Q8AD/p1798441791052099 https://mahifx.slack.com/archives/CSLM3Q8AD/p1798444475214039
+
 
 ### algo-close-cutoff — Algo orders to TT expire before NY close; 1-minute cutoff being reverted
 status: open · since: 2026-11-23 · last: 2026-12-25
@@ -141,16 +149,14 @@ Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1795714611396679 https://ma
 
 
 ### stonex-child-execs — Child-order exec reports on StoneX TT connection trigger alerts
-status: open · since: 2026-11-25 · last: 2026-11-26
-State: Maten Rehimi told the client on 2026-11-25 that child-order exec reports on the StoneX/Surya TT connection trigger Mahi alerting (as on SURYA_RETAIL) and asked them to disable the first two options; Graeme Watkins had Brandon ask StoneX. On 2026-11-26 Brandon asked Mahi to show where the setting is in TT.
-Next: Mahi (Maten Rehimi) shows Brandon where the setting is in TT; client asks StoneX to disable it.
+status: closed · since: 2026-11-25 · last: 2026-11-26 · closed: 2026-12-28
+State: No activity since 2026-11-26; assumed resolved.
 Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1795621196455869 https://mahifx.slack.com/archives/C09HN93T0G2/p1795668338524089
 
 
 ### java25-london — Java 25 upgrade on London servers rolled back
-status: open · since: 2026-11-26 · last: 2026-11-26
-State: Liam Cordelle's CHG-2611-5FWA (Java 25 on the London servers, first on CentOS 7) failed verification and was rolled back 2026-11-26; no client impact raised.
-Next: Liam decides whether to retry.
+status: closed · since: 2026-11-26 · last: 2026-11-26 · closed: 2026-12-28
+State: Rolled back 2026-11-26 (CHG-2611-5FWA failed verification); no activity since; assumed dropped.
 Refs: https://mahifx.slack.com/archives/CP7A1F8BT/p1795694851341679 https://mahifx.slack.com/archives/CP7A1F8BT/p1795702220729089
 
 
@@ -212,16 +218,14 @@ Refs: https://mahifx.slack.com/archives/CP7A1F8BT/p1793566129040399
 
 
 ### feed-lp-routing — LP feed routing (B2Broker, JT)
-status: watching · since: 2026-08-12 · last: 2026-10-28
-State: New LPs (JT, GCEX, B2) caused FEED4 disconnections; B2 duplicate resolved 2026-10-05 by moving the selector to FEED1. On 2026-10-28 Garry asked Rory what to do to add JT_OZNY4_RETAIL_MARGIN_VT given another LP shares FEED4 with JT; Shyam Hari said Mahi will check. Downgraded to watching: no activity for 33d; Mahi to answer Garry.
-Next: Mahi (Shyam Hari/Rory) answers Garry on how to add the JT market.
+status: closed · since: 2026-08-12 · last: 2026-10-28 · closed: 2026-12-28
+State: No activity since 2026-10-28; assumed resolved.
 Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1787633651014009 https://mahifx.slack.com/archives/C09HN93T0G2/p1793168593978109
 
 
 ### support-channel-teams — Client asks about Microsoft Teams support channel
-status: watching · since: 2026-10-27 · last: 2026-10-27
-State: Brandon asked whether Mahi supports Microsoft Teams for support (client compliance). Shyam Hari said no, Slack or email preferred, and asked for the requirement. No client reply yet. Downgraded to watching: no activity for 31d; Brandon to share the compliance detail.
-Next: Brandon shares the compliance detail; Mahi decides whether to accommodate.
+status: closed · since: 2026-10-27 · last: 2026-10-27 · closed: 2026-12-28
+State: No activity since 2026-10-27; assumed resolved.
 Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1793071670570599 https://mahifx.slack.com/archives/C09HN93T0G2/p1793072932042059
 
 
@@ -241,18 +245,6 @@ Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1796972144807429 https://ma
 status: closed · since: 2026-12-04 · last: 2026-12-04 · closed: 2026-12-14
 State: merged into compass-27-1-upgrade. 26.4 went live at the 2026-12-06 restart with no client issue seen beyond nyc-hazelcast-oom.
 Refs: https://mahifx.slack.com/archives/C0C1UHPLZPF/p1796400219100659 https://mahifx.slack.com/archives/CSLM3Q8AD/p1796400659714559
-
-
-### dashboard-stability — Compass dashboard and admin outages
-status: closed · since: 2026-08-17 · last: 2026-11-05 · closed: 2026-12-11
-State: closed; no open item.
-Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1789937493122649 https://mahifx.slack.com/archives/CSLM3Q8AD/p1793838767664399 https://mahifx.slack.com/archives/CSLM3Q8AD/p1793858285175349
-
-
-### overnight-reconnects — Overnight connection fixes
-status: closed · since: 2026-08-18 · last: 2026-10-25 · closed: 2026-12-11
-State: closed; no open item.
-Refs: https://mahifx.slack.com/archives/CSLM3Q8AD/p1787088431402609 https://mahifx.slack.com/archives/CSLM3Q8AD/p1792962970307259
 
 
 ### oz-backup-whitelist — Whitelist OneZero hub backup IPs
