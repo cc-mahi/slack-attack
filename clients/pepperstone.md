@@ -18,7 +18,7 @@ contacts:
   - {name: "Gabriel Bignon", role: "YP/arb, failover breaks", confidence: low}
   - {name: "Tom Smith", role: "tech/ops: DB/IP (not Tom Williams)", confidence: low}
   - {name: "Tom Williams", role: "COO since 2026-08"}
-last_catchup: 2026-12-28T08:13:49Z
+last_catchup: 2026-12-29T08:13:37Z
 status: active
 ---
 
@@ -26,6 +26,12 @@ status: active
 FX 26.4 release and the Continuity Pool cancel rules went out 12-17 (verify at next roll). Kraken crypto spot was down 12-17 to 12-18 on our stale truststore (fixed; change record and Puppet follow-up owed). XBTUSD arb hedger back on 12-20; LPR added to the perps hedger after Stephen's risk-reducing question. Owed: MK's USDCLP restart answer and CFD first-hour-disable answer, XBT skew cap, Andrew's SI-sim feedback, CC/TAO, GOLDI OK. CFD licence steps to USD 45k/month. FX toxic pool rerouted 12-21 (defensive FX to PB LPs, XAU stays on Invast). Holiday skew cut 12-24 (temporary); MK yields request answered 12-24. New 12-22/23: JPXJPY 26D cancels (Diego changed Invast adapter) and BTC cap-cancel explanation sent.
 
 ## Streams
+
+### compass-link-login — MK cannot log in via a link (Echo works)
+status: open · since: 2026-12-28 · last: 2026-12-28
+State: 12-28 MK posted a screenshot saying she cannot log in via "that link" but can log in to Echo. The link itself is not visible in the channel (no earlier message or thread reply); likely a Compass link, unconfirmed. No reply yet.
+Next: Mahi to find which link MK means and fix or explain the login.
+Refs: https://mahifx.slack.com/archives/C06AR8MT8NT/p1798469341199809
 
 ### fi-skew-tuning — FI/skew/LR sizing and signals across FX, CFD and metals
 status: open · since: 2026-08-18 · last: 2026-12-24
