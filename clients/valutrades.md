@@ -17,30 +17,37 @@ contacts:
   - {name: "Andri Zamroni", role: "client trading ops — algo settings/limits, yield profiles", confidence: low}
   - {name: "Mohamad Richard", role: "client — Compass/Echo user requests", confidence: low}
   - {name: "Neil Whitehead", role: "client data/tech — backtesting, MySQL/Pulse queries (older lead)", confidence: low}
-last_catchup: 2026-12-28T08:13:50Z
+last_catchup: 2026-12-29T08:14:23Z
 status: active
 ---
 
 ## Now
-2026-12-28: Surya (Slava) wants a simulated XAUUSD yield profile for a fill-at-TOB rule on orders <=5 lots, urgent; Isaac Dann on it.
+2026-12-28: Surya (Slava) had Isaac Dann simulate XAUUSD yield under a fill-at-TOB rule (about $107/M down to $82/M) and then A-book vs B-book shared-book scenarios ($106/M separate book, $161-179/M shared); last Mahi reply 2026-12-28, no decision visible. Garry asked 2026-12-28 for Mahi-to-TT logs on a 12-14 UBS Algo POV order that expired; Isaac posted them.
 2026-12-25: algo orders cancelled again at the 12-24 early close (RCM-X end-time reject); client taking it to TT. 2026-12-22: Surya may need an extra FIX trade session (TT Algo Straits vs UBS flow), cost check pending. Open from 2026-12-14: NQ algo credit-limit reject loop on TT/OneZero, BOLT 3h duration, Compass 27.1 verification, NYC hazelcastNode OOM at Sunday restarts (heap to 2048 MB). Aurora (CME Chicago) Compass proposal looks good to Graeme; awaiting hosting-venue feedback.
 Open with client: revert algo cutoff to prior setting, CME early-close handling, replica-DB move, unexplained "Valutrades" LP on FEED1, Compass/Echo access requests. Moved to Indonesia entity PT Surya Anugrah Mulya (2026-11-01).
 Active broker client (LDN + NYC, Beeks-hosted): algo routing via TT and QB through OneZero; bridge quote stalled since 2026-10-12.
 
 ## Streams
 
-### xau-tob-sim — Client asks for simulated yield on XAUUSD top-of-book fill rule
+### ab-book-queries — A/B book classification requests from overnight team
+status: open · since: 2026-07-08 · last: 2026-12-29
+State: Recurring: the client overnight desk posts "please advise Ac <id>" and a Mahi analyst replies A or B book with a chart, usually within minutes (latest 2026-12-29: Daria Horton answered A book for account 92047256 in 13 min; 2026-12-17: Nathan Burch told the overnight desk account 86513793 is A-Book (toxic, profitable) in 15 min; 2026-12-03: Graeme asked about 7 SAM-prefixed accounts, Rory King answered all look A book and interconnected in about 13 min; 2026-11-25 one account was B book). Calls are not stored for programmatic pull (Shyam Hari, 2026-11-26). Andri asked how to read the chart; not yet told where to view it.
+Next: Mahi tells Andri where the yield profile can be viewed (Echo/Compass).
+Refs: https://mahifx.slack.com/archives/CSLM3Q8AD/p1783493649978839 https://mahifx.slack.com/archives/CSLM3Q8AD/p1795784838828099 https://mahifx.slack.com/archives/CSLM3Q8AD/p1797535947418699 https://mahifx.slack.com/archives/CSLM3Q8AD/p1798526673168669
+
+
+### xau-tob-sim — Client simulating XAUUSD yield under TOB-fill and shared-book rules
 status: open · since: 2026-12-28 · last: 2026-12-28
-State: 2026-12-28 Slava (Surya) asked for a simulated yield profile on historical trades (file of 2026-12-24 Hub trades attached) for a rule filling XAUUSD orders up to 5 lots entirely at top-of-book price; larger orders unchanged. Isaac Dann said Mahi will simulate; Slava asked for results within the hour.
-Next: Isaac Dann / Mahi run the simulation and report back (client wants it within about an hour of 08:09 UTC).
-Refs: https://mahifx.slack.com/archives/CSLM3Q8AD/p1798441791052099 https://mahifx.slack.com/archives/CSLM3Q8AD/p1798444475214039
+State: 2026-12-28 Slava (Surya) asked for simulated yield on historical trades for a rule filling XAUUSD orders up to 5 lots at top-of-book. Isaac Dann: TOB rule cuts yield from about $107/M to $82/M (about $45k over 8-23 Dec); on all trades $104/M actual, $80/M TOB rule, $106/M swept at VWAP. Slava then asked for every order swept across 5 layers ($456/M, which Slava called too extreme), then for a trader moved fully to A-book, where other clients deplete the same book. Isaac pointed out this is liquidity reduction, achievable on the B-book in Compass, and reran: $106/M separate book per order (as now), about $161/M shared with current A-book clients, about $179/M shared with all clients, assuming 100 ms refill. Slava thanked him 2026-12-29; no decision on any rule yet.
+Next: Slava decides which rule (TOB fill, liquidity reduction, A-book switch) to pursue; Mahi tests a specific refresh rate if asked.
+Refs: https://mahifx.slack.com/archives/CSLM3Q8AD/p1798441791052099 https://mahifx.slack.com/archives/CSLM3Q8AD/p1798457852255809
 
 
 ### algo-close-cutoff — Algo orders to TT expire before NY close; 1-minute cutoff being reverted
-status: open · since: 2026-11-23 · last: 2026-12-25
-State: Recurred 2026-12-24/25 (Christmas Eve early close): Surya overnight asked why trades (also NQ, Oil) were cancelled; William Denny said TT cancelled them. Garry asked for Mahi-to-TT logs on a GC Feb27 POV order rejected "EXT GW: RCM-X: end time must be before market close"; Nathan Burch posted them 2026-12-25 and Garry will take it to TT. 2026-12-10: Garry asked Liam to revert the cutoff to its previous setting (TT confirmed 1 minute before close is not possible); ScalePOV orders had been rejected 11-20 and 11-24 at a 2-minute cutoff, then 1 minute set via CHG-2611-WYCS (5 checks pending).
-Next: Client raises the 2026-12-24 cancel with TT; Liam reverts the algo cutoff (CHG-2611-WYCS) to the previous setting and confirms to Garry; Liam still owes the CHG-2611-WYCS verification.
-Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1795423437925179 https://mahifx.slack.com/archives/CSLM3Q8AD/p1798135159679379 https://mahifx.slack.com/archives/C09HN93T0G2/p1798166477883149
+status: open · since: 2026-11-23 · last: 2026-12-28
+State: 2026-12-28 Garry asked for Mahi-to-TT logs on a 12-14 GC Feb27 UBS Algo POV order (6 lots, 3 filled) that ended "RCM-X: order expired"; Isaac Dann posted the Mahi-TT FIX logs the same day. Recurred 2026-12-24/25 (Christmas Eve early close): Surya overnight asked why trades (also NQ, Oil) were cancelled; William Denny said TT cancelled them. Garry asked for Mahi-to-TT logs on a GC Feb27 POV order rejected "EXT GW: RCM-X: end time must be before market close"; Nathan Burch posted them 2026-12-25 and Garry will take it to TT. 2026-12-10: Garry asked Liam to revert the cutoff to its previous setting (TT confirmed 1 minute before close is not possible); ScalePOV orders had been rejected 11-20 and 11-24 at a 2-minute cutoff, then 1 minute set via CHG-2611-WYCS (5 checks pending).
+Next: Client takes the logs to TT and raises the 2026-12-24 cancel; Liam reverts the algo cutoff (CHG-2611-WYCS) to the previous setting and confirms to Garry; Liam still owes the CHG-2611-WYCS verification.
+Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1795423437925179 https://mahifx.slack.com/archives/CSLM3Q8AD/p1798135159679379 https://mahifx.slack.com/archives/C09HN93T0G2/p1798457586029139
 
 
 ### surya-trade-session — Client may need an extra FIX trade session from Surya hub
@@ -48,13 +55,6 @@ status: open · since: 2026-12-22 · last: 2026-12-23
 State: On 2026-12-22 Slava (Surya) said an extra trade session from the Surya hub to Mahi may be needed (not confirmed) and asked about cost; it separates TT Algo Straits flow from UBS and can use the existing pricing sessions. Internally (2026-12-23) Daria Horton judged it another TT passthrough gateway, free under the one addendum; Liam Cordelle agreed ("I'd probably just do it", might help the CME deal). Andrew Morgan noted Slava is chasing as if it were a done deal.
 Next: Daria tells the client tomorrow (2026-12-24) it is free, if no internal objections.
 Refs: https://mahifx.slack.com/archives/CSLM3Q8AD/p1797915379269849 https://mahifx.slack.com/archives/CP7A1F8BT/p1797996747777569
-
-
-### ab-book-queries — A/B book classification requests from overnight team
-status: open · since: 2026-07-08 · last: 2026-12-17
-State: Recurring: the client overnight desk posts "please advise Ac <id>" and a Mahi analyst replies A or B book with a chart, usually within minutes (latest 2026-12-17: Nathan Burch told the overnight desk account 86513793 is A-Book (toxic, profitable) in 15 min; 2026-12-03: Graeme asked about 7 SAM-prefixed accounts, Rory King answered all look A book and interconnected in about 13 min; 2026-11-25 one account was B book). Calls are not stored for programmatic pull (Shyam Hari, 2026-11-26). Andri asked how to read the chart; not yet told where to view it.
-Next: Mahi tells Andri where the yield profile can be viewed (Echo/Compass).
-Refs: https://mahifx.slack.com/archives/CSLM3Q8AD/p1783493649978839 https://mahifx.slack.com/archives/CSLM3Q8AD/p1795784838828099 https://mahifx.slack.com/archives/CSLM3Q8AD/p1797535947418699 https://mahifx.slack.com/archives/CSLM3Q8AD/p1797536891290269
 
 
 ### aurora-colo-quote — Client asks for Compass in CME Aurora Chicago colocation
@@ -229,24 +229,6 @@ State: No activity since 2026-10-27; assumed resolved.
 Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1793071670570599 https://mahifx.slack.com/archives/C09HN93T0G2/p1793072932042059
 
 
-### ptr-tls-disconnect — OneZero PTR session rejected Compass TLS after weekend upgrade
-status: closed · since: 2026-12-14 · last: 2026-12-14 · closed: 2026-12-14
-State: Garry reported 2026-12-14 that the Post Trade reporter adapter to OneZero (VT hub) was disconnected (OneZero stunnel: unsupported protocol, from the 2026-12-13 restart). Daria Horton traced it to the weekend upgrade making Compass offer TLSv1.2; Daria updated Mahi's side (TLSv1) and the session logged on; fix persists.
-Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1797221174600519 https://mahifx.slack.com/archives/C09HN93T0G2/p1797226215363329
-
-
-### beeks-portal-leftovers — Client's Beeks portal still lists servers Mahi may have retired
-status: closed · since: 2026-12-11 · last: 2026-12-11 · closed: 2026-12-14
-State: Neil Whitehead asked 2026-12-11 whether leftover Beeks portal items are in Mahi's management; Liam Cordelle replied they have been moved into Mahi's portal.
-Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1796972144807429 https://mahifx.slack.com/archives/C09HN93T0G2/p1796996540582929
-
-
-### compass-26-4-upgrade — Compass 26.4 release staged for weekend of 2026-12-05
-status: closed · since: 2026-12-04 · last: 2026-12-04 · closed: 2026-12-14
-State: merged into compass-27-1-upgrade. 26.4 went live at the 2026-12-06 restart with no client issue seen beyond nyc-hazelcast-oom.
-Refs: https://mahifx.slack.com/archives/C0C1UHPLZPF/p1796400219100659 https://mahifx.slack.com/archives/CSLM3Q8AD/p1796400659714559
-
-
 ### oz-backup-whitelist — Whitelist OneZero hub backup IPs
 status: closed · since: 2026-10-22 · last: 2026-10-23 · closed: 2026-12-23
 State: Brandon asked to whitelist the OneZero NY backup IPs towards Mahi maker adapters (traced 2026-10-23); Maten Rehimi asked clarifying questions. Not whitelisted; no activity since 2026-10-23; closed as assumed resolved/abandoned.
@@ -264,23 +246,6 @@ status: closed · since: 2026-10-22 · last: 2026-10-22 · closed: 2026-12-22
 State: Isaac Dann pointed Andri Zamroni to the configure channel / Liquidity Reduction menu on ICDX_MINI; no client reply since 2026-10-22; assumed resolved.
 Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1792651200738679 https://mahifx.slack.com/archives/C09HN93T0G2/p1792658285372589
 
-
-### stonex-surya-tt — New StoneX/Surya TT connection via OneZero
-status: closed · since: 2026-09-15 · last: 2026-10-13 · closed: 2026-12-14
-State: StoneX/Surya TT connection built and logged on 2026-10-09; the 2026-10-13 test trade was rejected (no connection_id for BankAlgo) and the client was to check with TT. No activity since 2026-10-13; assumed resolved or folded into later TT threads (stonex-child-execs).
-Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1789466674694669 https://mahifx.slack.com/archives/C09HN93T0G2/p1791889319503849
-
-
-### algo-order-limits — Max order size limits on TT sessions
-status: closed · since: 2026-10-08 · last: 2026-10-12 · closed: 2026-12-14
-State: UAT limits removed 2026-10-12; no activity since; assumed resolved.
-Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1791450035281399 https://mahifx.slack.com/archives/C09HN93T0G2/p1791802948207999
-
-
-### bridge-commercial — Bridge to production: pricing and scope
-status: closed · since: 2026-08-03 · last: 2026-10-12 · closed: 2026-12-14
-State: Bridge-to-production quote (up to $5k/month) relayed 2026-10-12; client targeted a 1 Jan launch with sign-off by mid-Nov. No sign-off or reply seen since 2026-10-12; assumed stalled, reopen if the client revives it.
-Refs: https://mahifx.slack.com/archives/CP7A1F8BT/p1785744760869439 https://mahifx.slack.com/archives/CP7A1F8BT/p1791798007442899
 
 ## Arc
 - 2026-05-21 — Both SOWs signed: Scale POV and Quantitative Brokers (QB)
