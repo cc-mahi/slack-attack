@@ -21,12 +21,12 @@ contacts:
   - {name: "Kyriakos Hatzikyriakos", role: "IC; requested toxic account list and Compass/Echo access; on 24 Nov asked for monthly BTCUSD skew PnL Jan-Oct to brief IC management", confidence: low}
   - {name: "Vasilis", role: "IC; sat between Pavlos and Angus on commercial sign-off; left IC 2026-11-19 (per LinkedIn) to join Oanda and FTMO Group as CRO; surname not seen", confidence: low}
   - {name: "Joanna Theophanous", role: "IC ops/client-side contact", confidence: low}
-last_catchup: 2026-12-28T08:13:49Z
+last_catchup: 2026-12-29T08:13:53Z
 status: active
 ---
 
 ## Now
-Christmas skew cut built 24 Dec (import unconfirmed); ADAUSD/DOTUSD availability fell after a 24 Dec edit (cause unproven).
+Christmas skew cut built 24 Dec (import unconfirmed); ADAUSD/DOTUSD availability fell after a 24 Dec edit (cause unproven); DOTUSD price variation also up after Isaac's 28 Dec edit.
 IC's crypto (XBTUSD) B-book is Mahi's live product; renegotiation is tense (contract to 27 May, downgrade refused 9 Nov, Angus silent, Vasilis left IC 19 Nov), so every reply carries value-add. On 24 Nov Kyriakos asked for monthly BTC skew PnL Jan-Oct for IC management; Will sent a value-add page and Kyriakos called it very helpful.
 On 2 Dec Kyriakos asked for a monthly one-pager; November ($3.77M, $74.02/M, PSM held back) went to the shared channel. The Pepperstone-style XBTUSD skew retune went live on IC NYC 3 Dec (replay +40%); 1h and 6h reads are well ahead, verdict at day 7. Plan: admit the April skew-ceiling cut and step it back up with replays. Isaac Dann is primary quant lead.
 Also: ap-east-1 hazelcastNode heap (512 MB) crashed at the 4 Dec EOD restart, fix unscheduled. Open: weekend BTCUSD cancels RCA (skew hit -$110.9K), the 23 Nov cancel flurry (APN price drop), CNH secondary-hub restart unconfirmed, Toa retirement WAN cutover unconfirmed.
@@ -34,10 +34,10 @@ Also: ap-east-1 hazelcastNode heap (512 MB) crashed at the 4 Dec EOD restart, fi
 ## Streams
 
 ### xmas-skew-reduction — Christmas skew cut on IC crypto NYC and its availability side effect
-status: open · since: 2026-12-24 · last: 2026-12-25
-State: On 24 Dec Rory built a Christmas skew reduction for IC crypto: ETH and 11 other coins' spread-based skew cut from up to 0.3 to 0.1 and no price-move reaction; BTC price-move weights cut to an eighth (0.8 to 0.1 on the 250ms move) with max skew $20 to $5 (ETH $10 to $1); minimum pip skew cut to a tenth and news/volatility extra skew off; gold, silver and FX unchanged. It takes effect on pricer restart; Rory's message says built, not imported. The change-verification routine then flagged a 15:16Z 24 Dec `pricing.adjustmentSignalParameters` edit (not stated to be this one) after which published-price availability fell on ADAUSD (1h 72.9% to 44.5%) and DOTUSD (1h 99.6% to 96.8%); with no control instrument and Christmas Eve conditions the edit is not shown to be the cause. The 25 Dec recheck (24h after vs before, covering Christmas Day) still shows lower availability (ADAUSD 84.7% to 76.4%, DOTUSD 98.1% to 96.0%) and higher price variation on NYC (BCHUSD, DOGUSD, SOLUSD) and ap-east-1 (XBTUSD $12.36 to $18.09/M, XETUSD $13.81 to $18.93/M); still no unchanged control, so cause unproven.
-Next: Rory to decide on the availability flag and confirm whether the skew import was applied; this undoes part of the xbtusd-skew-retune step-up, so revisit after the holidays.
-Refs: https://mahifx.slack.com/archives/C07TZ00FK1Q/p1798113216260819 https://mahifx.slack.com/archives/C07TZ00FK1Q/p1798217537056709
+status: open · since: 2026-12-24 · last: 2026-12-28
+State: On 24 Dec Rory built a Christmas skew reduction for IC crypto: ETH and 11 other coins' spread-based skew cut from up to 0.3 to 0.1 and no price-move reaction; BTC price-move weights cut to an eighth (0.8 to 0.1 on the 250ms move) with max skew $20 to $5 (ETH $10 to $1); minimum pip skew cut to a tenth and news/volatility extra skew off; gold, silver and FX unchanged. It takes effect on pricer restart; Rory's message says built, not imported. The change-verification routine then flagged a 15:16Z 24 Dec `pricing.adjustmentSignalParameters` edit (not stated to be this one) after which published-price availability fell on ADAUSD (1h 72.9% to 44.5%) and DOTUSD (1h 99.6% to 96.8%); with no control instrument and Christmas Eve conditions the edit is not shown to be the cause. The 25 Dec recheck (24h after vs before, covering Christmas Day) still shows lower availability (ADAUSD 84.7% to 76.4%, DOTUSD 98.1% to 96.0%) and higher price variation on NYC (BCHUSD, DOGUSD, SOLUSD) and ap-east-1 (XBTUSD $12.36 to $18.09/M, XETUSD $13.81 to $18.93/M); still no unchanged control, so cause unproven. A further 16:27Z 28 Dec `pricing.adjustmentSignalParameters` edit by Isaac Dann drew a skew-watch flag: DOTUSD price variation up (1h $6.28/M to $8.59/M, 6h $8.45/M to $12.11/M), again with no control and not shown to be a fault; the call is Isaac's.
+Next: Isaac to review the DOTUSD flag; Rory to decide on the availability flag and confirm whether the skew import was applied; this undoes part of the xbtusd-skew-retune step-up, so revisit after the holidays.
+Refs: https://mahifx.slack.com/archives/C07TZ00FK1Q/p1798113216260819 https://mahifx.slack.com/archives/C07TZ00FK1Q/p1798498197307509
 
 
 ### rate-limit-abuse-8176915 — Recurring order-rate-limit bursts from IC crypto cpty 8176915 (XBTUSD, B book)
@@ -182,11 +182,6 @@ status: closed · since: 2026-07-13 · last: 2026-10-15 · closed: 2026-12-15
 State: No activity since 2026-10-15; assumed resolved. XAU 24/7 (PAXG) stays Beta-only and crypto-only pitch; open levers tracked in commercial-renegotiation.
 Refs: https://mahifx.slack.com/archives/C07TZ00FK1Q/p1783938383718259 https://mahifx.slack.com/archives/C07TZ00FK1Q/p1792072276976639
 
-
-### xbtusd-pricing-psm — XBTUSD pricing model, TOA lag, PSM in Beta
-status: closed · since: 2026-08-19 · last: 2026-10-09 · closed: 2026-12-14
-State: Aug stale-price pickoff fixed on 27 Aug (higher last look, signal widening, WM/LP1 on TOA basis); PSM live on Beta from 2026-10-09. Continues in hero-moments-value-add and xbtusd-skew-retune.
-Refs: https://mahifx.slack.com/archives/C07TZ00FK1Q/p1787651304260879 https://mahifx.slack.com/archives/C07TZ00FK1Q/p1791562343910779
 
 ## Arc
 - 2026-05-11 — Crypto full licence contract confirmed signed, 12-month term
