@@ -21,16 +21,22 @@ contacts:
   - {name: "Keshav Woottum", role: "ops — yield simulations, reporting", confidence: low}
   - {name: "George Moore", role: "ops — LP test-trade liaison, sim data", confidence: low}
   - {name: "Justin", role: "Exinity exec — CFD licence / commercial", confidence: low}
-last_catchup: 2026-12-28T08:14:00Z
+last_catchup: 2026-12-29T08:12:30Z
 status: active
 ---
 
 ## Now
 Exinity gave notice on their contract (12-21, after the year-review call with CEO Chafic Badr): a move to in-house technology, declined offers on strategic autonomy; Chafic open to a slimmed-down engagement. It is a year's notice (Bonnie, 12-23), so Mahi has time to change minds; scope and end date unconfirmed.
-A-book gold break (1,128 oz, ~$4.1m, -$250k since 1 Nov) still awaits Exinity's fix; manual trades outside Compass or on the A tree remain open. WAGYU NDXUSD own-price fills await an "intended" reply. Skew sizes are being cut temporarily over Christmas (12-24).
+A-book gold break (1,128 oz, ~$4.1m, -$250k since 1 Nov) still awaits Exinity's fix; manual trades outside Compass or on the A tree remain open. WAGYU NDXUSD own-price fills (re-flagged 12-28, 93 fills) await an "intended" reply. Skew sizes are being cut temporarily over Christmas (12-24).
 12-19 reboot dropped fixOrders2 and two Insti processes again (admin-1 hazelcast); CHG-2612-MM20 outcome unseen. XBT/ROUTE28, inventory-breach alerts, Centroid FOK still open.
 
 ## Streams
+
+### wagyu-ndx-fill-price — NDXUSD on WAGYU shown pool price, filled on own price
+status: open · since: 2026-12-21 · last: 2026-12-28
+State: Internal. The change-verification routine reports EXINITY_CONNECT_WAGYU is shown the LDN LP pool price for NDXUSD but fills on CLIENT_PRICE_LDN. 12-21: 44 fills, $1.4/M worse for the client than shown (client experience). Re-flagged 12-28 in #internal-exinity: 93 fills in 24h, $1.8/M worse; 13 other index instruments set the same way, untraded. No edit seen, so possibly always so. Nothing changed; no human reply to either post; routine stops if someone replies "intended" with the reason.
+Next: Kate to say whether intended or fix the price setting.
+Refs: https://mahifx.slack.com/archives/C040V9LNKT5/p1797864412067509 https://mahifx.slack.com/archives/C040V9LNKT5/p1798486721840489
 
 ### xmas-skew-reduction — Temporary skew-size cut over Christmas close
 status: open · since: 2026-12-24 · last: 2026-12-25
@@ -61,12 +67,6 @@ status: open · since: 2026-09-21 · last: 2026-12-23
 State: 12-23 GBPCHF cancels for one counterparty: the channel went indicative on EXINITY_PROECN_ARU when spread passed the wide-spread suppression limit (~54 pips) over rollover. 12-09: after the UBS freeze, Rory bounced pricer1/2 and removed UBS from referencePrice and BMSL at Daniel's request; UBS's EURUSD quote froze 17:24-17:33Z and UBS cancelled all orders (hedger filled on Jane Street). 11-18: API_111000021 XAU cancels are limit IoC 950oz buys at top-of-book with ~100oz available, so LIQUIDITY_VIOLATION while same-size market orders fill.
 Next: Christian to say what he needs from the FIX logs; Exinity to check its bridge retry behaviour.
 Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1790857668546679 https://mahifx.slack.com/archives/C0456LSHQQK/p1794981508143979 https://mahifx.slack.com/archives/C040V9LNKT5/p1796822264958689 https://mahifx.slack.com/archives/C0456LSHQQK/p1798067638498089
-
-### wagyu-ndx-fill-price — NDXUSD on WAGYU shown pool price, filled on own price
-status: open · since: 2026-12-21 · last: 2026-12-21
-State: Internal. The change-verification routine reports EXINITY_CONNECT_WAGYU is shown the LDN LP pool price for NDXUSD but all 44 NDXUSD fills (05:51-12:18Z, 12-21) filled on CLIENT_PRICE_LDN, $1.4/M worse for the client than shown (client experience); 13 more index instruments are set the same way and untraded. No edit seen, so possibly always so. Nothing changed; routine stops if someone replies "intended" with the reason in its #internal-trading-operations thread.
-Next: Kate to say whether intended or fix the price setting.
-Refs: https://mahifx.slack.com/archives/C040V9LNKT5/p1797864412067509 https://mahifx.slack.com/archives/C0A2K4TH090/p1797864400052269
 
 ### manual-trades-bookings — Exinity manual trades breaking books or bypassing Compass
 status: open · since: 2026-12-17 · last: 2026-12-21
@@ -146,12 +146,6 @@ State: On 2026-11-27 Christian asked how to close a false EURNOK position in B_I
 Next: Mahi (Isaac) to investigate the USDNOK position in A_INSTI_HOUSE and advise or adjust.
 Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1795787366203189 https://mahifx.slack.com/archives/C0456LSHQQK/p1796059788034529
 
-### bbook-weekend-pnl — False -1.7M B-book PnL at Sunday watching
-status: open · since: 2026-11-01 · last: 2026-11-26
-State: On 2026-11-26 ~22:31Z Mukhammad asked Mahi to check PnL spikes across books after the market open and whether off-market quotes were used for revals again; Shyam confirmed that was the cause (no fix or follow-up seen). On 2026-11-01 Mukhammad queried a -1.7M B-book PnL rebased from Friday close; Shyam: not a real loss, it reverted at the metals open, and Mahi is looking into weekend marking prices.
-Next: Mahi (Shyam) to report what weekend marking price caused the false -1.7M, and to say how the recurring off-market reval quotes will be prevented.
-Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1793571776435089 https://mahifx.slack.com/archives/C0456LSHQQK/p1793575936910949 https://mahifx.slack.com/archives/C0456LSHQQK/p1795732290766269
-
 ### lp-client-tags-448 — LPs want client tags in tag 448 (party ID)
 status: watching · since: 2026-11-26 · last: 2026-11-26
 State: On 2026-11-26 George said some Exinity LPs want client tags enabled (tag 448 when tag 452 = 11), which Reactive says Mahi controls. William replied that Mahi's config already sets 452 to 11 on new orders and passes 448 PartyID as Exinity, asked which value Exinity wants (the counterparty tag?) and is checking whether the connector can pass it, possibly needing a software change.
@@ -187,6 +181,11 @@ status: watching · since: 2026-09-01 · last: 2026-11-06
 State: [watching: no activity since 2026-11-06; USDTHB recheck and Wedbush-in-MWMS backtest unconfirmed] On 2026-11-06 ~20:35Z Christian reported USDTHB not ticking for almost 10 min with poor pricing; Cameron Hughes added USDTHB to the referencePriceMarketSelectors override and asked Christian to recheck, no reply seen. Wedbush-in-MWMS backtest pending.
 Next: Christian to confirm USDTHB now ticks; Exinity to say whether spikiness persists or send a timestamp; Wedbush-in-MWMS backtest result unconfirmed.
 Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1788299416706969 https://mahifx.slack.com/archives/C0456LSHQQK/p1793997336044029
+
+### bbook-weekend-pnl — False -1.7M B-book PnL at Sunday watching
+status: closed · since: 2026-11-01 · last: 2026-11-26 · closed: 2026-12-29
+State: Closed: no activity since 2026-11-26; assumed resolved. On 2026-11-26 ~22:31Z Mukhammad asked Mahi to check PnL spikes across books after the market open and whether off-market quotes were used for revals again; Shyam confirmed that was the cause (no fix or follow-up seen). On 2026-11-01 Mukhammad queried a -1.7M B-book PnL rebased from Friday close; Shyam: not a real loss, it reverted at the metals open, and Mahi is looking into weekend marking prices.
+Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1793571776435089 https://mahifx.slack.com/archives/C0456LSHQQK/p1793575936910949 https://mahifx.slack.com/archives/C0456LSHQQK/p1795732290766269
 
 ### chf-pairs-indicative — GBPCHF/CHFJPY unpriced at Sunday open (wide-spread suppression)
 status: closed · since: 2026-12-27 · last: 2026-12-27 · closed: 2026-12-28
