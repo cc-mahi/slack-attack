@@ -19,14 +19,14 @@ contacts:
   - {name: "Andreas Kleanthous / Mohamad Malkani / Rafik Mansour", role: "ops: futures notices", confidence: low}
   - {name: "Omar Maatouk", role: "ops: pricing / hedging config, LP NOP", confidence: low}
   - {name: "Ali Wehbe / Ahmad Hashem", role: "ops: energy futures specs, reject reports", confidence: low}
-last_catchup: 2026-12-28T08:14:00Z
+last_catchup: 2026-12-29T08:12:30Z
 status: active
 ---
 ## Now
 Migrating everything onto Mahi in stages; Nikos drives, escalates fast. Beeks ARP fault recurred Sat 12-19 (~35 min down); Liam chasing Beeks for a permanent fix. Daily 22:00-22:05 UTC FX hedge break added; VIX/Russell test hedging. Jump NOP raised to 30M after the 12-21 JPXJPY position.
-12-22 Amana moved the rest of the FX (position import under way) and wants a Crypto-specific LR; 12-23 Hadeel awaiting confirmation that new futures symbols are live; 12-27 BrentOil7J subscribed ahead of its 12-28 start. 12-28 Hadeel asked in #mahi-amana "can we proceed with this change" (unspecified; no reply yet).
+12-22 Amana moved the rest of the FX (position import under way) and wants a Crypto-specific LR; 12-23 Hadeel awaiting confirmation that new futures symbols are live; 12-27 BrentOil7J subscribed ahead of its 12-28 start. 12-28 HSI/MIB HP exposure moved to the B book and confirmed by Hadeel.
 12-23 the 23:00 UTC silver-reopen spike was traced to LP 11 settings and reverted; 12-24 skew params reverted to 24-Dec values after skew-watch flags (whole-book spread p50 $76/M to $227/M).
-Open: Beeks fix, NOP-utilisation alert, swapfree gold hedge cost, LR on 39001415, HSI/IT40 move to B book (wait for open), November value-add report overdue.
+Open: Beeks fix, NOP-utilisation alert, swapfree gold hedge cost, LR on 39001415, November value-add report overdue.
 
 ## Streams
 
@@ -35,12 +35,6 @@ status: open · since: 2026-12-23 · last: 2026-12-23
 State: 12-23 Princess asked why sell orders were rejected though TOB was hit (order 81506998); Hadeel noted a gap in the chart. Rory: a recent settings change (LP 11, confirmed by a with/without-LP-11 backtest of the 23:00 UTC open) spiked silver for about a second, so the visible bid was above the fillable level and sell limits were cancelled. Settings being reverted; silver normal since shortly after the reopen. Rory still looking at how the ticks Princess sent were observed.
 Next: Rory to finish the tick-source check and confirm the revert is complete.
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1798022474872689 https://mahifx.slack.com/archives/C08SYSMP0EB/p1798031315246059
-
-### hsi-mib-bbook-move — HSI HP and IT40/MIBEUR HP exposure to B book
-status: open · since: 2026-12-24 · last: 2026-12-24
-State: 12-24 Hadeel asked to move HSI HP (-5.402) and IT40/MIBEUR HP (-0.5218) exposure to the B book and have the algo unhedge at CMC and Jump. Rory: no Jump price for HSI or CMC price for MIB so no hedging is happening; markets closed, so agreed with Hadeel to wait for the open and apply the adjustments with live monitoring.
-Next: Rory/William to apply the moves and unhedge once HSI and MIB reopen.
-Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1798110979870119 https://mahifx.slack.com/archives/C08SYSMP0EB/p1798113513878229
 
 ### lr-asset-class — Asset-class-specific global LR (Crypto, maybe Indices)
 status: open · since: 2026-12-22 · last: 2026-12-22
@@ -214,6 +208,11 @@ State: no activity since 11-23; downgraded to watching. 11-21 ~12:00Z CFD/crypto
 Next: Nikos to ask Centroid for dedicated AWS connectivity; Engineering to make gateways self-recover; Liam on in-band rollout; Amana on reboot time.
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1795277723540489 https://mahifx.slack.com/archives/C08T42TMKU3/p1795430924104739
 
+### hsi-mib-bbook-move — HSI HP and IT40/MIBEUR HP exposure to B book
+status: closed · since: 2026-12-24 · last: 2026-12-28 · closed: 2026-12-29
+State: 12-28 08:30Z Isaac moved HSI HP (-5.402) and MIB HP (-0.5218) to the B book and closed the Jump and CMC hedges. Hadeel still saw Jump; Isaac: the B book indices hedger bought 5.95 HSI at Jump to cover the moved position. Hadeel then found the trades ("got them, thanks"). Done.
+Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1798110979870119 https://mahifx.slack.com/archives/C08SYSMP0EB/p1798446639868209
+
 ### compass-ui-rollout — New Compass UI rollout (advanced mode, Trade & Price Monitor)
 status: closed · since: 2026-12-15 · last: 2026-12-16 · closed: 2026-12-22
 State: Trade & Price Monitor found under Operations (advanced mode); resolved.
@@ -239,16 +238,6 @@ status: closed · since: 2026-12-11 · last: 2026-12-13 · closed: 2026-12-21
 State: 26.4 live at the 12-12 reboot; echoFirehoseTx1 Java 25 start failure fixed 12-13; NOC checks passed. Done.
 Refs: https://mahifx.slack.com/archives/C08T42TMKU3/p1796989118771879 https://mahifx.slack.com/archives/C08T42TMKU3/p1797197823069259
 
-### crude-futures-pricing — Crude oil futures price missing from CMC, switch to IG
-status: closed · since: 2026-12-02 · last: 2026-12-04 · closed: 2026-12-14
-State: Quiet since 12-04; assumed resolved.
-Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1796379483435759
-
-### delay-rule-client — Removing a lone client from the 500 ms delay rule
-status: closed · since: 2026-11-24 · last: 2026-11-24 · closed: 2026-12-14
-State: No activity since 11-24; Nikos moved the client to another profile, so the rule question is moot.
-Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1795507614464439
-
 ### last-look-tuning — Last look and TP slippage
 status: closed · since: 2026-08-20 · last: 2026-11-20 · closed: 2026-12-21
 State: no activity since 2026-11-20; assumed resolved. Last known: 11-20 Nikos wanted last look cut from 50ms to 25ms, then 10-15ms.
@@ -258,26 +247,6 @@ Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1787200767810479 https://ma
 status: closed · since: 2026-08-17 · last: 2026-11-18 · closed: 2026-12-21
 State: no activity since 2026-11-18; assumed resolved. Last known: SI PnL blanks fixed (MahiMain#1203, 10-29); 11-18 SI net PnL stuck on a new oil contract, riskReportingCore1 bounced.
 Refs: https://mahifx.slack.com/archives/C08T42TMKU3/p1786981181951769 https://mahifx.slack.com/archives/C08T42TMKU3/p1795014015075649
-
-### fx-hedge-pool-nop — FX exotic hedging pool, NOP and hedger stalls
-status: closed · since: 2026-11-10 · last: 2026-11-13 · closed: 2026-12-14
-State: Quiet since 11-13; assumed resolved.
-Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1794546126185519
-
-### spread-widening-check — Is the illiquid-hours spread widening still enabled?
-status: closed · since: 2026-11-11 · last: 2026-11-11 · closed: 2026-12-14
-State: Quiet since 11-11; assumed resolved.
-Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1794384343189959
-
-### xpt-xpd-exposure — XPT/XPD A-book exposure stuck (hedger blocked)
-status: closed · since: 2026-11-11 · last: 2026-11-11 · closed: 2026-12-14
-State: Quiet since 11-11; assumed resolved.
-Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1794400320702809
-
-### dashboard-releases — Dashboard deploys and fixes
-status: closed · since: 2026-08-26 · last: 2026-11-08 · closed: 2026-12-14
-State: No activity since 11-08; weekly dashboard-only releases, NOC checks clean.
-Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1794175624367319
 
 ### crypto-rollout — Crypto go-live and hedging
 status: closed · since: 2026-08-17 · last: 2026-11-04 · closed: 2026-12-21
