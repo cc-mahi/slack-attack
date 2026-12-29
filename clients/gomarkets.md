@@ -19,7 +19,7 @@ contacts:
   - {name: "Orpheas Paphitis", role: "client — acknowledged channel/book changes 2026-08", confidence: low}
   - {name: "Regina", role: "client ops — Centroid bridge / FIX session incidents (older context)", confidence: low}
   - {name: "David", role: "client ops — execution-rule / pricing-model questions (older context)", confidence: low}
-last_catchup: 2026-12-28T08:12:28Z
+last_catchup: 2026-12-29T08:13:37Z
 status: active
 ---
 
@@ -95,8 +95,8 @@ Next: Shyam to remove _HOLDING markets from visibility (not yet confirmed done);
 Refs: https://mahifx.slack.com/archives/C09J1DP2QQH/p1788907409824289 https://mahifx.slack.com/archives/C09J1DP2QQH/p1793640007212149 https://mahifx.slack.com/archives/C09J1DP2QQH/p1795719539704819 https://mahifx.slack.com/archives/C09J1DP2QQH/p1796248978053589
 
 ### counterparty-blacklist — Blacklist / exclude counterparties on hedge cancels and rejections
-status: open · since: 2026-10-12 · last: 2026-11-26
-State: Erik asked on 2026-10-12 for account 81259604 to be excluded from iSAM hedging (Kate added it to the blacklist) and whether a background script could auto-blacklist counterparties reaching X rejections; no substantive answer seen. Since 2026-10-21 ISPRIME has cancelled hedges of a single counterparty within ~13ms nearly daily (HEDGING_MODEL_H1_NYC alerts); the H1 hedger retries ISPRIME every ~200ms with no fallback LP until the account is blacklisted. On 2026-10-29 Isaac blacklisted tag 95000689 from ISPRIME and told Go (Orpheas will investigate on Go's side; hedging cancels only, client execution unaffected). Isaac asked internally whether to make this a routine or product automation (auto-blacklist after N zero-fill cancels); Shyam favoured automation. On 2026-11-24 Will added account 90800487 to the ISPRIME hedging blacklist; on 2026-11-26 Mac asked if the taglist limit was hit as Go still saw hedge attempts, and Shyam showed the cancels were on IG and 26DEGREES (last ISPRIME attempt 11-24 04:37 UTC) since the blacklist is per-LP; Mac accepted.
+status: watching · since: 2026-10-12 · last: 2026-11-26
+State: Downgraded to watching: no activity since 11-26. Erik asked on 2026-10-12 for account 81259604 to be excluded from iSAM hedging (Kate added it to the blacklist) and whether a background script could auto-blacklist counterparties reaching X rejections; no substantive answer seen. Since 2026-10-21 ISPRIME has cancelled hedges of a single counterparty within ~13ms nearly daily (HEDGING_MODEL_H1_NYC alerts); the H1 hedger retries ISPRIME every ~200ms with no fallback LP until the account is blacklisted. On 2026-10-29 Isaac blacklisted tag 95000689 from ISPRIME and told Go (Orpheas will investigate on Go's side; hedging cancels only, client execution unaffected). Isaac asked internally whether to make this a routine or product automation (auto-blacklist after N zero-fill cancels); Shyam favoured automation. On 2026-11-24 Will added account 90800487 to the ISPRIME hedging blacklist; on 2026-11-26 Mac asked if the taglist limit was hit as Go still saw hedge attempts, and Shyam showed the cancels were on IG and 26DEGREES (last ISPRIME attempt 11-24 04:37 UTC) since the blacklist is per-LP; Mac accepted.
 Next: Mahi to decide routine vs product automation (and answer Erik's auto-blacklist ask); Go to investigate the ISPRIME cancels.
 Refs: https://mahifx.slack.com/archives/C09J1DP2QQH/p1791819586672009 https://mahifx.slack.com/archives/C09J1DP2QQH/p1793266711610419 https://mahifx.slack.com/archives/CNF3WPNSK/p1793267765705429 https://mahifx.slack.com/archives/C09J1DP2QQH/p1795673251845719
 
@@ -137,10 +137,14 @@ Next: Nathan to finish the NZDUSD config review; Mac to decide on any logic chan
 Refs: https://mahifx.slack.com/archives/C09J1DP2QQH/p1794188482158489 https://mahifx.slack.com/archives/C09J1DP2QQH/p1794200213809719
 
 ### lr-benign-flow — Published LR also charged on benign counterparties
-status: watching · since: 2026-10-27 · last: 2026-10-27
-State: Downgraded to watching: no activity since 10-27, internal-only with no client action. Isaac noted that because Go runs published LR, LR also lands on benign flow: the lr-health check on 2026-10-02 flagged 57 benign counterparties charged about $4.6k in total (mostly a few hundred dollars each, largest ~$1.6k). He dismissed the cards as the expected cost of published LR. If Go asks about fills for good clients, a more targeted setup (Infinox approach: penalise toxic flow harder, benign less) could be offered, but it shows up mostly as slippage so needs client sign-off and probably ties into Go's colour-routing work; unclear Go would be interested.
-Next: Nathan to decide whether to raise it with Go; no client action.
+status: closed · since: 2026-10-27 · last: 2026-10-27 · closed: 2026-12-29
+State: Closed: no activity since 10-27, internal-only. Isaac noted published LR also lands on benign flow (57 benign CPs, ~$4.6k on 2026-10-02) and dismissed it as the expected cost; a more targeted setup could be offered if Go asks.
 Refs: https://mahifx.slack.com/archives/CNF3WPNSK/p1793119374681369
+
+### compass-menu-mode — Go users missing Operations tab (new side menu defaults to Basic)
+status: closed · since: 2026-12-28 · last: 2026-12-28 · closed: 2026-12-29
+State: On 2026-12-28 Erik said Andreas H, Alexandros P and Orpheas P had no Operations tab. Isaac explained the new Compass side menu starts in Basic mode (Preferences, Menu mode: Advanced); Orpheas and Andreas confirmed it fixed it.
+Refs: https://mahifx.slack.com/archives/C09J1DP2QQH/p1798460343755359 https://mahifx.slack.com/archives/C09J1DP2QQH/p1798460703533959
 
 ### audcad-adjust-price — Position adjustment of ~20M AUDCAD A->B booked at mismatched prices
 status: closed · since: 2026-12-23 · last: 2026-12-24 · closed: 2026-12-25
