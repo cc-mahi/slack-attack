@@ -14,14 +14,26 @@ contacts:
   - {name: "Kate B", role: "Base Markets - client contact (A book hedger, LMAX/Scope accounts, group codes)", confidence: low}
   - {name: "Aytugan Khafizov", role: "FastMT/Tegis - integration contact (Centroid setup, TEM config)", confidence: low}
   - {name: "Anatoly", role: "Base Markets / Tegis - sign-off contact for TEM switch", confidence: low}
-last_catchup: 2026-12-28T08:12:27Z
+last_catchup: 2026-12-29T08:12:31Z
 status: active
 ---
 
 ## Now
-Tegis (Base's main flow) is paused for algo testing until about January (hybridHedgerC1 off, removed from hiera); it will take only a FIX 4.4 price feed from Mahi and trade via MT5's API. Kate Stagg paused hybridHedger1 on 2026-12-18 to align LP positions before setting maximumMarketPosition config. XPDUSD is indicative with no feed after Starprime removed it; XPTUSD falls back to the continuity pool. The November value-add report is overdue; HBARUSD pricing and the XAGUSD 50oz SCOPE step are in progress.
+On 28 Dec one counterparty's XAUUSD sweeps ($424M) made CLIENTS_NET about $158k with VaR near $1.0M; XAUUSD LP NOP limits were corrected from ounces to USD and Scope's margin cap raised. Tegis (Base's main flow) is paused for algo testing until about January (hybridHedgerC1 off, removed from hiera); it will take only a FIX 4.4 price feed from Mahi and trade via MT5's API. Kate Stagg paused hybridHedger1 on 2026-12-18 to align LP positions before setting maximumMarketPosition config. XPDUSD is indicative with no feed after Starprime removed it; XPTUSD falls back to the continuity pool. The November value-add report is overdue; HBARUSD pricing and the XAGUSD 50oz SCOPE step are in progress.
 
 ## Streams
+
+### xau-sweep-1228 — 28 Dec XAUUSD sweeps: CLIENTS_NET +$158k, VaR spike
+status: open · since: 2026-12-28 · last: 2026-12-28
+State: Daria Horton reported CLIENTS_NET made about $158k on XAUUSD 09:00-21:00 UTC on 28 Dec (normally under $4k). One counterparty, BaseMarkets_200493, traded $424M (94% of client volume; prior best day $80M), paying about $219/M and losing about $245k. About half was six 8,000-10,000 oz sweeps at about $334/M; fills matched published VWAP, tighter than LMAX_2 and 26 Degrees but 6-9% wider than SCOPE_B (20-24% wider on the two around 13:30). VaR hit about $1.0M at 13:30 UTC on a roughly 14,000 oz long; most of the $67k reval gain came from that position and could as easily have been a loss. Daria then asked Kate Stagg whether excluding CLIENTS_LDN from the FI optimisation parties is intentional.
+Next: Kate Stagg to answer the FI optimisation parties question.
+Refs: https://mahifx.slack.com/archives/C09D05EPCTV/p1798496299980639 https://mahifx.slack.com/archives/C09D05EPCTV/p1798499446739369
+
+### xau-hedge-limits-1228 — XAUUSD LP NOP limits entered in ounces; 26 Degrees 1dp; Scope margin cap
+status: open · since: 2026-12-28 · last: 2026-12-28
+State: Kate (Base) said XAUUSD NOPs added the previous fortnight were breached on 26 Degrees. Isaac Dann found the limits had been entered as ounce quantities, not USD; corrected on 2026-12-28 to 10M (26 Degrees), 20M (LMAX), 100M (Scope), confirmed by Kate, hedger bounced. Kate also relayed that 26 Degrees only accepts 1dp quantity (the earlier 26degrees-xau-qty suspicion), so Isaac changed quantity precision and bounced the hedger; limit IOCs missing a price are expected cost-saving cancels. Scope then rejected XAUUSD hedges on a margin check at about $15M (4,177 oz) despite a $100M limit; Kate raised it with Scope and reported it fixed.
+Next: Isaac Dann to verify Scope accepts larger XAUUSD hedges next time risk hits the book.
+Refs: https://mahifx.slack.com/archives/C09D8V41JAG/p1798456236084429 https://mahifx.slack.com/archives/C09D8V41JAG/p1798467307687369
 
 ### pm-indicative-pricing — XPTUSD/XPDUSD indicative after Starprime removed them
 status: open · since: 2026-12-21 · last: 2026-12-21
@@ -88,11 +100,6 @@ status: closed · since: 2026-10-21 · last: 2026-10-22 · closed: 2026-12-22
 State: no activity since 2026-10-22; assumed resolved (Compass correction never confirmed). Nathan Burch told Base on 2026-10-21 that two LMAX_2 fills (AUDUSD sell 7,000 on 10-21, XAGUSD buy 500oz on 10-15) did not come from Compass orders, while Compass shows both instruments flat at A_HOUSE with offsetting SCOPE_B positions. Kate (Base) replied 2026-10-22 that the trades were placed outside Compass and that LMAX_2 and SCOPE_B both hold zero in both instruments. Compass was not confirmed adjusted to match.
 Refs: https://mahifx.slack.com/archives/C09D8V41JAG/p1792620629451529 https://mahifx.slack.com/archives/C09D8V41JAG/p1792653037394839
 
-### sek-usdsek-hedge — SEK A book position unable to clear; USDSEK added as hedge instrument
-status: closed · since: 2026-12-07 · last: 2026-12-07 · closed: 2026-12-08
-State: Daria Horton (Mahi) asked 2026-12-07 to add USDSEK as a hedging instrument because a SEK A book position could not clear via EURSEK with no EUR risk; Kate (Base) agreed and Daria confirmed the position cleared.
-Refs: https://mahifx.slack.com/archives/C09D8V41JAG/p1796681836494129 https://mahifx.slack.com/archives/C09D8V41JAG/p1796683204407689
-
 ### margin-call-1112 — Base margin called 2026-11-12; Mahi clearing risk, LP positions to move SCOPE to LMAX
 status: closed · since: 2026-11-12 · last: 2026-11-12 · closed: 2026-12-21
 State: no activity since 2026-11-12; assumed resolved. Kate Stagg said in the internal channel on 2026-11-12 that Base was margin called and she was doing position adjustment to clear risk, asking that the hedger not be turned on; later she reported 3,200oz bought with a few oz left to close once Base's Kate confirms numbers. In the client channel she asked whether Base wanted positions moved from SCOPE to LMAX (per a message in the base-scope-mahi-fastmt channel); Base's Kate said yes and offered to send current LP positions that need updating.
@@ -121,16 +128,6 @@ status: closed · since: 2026-10-11 · last: 2026-10-13 · closed: 2026-12-21
 State: no activity since 2026-10-13; assumed resolved. Shyam Hari saw SYNAPSE_MT4 disconnected on 2026-10-11; Kate (Base) confirmed 2026-10-13 that MT4 is decommissioned. Shyam asked whether Mahi may remove the primary and backup MT4 bridge connections; no reply yet.
 Next: Base to confirm nothing still needs the MT4 bridge; then Mahi removes both connections.
 Refs: https://mahifx.slack.com/archives/C09D8V41JAG/p1791755009916399 https://mahifx.slack.com/archives/C09D8V41JAG/p1791925041012299
-
-### xau-hedging-tuning — A book XAU hedging losses and hedger retuning
-status: closed · since: 2026-08-10 · last: 2026-10-08 · closed: 2026-12-08
-State: no activity since 2026-10-08; assumed resolved after the 2026-10-08 retune (SCOPE_B static adjustment removed, 30s dynamic fill-ratio adjustment, 10 pip tolerance on overnight rule). 111125 remains whitelisted to the A BOOK Broker list.
-Refs: https://mahifx.slack.com/archives/C09D05EPCTV/p1786349367512409 https://mahifx.slack.com/archives/C09D05EPCTV/p1790644032875939 https://mahifx.slack.com/archives/C09D05EPCTV/p1791454047171069
-
-### brokered-xau-slippage — Slippage on brokered XAU fills; markup removed
-status: closed · since: 2026-10-02 · last: 2026-10-07 · closed: 2026-12-08
-State: no activity since 2026-10-07; assumed resolved. Base removed the $20/M markup, LMAX_2 was added to LIQUIDITY_POOL_LDN (replay median $0/M); no follow-up fill check was posted.
-Refs: https://mahifx.slack.com/archives/C09D8V41JAG/p1790957952350349 https://mahifx.slack.com/archives/C09D8V41JAG/p1791281610611709 https://mahifx.slack.com/archives/C09D05EPCTV/p1791385257726699
 
 ## Arc
 - 2026-04 — Base Markets onboarding Tegis flow; Tegis/Centroid FIX integration begins
