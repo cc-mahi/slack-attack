@@ -15,7 +15,7 @@ contacts:
   - {name: "Richard Holman", role: "Velocity principal: pricing/hedging policy, commercial terms, prospect flow"}
   - {name: "Russell Hewson", role: "Velocity: sim data requests, Echo login"}
   - {name: "Liv Mottershead", role: "Velocity, joined Richard's team 2026-07", confidence: low}
-last_catchup: 2026-12-29T08:12:13Z
+last_catchup: 2026-12-30T08:11:52Z
 status: active
 ---
 ## Now
