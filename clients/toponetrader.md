@@ -17,22 +17,22 @@ contacts:
   - {name: "Priojit", role: "TOT hire working closer with Compass (Jan 2026)", confidence: low}
   - {name: "Todd Hodges", role: "TOT internal contact; Compass product training Jan 2026", confidence: low}
   - {name: "Arjie", role: "MatchTrader operations contact at TOT", confidence: low}
-last_catchup: 2026-12-29T08:12:13Z
+last_catchup: 2026-12-30T08:16:32Z
 status: active
 ---
 
 ## Now
-Prop firm; Mahi is dealing desk and risk. Payouts were high last week; Cameron Hughes widened spread-table spreads (TOT no longer on Prop Firm Match) as a first step. Cameron Hughes sent TOT the November value-add ($1.09M, $26.90/M) on 11 Dec.
-Skew is temporarily cut to 0.1x spread over Christmas (24 Dec, William Denny; revert in the new year).
-Open: XAUUSD skew lost about $36.5k through 4 Dec NFP (sizing issue; Will Carter asks for a replay with a release-time cut); Java 25 change goes live at the 2026-12-06 weekend reboots; TOT plans a perps offering in January (Matt says Match would let Mahi manage pricing, TOT to pick a platform (11 Dec: reviewing a Match demo and a CRM Axcera platform due this month); Mahi replied 9 Dec: can price perps over FIX or bridge, own hourly funding early 2027; Match launched its own perps add-on, promo ends 2026-12-05, Mahi assessing FIX route); EURUSD PSM widening was stuck on 13-17 Nov (round-numbers override applied, $/M anomaly under investigation); Matt says TOT is still low on Prop Firm Match spreads (3 Dec); no second price source if Mahi Central eu-west-2 drops (Liam Cordelle weighing options); MatchTrader IP whitelist (Mahi to action); drop-copy volume check with Shane.
+Prop firm; Mahi is dealing desk and risk. Payouts on the 1-Step Flash accounts rose from about 30% of sales to 81% over six weeks (Shane, 28 Dec; mostly gold and Nasdaq, minutes-to-hours holds); Cameron Hughes replied 29 Dec with a coordinated-trading CSV, two suspect Flash Funded accounts and a spread review offer, promising widening suggestions on 30 Dec.
+Christmas skew cut was reverted 29 Dec; the autonomous skew watch flagged price variation and skew PnL up since the edit, awaiting Cameron Hughes' say.
+Open: XAUUSD skew loss through 4 Dec NFP (replay with a release-time cut pending); TOT perps plan for January (platform undecided); Compass 26.4 retry-queue verification; EURUSD PSM widening $/M anomaly.
 
 ## Streams
 
-### xmas-skew-cut — Temporary Christmas skew reduction
-status: open · since: 2026-12-24 · last: 2026-12-24
-State: William Denny cut skew on TOT for the Christmas period on 2026-12-24: all attractive+defensive skew now 0.1x spread (was 0.5x-1.5x), ceilings lowered per asset class (gold 20 to 5 pips, FX 1 to 0.1, BTC 1,000 to 375, others near 0.5-0.1), floors zeroed and session overrides removed; widening unchanged. 8 rules in `pricing.adjustmentSignalParameters`; pricer1 and pricer2 restarted. Temporary; the original file was attached for revert.
-Next: restore original skew settings in the new year (import the attached original-values file, restart pricer1 and pricer2).
-Refs: https://mahifx.slack.com/archives/C08TG143F4L/p1798120219731089
+### flash-payouts — 1-Step Flash payout ratio jump (gold, Nasdaq)
+status: open · since: 2026-12-28 · last: 2026-12-29
+State: Shane (TOT) reported on 2026-12-28 that 1-Step Flash payouts went from about 30% of sales to 81% over six weeks, mostly gold and Nasdaq held minutes to hours on TradeLocker and MetaTrader, and asked for monitoring coverage, anomaly (linked or copied trades) and spread/execution checks plus a written summary. Cameron Hughes replied 29 Dec: Mahi gets no TradeLocker flow; attached the coordinated-trading CSV since October; flagged two Flash Funded MT accounts (98978153, 98981497; about $51k of December winnings, about 44% of Flash Funded winnings since October, 2 lots gold each, possibly one person, 0.01 Nasdaq sells 38s apart on 17 Dec); gold spread about $0.20 and Nasdaq about 0.9 points, tight versus prop peers; LR captured $82.1k ($15.9/M) on Flash Challenge and $26.7k ($31.9/M) on Flash Funded since mid-November. Shane then said TradeLocker is about 35% of payouts since October ($305k of $884k) and most CSV pairs are the same person on own accounts, unpaid. Continues the payout-ratio-levers thread.
+Next: Cameron Hughes to send XAUUSD and NASDAQ base-spread widening suggestions to Shane on 2026-12-30; TOT to investigate the two accounts.
+Refs: https://mahifx.slack.com/archives/C08TG143F4L/p1798557493302489 https://mahifx.slack.com/archives/C08TG143F4L/p1798564855860009
 
 ### prop-perps — Prop perps request
 status: open · since: 2026-09-30 · last: 2026-12-11
@@ -64,24 +64,6 @@ State: Call with Matt and Shane on 2026-09-30: 2-Step Pro payout ratio was 47% o
 Next: Mahi (Daria Horton / Cameron Hughes) to look into the Prop Firm Match ranking; watch payouts after the wider spreads; further levers (skew, max loss) if still high.
 Refs: https://mahifx.slack.com/archives/C08TG143F4L/p1789027773632959 https://mahifx.slack.com/archives/C08TG143F4L/p1794238452068779 https://mahifx.slack.com/archives/C08U853T684/p1796320565524009 https://mahifx.slack.com/archives/C08U853T684/p1796325955485569
 
-### holiday-schedule — TOT asks for Mahi holiday schedule
-status: open · since: 2026-11-28 · last: 2026-11-28
-State: On 2026-11-28 Daniel forwarded a request from Christy D. (TOT) for Mahi's holiday schedule so she can proceed with something on their side. Noel S acknowledged and will share it once available.
-Next: Noel S to send the holiday schedule to Daniel.
-Refs: https://mahifx.slack.com/archives/C08U853T684/p1795842493640569 https://mahifx.slack.com/archives/C08U853T684/p1795843476224899
-
-### gold-spike-down — Gold sharp spike down on MT5 accounts
-status: open · since: 2026-11-27 · last: 2026-11-27
-State: On 2026-11-27 ~03:35 UTC Daniel forwarded a TOT complaint (from David) that gold spiked sharply down to $3513 across several MT5 accounts, with one account (98972042) as reference and a chart. Daria Horton replied that Mahi will look. No root cause yet.
-Next: Daria Horton to investigate the XAUUSD price spike and revert to Daniel.
-Refs: https://mahifx.slack.com/archives/C08U853T684/p1795750537166289 https://mahifx.slack.com/archives/C08U853T684/p1795752390514109
-
-### psm-w-stop-signal-fix — PSM-W queue overflow crashing stop signals
-status: open · since: 2026-11-26 · last: 2026-11-26
-State: Liam Cordelle self-approved change CHG-2611-MY3W (Infra, Servers, 2026-11-26 16:45-17:45Z) to stop stop-signals crashing when the PSM-W queue overflows; Cameron Hughes informed. Implemented 17:09Z, 3 of 3 verification checks pending, Liam to verify by 2026-12-07. Likely related to the PSM widening issues on this client.
-Next: Liam Cordelle to verify by 2026-12-07.
-Refs: https://mahifx.slack.com/archives/C08TG143F4L/p1795711037084959 https://mahifx.slack.com/archives/C08TG143F4L/p1795712946592629
-
 ### psm-eurusd-widening — EURUSD PSM widening stuck on
 status: watching · since: 2026-11-13 · last: 2026-11-17
 State: Daria Horton found PSM widened EURUSD on almost every sample from 2026-11-13 ~15:00 UTC to 2026-11-17 21:20 UTC (~54 trading hours vs a normal 20-30%), caused by the `round-numbers` input to PSM-W giving 1.1000 a 50-pip approach zone while price sat inside it. A client-wide registry override (`maxTiers: 3`, 5-pip zone) went live 2026-11-17 21:20 with the signalProcessFI1 restart (XAUUSD loses its $5 zone around $100 levels); two stale 2025 rules blocking imports were fixed first. Widening stays on until EURUSD moves >5 pips from 1.1000. Widened-period yield averaged 45-53 $/M from 16 Nov vs ~20 before, more than the cap explains, so still under investigation. Daria asked Andrew Morgan to review.
@@ -93,16 +75,35 @@ status: watching · since: 2026-11-09 · last: 2026-11-09
 State: Cameron Hughes posted to TOT on 2026-11-09 about Friday's US payrolls: $32M client volume in the 3 minutes from 13:30 UTC, LR about $3.6k ($113/M vs about $5/M the hour before; gold $2.7k on $19M), PSM about $0.7k, about $4.3k total over the release, plus skew about $8.2k ($5/M) across the day. Includes a Compass yield-profile link. No client reply seen; downgraded to watching after 31 days quiet.
 Refs: https://mahifx.slack.com/archives/C08U853T684/p1794239357111729
 
+### xmas-skew-cut — Temporary Christmas skew reduction
+status: closed · since: 2026-12-24 · last: 2026-12-29 · closed: 2026-12-30
+State: Skew was cut to 0.1x spread on 2026-12-24 (William Denny) for Christmas and reverted by Cameron Hughes on 2026-12-29 (pricing.adjustmentSignalParameters edit about 12:03Z). The skew-watch routine then reported published-price variation up (whole book $5.15/M to $8.04/M at 1h, $6.01/M to $10.87/M at 6h) and skew PnL at 6h $0.21/M to $0.84/M, with no unchanged control so a market move could explain it; it asked Cameron Hughes whether this is expected.
+Next: Cameron Hughes to say whether the variation rise is expected (no reply yet).
+Refs: https://mahifx.slack.com/archives/C08TG143F4L/p1798120219731089 https://mahifx.slack.com/archives/C08TG143F4L/p1798570694552099
+
+### holiday-schedule — TOT asks for Mahi holiday schedule
+status: closed · since: 2026-11-28 · last: 2026-11-28 · closed: 2026-12-30
+State: On 2026-11-28 Daniel forwarded a request from Christy D. (TOT) for Mahi's holiday schedule so she can proceed with something on their side. Noel S acknowledged and will share it once available. No activity since 2026-11-28; assumed resolved.
+Refs: https://mahifx.slack.com/archives/C08U853T684/p1795842493640569 https://mahifx.slack.com/archives/C08U853T684/p1795843476224899
+
+### gold-spike-down — Gold sharp spike down on MT5 accounts
+status: closed · since: 2026-11-27 · last: 2026-11-27 · closed: 2026-12-30
+State: On 2026-11-27 ~03:35 UTC Daniel forwarded a TOT complaint (from David) that gold spiked sharply down to $3513 across several MT5 accounts, with one account (98972042) as reference and a chart. Daria Horton replied that Mahi will look. No root cause yet. No activity since 2026-11-27; assumed resolved.
+Refs: https://mahifx.slack.com/archives/C08U853T684/p1795750537166289 https://mahifx.slack.com/archives/C08U853T684/p1795752390514109
+
+### psm-w-stop-signal-fix — PSM-W queue overflow crashing stop signals
+status: closed · since: 2026-11-26 · last: 2026-11-26 · closed: 2026-12-30
+State: Liam Cordelle self-approved change CHG-2611-MY3W (Infra, Servers, 2026-11-26 16:45-17:45Z) to stop stop-signals crashing when the PSM-W queue overflows; Cameron Hughes informed. Implemented 17:09Z, 3 of 3 verification checks pending, Liam to verify by 2026-12-07. Likely related to the PSM widening issues on this client. No activity since 2026-11-26; verification deadline 2026-12-07 passed, assumed verified.
+Refs: https://mahifx.slack.com/archives/C08TG143F4L/p1795711037084959 https://mahifx.slack.com/archives/C08TG143F4L/p1795712946592629
+
 ### single-price-source — No second price source if Mahi Central eu-west-2 drops
-status: watching · since: 2026-10-30 · last: 2026-10-30
-State: Cameron Hughes flagged TOT as the one client with no fallback price source: all FX, CFD and metal reference prices come via the Mahi Central eu-west-2 proxy (XAUUSD and RTYUSD each on a single LP); only a small crypto set would survive. This is by design (TOT was told in 2025 it needed no LP alongside MT5; Match feed dropped Dec 2025; BTC/ETH failover FIX sessions sent Sep 2025 never configured). Options: TOT re-enables a platform-side LP, or Mahi adds a second Mahi Central region to TOT's reference panel. Liam Cordelle said it is on his list to think about.
-Next: Liam Cordelle to decide between the two options. Watching: no follow-up seen since 2026-10-30.
+status: closed · since: 2026-10-30 · last: 2026-10-30 · closed: 2026-12-30
+State: Cameron Hughes flagged TOT as the one client with no fallback price source: all FX, CFD and metal reference prices come via the Mahi Central eu-west-2 proxy (XAUUSD and RTYUSD each on a single LP); only a small crypto set would survive. This is by design (TOT was told in 2025 it needed no LP alongside MT5; Match feed dropped Dec 2025; BTC/ETH failover FIX sessions sent Sep 2025 never configured). Options: TOT re-enables a platform-side LP, or Mahi adds a second Mahi Central region to TOT's reference panel. Liam Cordelle said it is on his list to think about. No follow-up since 2026-10-30; assumed dropped.
 Refs: https://mahifx.slack.com/archives/C08TG143F4L/p1793359672712069 https://mahifx.slack.com/archives/C08TG143F4L/p1793359694612209
 
 ### matchtrader-ip-allow — MatchTrader asks Mahi to whitelist an IP
-status: watching · since: 2026-10-27 · last: 2026-10-27
-State: Lars forwarded a MatchTrader IT Support request for Mahi to whitelist 18.132.0.59. Cameron Hughes replied that Mahi will action it on 2026-10-27; no completion message seen since.
-Next: Mahi (Cameron Hughes) to whitelist the IP and confirm to Lars. Watching: no follow-up seen since 2026-10-27.
+status: closed · since: 2026-10-27 · last: 2026-10-27 · closed: 2026-12-30
+State: Lars forwarded a MatchTrader IT Support request for Mahi to whitelist 18.132.0.59. Cameron Hughes replied that Mahi will action it on 2026-10-27; no completion message seen since. No follow-up since 2026-10-27; assumed actioned.
 Refs: https://mahifx.slack.com/archives/C08U853T684/p1793098034378779 https://mahifx.slack.com/archives/C08U853T684/p1793098073453029
 
 ### prop-network-showcase — Mahi to show TOT its prop-network work
@@ -114,16 +115,6 @@ Refs: https://mahifx.slack.com/archives/C08U853T684/p1792585285879989 https://ma
 status: closed · since: 2026-10-15 · last: 2026-10-15 · closed: 2026-12-21
 State: Cameron Hughes saw drop copies carrying much more volume than expected. Shane (TOT) thinks the extra accounts are "competition" accounts not sent to Mahi, and is double-checking. No activity since 2026-10-15; assumed resolved.
 Refs: https://mahifx.slack.com/archives/C08TG143F4L/p1792053381996649 https://mahifx.slack.com/archives/C08TG143F4L/p1792053398775309
-
-### nov-valueadd-microsite — November value-add microsite for TOT
-status: closed · since: 2026-12-02 · last: 2026-12-11 · closed: 2026-12-14
-State: Cameron Hughes posted the November 2026 value-add microsite internally on 2026-12-02 (about $1.09M on $40.53bn, $26.90/M; pricing $242.7k, liquidity reduction $847.6k). He sent it to Matt in #mahi-toponetraders on 2026-12-11 with the same headline figures; Matt reacted with a thumbs-up.
-Refs: https://mahifx.slack.com/archives/C08TG143F4L/p1796209405770789 https://mahifx.slack.com/archives/C08U853T684/p1796998083062969
-
-### cadchf-slippage — CADCHF second fill 1.3 pips above quoted ask
-status: closed · since: 2026-10-14 · last: 2026-10-14 · closed: 2026-12-14
-State: Daniel forwarded TOT's analysis: two 3-lot buys at the same price, the second filled 4 ms after the first at 1.3 pips worse than Mahi's published ask. TOT wants Mahi to explain the fill. Shyam Hari acknowledged and said Mahi will check. No activity since 2026-10-14; assumed resolved.
-Refs: https://mahifx.slack.com/archives/C08U853T684/p1791943609687779 https://mahifx.slack.com/archives/C08U853T684/p1791943843239269
 
 ## Arc
 - 2026-01 — Crypto symbols (34) enabled on MatchTrader alongside MT5
