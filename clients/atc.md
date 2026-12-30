@@ -13,7 +13,7 @@ channels:
 contacts:
   - {name: David Manoukian, role: "ATC trading/sales lead (Dave M); raises execution and depth issues in #mahi-atc"}
   - {name: Malik Khan, role: "ATC ops/back office; LP and connectivity contact, owns UAT and whitelisting requests"}
-last_catchup: 2026-12-29T08:12:13Z
+last_catchup: 2026-12-30T08:12:10Z
 status: active
 ---
 ## Now
@@ -25,10 +25,10 @@ Top risk: Mahi-held LP cross positions dwarfed client trades; auditors escalated
 ## Streams
 
 ### fxcm-logon — FXCM market-data FIX logon rejected
-status: open · since: 2026-12-28 · last: 2026-12-28
-State: On 12-28 Daria Horton (Mahi) reported FXCM rejecting the FIX market-data logon (35=5, "user not recognised or password incorrect") for the MD client1 session and asked the team to check credentials with FXCM. No reply seen yet.
-Next: whoever owns the FXCM relationship (likely Malik Khan at ATC) to confirm or reset the MD credentials with FXCM.
-Refs: https://mahifx.slack.com/archives/C04AZM0LPMH/p1798435512266169
+status: open · since: 2026-12-28 · last: 2026-12-29
+State: FXCM rejected the MD FIX logon (12-28) because of material changes at FXCM (now "MAS markets"); ATC asked Britannia to connect to them instead of ATC. Malik agreed on 12-29 that Mahi can remove the connection; Daria confirmed it will be decommissioned next week once out of the change freeze.
+Next: Mahi (Daria) to decommission the FXCM MD connection after the change freeze; then close this stream.
+Refs: https://mahifx.slack.com/archives/C04AZM0LPMH/p1798435512266169 https://mahifx.slack.com/archives/C04AZM0LPMH/p1798548348899359
 
 ### britannia-triangle-arb — Britannia prime connectivity and triangulation arb flow
 status: open · since: 2026-09-15 · last: 2026-12-22
@@ -117,16 +117,16 @@ Refs: https://mahifx.slack.com/archives/C046RNF64VD/p1793696634409629 https://ma
 
 ### beeks-firewall-reboot — Beeks firewall reboot maintenance window for ATC
 status: closed · since: 2026-11-19 · last: 2026-11-19 · closed: 2026-12-21
-State: No activity since 2026-11-19; assumed resolved (Beeks NOCINT-861756 firewall reboot window).
+State: No activity since 11-19; assumed resolved (Beeks NOCINT-861756).
 Refs: https://mahifx.slack.com/archives/C046RNF64VD/p1795110016057249 https://mahifx.slack.com/archives/C046RNF64VD/p1795110234856299
 
 ### compass-27-1 — Compass 27.1 upgrade over the 12-11 weekend
 status: closed · since: 2026-12-11 · last: 2026-12-11 · closed: 2026-12-28
-State: Upgrade implemented 12-13; verification due 12-15, no activity since; assumed complete.
+State: Implemented 12-13; no activity since; assumed complete.
 Refs: https://mahifx.slack.com/archives/C04AZM0LPMH/p1796998979590679 https://mahifx.slack.com/archives/C046RNF64VD/p1796999370591959
 
 ## Arc
-- 2026-05-13 — SI disabled after losing every month Feb-May; volumes down sharply, ATC under financial stress
+- 2026-05-13 — SI disabled after losing every month Feb-May; volumes down, ATC under financial stress
 - 2026-06-04 — SHI/FAU hedging merged into XAUUSD at Finalto; covariance fixed 2026-06-11
 - 2026-06-23 — Seychelles entity structure confirmed; SC flow hedges to BVI LPs only
 - 2026-06-30 — Seychelles Compass channel, books and hedgers deployed
