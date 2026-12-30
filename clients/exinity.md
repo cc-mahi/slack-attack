@@ -21,16 +21,22 @@ contacts:
   - {name: "Keshav Woottum", role: "ops — yield simulations, reporting", confidence: low}
   - {name: "George Moore", role: "ops — LP test-trade liaison, sim data", confidence: low}
   - {name: "Justin", role: "Exinity exec — CFD licence / commercial", confidence: low}
-last_catchup: 2026-12-29T08:12:30Z
+last_catchup: 2026-12-30T08:13:11Z
 status: active
 ---
 
 ## Now
-Exinity gave notice on their contract (12-21, after the year-review call with CEO Chafic Badr): a move to in-house technology, declined offers on strategic autonomy; Chafic open to a slimmed-down engagement. It is a year's notice (Bonnie, 12-23), so Mahi has time to change minds; scope and end date unconfirmed.
-A-book gold break (1,128 oz, ~$4.1m, -$250k since 1 Nov) still awaits Exinity's fix; manual trades outside Compass or on the A tree remain open. WAGYU NDXUSD own-price fills (re-flagged 12-28, 93 fills) await an "intended" reply. Skew sizes are being cut temporarily over Christmas (12-24).
+Exinity gave notice on their contract (12-21, after the year-review call with CEO Chafic Badr): a move to in-house technology, declined offers on strategic autonomy; Chafic open to a slimmed-down engagement. It is a year's notice (Bonnie, 12-23); scope and end date unconfirmed.
+A-book gold break (1,128 oz, ~$4.1m, -$250k since 1 Nov) still awaits Exinity's fix; manual trades outside Compass or on the A tree remain open. WAGYU NDXUSD own-price fills (re-flagged 12-28, 93 fills) await an "intended" reply. Skew sizes cut temporarily over Christmas. XETUSD off-market fills (12-25) explained as MWMS widening; Exinity to pick MWMS review or WSS.
 12-19 reboot dropped fixOrders2 and two Insti processes again (admin-1 hazelcast); CHG-2612-MM20 outcome unseen. XBT/ROUTE28, inventory-breach alerts, Centroid FOK still open.
 
 ## Streams
+
+### xetusd-off-market-fill — XETUSD fills ~$50 off market on 12-25 (MWMS widening)
+status: open · since: 2026-12-30 · last: 2026-12-30
+State: Mukhammad asked why ASV_MT5_228061801's XETUSD trades on 12-25 ~21:00Z filled at 1524.453 against a ~1572 market. Daria: the retail model's mid came from LMAX_WKND and ROUTE28 (tight, on market), but the MWMS config references CROSSOVER (not pricing) and WINTERMUTE_CFD, whose offer widened ~$95; MWMS widened the retail model symmetrically around mid, putting the bid at the fill level. Mahi proposes reviewing the MWMS markets or enabling Wide Spread Suppression for XETUSD.
+Next: Exinity (Mukhammad) to confirm internally today whether to change MWMS markets or adopt WSS.
+Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1798599125326519 https://mahifx.slack.com/archives/C0456LSHQQK/p1798600210460519
 
 ### wagyu-ndx-fill-price — NDXUSD on WAGYU shown pool price, filled on own price
 status: open · since: 2026-12-21 · last: 2026-12-28
@@ -70,7 +76,7 @@ Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1790857668546679 https://ma
 
 ### manual-trades-bookings — Exinity manual trades breaking books or bypassing Compass
 status: open · since: 2026-12-17 · last: 2026-12-21
-State: On 2026-12-16 two manual orders from A External Wash (30k USDCHF at DB, 10k GBPCHF at Jane Street) left open longs with no client side; Nathan and Rory told Samuel (12-18) to close them or identify the client positions; Samuel (12-20) said Exinity will check. 12-17 Rory saw only two just-actioned manual trades and asked whether Exinity's orders reach Compass; 12-21 Shyam queried two Velocity futures fills (XAUFUT-G, SPXFUT-H) not from Compass, which Samuel confirmed were Exinity's. Kate agrees manual hedges belong outside the A tree; Andrew advises booking them to a party outside the risk tree or a B-book manual book.
+State: On 2026-12-16 two manual orders from A External Wash (30k USDCHF at DB, 10k GBPCHF at Jane Street) left open longs with no client side; Nathan and Rory told Samuel (12-18) to close them or identify the client positions; Samuel (12-20) said Exinity will check. 12-21 Shyam queried two Velocity futures fills (XAUFUT-G, SPXFUT-H) not from Compass, which Samuel confirmed were Exinity's. Kate and Andrew: manual hedges belong outside the A tree (a non-risk-tree party or a B-book manual book).
 Next: Samuel to explain the two CHF trades; Kate to raise moving manual hedges out of the A tree and the reasons for manual trades and futures flow outside Compass.
 Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1797560836265079 https://mahifx.slack.com/archives/C0456LSHQQK/p1797524958704159 https://mahifx.slack.com/archives/C040V9LNKT5/p1797525862945749 https://mahifx.slack.com/archives/C0456LSHQQK/p1797820361370209
 
@@ -88,8 +94,8 @@ Refs: https://mahifx.slack.com/archives/C040V9LNKT5/p1795601758993329 https://ma
 
 ### xau-book-realignment — A-book XAU break: A House flat, Clients Net 1,128 oz
 status: open · since: 2026-09-25 · last: 2026-12-18
-State: Reopened 2026-12-17. Compass shows the A book long 1,128 oz gold (~$4.1m), down ~$250k since 1 Nov, unmoved since 24 Oct. Exinity had said not to read risk or PnL off this book (A clients plus manual hedges). Rory: client 212102179's 1,000 oz short moved A to B on 8-9 Sep; the UBS buy closed its hedge but the matching -1,000 on DISTRIBUTION_LDN was booked on A House not CLIENTS, plus -128 oz of older differences. Nothing adjusted until Exinity answers 4 questions and sends per-LP and client XAU positions at one EOD. 12-18 Matt (via Rory): client exposure flat, probably mis-booked; "let's fix Monday"; he will rec the A book.
-Next: Exinity (Matt) to send the per-LP and client positions; Mahi (Rory) to compare with Compass, then book an adjustment with CLIENTS as source of truth and settle how the $250k PnL is corrected; check arbHedger1/hybridHedger1 stay off the book during any adjustment.
+State: Reopened 2026-12-17. Compass shows the A book long 1,128 oz gold (~$4.1m), down ~$250k since 1 Nov, unmoved since 24 Oct. Exinity said not to read risk/PnL off this book. Rory: client 212102179's 1,000 oz short moved A to B on 8-9 Sep; the UBS buy closed its hedge but the matching -1,000 on DISTRIBUTION_LDN was booked on A House not CLIENTS, plus -128 oz of older differences. Nothing adjusted until Exinity answers 4 questions and sends per-LP and client XAU positions at one EOD. 12-18 Matt (via Rory): client exposure flat, probably mis-booked; "let's fix Monday"; he will rec the A book.
+Next: Exinity (Matt) to send the per-LP and client positions; Mahi (Rory) to compare with Compass, then book an adjustment with CLIENTS as source of truth and settle how the $250k PnL is corrected; keep arbHedger1/hybridHedger1 off the book during adjustment.
 Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1790555345540849 https://mahifx.slack.com/archives/C040V9LNKT5/p1797524323776929 https://mahifx.slack.com/archives/C0456LSHQQK/p1797527552153939 https://mahifx.slack.com/archives/C040V9LNKT5/p1797615628081209
 
 ### wedbush-lp-migration — Hidden Road to Wedbush LPs, IOC/top-up mechanics
@@ -130,7 +136,7 @@ Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1789753758017939 https://ma
 
 ### nfp-lr-skew-review — NFP skew and missing LR on B_CLIENTS (internal)
 status: open · since: 2026-11-06 · last: 2026-12-04
-State: Internal only. Will Carter found that over 13:30-13:33 UTC on NFP (2026-11-06) B_CLIENTS booked about $2.1k skew (~$10/M on $203M) and no LR, well below comparators. On 2026-12-04 NFP he posted the release read: $278M in 3 min, LR $333 ($1/M) vs $0 in the baseline hour, skew counter $5,420 ($20/M) vs $6/M, net Mahi levers $21/M, mostly B_CLIENTS XAUUSD. Not client-ready: price-path and execution check pending, then hand to /client-highlights; Kate is lead. Whether LR is off by design on B_CLIENTS and who owns the adaptive-skew sim from 11-06 are still unanswered.
+State: Internal only. Will Carter: on NFP 2026-11-06 B_CLIENTS booked ~$2.1k skew (~$10/M on $203M) and no LR, below comparators. 2026-12-04 NFP: $278M in 3 min, LR $333 ($1/M) vs $0 baseline, skew $5,420 ($20/M) vs $6/M, net levers $21/M, mostly XAUUSD. Not client-ready: price-path and execution check pending, then hand to /client-highlights; Kate is lead. Unanswered: whether LR is off by design on B_CLIENTS; who owns the 11-06 adaptive-skew sim.
 Next: Kate to take the 2026-12-04 NFP read through the price-path/execution check and client-highlights; someone to confirm LR config on B_CLIENTS and own the adaptive-skew sim.
 Refs: https://mahifx.slack.com/archives/C040V9LNKT5/p1793975304979759 https://mahifx.slack.com/archives/C040V9LNKT5/p1796395256217239
 
@@ -184,22 +190,22 @@ Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1788299416706969 https://ma
 
 ### bbook-weekend-pnl — False -1.7M B-book PnL at Sunday watching
 status: closed · since: 2026-11-01 · last: 2026-11-26 · closed: 2026-12-29
-State: Closed: no activity since 2026-11-26; assumed resolved. On 2026-11-26 ~22:31Z Mukhammad asked Mahi to check PnL spikes across books after the market open and whether off-market quotes were used for revals again; Shyam confirmed that was the cause (no fix or follow-up seen). On 2026-11-01 Mukhammad queried a -1.7M B-book PnL rebased from Friday close; Shyam: not a real loss, it reverted at the metals open, and Mahi is looking into weekend marking prices.
-Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1793571776435089 https://mahifx.slack.com/archives/C0456LSHQQK/p1793575936910949 https://mahifx.slack.com/archives/C0456LSHQQK/p1795732290766269
+State: Closed: no activity since 2026-11-26; assumed resolved. Last item: off-market quotes used for revals again (Shyam confirmed, no fix seen).
+Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1793571776435089 https://mahifx.slack.com/archives/C0456LSHQQK/p1795732290766269
 
 ### chf-pairs-indicative — GBPCHF/CHFJPY unpriced at Sunday open (wide-spread suppression)
 status: closed · since: 2026-12-27 · last: 2026-12-27 · closed: 2026-12-28
-State: WSS took both indicative on wide spreads; CHFJPY firmed by 22:51Z and Mukhammad confirmed; Exinity will review max-spread thresholds.
+State: WSS took both indicative on wide spreads; CHFJPY firmed by 22:51Z; Exinity to review max-spread thresholds.
 Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1798411938173019
 
 ### velocity-xau-outage — Velocity stopped gold prices, rejections in Clients book
 status: closed · since: 2026-12-24 · last: 2026-12-24 · closed: 2026-12-25
-State: 12-24 09:19Z Louie flagged Clients-book rejections. Kate found the toxic pool held only velocity_defensive for XAUUSD, which stopped sending gold at 08:36:55Z; recovered by 09:42Z, no orders since 09:23Z.
+State: Velocity stopped sending gold 08:36:55Z 12-24, causing Clients-book rejections; recovered 09:42Z.
 Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1798105455498049
 
 ### wb-reactive-drop — WB feed sessions dropped ~06:02Z 12-24
 status: closed · since: 2026-12-24 · last: 2026-12-24 · closed: 2026-12-25
-State: Reactive WB feeds dropped ~06:02Z, refused from ~06:06, restored ~06:20Z; no trading impact. Exinity to ask Reactive for a cause, Mahi to check Beeks; none reported.
+State: Reactive WB feeds dropped ~06:02Z 12-24, restored ~06:20Z; no trading impact.
 Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1798094742520619
 
 ### si-insti-hedger-risk — SI Insti XAU hedger sat on risk, position transfer period
