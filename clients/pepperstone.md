@@ -18,7 +18,7 @@ contacts:
   - {name: "Gabriel Bignon", role: "YP/arb, failover breaks", confidence: low}
   - {name: "Tom Smith", role: "tech/ops: DB/IP (not Tom Williams)", confidence: low}
   - {name: "Tom Williams", role: "COO since 2026-08"}
-last_catchup: 2026-12-29T08:13:37Z
+last_catchup: 2026-12-30T08:14:30Z
 status: active
 ---
 
@@ -35,7 +35,7 @@ Refs: https://mahifx.slack.com/archives/C06AR8MT8NT/p1798469341199809
 
 ### fi-skew-tuning — FI/skew/LR sizing and signals across FX, CFD and metals
 status: open · since: 2026-08-18 · last: 2026-12-24
-State: 12-24 Kate cut skew sizes on FX, CFD and crypto (temporary Christmas liquidity precaution; Tom Smith approved, MK wanted CFD included); pricers bounced 12-24. 11-30 Shyam: XAU PSM replay ~$8.6k/day uplift if all NYC gold moved onto it. MK approved promoting HSIHKD, JPXJPY, XAUUSD-F, NDXUSD to the price signal (monitoring).
+State: 12-24 Kate cut skew sizes on FX, CFD and crypto (temporary Christmas liquidity precaution; Tom Smith approved, MK wanted CFD included); pricers bounced 12-24.  MK approved promoting HSIHKD, JPXJPY, XAUUSD-F, NDXUSD to the price signal (monitoring).
 Next: restore skew in the new year (revert imports in internal thread); Rory/Nathan to look at the GBPUSD FI loss on the evening of 2026-11-12; Nathan to report on CFD skew.
 Refs: https://mahifx.slack.com/archives/C06AR8MT8NT/p1787060801310749 https://mahifx.slack.com/archives/C06AR8MT8NT/p1798105476647799
 
@@ -52,7 +52,7 @@ Refs: https://mahifx.slack.com/archives/C06AR8MT8NT/p1797975813563999 https://ma
 
 ### toxic-pool-routing — FX toxic-pool LP routing: defensive FX to PB LPs, XAU to Invast
 status: open · since: 2026-12-21 · last: 2026-12-21
-State: 12-21 MK asked for the Defensive Invast feed to carry XAUUSD only (gold is where the toxic flow is). Kate changed the toxic pool overrides: all FX, defensive or not, goes to the PB LPs; XAUUSD stays on Invast defensive; toxic silver follows the existing pool route. MK chose to restart now; Kate bounced poolMD and poolSOR ~15:38Z. MK also asked to reroute all FX to SCB for netting; Kate will look. LD FX Advanced toggle question answered (mode setting under the user name).
+State: 12-21 MK asked for the Defensive Invast feed to carry XAUUSD only (gold is where the toxic flow is). Kate changed the toxic pool overrides: all FX, defensive or not, goes to the PB LPs; XAUUSD stays on Invast defensive; toxic silver follows the existing pool route. MK chose to restart now; Kate bounced poolMD and poolSOR ~15:38Z. MK also asked to reroute all FX to SCB for netting; Kate will look.
 Next: Kate to action MK's reroute-all-FX-to-SCB request; Mahi to check the routing after the restart.
 Refs: https://mahifx.slack.com/archives/C06AR8MT8NT/p1797855167717379 https://mahifx.slack.com/archives/C06AR8MT8NT/p1797855273061159 https://mahifx.slack.com/archives/C033K2P0RPT/p1797867479884159
 
@@ -76,13 +76,13 @@ Refs: https://mahifx.slack.com/archives/C06AR8MT8NT/p1797383395154999 https://ma
 
 ### cfd-pricing-feeds — CFD feed gaps, reference-market changes and indicative alerts
 status: open · since: 2026-09-22 · last: 2026-12-16
-State: 12-16 MK asked to switch G30EUR from IFMS to FLOW-PRICE-THRESH; Isaac found staged (beta) rules already on FPT, backtests were positive, MK approved and he bounced pricers to promote them. 12-03 G30EUR spiked at the reopen (JUMP only live feed); Kate proposed delaying index opens a few seconds (not set); Nathan removed JUMP from the CFD benchmarks 12-07. USDCLP gap (09-22) is QRT-side. IG fallback live 10-27. VELOCITY_LDN does not price JPXJPY. 11-28 three CFD LDN pool processes would not start (AMD24USD lacks a driver).
+State: 12-16 MK asked to switch G30EUR from IFMS to FLOW-PRICE-THRESH; Isaac found staged (beta) rules already on FPT, backtests were positive, MK approved and he bounced pricers to promote them. 12-03 G30EUR spiked at the reopen (JUMP only live feed); Kate proposed delaying index opens a few seconds (not set); Nathan removed JUMP from the CFD benchmarks 12-07. USDCLP gap (09-22) is QRT-side. IG fallback live 10-27. VELOCITY_LDN does not price JPXJPY. 11-28 AMD24USD lacks a driver (three CFD LDN pool processes would not start).
 Next: MK to say if she wants an index-open delay; Mahi to give AMD24USD a driver or drop it from the pool; Reece to check VELOCITY_LDN on JPXJPY; Isaac/Shyam to do the OOH timetable update; Pepperstone to chase OneZero on USDCLP.
 Refs: https://mahifx.slack.com/archives/C06AR8MT8NT/p1790096194336949 https://mahifx.slack.com/archives/C06AR8MT8NT/p1796606817629519 https://mahifx.slack.com/archives/C06AR8MT8NT/p1797437651833879
 
 ### perp-hedge-loop — Perp hedges routed back to Compass via HRP_PROXY; position breaks
 status: open · since: 2026-12-04 · last: 2026-12-20
-State: 12-20 Daria switched the XBTUSD arb hedger back on after HRP XBTUSD positions looked good (Gabriel and Stephen agreed; switch off again if positions build; hybrid contributed more to the build-up). Same night, after Stephen asked 12-18 whether perps use risk-reducing logic (opposing GOLDI/HRP positions), Daria found LPR was not set up for that hedger and configured it, watching positions. 12-16 Tom Williams queried why HRP-GOLDI hedge fills sat away from the request price. Diego: quotes carry a Hyperliquid funding shift but fills only when it hurts the taker (~7.7 bps per gold round trip); Pepperstone may change the setting. 12-04 Stephen paused the perp hedger: HRP_PROXY orders looped into Compass (Diego fixing OZ routing). 12-06 the hybrid could not hedge XAU (no reference mid on HRP_PROXY); XAU and NDX moved to HRP_GOLDI_NYC, selling the ~1,001 oz long (~690 left). The -$82.5k PnL alert is a frozen valuation seed.
+State: 12-20 Daria switched the XBTUSD arb hedger back on after HRP XBTUSD positions looked good (Gabriel and Stephen agreed; switch off again if positions build; hybrid contributed more to the build-up). Same night, after Stephen asked 12-18 whether perps use risk-reducing logic (opposing GOLDI/HRP positions), Daria found LPR was not set up for that hedger and configured it, watching positions. 12-16 Tom Williams queried why HRP-GOLDI hedge fills sat away from the request price. Diego: quotes carry a Hyperliquid funding shift but fills only when it hurts the taker (~7.7 bps per gold round trip); Pepperstone may change the setting. 12-04 Stephen paused the perp hedger: HRP_PROXY orders looped into Compass (Diego fixing OZ routing). 12-06 the hybrid could not hedge XAU (no reference mid on HRP_PROXY); XAU and NDX moved to HRP_GOLDI_NYC, selling the ~1,001 oz long (~690 left).
 Next: Stephen to confirm GOLDI is acceptable; Mahi to add a reference market for XAUUSD-PERP-NYC and other frozen perps; Diego to finish the OZ routing fix; Daria to adjust PASSTHROUGH_HRP.
 Refs: https://mahifx.slack.com/archives/C06AR8MT8NT/p1796345661075469 https://mahifx.slack.com/archives/C06AR8MT8NT/p1797390365282049 https://mahifx.slack.com/archives/C06AR8MT8NT/p1797553896274219 https://mahifx.slack.com/archives/C06AR8MT8NT/p1797800439819599
 
@@ -134,7 +134,7 @@ Refs: https://mahifx.slack.com/archives/C033K2P0RPT/p1779146841798919 https://ma
 
 ### crypto-hedging — Crypto spot hedger tuning and LP de-prioritisation
 status: open · since: 2026-07-13 · last: 2026-12-09
-State: 12-08 Daria: HRP positions stable since the 12-07 changes; B2C2_NYC cancels partly latency. Daria offered CFD crypto hedging from LDN or both regions (she favours both; over-hedge risk); Stephen wary, wants more monitoring; B2C2 loosened hub settings to 1bp 12-09. 12-01 orderSpeedScaling 0.2 to 0.5 after 75% of SI XBTUSD orders to B2C2 cancelled. Stephen (10-20): XAUT/PAXG hedging has no cost benefit.
+State: 12-08 Daria: HRP positions stable since the 12-07 changes; B2C2_NYC cancels partly latency. Daria offered CFD crypto hedging from LDN or both regions (she favours both; over-hedge risk); Stephen wary, wants more monitoring; B2C2 loosened hub settings to 1bp 12-09. 12-01 orderSpeedScaling 0.2 to 0.5 after 75% of SI XBTUSD orders to B2C2 cancelled.
 Tag 1003 on the crypto Arb/Hybrid NYC hedgers in FX (MK 11-16; hybrid off in FX is intentional).
 Next: Kate to confirm 1003 is live on both hedgers; Daria to monitor B2C2 fill ratio and HRP positions; Stephen to decide on LDN hedging and dropping XAUT/PAXG; Diego to get HRP's answer on the PEP-LD4_Q feed tagged HRP-2 (London has no HRP data since 10-18), then Shyam to update.
 Refs: https://mahifx.slack.com/archives/C033K2P0RPT/p1783981698651339 https://mahifx.slack.com/archives/C06AR8MT8NT/p1796799373709299
@@ -227,10 +227,10 @@ status: closed · since: 2026-11-29 · last: 2026-12-02 · closed: 2026-12-21
 State: no activity since 12-02; assumed resolved or tracked in Zendesk 23922 / Beeks NOCINT-863876 (ln-admin-1 booted the old kernel; avoid restarts until Beeks rebuilds the image).
 Refs: https://mahifx.slack.com/archives/C033K2P0RPT/p1795993130227019 https://mahifx.slack.com/archives/C06AR8MT8NT/p1796232313795039
 
-### nfp-value-add — NFP value-add draft for Pepperstone, figures corrected
-status: closed · since: 2026-11-06 · last: 2026-11-11 · closed: 2026-12-15
-State: no activity since 11-11; assumed resolved. Corrected figures (Isaac 11-11) cut Will's 11-06 numbers ~3x.
-Refs: https://mahifx.slack.com/archives/C033K2P0RPT/p1794397891032079
+### eurpln-manual-close — STP EURPLN positions closed by hand; hedger only covers USDPLN
+status: closed · since: 2026-12-29 · last: 2026-12-29 · closed: 2026-12-30
+State: 12-29 Gabriel asked why Mahi did not offload manually closed STP EURPLN risk; the hedger covers USDPLN only and had already offloaded it there. Gabriel closed EURPLN his side; resolved.
+Refs: https://mahifx.slack.com/archives/C06AR8MT8NT/p1798560371460709 https://mahifx.slack.com/archives/C06AR8MT8NT/p1798569515902319
 
 ## Arc
 - 2023-07-31 — Pepperstone board approves including CFDs
