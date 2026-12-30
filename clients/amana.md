@@ -19,7 +19,7 @@ contacts:
   - {name: "Andreas Kleanthous / Mohamad Malkani / Rafik Mansour", role: "ops: futures notices", confidence: low}
   - {name: "Omar Maatouk", role: "ops: pricing / hedging config, LP NOP", confidence: low}
   - {name: "Ali Wehbe / Ahmad Hashem", role: "ops: energy futures specs, reject reports", confidence: low}
-last_catchup: 2026-12-29T08:12:30Z
+last_catchup: 2026-12-30T08:12:09Z
 status: active
 ---
 ## Now
@@ -30,29 +30,41 @@ Open: Beeks fix, NOP-utilisation alert, swapfree gold hedge cost, LR on 39001415
 
 ## Streams
 
+### lr-asset-class — Asset-class-specific global LR (Crypto, maybe Indices)
+status: open · since: 2026-12-22 · last: 2026-12-29
+State: 12-22 Nikos said Crypto is hard to hit LR on with one algo and asked for separate global LR per asset class. Daria: LR can be configured by asset. Nikos asked for a Crypto one now and will confirm later whether Indices needs one. 12-29 Nikos asked if index futures are in the indices LR; Isaac: yes, same limits as the cash index with volume counted together (NDXFUT and NDXUSD share one Nasdaq allowance).
+Next: Daria/Mahi to create the Crypto LR; Nikos to say if Indices needs its own.
+Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1797918613345729 https://mahifx.slack.com/archives/C08SYSMP0EB/p1798551789494239
+
+### futures-expiry-recs — Futures rolls, expiries and position adjustments
+status: open · since: 2026-08-17 · last: 2026-12-29
+State: 12-29 Maher asked for two internal XAUUSD adjustments (IG -5000 @3563.16 / LMAX +5000 @3563.45, made by Isaac 16:00Z; IG -3000 @3537.94 / LMAX +3000 @3538.49, made by Daria 20:21Z, P&L impact -$1.65k). Nikos asked if the first caused the 16:00Z drop in the FX A book; Isaac: yes, from the price difference in the manual booking, and offered a P&L adjustment to offset; Nikos: it is a real trade, no offset. 12-27 Malkani: new BrentOil7J starts 12-28, to be activated post EOD; Daria applying the subscription via CHG-2612-E4G5 (Sun 22:00Z, approved/done), NOC checks passed. 12-24 Rafik flagged settlement on NG7F Jan and BrentOil7G Dec and asked for all positions to be zeroed; William said will do. 12-21 Futures W Book PnL (-755 vs +31): new DAXFUT-H was valued in the DAX cash index until the weekend riskReportingCore1 restart, overstating PnL by $786 (William). 12-21 Masri's XAUUSD adjustment (IG_Centroid +4000 / CMC_Centroid -4000 at 3650.42) imported by William with A-book hedgers off. 12-17 expiring Dec index futures and CrudeOilF7 flattened; CrudeOilH7 live. 12-09 Masri's XAUUSD adjustment (IG +3000 / LMAX -3000 at 3753.93) unconfirmed.
+Next: William to confirm NG7F/BrentOil7G zeroed; Mahi to confirm the 12-09 XAUUSD adjustment is superseded or still owed; Mahi to check futures contract rolls are fully remapped at EOD; Daria to confirm CrudeOilG7 is live.
+Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1786993422025149 https://mahifx.slack.com/archives/C08SYSMP0EB/p1798573481145559
+
+### skew-watch-edits — Automated skew-watch flags on recent pricing edits
+status: open · since: 2026-12-09 · last: 2026-12-29
+State: 12-29 Cameron Hughes said the Xmas skew changes were reverted. 12-29 a new 7d flag on Rory's 12-22 reference.marketInstruments edit: whole-book availability 61.6% to 49.4%, but the after week includes the 25-28 Dec holiday closures with no control, so probably not the edit; Rory to say if expected. 12-24 a 7d flag on Isaac's 12-11 reference-market edit: whole-book published spread p50 $76/M to $227/M, p95 $352/M to $860/M, availability 65.1% to 63.1%; the routine says the 26.4 release at the weekend reboots may be the cause. Rory posted a skew-params revert file to 24-Dec values. 12-23 also flagged Rory's 16:11Z reference-mid edit (availability 81.2% to 80.0% at 1h; skew PnL flat). 12-15 a 7d skew-watch flag on Isaac's 12-08 reference.externalMarketsSelectors edit: skew counter $0.89/M to $0.83/M, variation $7.23/M to $9.83/M (+36%), no revert condition set. Also flagged: Daria's signal-parameter edit and Isaac's 12-09 XAUUSD benchmark edit (+54%). Replays await Jenkins.
+Next: Rory to say whether the 12-29 availability fall is expected; Isaac to say whether the wider spread is intended; Daria and Isaac to keep or revert the older edits.
+Refs: https://mahifx.slack.com/archives/C08T42TMKU3/p1796910950599769 https://mahifx.slack.com/archives/C08T42TMKU3/p1798567109961829
+
 ### silver-lp11-spike — Silver price spike at 23:00 UTC reopen (LP 11)
 status: open · since: 2026-12-23 · last: 2026-12-23
 State: 12-23 Princess asked why sell orders were rejected though TOB was hit (order 81506998); Hadeel noted a gap in the chart. Rory: a recent settings change (LP 11, confirmed by a with/without-LP-11 backtest of the 23:00 UTC open) spiked silver for about a second, so the visible bid was above the fillable level and sell limits were cancelled. Settings being reverted; silver normal since shortly after the reopen. Rory still looking at how the ticks Princess sent were observed.
 Next: Rory to finish the tick-source check and confirm the revert is complete.
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1798022474872689 https://mahifx.slack.com/archives/C08SYSMP0EB/p1798031315246059
 
-### lr-asset-class — Asset-class-specific global LR (Crypto, maybe Indices)
-status: open · since: 2026-12-22 · last: 2026-12-22
-State: 12-22 Nikos said Crypto is hard to hit LR on with one algo and asked for separate global LR per asset class. Daria: LR can be configured by asset. Nikos asked for a Crypto one now and will confirm later whether Indices needs one.
-Next: Daria/Mahi to create the Crypto LR; Nikos to say if Indices needs its own.
-Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1797918613345729 https://mahifx.slack.com/archives/C08SYSMP0EB/p1797921948980499
+### futures-symbol-mapping — New commodity/bond futures symbol mapping and subscriptions
+status: open · since: 2026-12-22 · last: 2026-12-23
+State: 12-22 Hadeel asked for Mahi symbol mapping for 13 new futures (cocoa, corn, cotton, coffee, sugar, soybean, wheat, US 2/5/10Y notes, London cocoa, white sugar). Rory: London cocoa, white sugar and the US notes have no symbols and none are subscribed. Princess found a wrong mapping on the feed, fixed it and posted the full mapping table; Rory said setup would be in place for EOD. 12-23 07:26 UTC Hadeel asked for confirmation it was applied; no reply yet.
+Next: Rory to confirm the symbols and subscriptions are live.
+Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1797929134585399 https://mahifx.slack.com/archives/C08SYSMP0EB/p1798010800632649
 
 ### fx-move-positions — Moving the rest of the FX onto Mahi today
 status: open · since: 2026-12-22 · last: 2026-12-22
 State: 12-22 Hadeel said Amana moves the rest of the FX today and positions must be updated; William said Mahi will assist. At 12:50 Hadeel asked for someone to update positions; at 13:17 Rory turned off the B FX hedgers internally to import them. No confirmation in the channel that the import finished or the hedgers are back on.
 Next: Mahi (Rory/William) to confirm positions imported and B FX hedgers re-enabled.
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1797924639817879 https://mahifx.slack.com/archives/C08T42TMKU3/p1797945447092719
-
-### futures-symbol-mapping — New commodity/bond futures symbol mapping and subscriptions
-status: open · since: 2026-12-22 · last: 2026-12-23
-State: 12-22 Hadeel asked for Mahi symbol mapping for 13 new futures (cocoa, corn, cotton, coffee, sugar, soybean, wheat, US 2/5/10Y notes, London cocoa, white sugar). Rory: London cocoa, white sugar and the US notes have no symbols and none are subscribed. Princess found a wrong mapping on the feed, fixed it and posted the full mapping table; Rory said setup would be in place for EOD. 12-23 07:26 UTC Hadeel asked for confirmation it was applied; no reply yet.
-Next: Rory to confirm the symbols and subscriptions are live.
-Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1797929134585399 https://mahifx.slack.com/archives/C08SYSMP0EB/p1798010800632649
 
 ### valueadd-report-nov — November 2026 value-add report overdue
 status: open · since: 2026-12-17 · last: 2026-12-22
@@ -72,12 +84,6 @@ State: 12-21 an algo held ~300K JPXJPY for about an hour: Jump NOP was capped at
 Next: William to report back on an 80% NOP-utilisation alert.
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1797839306084339 https://mahifx.slack.com/archives/C08SYSMP0EB/p1797847959073459
 
-### futures-expiry-recs — Futures rolls, expiries and position adjustments
-status: open · since: 2026-08-17 · last: 2026-12-27
-State: 12-27 Malkani: new BrentOil7J starts 12-28, to be activated post EOD; Daria applying the subscription via CHG-2612-E4G5 (Sun 22:00Z, approved/done), NOC checks passed. 12-24 Rafik flagged settlement on NG7F Jan and BrentOil7G Dec and asked for all positions to be zeroed; William said will do. 12-21 Futures W Book PnL (-755 vs +31): new DAXFUT-H was valued in the DAX cash index until the weekend riskReportingCore1 restart, overstating PnL by $786 (William). 12-21 Masri's XAUUSD adjustment (IG_Centroid +4000 / CMC_Centroid -4000 at 3650.42) imported by William with A-book hedgers off. 12-17 expiring Dec index futures and CrudeOilF7 flattened; CrudeOilH7 live. 12-09 Masri's XAUUSD adjustment (IG +3000 / LMAX -3000 at 3753.93) unconfirmed.
-Next: William to confirm NG7F/BrentOil7G zeroed; Mahi to confirm the 12-09 XAUUSD adjustment is superseded or still owed; Mahi to check futures contract rolls are fully remapped at EOD; Daria to confirm CrudeOilG7 is live.
-Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1786993422025149 https://mahifx.slack.com/archives/C08SYSMP0EB/p1798401456100219
-
 ### beeks-arp-outage — Bridge cut off by Beeks gateway ARP fault (12-05, 12-19)
 status: open · since: 2026-12-05 · last: 2026-12-20
 State: Recurred Sat 12-19 ~11:51Z: a trading-2 reboot lost the static ARP entry; Noel re-applied the 5 Dec `ip neigh replace` fix, sessions back 12:38Z; Amana told it was a Beeks fault, RCA to be requested. 12-20 Liam: Beeks allegedly installed their script Friday evening; he will follow up. 12-05 (NOCINT-864802): Beeks switch fault, ~1h20m blocked, Beeks took 11h to answer, no alert. Open: permanent fix, paging on session loss, weekend watcher, Beeks RCA.
@@ -95,12 +101,6 @@ status: open · since: 2026-08-17 · last: 2026-12-16
 State: 12-16 internal_cancel_reason in Yield Profiles is now Outcome. 12-10 CMC LPs not visible in yield profiles (Rory shared unfiltered links). 11-09 TRADEVOLUME resets after restart (dev ticket); skew PnL question unanswered. FP fee YTD double counts B_GOLD_CLIENTS_LDN.
 Next: Isaac to confirm FP YTD excluding the B_GOLD double count; Nathan to file the TRADEVOLUME ticket, answer on skew PnL.
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1786982712342769 https://mahifx.slack.com/archives/C08SYSMP0EB/p1797428022842559
-
-### skew-watch-edits — Automated skew-watch flags on recent pricing edits
-status: open · since: 2026-12-09 · last: 2026-12-24
-State: 12-24 a 7d flag on Isaac's 12-11 reference-market edit: whole-book published spread p50 $76/M to $227/M, p95 $352/M to $860/M, availability 65.1% to 63.1%; the routine says the 26.4 release at the weekend reboots may be the cause. Rory posted a skew-params revert file to 24-Dec values. 12-23 also flagged Rory's 16:11Z reference-mid edit (availability 81.2% to 80.0% at 1h; skew PnL flat). 12-15 a 7d skew-watch flag on Isaac's 12-08 reference.externalMarketsSelectors edit: skew counter $0.89/M to $0.83/M, variation $7.23/M to $9.83/M (+36%), no revert condition set. Also flagged: Daria's signal-parameter edit and Isaac's 12-09 XAUUSD benchmark edit (+54%). Replays await Jenkins.
-Next: Isaac to say whether the wider spread is intended; confirm the 12-24 revert took effect; Daria and Isaac to keep or revert the older edits.
-Refs: https://mahifx.slack.com/archives/C08T42TMKU3/p1796910950599769 https://mahifx.slack.com/archives/C08T42TMKU3/p1798115945155059
 
 ### crypto-hedger-cmc-stops — Crypto hedger rejects at CMC (IoC cancels, size limits)
 status: open · since: 2026-12-05 · last: 2026-12-14
@@ -168,6 +168,16 @@ State: 11-30 IG cancelled XAGUSD hedge orders and its price went stale; Rory rem
 Next: Rory to re-enable IG for XAGUSD A-book hedging; Nikos to answer Kate; Daria to answer Omar on LP commission.
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1793784345213029 https://mahifx.slack.com/archives/C08SYSMP0EB/p1796050379848259
 
+### fat-rate-limit-rejects — REJECTSYSTEMERROR on the FAT session (150 orders/s limit)
+status: watching · since: 2026-12-21 · last: 2026-12-21
+State: 12-21 Karen asked about REJECTSYSTEMERROR trades on the FAT session; Isaac: the counterparty exceeded the configured client order rate limit of 150 orders per second. No reply from Amana yet.
+Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1797848869362589 https://mahifx.slack.com/archives/C08SYSMP0EB/p1797849008149059
+
+### friday-hedger-off — Weekly Friday gold B-book hedger switch-off
+status: watching · since: 2026-11-06 · last: 2026-12-13
+State: Amana turns the gold B-book hedgers off every Friday night; 12-13 Ahmad could not re-enable one (Nathan: enter a reason to enable confirm).
+Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1793996267458159 https://mahifx.slack.com/archives/C08SYSMP0EB/p1797203423663159
+
 ### cbook-opposite-lps — Opposite C-book exposure across LPs
 status: watching · since: 2026-11-27 · last: 2026-11-27
 State: No activity since 11-27; downgraded to watching. 11-27 Masri reported opposite C-book positions on different LPs. Isaac will clean up hedging rules (add LPR, simplify index markets); Nikos is closing opposing AEX/IBX/ASX and CMC legs, leaving JUMP on.
@@ -191,16 +201,6 @@ status: watching · since: 2026-10-23 · last: 2026-11-25
 State: No activity since 11-25; downgraded to watching. 11-25 Isaac called the instrument split complete and began dropping the gateway throttle from 1/10ms to 1/8ms (aiming 1/5ms or 2/10ms). FX/Metals stay on dist1/HP dist2; rest on dist3/HP dist4. Karen's throttle question open.
 Next: Rory to answer Karen; Isaac to remove migrated symbols from dist1/HP dist2 at an EOD restart and keep stepping the throttle down.
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1792765304547529 https://mahifx.slack.com/archives/C08T42TMKU3/p1795598397306789
-
-### fat-rate-limit-rejects — REJECTSYSTEMERROR on the FAT session (150 orders/s limit)
-status: watching · since: 2026-12-21 · last: 2026-12-21
-State: 12-21 Karen asked about REJECTSYSTEMERROR trades on the FAT session; Isaac: the counterparty exceeded the configured client order rate limit of 150 orders per second. No reply from Amana yet.
-Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1797848869362589 https://mahifx.slack.com/archives/C08SYSMP0EB/p1797849008149059
-
-### friday-hedger-off — Weekly Friday gold B-book hedger switch-off
-status: watching · since: 2026-11-06 · last: 2026-12-13
-State: Amana turns the gold B-book hedgers off every Friday night; 12-13 Ahmad could not re-enable one (Nathan: enter a reason to enable confirm).
-Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1793996267458159 https://mahifx.slack.com/archives/C08SYSMP0EB/p1797203423663159
 
 ### weekend-reboot-outage — Gateways not relaunching after the weekly reboot (CFD/crypto down 11-21)
 status: watching · since: 2026-11-21 · last: 2026-11-23
