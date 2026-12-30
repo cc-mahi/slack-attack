@@ -12,23 +12,23 @@ channels:
 contacts:
   - {name: "Gerard McConnell", role: "Alpha Capital, routing / platform / prop-product contact", confidence: low}
   - {name: "Jade", role: "Alpha Capital (last name and role unknown; raised statement of account request 2026-05-22)", confidence: low}
-last_catchup: 2026-12-29T08:12:13Z
+last_catchup: 2026-12-30T08:12:10Z
 status: active
 ---
 
 ## Now
-Skew on prop is temporarily reduced for Christmas (2026-12-24, William Denny); revert due in the new year.
+Christmas skew cut on prop was reverted 2026-12-29. Gerard McConnell asked about adding individual stock CFDs (2026-12-29); Cameron Hughes to raise internally.
 Prop client mid-build: Alpha is moving to its own broker and Alpha Trader on a DX Trade backend, so routing and platform-scope asks are arriving via Gerard McConnell.
 Open: CPI slippage query from Gerard traced to a 50-pip TOB price-improvement cap (sims run, 2026-11-11); NFP value-add message sent to Alpha (2026-11-06) cites ~$10k skew while internal analysis says skew is off, so it needs a rerun.
 Perp platform buildout support discussed 2026-11-27. Billing: Alpha still 4 invoices behind (2026-10-29); Mahi is holding the DX direct connection until bills are settled, and Andrew Morgan is preparing a business review plus a tighter-spread proposal alongside the collections chase.
 
 ## Streams
 
-### xmas-skew-reduction — Temporary skew cut on alpha cap prop for Christmas
-status: open · since: 2026-12-24 · last: 2026-12-24
-State: William Denny cut skew on the prop pricers over the Christmas period (12 rules in `pricing.adjustmentSignalParameters`: gold, indices, silver, oil to 0.1x base spread with much lower pip ceilings; FX and the rest on the global rule now skew off; floors zeroed, session overrides removed; widening unchanged). pricer1, pricer2, pricerFunded1 and pricerFunded2 were restarted. Temporary, to return to original settings in the new year; revert by importing the attached original-values file and restarting the same processes.
-Next: William Denny / trading to revert skew in the new year.
-Refs: https://mahifx.slack.com/archives/C06UHTDQ8JF/p1798120906218119
+### stock-cfd-proposal — Alpha asks about adding individual stock CFDs
+status: open · since: 2026-12-29 · last: 2026-12-29
+State: Gerard McConnell sent Cameron Hughes a potential stock-list CFD proposal with a list of questions, to gauge what is possible. Cameron told him he will raise it internally and come back; no internal reply yet.
+Next: Cameron Hughes to raise internally and answer Gerard.
+Refs: https://mahifx.slack.com/archives/C06UHTDQ8JF/p1798562112522429
 
 ### archiver-retention-45d — Compass archiver retention set to 45 days, not 90
 status: open · since: 2026-12-14 · last: 2026-12-14
@@ -55,7 +55,7 @@ Next: Watch for routing / config asks for the OPS plans.
 Refs: https://mahifx.slack.com/archives/C06UHTDQ8JF/p1796058106036789
 
 ### perp-platform-support — Mahi support for Alpha's perp platform buildout
-status: open · since: 2026-11-27 · last: 2026-11-27
+status: watching · since: 2026-11-27 · last: 2026-11-27
 State: Andrew Morgan met Dave and George (Alpha) on 2026-11-27 and noted Mahi wants to help support their perp platform buildout. Detail of what was agreed is not in Slack; only the one-line note was posted. Sits alongside the arrears and DX platform threads.
 Refs: https://mahifx.slack.com/archives/C06UHTDQ8JF/p1795779679773659
 
@@ -82,17 +82,21 @@ State: Will Carter's NFP analysis (13:30-13:33 UTC 2026-11-06) was first posted 
 Next: Rerun the analysis and settle whether skew is on at Alpha; correct the client message if the ~$10k skew figure is wrong. Sim proposal (skew on, adaptive sizing) still needs an owner.
 Refs: https://mahifx.slack.com/archives/C06UHTDQ8JF/p1793978158037899 https://mahifx.slack.com/archives/C070016ND6X/p1793985300039609
 
-### spread-proposal — Business review and tighter-spread proposal for Alpha
-status: watching · since: 2026-10-30 · last: 2026-10-30
-State: Andrew Morgan is pairing the collections chase with a business review (earned $/M from LR, skew, classifier, PSM; competitiveness; cost-out) and Alpha is the first candidate. First-cut proposal: PSM tightening in quiet periods (PSM not running at Alpha today) with skew and classifier keeping flow priced, plus the DX direct connection replacing T4B. Alpha's gold published spread is flat and sits at the top of the network band while paid spread is typical. Must be proven first with a prop challenge sim on Alpha's real trades; internal brief to come before anything goes to Alpha. No Slack activity since 2026-10-30; downgraded to watching.
-Next: Prop challenge sim; internal brief from Andrew.
-Refs: https://mahifx.slack.com/archives/C06UHTDQ8JF/p1793319742085789 https://mahifx.slack.com/archives/C06UHTDQ8JF/p1793320150310079
-
 ### invoices-arrears — ACG Markets and ACG Broker invoices overdue
 status: watching · since: 2026-09-08 · last: 2026-12-18
 State: On 2026-12-18 David Rapp (ACG Markets) asked in the client channel that future invoices go to the invoicing mailbox because the accounts mailbox is being retired; Cameron Hughes said he will forward it to finance. Payment status since 2026-10-29 is not visible in Slack. As of 2026-10-29 Alpha is still 4 invoices behind; Bonnie Cassidy asked David Cooney to ask George when they will be paid and David said he will message George. Earlier: Alpha futures business hit by Ninja Trader cancelling on a day's notice; challenge sales fell sharply and Alpha goes live with its own broker 21 Sept. George (Alpha) promised arrears cleared by end of September; as of 2026-10-06 Nicole Vivian confirmed 83k and 6k received clearing July, August still overdue, September bill not due until 20 Oct. Outstanding on 2026-10-05 was ACG Markets 249,815 and ACG Broker 19,632 before those payments. Nicole wants to see payments before extending product offering. No Slack activity since 2026-10-29; downgraded to watching.
 Next: David Cooney to chase George on payment timing; Cameron Hughes to pass the new invoicing address to finance.
 Refs: https://mahifx.slack.com/archives/C06UHTDQ8JF/p1788856330954559 https://mahifx.slack.com/archives/C06UHTDQ8JF/p1793285424733629 https://mahifx.slack.com/archives/C070016ND6X/p1797593127781349
+
+### xmas-skew-reduction — Temporary skew cut on alpha cap prop for Christmas
+status: closed · since: 2026-12-24 · last: 2026-12-29 · closed: 2026-12-30
+State: William Denny cut skew on the prop pricers for Christmas (2026-12-24, 12 rules in `pricing.adjustmentSignalParameters`, pricers restarted). Cameron Hughes reported the Xmas skew changes reverted on 2026-12-29.
+Refs: https://mahifx.slack.com/archives/C06UHTDQ8JF/p1798120906218119 https://mahifx.slack.com/archives/C06UHTDQ8JF/p1798542446951699
+
+### spread-proposal — Business review and tighter-spread proposal for Alpha
+status: closed · since: 2026-10-30 · last: 2026-10-30 · closed: 2026-12-30
+State: no activity since 2026-10-30; assumed stalled. Proposal (PSM tightening plus DX direct connection, to be proven by a prop challenge sim) never progressed in Slack; revisit only if Andrew Morgan raises it.
+Refs: https://mahifx.slack.com/archives/C06UHTDQ8JF/p1793319742085789 https://mahifx.slack.com/archives/C06UHTDQ8JF/p1793320150310079
 
 ## Arc
 - 2026-06-07 — Compass upgraded to latest version over the weekend
