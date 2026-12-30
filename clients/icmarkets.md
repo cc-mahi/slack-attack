@@ -21,7 +21,7 @@ contacts:
   - {name: "Kyriakos Hatzikyriakos", role: "IC; requested toxic account list and Compass/Echo access; on 24 Nov asked for monthly BTCUSD skew PnL Jan-Oct to brief IC management", confidence: low}
   - {name: "Vasilis", role: "IC; sat between Pavlos and Angus on commercial sign-off; left IC 2026-11-19 (per LinkedIn) to join Oanda and FTMO Group as CRO; surname not seen", confidence: low}
   - {name: "Joanna Theophanous", role: "IC ops/client-side contact", confidence: low}
-last_catchup: 2026-12-29T08:13:53Z
+last_catchup: 2026-12-30T08:13:11Z
 status: active
 ---
 
@@ -34,10 +34,10 @@ Also: ap-east-1 hazelcastNode heap (512 MB) crashed at the 4 Dec EOD restart, fi
 ## Streams
 
 ### xmas-skew-reduction — Christmas skew cut on IC crypto NYC and its availability side effect
-status: open · since: 2026-12-24 · last: 2026-12-28
-State: On 24 Dec Rory built a Christmas skew reduction for IC crypto: ETH and 11 other coins' spread-based skew cut from up to 0.3 to 0.1 and no price-move reaction; BTC price-move weights cut to an eighth (0.8 to 0.1 on the 250ms move) with max skew $20 to $5 (ETH $10 to $1); minimum pip skew cut to a tenth and news/volatility extra skew off; gold, silver and FX unchanged. It takes effect on pricer restart; Rory's message says built, not imported. The change-verification routine then flagged a 15:16Z 24 Dec `pricing.adjustmentSignalParameters` edit (not stated to be this one) after which published-price availability fell on ADAUSD (1h 72.9% to 44.5%) and DOTUSD (1h 99.6% to 96.8%); with no control instrument and Christmas Eve conditions the edit is not shown to be the cause. The 25 Dec recheck (24h after vs before, covering Christmas Day) still shows lower availability (ADAUSD 84.7% to 76.4%, DOTUSD 98.1% to 96.0%) and higher price variation on NYC (BCHUSD, DOGUSD, SOLUSD) and ap-east-1 (XBTUSD $12.36 to $18.09/M, XETUSD $13.81 to $18.93/M); still no unchanged control, so cause unproven. A further 16:27Z 28 Dec `pricing.adjustmentSignalParameters` edit by Isaac Dann drew a skew-watch flag: DOTUSD price variation up (1h $6.28/M to $8.59/M, 6h $8.45/M to $12.11/M), again with no control and not shown to be a fault; the call is Isaac's.
-Next: Isaac to review the DOTUSD flag; Rory to decide on the availability flag and confirm whether the skew import was applied; this undoes part of the xbtusd-skew-retune step-up, so revisit after the holidays.
-Refs: https://mahifx.slack.com/archives/C07TZ00FK1Q/p1798113216260819 https://mahifx.slack.com/archives/C07TZ00FK1Q/p1798498197307509
+status: open · since: 2026-12-24 · last: 2026-12-29
+State: On 24 Dec Rory built a Christmas skew reduction for IC crypto: ETH and 11 other coins' spread-based skew cut from up to 0.3 to 0.1 and no price-move reaction; BTC price-move weights cut to an eighth (0.8 to 0.1 on the 250ms move) with max skew $20 to $5 (ETH $10 to $1); minimum pip skew cut to a tenth and news/volatility extra skew off; gold, silver and FX unchanged. It takes effect on pricer restart; Rory's message says built, not imported. The change-verification routine then flagged a 15:16Z 24 Dec `pricing.adjustmentSignalParameters` edit (not stated to be this one) after which published-price availability fell on ADAUSD (1h 72.9% to 44.5%) and DOTUSD (1h 99.6% to 96.8%); with no control instrument and Christmas Eve conditions the edit is not shown to be the cause. The 25 Dec recheck (24h after vs before, covering Christmas Day) still shows lower availability (ADAUSD 84.7% to 76.4%, DOTUSD 98.1% to 96.0%) and higher price variation on NYC (BCHUSD, DOGUSD, SOLUSD) and ap-east-1 (XBTUSD $12.36 to $18.09/M, XETUSD $13.81 to $18.93/M); still no unchanged control, so cause unproven. A further 16:27Z 28 Dec `pricing.adjustmentSignalParameters` edit by Isaac Dann drew a skew-watch flag: DOTUSD price variation up (1h $6.28/M to $8.59/M, 6h $8.45/M to $12.11/M), again with no control and not shown to be a fault; the call is Isaac's. A second flag on 29 Dec (17:06Z) on the same 28 Dec edit shows XBTUSD price variation up on NYC (6h $26.13/M to $33.99/M, 1d $24.65/M to $42.84/M), again with no control and not shown to be a fault.
+Next: Isaac to review the DOTUSD and XBTUSD flags; Rory to decide on the availability flag and confirm whether the skew import was applied; this undoes part of the xbtusd-skew-retune step-up, so revisit after the holidays.
+Refs: https://mahifx.slack.com/archives/C07TZ00FK1Q/p1798113216260819 https://mahifx.slack.com/archives/C07TZ00FK1Q/p1798563968999019
 
 
 ### rate-limit-abuse-8176915 — Recurring order-rate-limit bursts from IC crypto cpty 8176915 (XBTUSD, B book)
@@ -169,18 +169,6 @@ Refs: https://mahifx.slack.com/archives/C07TZ00FK1Q/p1795696791593839 https://ma
 status: closed · since: 2026-10-21 · last: 2026-10-21 · closed: 2026-12-21
 State: No reply since 2026-10-21; assumed resolved. Tag stayed on the standard profile (B-book vs risk-managed options put to IC, Karam never answered).
 Refs: https://mahifx.slack.com/archives/C07UBJNUWG1/p1792591256487489 https://mahifx.slack.com/archives/C07UBJNUWG1/p1792600008676349
-
-
-### cpi-news-latency — CPI news-event latency complaint and last-look change
-status: closed · since: 2026-10-15 · last: 2026-10-15 · closed: 2026-12-15
-State: No activity since 2026-10-15; assumed resolved. Cause was the fallback pricing node dropping Wintermute as primary on a wide spread; newsAdditionalLastLookDelay actioned.
-Refs: https://mahifx.slack.com/archives/C07UBJNUWG1/p1792056629435349 https://mahifx.slack.com/archives/C07UBJNUWG1/p1792068166287969
-
-
-### xau-247-gold — Weekend/24-7 gold and FX/Metals product
-status: closed · since: 2026-07-13 · last: 2026-10-15 · closed: 2026-12-15
-State: No activity since 2026-10-15; assumed resolved. XAU 24/7 (PAXG) stays Beta-only and crypto-only pitch; open levers tracked in commercial-renegotiation.
-Refs: https://mahifx.slack.com/archives/C07TZ00FK1Q/p1783938383718259 https://mahifx.slack.com/archives/C07TZ00FK1Q/p1792072276976639
 
 
 ## Arc
