@@ -16,7 +16,7 @@ contacts:
   - {name: "Tom McLean", role: "Argamon ops / daily trading monitoring", confidence: low}
   - {name: "Hafiz Mehmood", role: "Argamon back-office / analytics tables", confidence: low}
   - {name: "Maitrya Anupam", role: "Argamon ops (copied on bridge migration)", confidence: low}
-last_catchup: 2026-12-29T08:12:30Z
+last_catchup: 2026-12-30T08:12:10Z
 status: active
 ---
 
@@ -26,10 +26,10 @@ Argamon (Afterprime workspace) is growing beyond FX/XAUUSD into CFD indices via 
 ## Streams
 
 ### xmas-skew-reduction — Temporary skew cut for Christmas period
-status: open · since: 2026-12-24 · last: 2026-12-24
-State: William Denny reduced skew on Argamon for Christmas on 2026-12-24, temporary until the new year: gold 0.3x to 0.1x LP spread (ceiling 7 to 4 pips, RETAIL 6 to 2); RETAIL indices (NDX, SPX, DOW, G30) skew off with 5-pip ceilings; FX, silver and everything else skew off on main and RETAIL; PASSIVE 0.25x to 0.1x; BENCHMARK stays 0.01x with ceiling 0.1; floors zeroed, session overrides removed, widening unchanged. 17 rules changed in pricing.adjustmentSignalParameters and the pricer, pricerRetail, pricerBenchmark and pricerPassive processes restarted. Revert by importing the attached original-values file and restarting the same processes. This supersedes the CFD skew sizing and index skew settings in the streams below until reverted.
-Next: William/Shyam to restore original skew settings in the new year.
-Refs: https://mahifx.slack.com/archives/C06U76A7ZJR/p1798120909194879
+status: open · since: 2026-12-24 · last: 2026-12-29
+State: William Denny reduced skew on Argamon for Christmas on 2026-12-24, temporary until the new year: gold 0.3x to 0.1x LP spread (ceiling 7 to 4 pips, RETAIL 6 to 2); RETAIL indices (NDX, SPX, DOW, G30) skew off with 5-pip ceilings; FX, silver and everything else skew off on main and RETAIL; PASSIVE 0.25x to 0.1x; BENCHMARK stays 0.01x with ceiling 0.1; floors zeroed, session overrides removed, widening unchanged. 17 rules changed in pricing.adjustmentSignalParameters and the pricer, pricerRetail, pricerBenchmark and pricerPassive processes restarted. Revert by importing the attached original-values file and restarting the same processes. This supersedes the CFD skew sizing and index skew settings in the streams below until reverted. Cameron Hughes made a further pricing.adjustmentSignalParameters edit on 2026-12-29 at 11:33Z; the skew-watch routine reports NYC whole-book published-price variation up ($4.18/M to $5.50/M at 1h, $3.75/M to $7.43/M at 6h; no unchanged control, so a market move could explain it) with skew PnL at 6h $1.04/M to $1.19/M (billing counter, house perspective).
+Next: William/Shyam to restore original skew settings in the new year; Cameron Hughes to say whether the 2026-12-29 variation rise is expected.
+Refs: https://mahifx.slack.com/archives/C06U76A7ZJR/p1798120909194879 https://mahifx.slack.com/archives/C06U76A7ZJR/p1798567109635139
 
 ### brokered-lr-eurchf — Brokered LR gave worse client fill than LP fill
 status: open · since: 2026-12-22 · last: 2026-12-23
