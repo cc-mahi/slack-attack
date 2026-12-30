@@ -15,7 +15,7 @@ contacts:
   - {name: Layan, role: "GCC ops; posts daily Finalto gold fills asking Compass adjustment", confidence: low}
   - {name: Carl Tannous, role: "GCC ops; closes positions, escalates Finalto unresponsiveness", confidence: low}
   - {name: Khalil, role: "senior GCC contact above Youssef; pushed $70k compensation demand after 2026-05-15 XAGUSD incident", confidence: low}
-last_catchup: 2026-12-29T08:12:13Z
+last_catchup: 2026-12-30T08:13:10Z
 status: active
 ---
 ## Now
@@ -25,17 +25,23 @@ On 11-19 Youssef said GCC's flow looks sharp to its LPs and wants to discuss hed
 
 ## Streams
 
+### defensive-consolidation — Defensive market positions consolidated, Amana to LMAX move
+status: open · since: 2026-12-30 · last: 2026-12-30
+State: 12-30 00:47 UTC Daria moved 2k oz XAU from Amana to LMAX at Youssef's request. At 01:38 UTC she consolidated the defensive market positions: GCC ran almost 35k oz XAU long across its LPs, and the markets the hedger watches showed larger longs because shorts were split across the defensive markets, which risked the LPR rules "reducing" standard-feed positions when clients close and increasing the real position rather than reducing it at Amana. Internal only.
+Next: none stated; watch whether the position split recurs (see lp-position-split, closed).
+Refs: https://mahifx.slack.com/archives/C09QS1NUA80/p1798591664970909 https://mahifx.slack.com/archives/C09QS1NUA80/p1798594682480039
+
 ### broker-only-1224 — GCC goes broker-only into the Christmas early close
 status: open · since: 2026-12-24 · last: 2026-12-27
 State: On 12-24 Rory reported Nael confirmed GCC are happy to go broker-only from about 3pm UTC into the early close; Rory enabled it by 15:30 UTC. Earlier (12:14 UTC) he posted a skew config file named as a revert to the 24-Dec values; reason not stated in channel. Internal only.
-Next: Rory to take GCC back from broker-only after the early close (not stated; confirm). 12-27 23:10 UTC Daria posted only "Reverted the risk management changes" (unspecified; likely the holiday broker-only/risk changes).
+Next: Rory to take GCC back from broker-only (not stated). 12-27 Daria posted only "Reverted the risk management changes" (unspecified; likely the holiday broker-only/risk changes).
 Refs: https://mahifx.slack.com/archives/C09QS1NUA80/p1798108011830299 https://mahifx.slack.com/archives/C09QS1NUA80/p1798126218595479 https://mahifx.slack.com/archives/C09QS1NUA80/p1798413035667069
 
 ### layan-adjustments — Daily Finalto gold fill reports, Compass adjustment
-status: open · since: 2026-04-30 · last: 2026-12-24
-State: 12-24 AM fix (3,679 oz gold long, Finalto) posted by Nael; Rory replied "will do" (done-confirmation not seen). 12-23 PM fix (2,143 oz gold long, Finalto) posted by Layan; Rory replied "will do". 12-22 PM fix (2,383 oz gold long, Finalto) posted by Nael; Rory confirmed done in about 1h40. 12-21 AM fix (4,862 oz gold long, Finalto) posted by Nael; Rory confirmed done in 8 minutes. Fixes 12-14 to 12-22 mostly confirmed done same day (2 min to ~1h40); 12-14 AM/PM got only "will do". Almost every weekday ~15:00 UTC (and AM fix) GCC ops (Layan, lately Nael) posts a gold fill (mostly long; occasionally short or silver) on Finalto (from 11-20 also Amana) and asks Mahi to adjust Compass; Rory, Cameron Hughes, William or Isaac Dann acknowledges and confirms, usually same day, sometimes 1-3 hours late. GCC chased missing confirmations on 09-22, 10-07, 10-09, 10-13; none seen on 10-21, 10-27, 10-29, 12-01.
+status: open · since: 2026-04-30 · last: 2026-12-29
+State: 12-29 AM fix (4,889 oz gold long, Finalto, Nael) confirmed done by Isaac Dann in about 15 min; 12-29 PM fix (704 oz, Layan) confirmed done in 2 min. 12-24 AM fix (3,679 oz gold long, Finalto) posted by Nael; Rory replied "will do" (done-confirmation not seen). 12-23 PM fix (2,143 oz gold long, Finalto) posted by Layan; Rory replied "will do". 12-22 PM fix (2,383 oz gold long, Finalto) posted by Nael; Rory confirmed done in about 1h40. 12-21 AM fix (4,862 oz gold long, Finalto) posted by Nael; Rory confirmed done in 8 minutes. Almost every weekday ~15:00 UTC (and AM fix) GCC ops (Layan, lately Nael) posts a gold fill on Finalto (from 11-20 also Amana) and asks Mahi to adjust Compass; Mahi ops (Rory, Isaac Dann, others) confirm, usually same day, sometimes 1-3 hours late or only "will do". GCC chased missing confirmations on 09-22, 10-07, 10-09, 10-13.
 Next: Rory/ops to confirm the 10-21 gold and silver adjustment and the 10-09 2,572 oz Finalto gold adjustment to Layan; confirm each adjustment in thread same day.
-Refs: https://mahifx.slack.com/archives/C09PNC1MFAA/p1786976522444999 https://mahifx.slack.com/archives/C09PNC1MFAA/p1796829913378039 https://mahifx.slack.com/archives/C09PNC1MFAA/p1797952178851539 https://mahifx.slack.com/archives/C09PNC1MFAA/p1798108577595969
+Refs: https://mahifx.slack.com/archives/C09PNC1MFAA/p1786976522444999 https://mahifx.slack.com/archives/C09PNC1MFAA/p1796829913378039 https://mahifx.slack.com/archives/C09PNC1MFAA/p1797952178851539 https://mahifx.slack.com/archives/C09PNC1MFAA/p1798556922516949
 
 ### brokered-lr-1222 — Brokered LR switched off then back on
 status: open · since: 2026-12-22 · last: 2026-12-22
@@ -51,8 +57,7 @@ Refs: https://mahifx.slack.com/archives/C09QS1NUA80/p1789388024317479 https://ma
 
 ### finalto-execution — Finalto rejections, spikiness and hedger tuning
 status: open · since: 2026-07-29 · last: 2026-12-18
-State: 12-18: Finalto has blacklisted tags on its defensive (SOR) path: defensive-tag orders fill only at the defensive price (about twice as wide as main) roughly 13% of the time and are rejected otherwise; those tags are now two thirds of what Mahi sends Finalto, so the gold fill rate fell from 59% to 31% since late November and hedges take 13-15s rather than 3.5-6s. After Daria's change, Rory asked Finalto for detail on blacklisted tags via GCC and put 700106 on Finalto's tagList 1-2h before Friday close (and for next week's open); it hedged 330 oz of 1.4k at 21:58 UTC with zero rejections or cancellations, so he will use it around open/close only, since leaving it on risks spreading 'bad' flow across other tags; he is also checking whether a timezone-gated tagList is possible. Earlier: Finalto fill ratio and rejects have swung. After Aug rejections and throttling, Finalto removed GCC from its defensive (SOR) tag list and fill rate went from 9-22% to 85-87% with rejects 1,824/day to 12/day; CLIENTS_NET went from +$14.8k/wk to +$44.8k, and Will Carter reported an $80k week on 09-04.  Finalto NOP cap raised to $120m 10-12. Finalto XAUUSD TOB was spiky from 10-13; on 10-20 GCC agreed an exploratory Infinox LP intro, may add a third Finalto feed, and stays with Finalto for London fix access. On 10-22 Rory sent the intro email; Youssef objected that he was not told who it was first (bad Infinox stories). Andrew Morgan said to walk it back ("GCC's interests are our number 1"), so Rory will reply that there is no pressure, perhaps a catch-up later.
-
+State: 12-18: Finalto has blacklisted tags on its defensive (SOR) path: defensive-tag orders fill only at the defensive price (about twice as wide as main) roughly 13% of the time and are rejected otherwise; those tags are now two thirds of what Mahi sends Finalto, so the gold fill rate fell from 59% to 31% since late November and hedges take 13-15s rather than 3.5-6s. After Daria's change, Rory asked Finalto for detail on blacklisted tags via GCC and put 700106 on Finalto's tagList 1-2h before Friday close (and for next week's open); it hedged 330 oz of 1.4k at 21:58 UTC with zero rejections or cancellations, so he will use it around open/close only, since leaving it on risks spreading 'bad' flow across other tags; he is also checking whether a timezone-gated tagList is possible. Earlier: after Aug rejections Finalto removed GCC from its defensive (SOR) tag list (fill rate 9-22% to 85-87%, CLIENTS_NET +$14.8k/wk to +$44.8k); NOP cap raised to $120m 10-12; XAUUSD TOB spiky from 10-13. The 10-20 Infinox LP intro was walked back on Youssef's objection (Andrew Morgan: "GCC's interests are our number 1"); GCC stays with Finalto for London fix access.
 Next: Rory to get Finalto's blacklisted-tag detail via GCC, assess a timezone-gated tagList, and re-apply 700106 tagList for the next open; send the no-pressure Infinox reply to Youssef (do not push it); watch the third feed.
 Refs: https://mahifx.slack.com/archives/C09QS1NUA80/p1785352468874599 https://mahifx.slack.com/archives/C09QS1NUA80/p1792498517091019 https://mahifx.slack.com/archives/C09QS1NUA80/p1792663706559759 https://mahifx.slack.com/archives/C09QS1NUA80/p1797604304279439
 
