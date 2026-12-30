@@ -17,17 +17,24 @@ contacts:
   - {name: "Andri Zamroni", role: "client trading ops — algo settings/limits, yield profiles", confidence: low}
   - {name: "Mohamad Richard", role: "client — Compass/Echo user requests", confidence: low}
   - {name: "Neil Whitehead", role: "client data/tech — backtesting, MySQL/Pulse queries (older lead)", confidence: low}
-last_catchup: 2026-12-29T08:14:23Z
+last_catchup: 2026-12-30T08:16:33Z
 status: active
 ---
 
 ## Now
-2026-12-28: Surya (Slava) had Isaac Dann simulate XAUUSD yield under a fill-at-TOB rule (about $107/M down to $82/M) and then A-book vs B-book shared-book scenarios ($106/M separate book, $161-179/M shared); last Mahi reply 2026-12-28, no decision visible. Garry asked 2026-12-28 for Mahi-to-TT logs on a 12-14 UBS Algo POV order that expired; Isaac posted them.
+2026-12-30: Slava asked Isaac Dann to explain the shared-book scenarios (no reply yet). 2026-12-29: Mahi explained algo durations are cut to end 1 minute before the normal NY close and ignore early closes (dev raising it); ICDX GOLDUD.mic showed no orders since 12-28, ball with client/OneZero. 2026-12-28: Surya (Slava) had Isaac Dann simulate XAUUSD yield under a fill-at-TOB rule (about $107/M down to $82/M) and then A-book vs B-book shared-book scenarios ($106/M separate book, $161-179/M shared); last Mahi reply 2026-12-28, no decision visible. Garry asked 2026-12-28 for Mahi-to-TT logs on a 12-14 UBS Algo POV order that expired; Isaac posted them.
 2026-12-25: algo orders cancelled again at the 12-24 early close (RCM-X end-time reject); client taking it to TT. 2026-12-22: Surya may need an extra FIX trade session (TT Algo Straits vs UBS flow), cost check pending. Open from 2026-12-14: NQ algo credit-limit reject loop on TT/OneZero, BOLT 3h duration, Compass 27.1 verification, NYC hazelcastNode OOM at Sunday restarts (heap to 2048 MB). Aurora (CME Chicago) Compass proposal looks good to Graeme; awaiting hosting-venue feedback.
 Open with client: revert algo cutoff to prior setting, CME early-close handling, replica-DB move, unexplained "Valutrades" LP on FEED1, Compass/Echo access requests. Moved to Indonesia entity PT Surya Anugrah Mulya (2026-11-01).
 Active broker client (LDN + NYC, Beeks-hosted): algo routing via TT and QB through OneZero; bridge quote stalled since 2026-10-12.
 
 ## Streams
+
+### xau-tob-sim — Client simulating XAUUSD yield under TOB-fill and shared-book rules
+status: open · since: 2026-12-28 · last: 2026-12-30
+State: 2026-12-28 Slava (Surya) asked for simulated yield on historical trades for a rule filling XAUUSD orders up to 5 lots at top-of-book. Isaac Dann: TOB rule cuts yield from about $107/M to $82/M (about $45k over 8-23 Dec); on all trades $104/M actual, $80/M TOB rule, $106/M swept at VWAP. Slava then asked for every order swept across 5 layers ($456/M, which Slava called too extreme), then for a trader moved fully to A-book, where other clients deplete the same book. Isaac pointed out this is liquidity reduction, achievable on the B-book in Compass, and reran: $106/M separate book per order (as now), about $161/M shared with current A-book clients, about $179/M shared with all clients, assuming 100 ms refill. Slava thanked him 2026-12-29; on 2026-12-30 he asked Isaac to explain the difference between the "shared with current A-book clients" and "shared with all clients" scenarios (no reply yet); no decision on any rule yet.
+Next: Isaac Dann answers Slava's 2026-12-30 question on the two shared-book scenarios; Slava decides which rule (TOB fill, liquidity reduction, A-book switch) to pursue; Mahi tests a specific refresh rate if asked.
+Refs: https://mahifx.slack.com/archives/CSLM3Q8AD/p1798441791052099 https://mahifx.slack.com/archives/CSLM3Q8AD/p1798457852255809 https://mahifx.slack.com/archives/CSLM3Q8AD/p1798605966746979
+
 
 ### ab-book-queries — A/B book classification requests from overnight team
 status: open · since: 2026-07-08 · last: 2026-12-29
@@ -36,18 +43,18 @@ Next: Mahi tells Andri where the yield profile can be viewed (Echo/Compass).
 Refs: https://mahifx.slack.com/archives/CSLM3Q8AD/p1783493649978839 https://mahifx.slack.com/archives/CSLM3Q8AD/p1795784838828099 https://mahifx.slack.com/archives/CSLM3Q8AD/p1797535947418699 https://mahifx.slack.com/archives/CSLM3Q8AD/p1798526673168669
 
 
-### xau-tob-sim — Client simulating XAUUSD yield under TOB-fill and shared-book rules
-status: open · since: 2026-12-28 · last: 2026-12-28
-State: 2026-12-28 Slava (Surya) asked for simulated yield on historical trades for a rule filling XAUUSD orders up to 5 lots at top-of-book. Isaac Dann: TOB rule cuts yield from about $107/M to $82/M (about $45k over 8-23 Dec); on all trades $104/M actual, $80/M TOB rule, $106/M swept at VWAP. Slava then asked for every order swept across 5 layers ($456/M, which Slava called too extreme), then for a trader moved fully to A-book, where other clients deplete the same book. Isaac pointed out this is liquidity reduction, achievable on the B-book in Compass, and reran: $106/M separate book per order (as now), about $161/M shared with current A-book clients, about $179/M shared with all clients, assuming 100 ms refill. Slava thanked him 2026-12-29; no decision on any rule yet.
-Next: Slava decides which rule (TOB fill, liquidity reduction, A-book switch) to pursue; Mahi tests a specific refresh rate if asked.
-Refs: https://mahifx.slack.com/archives/CSLM3Q8AD/p1798441791052099 https://mahifx.slack.com/archives/CSLM3Q8AD/p1798457852255809
+### icdx-goldud-orders — Client reports no trades on ICDX GOLDUD.mic
+status: open · since: 2026-12-29 · last: 2026-12-29
+State: On 2026-12-29 Garry asked whether Compass was sending indicative quotes for ICDX GOLDUD.mic since no trades were occurring. Kate Stagg replied quotes are firm, both FIX sessions are connected, the last order was filled at 19:43:48 UTC on 2026-12-28 with no orders or rejects since, and mini gold trades normally; she asked Garry to check whether OneZero still routes GOLDUD.mic orders to Mahi. No reply seen.
+Next: Garry checks OneZero routing for GOLDUD.mic and reports back.
+Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1798535143437489 https://mahifx.slack.com/archives/C09HN93T0G2/p1798535744539189
 
 
 ### algo-close-cutoff — Algo orders to TT expire before NY close; 1-minute cutoff being reverted
-status: open · since: 2026-11-23 · last: 2026-12-28
-State: 2026-12-28 Garry asked for Mahi-to-TT logs on a 12-14 GC Feb27 UBS Algo POV order (6 lots, 3 filled) that ended "RCM-X: order expired"; Isaac Dann posted the Mahi-TT FIX logs the same day. Recurred 2026-12-24/25 (Christmas Eve early close): Surya overnight asked why trades (also NQ, Oil) were cancelled; William Denny said TT cancelled them. Garry asked for Mahi-to-TT logs on a GC Feb27 POV order rejected "EXT GW: RCM-X: end time must be before market close"; Nathan Burch posted them 2026-12-25 and Garry will take it to TT. 2026-12-10: Garry asked Liam to revert the cutoff to its previous setting (TT confirmed 1 minute before close is not possible); ScalePOV orders had been rejected 11-20 and 11-24 at a 2-minute cutoff, then 1 minute set via CHG-2611-WYCS (5 checks pending).
-Next: Client takes the logs to TT and raises the 2026-12-24 cancel; Liam reverts the algo cutoff (CHG-2611-WYCS) to the previous setting and confirms to Garry; Liam still owes the CHG-2611-WYCS verification.
-Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1795423437925179 https://mahifx.slack.com/archives/CSLM3Q8AD/p1798135159679379 https://mahifx.slack.com/archives/C09HN93T0G2/p1798457586029139
+status: open · since: 2026-11-23 · last: 2026-12-29
+State: 2026-12-29 Garry asked why the algo duration on the 12-14 order was cut from 120 to 25 while the 12-24 order's 50 was sent unchanged; Kate Stagg explained Mahi shortens durations to end 1 minute before the normal 17:00 NY close (21:59 UTC), and the cutoff ignores early closes, so the 12-24 order (ending 18:45:39 against an 18:45 close) was rejected by TT. Mahi is raising early-close handling with dev; meanwhile the client should send durations finishing at least a minute before the actual close on early-close days. Garry asked to be told when the early-close feature is ready. 2026-12-28 Garry asked for Mahi-to-TT logs on a 12-14 GC Feb27 UBS Algo POV order (6 lots, 3 filled) that ended "RCM-X: order expired"; Isaac Dann posted the Mahi-TT FIX logs the same day. Recurred 2026-12-24/25 (Christmas Eve early close): Surya overnight asked why trades (also NQ, Oil) were cancelled; William Denny said TT cancelled them. Garry asked for Mahi-to-TT logs on a GC Feb27 POV order rejected "EXT GW: RCM-X: end time must be before market close"; Nathan Burch posted them 2026-12-25 and Garry will take it to TT. 2026-12-10: Garry asked Liam to revert the cutoff to its previous setting (TT confirmed 1 minute before close is not possible); ScalePOV orders had been rejected 11-20 and 11-24 at a 2-minute cutoff, then 1 minute set via CHG-2611-WYCS (5 checks pending).
+Next: Dev builds early-close handling and Kate Stagg tells Garry when ready; client sends shorter durations on early-close days meanwhile; client takes the logs to TT and raises the 2026-12-24 cancel; Liam reverts the algo cutoff (CHG-2611-WYCS) to the previous setting and confirms to Garry; Liam still owes the CHG-2611-WYCS verification.
+Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1795423437925179 https://mahifx.slack.com/archives/CSLM3Q8AD/p1798135159679379 https://mahifx.slack.com/archives/C09HN93T0G2/p1798457586029139 https://mahifx.slack.com/archives/C09HN93T0G2/p1798540304873109
 
 
 ### surya-trade-session — Client may need an extra FIX trade session from Surya hub
@@ -142,9 +149,8 @@ Refs: https://mahifx.slack.com/archives/CP7A1F8BT/p1796117464123359 https://mahi
 
 
 ### cme-early-close — CME early closes leave TT algo orders hanging
-status: open · since: 2026-11-26 · last: 2026-11-29
-State: On the 2026-11-26 CME early close Mahi sent algo orders expiring after the close; TT/CME rejected them, Mahi relayed a cancel to OneZero and OneZero resubmitted 1 ms later, so orders looped. It repeated 2026-11-27 (gold Feb and Nasdaq hanging); Isaac Dann cancelled them and Graeme Watkins disabled the Mahi AMB and Surya connections on the OneZero side so orders chunk while the desk traded manually. No agreed early-closure handling yet.
-Next: Mahi and the client agree how early closures are handled (Mahi has no CME holiday calendar); Mahi decides how to re-enable the AMB and Surya connections.
+status: closed · since: 2026-11-26 · last: 2026-11-29 · closed: 2026-12-30
+State: merged into algo-close-cutoff.
 Refs: https://mahifx.slack.com/archives/C09HN93T0G2/p1795714611396679 https://mahifx.slack.com/archives/C09HN93T0G2/p1795771473573759 https://mahifx.slack.com/archives/C09HN93T0G2/p1795996264798789
 
 
