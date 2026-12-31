@@ -15,20 +15,14 @@ contacts:
   - {name: "Richard Holman", role: "Velocity principal: pricing/hedging policy, commercial terms, prospect flow"}
   - {name: "Russell Hewson", role: "Velocity: sim data requests, Echo login"}
   - {name: "Liv Mottershead", role: "Velocity, joined Richard's team 2026-07", confidence: low}
-last_catchup: 2026-12-30T08:11:52Z
+last_catchup: 2026-12-31T08:13:21Z
 status: active
 ---
 ## Now
-12-24 Denny: Xmas set-up done: SI switched off (restore by setting A_CLIENTS and A_CLIENTS_PREMIUM to 100), 5 temporary MWMS overrides on CLIENT_PRICE_LDN/B_LDN (to delete after Xmas, then restart pricers), feeds widen with Kama into the close; client told. 12-22 Will C: client wants MWMS active on Prem from 24 Dec; suggest switching off SI-book risk splitting (Denny). 12-21 Richard asked about thin holiday liquidity; Will C offered lower risk limits and more benchmark widening, Richard to confirm. 12-11/13 Compass 26.4 upgrade live, verifying to 12-16. 12-10 the tag-level LR off-market fill (885Z66109DA2) is fixed: Will C gave FX a much bigger tag allowance and relaxed the FX throttle; Richard asked to exclude USD from LR (declined, loose tag profile offered) and expects to give the client something back. 12-09 Dan asked to move tag 911 A to Prem; Denny said hold off for more data. Celer FX tags 1067 Prem / 1068 A, USDCHF/USDJPY to follow.
+12-31 Will C (internal): Dec PnL ~$42k, ~180/m; Richard flagging lots of flow going to Kama. 12-30 all Xmas changes reverted (Isaac told Richard). 12-24 Denny: Xmas set-up was done: SI switched off (restore by setting A_CLIENTS and A_CLIENTS_PREMIUM to 100), 5 temporary MWMS overrides on CLIENT_PRICE_LDN/B_LDN (to delete after Xmas, then restart pricers), feeds widen with Kama into the close; client told. 12-22 Will C: client wants MWMS active on Prem from 24 Dec; suggest switching off SI-book risk splitting (Denny). 12-21 Richard asked about thin holiday liquidity; Will C offered lower risk limits and more benchmark widening, Richard to confirm. 12-11/13 Compass 26.4 upgrade live, verifying to 12-16. 12-10 the tag-level LR off-market fill (885Z66109DA2) is fixed: Will C gave FX a much bigger tag allowance and relaxed the FX throttle; Richard asked to exclude USD from LR (declined, loose tag profile offered) and expects to give the client something back. 12-09 Dan asked to move tag 911 A to Prem; Denny said hold off for more data. Celer FX tags 1067 Prem / 1068 A, USDCHF/USDJPY to follow.
 12-15 Mahi tightened SNG gold spreads to win more 1107 flow; Velocity found aggregating Mahi into 1107, Will C asked why. 12-01 Velocity says most wanted FX SI tags are internal/hedge tags and cannot be added. November value-add report in review: Will C and Denny settling on net book PnL plus a volume counterfactual. Fractional XAU on Mahi A still needs a client adapter fix (UAT).
 
 ## Streams
-
-### holiday-liquidity — Client asks about thin liquidity over the holidays
-status: open · since: 2026-12-21 · last: 2026-12-24
-State: 12-24 Denny switched SI off over Xmas (07:34 UTC; turn back on by setting the two risk-splitting values to 100 for channels A_CLIENTS and A_CLIENTS_PREMIUM) and at 12:01 added 5 MWMS overrides on CLIENT_PRICE_LDN and CLIENT_PRICE_B_LDN (FX and Metals-Local, plus GBPJPY on LDN): too-tight threshold 0 pips, multiplier 1.0x, timezone widths ROLL/TWILIGHT 2.5, SNGMON 1.1, SNG 1.0, ref markets incl. Kama on the B channel; they outrank the existing rules, which are untouched. At 12:02 Denny told the client the feeds widen with Kama into the Xmas close; Dan thanked him. 12-22 17:35 UTC Will C (internal) noted the client wants MWMS active on Prem (CLIENT_PRICE_LDN) from 24 Dec onwards and that it would be sensible to switch off risk splitting into the SI Book (Denny tagged). 12-21 08:00 UTC Richard asked whether anything needs thinking about for thin liquidity over the next two weeks (assumes it is automated); Denny (08:02) said Mahi will look into it. Will C (09:00) replied the system adapts naturally but Mahi can lower risk limits and widen spreads beyond that, and (09:06) offered to intensify the market benchmark widening logic towards the end of the week and lower risk limits. Richard said they will discuss internally (does not want to wake up to a big hole) and will let Mahi know.
-Next: Mahi (Denny): after Xmas delete the 5 MWMS overrides, restart pricers and set SI risk splitting back to 100 on A_CLIENTS and A_CLIENTS_PREMIUM. Richard: tell Mahi whether to lower risk limits further.
-Refs: https://mahifx.slack.com/archives/C05NB72AGR2/p1797840005933969 https://mahifx.slack.com/archives/CPDS0M2KF/p1797960920419559 https://mahifx.slack.com/archives/CPDS0M2KF/p1798097682230939 https://mahifx.slack.com/archives/CPDS0M2KF/p1798113706609219
 
 ### client-tooling — Access, reports and self-serve requests
 status: open · since: 2026-08-19 · last: 2026-12-17
@@ -84,12 +78,6 @@ State: 12-01 Will C posted the November Velocity value-add report and email draf
 Next: Denny: sign off or hold, rework with the volume counterfactual; send email in the first week of the month after removing the page 2 reviewer notes.
 Refs: https://mahifx.slack.com/archives/CPDS0M2KF/p1796117466950419 https://mahifx.slack.com/archives/CPDS0M2KF/p1796137088728989
 
-### fx-hedger-tuning — FX hedging rules, arb hedger and SI clearance
-status: open · since: 2026-11-23 · last: 2026-11-26
-State: 11-25 23:31 UTC Daria turned arbHedgerSI1 on; 11-26 02:29 arb spread +$6/M so far that day on easy flow, SI book up $9k in a few hours. 11-24 Daria dropped max VaR on the arb hedger to match the hybrid, set hedging.arb.orderQuantityThrottleLimit.riskDecreasing to 1m/s for FX (it was picking up metals limits, capping GBPUSD at 100 GBP and EURUSD at 10k EUR; expect 50k-250k orders), and loosened arb thresholds (min inception return percentile 97, min inception $/M -5, -3 for EURUSD) to make it more active in FX; Will C (07:38): 80% of the hedging done, arb "woke it up". 11-23 hybrid1 bounced with G8 FX rules shaped like XAUUSD; VELOCITY_PASSIVE removed as execution market; Denny cleared a $1k EURUSD SI position and limited the SI total hedger's illiquid clearance to Roll/Twilight/SNGMON. Isaac saw $8.1k held, mostly FX; Will C: arb hedger can be freed in FX for now.
-Next: Denny: watch the larger FX arb orders and the SI arb hedger. Mahi: revisit max VaR after the clear-out.
-Refs: https://mahifx.slack.com/archives/CPDS0M2KF/p1795438153961849 https://mahifx.slack.com/archives/CPDS0M2KF/p1795552031052579 https://mahifx.slack.com/archives/CPDS0M2KF/p1795660167173389
-
 ### hedging-pnl-turnaround — PnL bleed, hedge speed and spreads
 status: watching · since: 2026-08-24 · last: 2026-11-20
 State: Downgraded to watching 2026-12-21 (no activity since 11-20; live items sit in tag-1107-sng and cfd-expansion). 11-20 Will C: gold $185/M since the roll. Nathan on the 11-19 CP 861 loss (~$600): rejected KAMA hedges then DELAYED-VARCLEARANCE held off and filled at the bottom; proposes a post-signal stand-down plus hold-off cap, backtested first. 11-18 1034 off lifted hold times (147s median vs 49s); Denny asked to add KAMA to the XAUUSD roll rule benchmark (Prem gold widens 9c to ~62c at 21:00 UTC; sim 67c to 41c).
@@ -138,6 +126,16 @@ State: Downgraded to watching 2026-12-03 (no activity since 11-02; AUDDKK post-r
 Next: Mahi: confirm AUDDKK prices after the EOD restart. Client: subscribe and say if the price needs adjusting.
 Refs: https://mahifx.slack.com/archives/C05NB72AGR2/p1793199398168089 https://mahifx.slack.com/archives/C05NB72AGR2/p1793298225682449 https://mahifx.slack.com/archives/C05NB72AGR2/p1793596439286539
 
+### holiday-liquidity — Client asks about thin liquidity over the holidays
+status: closed · since: 2026-12-21 · last: 2026-12-30 · closed: 2026-12-31
+State: Closed 2026-12-31: 12-30 Richard (08:25 UTC) asked Mahi to confirm all Xmas changes were reverted; Isaac reverted the risk splitting/SI changes (08:37) and bounced pricers (09:07, internal), then confirmed to Richard all Xmas changes reverted (09:11). Earlier: 12-24 Denny switched SI off over Xmas (07:34 UTC; turn back on by setting the two risk-splitting values to 100 for channels A_CLIENTS and A_CLIENTS_PREMIUM) and at 12:01 added 5 MWMS overrides on CLIENT_PRICE_LDN and CLIENT_PRICE_B_LDN (FX and Metals-Local, plus GBPJPY on LDN): too-tight threshold 0 pips, multiplier 1.0x, timezone widths ROLL/TWILIGHT 2.5, SNGMON 1.1, SNG 1.0, ref markets incl. Kama on the B channel; they outrank the existing rules, which are untouched. At 12:02 Denny told the client the feeds widen with Kama into the Xmas close; Dan thanked him. 12-22 17:35 UTC Will C (internal) noted the client wants MWMS active on Prem (CLIENT_PRICE_LDN) from 24 Dec onwards and that it would be sensible to switch off risk splitting into the SI Book (Denny tagged). 12-21 08:00 UTC Richard asked whether anything needs thinking about for thin liquidity over the next two weeks (assumes it is automated); Denny (08:02) said Mahi will look into it. Will C (09:00) replied the system adapts naturally but Mahi can lower risk limits and widen spreads beyond that, and (09:06) offered to intensify the market benchmark widening logic towards the end of the week and lower risk limits. Richard said they will discuss internally (does not want to wake up to a big hole) and will let Mahi know.
+Refs: https://mahifx.slack.com/archives/C05NB72AGR2/p1797840005933969 https://mahifx.slack.com/archives/CPDS0M2KF/p1797960920419559 https://mahifx.slack.com/archives/CPDS0M2KF/p1798097682230939 https://mahifx.slack.com/archives/C05NB72AGR2/p1798621868561959
+
+### fx-hedger-tuning — FX hedging rules, arb hedger and SI clearance
+status: closed · since: 2026-11-23 · last: 2026-11-26 · closed: 2026-12-31
+State: Closed 2026-12-31: no activity since 11-26; assumed resolved. Was: 11-25 23:31 UTC Daria turned arbHedgerSI1 on; 11-26 02:29 arb spread +$6/M so far that day on easy flow, SI book up $9k in a few hours. 11-24 Daria dropped max VaR on the arb hedger to match the hybrid, set hedging.arb.orderQuantityThrottleLimit.riskDecreasing to 1m/s for FX (it was picking up metals limits, capping GBPUSD at 100 GBP and EURUSD at 10k EUR; expect 50k-250k orders), and loosened arb thresholds (min inception return percentile 97, min inception $/M -5, -3 for EURUSD) to make it more active in FX; Will C (07:38): 80% of the hedging done, arb "woke it up". 11-23 hybrid1 bounced with G8 FX rules shaped like XAUUSD; VELOCITY_PASSIVE removed as execution market; Denny cleared a $1k EURUSD SI position and limited the SI total hedger's illiquid clearance to Roll/Twilight/SNGMON. Isaac saw $8.1k held, mostly FX; Will C: arb hedger can be freed in FX for now.
+Refs: https://mahifx.slack.com/archives/CPDS0M2KF/p1795438153961849 https://mahifx.slack.com/archives/CPDS0M2KF/p1795552031052579 https://mahifx.slack.com/archives/CPDS0M2KF/p1795660167173389
+
 ### gold-depth-ladder — Tight gold TOB, charge for size, per-session skew
 status: closed · since: 2026-10-23 · last: 2026-10-23 · closed: 2026-12-23
 State: No activity since 2026-10-23; assumed resolved or folded into other streams. Was: Andrew M's internal proposal to keep the tight XAUUSD TOB for the first clip and ladder depth wider for bigger tickets.
@@ -152,11 +150,6 @@ Refs: https://mahifx.slack.com/archives/C05NB72AGR2/p1787049402059669 https://ma
 status: closed · since: 2026-08-18 · last: 2026-10-20 · closed: 2026-12-21
 State: Closed 2026-12-21: no activity since 10-20; assumed resolved. Live 08-18; base spread widened 20 to 30 so no fills; client wanted it kept but priced correctly.
 Refs: https://mahifx.slack.com/archives/CPDS0M2KF/p1787071381197089 https://mahifx.slack.com/archives/CPDS0M2KF/p1790693863681659 https://mahifx.slack.com/archives/CPDS0M2KF/p1792060203147839 https://mahifx.slack.com/archives/CPDS0M2KF/p1792480630454159
-
-### hedge-lps — Hedging LP set (Argamon, Virtu, ZZ, Kama, others)
-status: closed · since: 2026-08-26 · last: 2026-10-15 · closed: 2026-12-15
-State: Closed 2026-12-15: no activity since 10-15; assumed resolved. Argamon, ZZ, SGX/Edgewater in hedging; Virtu (to replace Kama) was still being configured. 10-15 client asked to cut ~16 price layers on hedge LP sessions; Will D agreed to cut to 5.
-Refs: https://mahifx.slack.com/archives/C05NB72AGR2/p1787725457576859 https://mahifx.slack.com/archives/C05NB72AGR2/p1789653498837279 https://mahifx.slack.com/archives/C05NB72AGR2/p1792079679596159
 
 ## Arc
 - 2026-01-06 — Contract signed (re-papered 12 Jan), Compass + Echo pilot, $20k minimum plus 50% PnL share
