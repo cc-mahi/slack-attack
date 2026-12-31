@@ -14,14 +14,20 @@ contacts:
   - {name: "Kate B", role: "Base Markets - client contact (A book hedger, LMAX/Scope accounts, group codes)", confidence: low}
   - {name: "Aytugan Khafizov", role: "FastMT/Tegis - integration contact (Centroid setup, TEM config)", confidence: low}
   - {name: "Anatoly", role: "Base Markets / Tegis - sign-off contact for TEM switch", confidence: low}
-last_catchup: 2026-12-30T08:11:52Z
+last_catchup: 2026-12-31T08:11:48Z
 status: active
 ---
 
 ## Now
-On 28 Dec one counterparty's XAUUSD sweeps ($424M) made CLIENTS_NET about $158k with VaR near $1.0M; XAUUSD LP NOP limits were corrected from ounces to USD and Scope's margin cap raised. Tegis (Base's main flow) is paused for algo testing until about January (hybridHedgerC1 off, removed from hiera); it will take only a FIX 4.4 price feed from Mahi and trade via MT5's API. Kate Stagg paused hybridHedger1 on 2026-12-18 to align LP positions before setting maximumMarketPosition config. XPDUSD is indicative with no feed after Starprime removed it; XPTUSD falls back to the continuity pool. The November value-add report is overdue; HBARUSD pricing and the XAGUSD 50oz SCOPE step are in progress.
+On 30-31 Dec LMAX threatened to worsen execution on one counterparty's aggressive XAUUSD flow; Daria Horton slowed all hedging rules to half speed and limited that tag's classification to the A book. On 28 Dec the same counterparty's XAUUSD sweeps ($424M) made CLIENTS_NET about $158k with VaR near $1.0M; XAUUSD LP NOP limits were corrected from ounces to USD and Scope's margin cap raised. Tegis (Base's main flow) is paused for algo testing until about January (hybridHedgerC1 off, removed from hiera); it will take only a FIX 4.4 price feed from Mahi and trade via MT5's API. Kate Stagg paused hybridHedger1 on 2026-12-18 to align LP positions before setting maximumMarketPosition config. XPDUSD is indicative with no feed after Starprime removed it; XPTUSD falls back to the continuity pool. The November value-add report is overdue; HBARUSD pricing and the XAGUSD 50oz SCOPE step are in progress.
 
 ## Streams
+
+### lmax-xau-hedge-speed — LMAX objects to aggressive XAUUSD hedge flow; hedger slowed
+status: open · since: 2026-12-30 · last: 2026-12-31
+State: On 2026-12-30 Alex (Base) relayed that LMAX wanted to thin the feed Base sends it because one client opens 100-150 lots of gold in 5-10 clips and closes in one go, and asked for a way to limit client impact. BaseMarkets_200493 (also hedger tag BaseMarkets_110071) holds a B-book broker classification: about 200M via that versus 2B via A, and over half of last week's hedger flow, 70% of the flow to LMAX, went through XAU.DYNAMIC-BROKER-FASTERx200%. Will Carter called Alex (VaR of 500k hedged in about 2s vs a typical 30s) and slowed the hedger; by 2026-12-31 Daria Horton had restricted classifications to the A book, put LMAX back in its previous rules, set wave stand-down to 500ms, halved all hedging rule speeds, added a standard fast hedge rule, and left greedy orders on with shorten-on-surplus off. Her view: P&L is large enough to cede some to LPs as reval, ideally, or spread with a separate defensive feed. Will to speak to Alex again; Q1 review agreed.
+Next: Mahi to watch clearing speeds after the changes; decide whether to turn greedy orders off for VaR clearance rules only; Will Carter to follow up with Alex.
+Refs: https://mahifx.slack.com/archives/C09D05EPCTV/p1798654366427499 https://mahifx.slack.com/archives/C09D05EPCTV/p1798692350243249
 
 ### xau-sweep-1228 — 28 Dec XAUUSD sweeps: CLIENTS_NET +$158k, VaR spike
 status: open · since: 2026-12-28 · last: 2026-12-28
@@ -90,8 +96,8 @@ Next: Mahi (Kate Stagg) to configure the 25/75 risk split for those tags and con
 Refs: https://mahifx.slack.com/archives/C09D05EPCTV/p1793286795594799 https://mahifx.slack.com/archives/C09D05EPCTV/p1793623127357889
 
 ### xbtusd-cancels-1030 — XBTUSD orders cancelled: continuity pool missing for crypto
-status: watching · since: 2026-10-30 · last: 2026-10-30
-State: Downgraded to watching (no activity since 2026-10-30). Kate (Base) asked 2026-10-30 why an XBTUSD order was cancelled. Kate Stagg found the trades were being force-internalised, i.e. filled on the continuity pool, which had not been set up for crypto; she has now set it up so these cancels should stop. Kate (Base) then asked whether the order was also classified as a dynamic arbitrageur; no answer seen yet. Related to the earlier XBTUSD cancels in brokered-xau-slippage.
+status: closed · since: 2026-10-30 · last: 2026-10-30 · closed: 2026-12-31
+State: no activity since 2026-10-30; assumed resolved. Kate (Base) asked 2026-10-30 why an XBTUSD order was cancelled. Kate Stagg found the trades were being force-internalised, i.e. filled on the continuity pool, which had not been set up for crypto; she has now set it up so these cancels should stop. Kate (Base) then asked whether the order was also classified as a dynamic arbitrageur; no answer seen yet. Related to the earlier XBTUSD cancels in brokered-xau-slippage.
 Next: Kate Stagg to answer whether dynamic-arb classification contributed.
 Refs: https://mahifx.slack.com/archives/C09D8V41JAG/p1793349196856979 https://mahifx.slack.com/archives/C09D8V41JAG/p1793376640811379
 
