@@ -16,7 +16,7 @@ contacts:
   - {name: "Jad Hayek", role: "ops / access, whitelisting, Compass users"}
   - {name: "Mahmoud Kleit", role: "built Kama's swap sync tool; on holiday as of 2026-10-09", confidence: low}
   - {name: "Sammy (xrigroup)", role: "third-party consultant helping Kama on SI and tags; pushes SI", confidence: low}
-last_catchup: 2026-12-30T08:14:30Z
+last_catchup: 2026-12-31T08:13:01Z
 status: active
 ---
 
@@ -24,6 +24,12 @@ status: active
 Live Compass-managed A Book on XAUUSD (plus HFT and Kama Securities flow); pilot ended 5 Nov and Kama signed the new terms (3-month rolling, volume tiers, futures/CFDs at no extra cost) on 20 Nov. SI parked by Kama (5 Nov) to get CFDs and futures live first: futures in the client DB since 6 Nov (verification due 10 Nov, no result seen), Velocity live in the hedger for FX/XAG/oil, Kama quantity limits applied and test trades passed 12 Nov; on 18 Nov CFD test trades on the skewed, non-skewed and HFT feeds routed correctly and futures tests are next. All markups removed 6 Nov. Open: FX Edge fill delays and PXM timeouts, two Kama orders missing in Compass (21 Dec), new HNR LP connector, node 0 huge-page shortage after the 26.4 move (FutsW1 failed to start 19 Dec, housePositionServer1 crashed 24 Dec; CPU-list fix lands at the 26 Dec reboot), GBPCAD rejects. November value-add report held by Kate (LR cannot go on the page).
 
 ## Streams
+
+### tag-blacklist — Moe asks to blacklist a whole LP tag by wildcard
+status: open · since: 2026-12-31 · last: 2026-12-31
+State: On 31 Dec 07:40 UTC Moe asked whether the LP tag blacklist can take a whole tag prefix (example 42965_*) rather than single tags; Isaac is checking (08:10). Moe edited reference.marketSupport.tagList three times via the admin server between 07:46 and 07:52 UTC. At 08:03 Moe asked Kate for a quick 5-minute call on a few Kama questions; Kate offered the weekly 12 UTC slot and Moe asked for earlier, as soon as possible.
+Next: Isaac to answer Moe on wildcard tag blacklisting; Kate to call Moe (earlier than 12 UTC).
+Refs: https://mahifx.slack.com/archives/C0B7T6S6D0C/p1798702838928629 https://mahifx.slack.com/archives/C0B7T6S6D0C/p1798704751014469
 
 ### fxedge-delays — FX Edge fill delays and cancels via PXM
 status: open · since: 2026-11-05 · last: 2026-12-30
@@ -82,10 +88,10 @@ Next: Liam to complete verification by 7 Dec.
 Refs: https://mahifx.slack.com/archives/C0B6FMU96G2/p1796305226597559 https://mahifx.slack.com/archives/C0C1L6G37HN/p1796315465821889
 
 ### lp-pool-expansion — LP pool and hedging markets, KL/KS connectors
-status: open · since: 2026-09-21 · last: 2026-11-30
+status: watching · since: 2026-09-21 · last: 2026-11-30
 State: Pool started as Scope only; FXEdge and Arts joined after test trades (5-6 Oct), Arts was pulled for latency. On 14-15 Oct Star and Velocity were added; Moe's final list: LIQUIDITY_POOL_HFT_LDN = Edgewater_2_KS, MAS_Toxic_KS, Scope_Toxic_KL; LIQUIDITY_POOL_LDN = Edgewater_2_KS, Scope_KL, MAS_KS, FX_EDGE_KL. Fusion, Arts and Star are subscribed but not in the pools. Removing a market from a pool is dynamic; adding one needs a restart (EOD, or intraday on request).  MAS Markets was removed from all pools on 21 Oct (see mas-xau-removal). On 9 Nov Ali asked to test Velocity (FX only for now; not to be used for XAUUSD until CFDs/futures are live). Kate's EURUSD and XAGUSD tests filled on Velocity and she put it in the hedger for FX and XAG.
 On 30 Nov Ali asked whether Mahi uses connector MAHI_EDGEWATER_11 (Kama Securities); Kate said it maps to EDGEWATER_KS and was used in price formation but not execution, Kama planned to turn it off, and after pricing config edits (referencePriceMarketSelectors, 14:07-14:16 UTC) Kate confirmed at 14:25 UTC that EDGEWATER_KS is no longer used in pricing formation. Kama use only Edgewater 2 KS.
-Next: Kate to confirm Velocity is in the LDN pool after the EOD restart; Ali to flag when Star is ready for test trades.
+Next: Downgraded to watching (no activity since 30 Nov; pool changes now run through hnr-lp-connector). Kate to confirm Velocity is in the LDN pool after the EOD restart; Ali to flag when Star is ready for test trades.
 Refs: https://mahifx.slack.com/archives/C0B7T6S6D0C/p1789990153651149 https://mahifx.slack.com/archives/C0B7T6S6D0C/p1796048740203519
 
 ### xau-execution-style — Broker vs Broker First, HFT book and markup
