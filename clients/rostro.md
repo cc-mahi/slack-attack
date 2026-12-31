@@ -20,21 +20,32 @@ contacts:
   - {name: "Manuel de Cara", role: "Rostro: Pulse/Athena data access", confidence: low}
   - {name: "Sam Steele", role: "Group Chief Strategy Officer at Rostro; commercial counterpart"}
   - {name: "Michael Ayres", role: "senior Rostro contact; named replacement after Lochlan left", confidence: low}
-last_catchup: 2026-12-30T08:14:30Z
+last_catchup: 2026-12-31T08:13:09Z
 status: active
 ---
 
 ## Now
 Relationship under strain: the 14 Oct CMC futures freeze cost ~178k; five pricing-integrity roadmap outcomes lack owners and dates. New commercials signed 11 Nov ($150K repayment settlement over 15 months); Sam Steele meeting to be rebooked. Rostro keeps adding IC sub-account books and wants index hedging at IC by default. Scope reportedly up for sale.
-Recent: 29-30 Dec: Scope disputes a ~$26k client slippage claim (Compass shows ~$15k plus sweep; last look and skew the drivers); 100149 back on FA_DEFENSIVE after an $18.6k SI drop; sub 7 routing for 121_9 waits for 4 Jan. 28 Dec: Scope queried ~$2.2k FA slippage; Isaac traced $1.9k to 100149's defensive-channel liquidity reduction and moved it back to the standard FA channel. 24 Dec: Kate cut skew, made BMSL/MWMS more active (IC out of benchmark markets), CFD/futures flow to go straight to SI from 3pm, off-book max VaR lowered at 5pm to act as a fast hedging book. 22 Dec: pre-Christmas defensive measures agreed, hedged CFD flow starts going to IC, Mahi change freeze to 2 Jan; 100149 routed to FA_Defensive. 21 Dec: IC index pool tested, CMC to IC flip planned; steering meeting being booked for mid-Jan.
+Recent: 30 Dec: non-rev-share hedger took 6 min to clear ~$890k gold VaR (~$20k drop), backstop now faster above $200k VaR; Scope raised A_Clients LR $10 to $30/M for tag 199_* (IoC limit slicer); Kate set up an SI_REV_SHARE price-improvement exec rule for the slippage-claim client. 29-30 Dec: Scope disputes a ~$26k client slippage claim (Compass shows ~$15k plus sweep; last look and skew the drivers); 100149 back on FA_DEFENSIVE after an $18.6k SI drop; sub 7 routing for 121_9 waits for 4 Jan. 24 Dec: Kate cut skew, made BMSL/MWMS more active (IC out of benchmark markets), CFD/futures flow to go straight to SI from 3pm, off-book max VaR lowered at 5pm to act as a fast hedging book. 22 Dec: pre-Christmas defensive measures agreed, hedged CFD flow starts going to IC, Mahi change freeze to 2 Jan; 100149 routed to FA_Defensive.
 
 ## Streams
 
 ### slippage-claim-26nov — Scope client claims ~$26k slippage 26 Nov-23 Dec on 122_0_* gold; Compass vs sheet reconciliation
 status: open · since: 2026-12-29 · last: 2026-12-30
-State: Alexandre (Scope) queried Compass slippage (5.05 $/M XAUUSD), saying clients send multiple clips within ms that queue against deeper layers, and that a client wants compensation of ~26k vs his own ~14k (fill vs VWAP at request). Daria: Compass references the average published price for full order size at arrival, allowing for unfilled earlier clips but not recently filled ones, which explains the gap; counting them his way slippage is ~$15.0k plus ~$17.2k sweep, and the client's $26k could not be reproduced. Last look is the biggest cause (LR P&L 19.23k on slippage>0 orders). Over half of Compass slippage is Mahi price moves not in the market, likely skew (~$2.4/M). Alexandre: their report uses TOB, probably throttled; asks about giving price improvement back and whether a new exec rule is needed for this C-book client. Daria suggested shorter last look or price improvement with a cap.
-Next: Mahi (Kate/Daria): answer on exec rule/price improvement cap and skew consistency; Daria: look for evidence on the 10 Nov CPI stopout Alexandre linked.
-Refs: https://mahifx.slack.com/archives/C08AQKRU953/p1798575724102219 https://mahifx.slack.com/archives/C08AQKRU953/p1798602532243229 https://mahifx.slack.com/archives/C08AQKRU953/p1798615143262499 https://mahifx.slack.com/archives/C08ALS66EDC/p1798602744178319
+State: Alexandre (Scope) queried Compass slippage (5.05 $/M XAUUSD), saying clients send multiple clips within ms that queue against deeper layers, and that a client wants compensation of ~26k vs his own ~14k (fill vs VWAP at request). Daria: Compass references the average published price for full order size at arrival, allowing for unfilled earlier clips but not recently filled ones, which explains the gap; counting them his way slippage is ~$15.0k plus ~$17.2k sweep, and the client's $26k could not be reproduced. Last look is the biggest cause (LR P&L 19.23k on slippage>0 orders). Over half of Compass slippage is Mahi price moves not in the market, likely skew (~$2.4/M). Alexandre: their report uses TOB, probably throttled; asks about giving price improvement back and whether a new exec rule is needed for this C-book client. Daria suggested shorter last look or price improvement with a cap. 30 Dec: Kate set up an exec rule in SI_REV_SHARE for the price improvement.
+Next: Mahi (Kate/Daria): confirm cap/settings of the new price-improvement rule with Scope and answer on skew consistency; Daria: look for evidence on the 10 Nov CPI stopout Alexandre linked.
+Refs: https://mahifx.slack.com/archives/C08AQKRU953/p1798575724102219 https://mahifx.slack.com/archives/C08AQKRU953/p1798602532243229 https://mahifx.slack.com/archives/C08AQKRU953/p1798615143262499 https://mahifx.slack.com/archives/C08AQKRU953/p1798621782194129
+
+### gold-var-clearance-30dec — Gold exposure took 6 min to clear on non-rev-share hedger (30 Dec)
+status: open · since: 2026-12-30 · last: 2026-12-30
+State: Alexandre reported a large gold exposure around 03:36 UTC that took 6 minutes to clear and cost ~$20k. Isaac: the non-rev-share hedger cleared gold at a fixed $2,500 VaR/s so ~$890k VaR took 6 minutes; backstop now set to hedge faster once gold VaR is above $200k. Alexandre acknowledged. Related to offbook-fast-clear.
+Refs: https://mahifx.slack.com/archives/C08AQKRU953/p1798650562884969 https://mahifx.slack.com/archives/C08AQKRU953/p1798651271099789
+
+### tag-199-ioc-lr — Tag 199_* (BaseMarkets_110071) IoC limit slicing at published price; LR raised to $30/M (30 Dec)
+status: open · since: 2026-12-30 · last: 2026-12-30
+State: Alexandre asked for a check on 199_0_BaseMarkets_110071 (large qty at the same prices, limit orders) and raised LR on A_Clients from $10 to $30/M. Daria: IoC limits at published price sliced into small orders (14:10 UTC 6,300 oz sold in under 5s, 57 fills within 20c); LR is the right lever, $30/M still tight for this flow; tougher counterparty LR would not show in the published price and would likely cause cancels, and stays under the channel cap. Alexandre will watch the next big trades, otherwise may move the client to the rev share book.
+Next: Alexandre: monitor next big 199_* trades; decide on LR increase or rev share book move.
+Refs: https://mahifx.slack.com/archives/C08AQKRU953/p1798656537814429 https://mahifx.slack.com/archives/C08AQKRU953/p1798662650837219
 
 ### retail-feed-spikes-29dec — Sharp one-off moves on SCOPE_X_RETAIL gold after 13:30:05 UTC
 status: open · since: 2026-12-29 · last: 2026-12-29
@@ -43,7 +54,7 @@ Refs: https://mahifx.slack.com/archives/C08AQKRU953/p1798582984587709 https://ma
 
 ### fa-lr-cap-72-tag — Tag 72_0_n/a burst on FA stream: LR capped at $30/M, notional cap ladder
 status: open · since: 2026-12-01 · last: 2026-12-29
-State: 29 Dec: 124_0_100149 (back on standard FA since 28 Dec; FA LR cap $40/M under $1M) sold 27,864oz (~$101M) in 4.4s from 01:34 UTC; SI hedged on IC in about a minute, ~$18.6k drop; Kate estimates FA_DEFENSIVE ($250/M cap) would have taken ~$23k LR vs ~$9.6k, covering ~70-75% of it, and the fill was still in line with VWAP. Alexandre asked for the tag back on defensive; Kate did it. 28 Dec: Alexandre had Isaac assign 100149's custom defensive rule to a dummy; the tag is back on the standard FA channel (see fa-slippage-28dec). 22 Dec: Alexandre asked for the ladder back on the FA stream for 100149 (done 14:01 UTC); Kate: only two of its trades were over the $1M tier, both hit the $250/M cap, adding ~$630 (total LR ~$1.7k, rest mostly 32oz clips too small for the ladder); she is setting up defensive_FA channel LR and routing the counterparty there (the tag builds a position slowly then closes in one go; higher burst, higher caps being simulated). 18 Dec: FA defensive channel (higher LR caps) live for 124_0_100149; interim FA ladder LR on a dummy override.
+State: 29 Dec: 124_0_100149 (back on standard FA since 28 Dec; FA LR cap $40/M under $1M) sold 27,864oz (~$101M) in 4.4s from 01:34 UTC; SI hedged on IC in about a minute, ~$18.6k drop; Kate estimates FA_DEFENSIVE ($250/M cap) would have taken ~$23k LR vs ~$9.6k, covering ~70-75% of it, and the fill was still in line with VWAP. Alexandre asked for the tag back on defensive; Kate did it. 28 Dec: Alexandre had Isaac assign 100149's custom defensive rule to a dummy; the tag is back on the standard FA channel (see fa-slippage-28dec). 22 Dec: Alexandre asked for the ladder back on the FA stream for 100149 (done 14:01 UTC); Kate: only two of its trades were over the $1M tier, both hit the $250/M cap, adding ~$630 (total LR ~$1.7k, rest mostly 32oz clips too small for the ladder); she is setting up defensive_FA channel LR and routing the counterparty there (the tag builds a position slowly then closes in one go; higher burst, higher caps being simulated).
 Next: Kate: keep 100149 on FA_DEFENSIVE; Scope: call on the ladder if wanted; Kate: counterparty LR for tags 148_, 150_ without capping channel LR.
 Refs: https://mahifx.slack.com/archives/C08AQKRU953/p1796121310291529 https://mahifx.slack.com/archives/C08AQKRU953/p1797589036645809 https://mahifx.slack.com/archives/C08AQKRU953/p1797949845503689 https://mahifx.slack.com/archives/C08AQKRU953/p1798539705671659
 
@@ -216,36 +227,6 @@ Refs: https://mahifx.slack.com/archives/C08AQKRU953/p1796658234354679
 status: closed · since: 2026-12-01 · last: 2026-12-01 · closed: 2026-12-17
 State: No activity since 1 Dec;
 Refs: https://mahifx.slack.com/archives/C08AQKRU953/p1796141564487229
-
-### c-book-lr-price — C book slippage: execution channel price differs from streamed price
-status: closed · since: 2026-10-16 · last: 2026-11-26 · closed: 2026-12-16
-State: No activity since 26 Nov;
-Refs: https://mahifx.slack.com/archives/C08AQKRU953/p1795708841519419
-
-### index-widen-cmc — INV model widens indices when CMC widens (NDX, DOW, SPX, G30)
-status: closed · since: 2026-11-23 · last: 2026-11-23 · closed: 2026-12-16
-State: Widening rules live 23 Nov;
-Refs: https://mahifx.slack.com/archives/C08AQKRU953/p1795450352532299
-
-### ndxfut-quote-pulls — NDXFUT-Z/NDXUSD quotes withdrawn ~5s at US data releases (6-12 Nov)
-status: closed · since: 2026-11-17 · last: 2026-11-23 · closed: 2026-12-16
-State: Upstream exchange pause on all LPs;
-Refs: https://mahifx.slack.com/archives/C08AQKRU953/p1795444054347649
-
-### invast-hedge-cancels — Invast cancelling hedge limit orders and tag 163_0_900235
-status: closed · since: 2026-11-18 · last: 2026-11-19 · closed: 2026-12-16
-State: No activity since 19 Nov;
-Refs: https://mahifx.slack.com/archives/C08AQKRU953/p1795092176898129
-
-### vip-trial-skew — VIP end-client final trial: skew off on USDJPY/EURUSD
-status: closed · since: 2026-10-30 · last: 2026-11-19 · closed: 2026-12-16
-State: No activity since 19 Nov;
-Refs: https://mahifx.slack.com/archives/C08AQKRU953/p1795094125777979
-
-### si-xau-sim — Internal sim: XAUUSD SI book loses money on classified flow (18 Nov)
-status: closed · since: 2026-11-18 · last: 2026-11-18 · closed: 2026-12-16
-State: Superseded by the 15 Dec SI book review in si-hedger-clips;
-Refs: https://mahifx.slack.com/archives/C08ALS66EDC/p1795008638687359
 
 ### pxm-order-handling — PXM order splitting, boost, latency and tick throttle
 status: closed · since: 2026-09-30 · last: 2026-10-30 · closed: 2026-12-30
