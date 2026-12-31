@@ -17,7 +17,7 @@ contacts:
   - {name: John (Jun Yang), role: "GTC - raises pricing-quality issues (XAG quote jumps); has Compass access", confidence: low}
   - {name: Ralich, role: "OneZero - waived OZ per-million fees on GTCFX flow to Mahi; David Cooney's contact", confidence: low}
   - {name: Lochlan, role: "OneZero - internal-only escalation route if OZ fee/support talks stall; not to be shared with GTC", confidence: low}
-last_catchup: 2026-12-30T08:13:11Z
+last_catchup: 2026-12-31T08:12:47Z
 status: active
 ---
 ## Now
@@ -27,12 +27,17 @@ Main risk is load and stability: cent flow drives ticket rates. 11-30 riskPathBB
 
 ## Streams
 
+### scope-b2b-feeds — Scope and B2Broker feeds, oil pricing from Mahi, CFD go-live next
+status: open · since: 2026-12-15 · last: 2026-12-30
+State: 12-30 Isaac told GTC the WTI (CL1USD, normalised to B2Broker) and Brent (CO1USD, normalised to Finalto) pricing is ready to review: on moves of 2 cents or more Mahi's price typically leads B2Broker by 50-100ms on WTI and Finalto by 70-80ms on Brent, with ~2.3 cent top-of-book spread on both (B2Broker averages 1.2 on WTI; Brent Scope 2.5, Finalto 1.1); he asked for target spreads and sizes. Stefanos replied they will check. GTC added Scope (stream GTC_MAHI_SCOPE, suffix .s) and B2Broker (suffix .b) sessions; on 12-21 Isaac confirmed both subscribe and work. GTC's goal is to price WTI from Mahi and remove the B2Broker feed; Antreas first said Scope as underlying with B2Broker as benchmark, then (12-21) told Mahi to use Finalto pricing for WTI instead of Scope, and Finalto is the primary for Brent. The WTI and Brent models are now live (12-30). Scope market data on XC548<->Q010 (.s) has stopped arriving this week (fine last week; only BRN.s came, never WTI.s); the session is logged on and heartbeating on Mahi's side but still no pricing at 12-21 15:59, and Antreas is checking. CFD go-live (CL1USD, CO1USD) from the 12-15 call is still to be scoped.
+Next: GTC (Stefanos/Antreas) to review the oil pricing and give target spreads and quantity tiers; GTC (Antreas) to fix/explain the missing Scope .s market data; CFD go-live to be scoped.
+Refs: https://mahifx.slack.com/archives/C0AKRP8C049/p1797330414305769 https://mahifx.slack.com/archives/C0AKRP8C049/p1797868843735289 https://mahifx.slack.com/archives/C0AKRP8C049/p1798627351970119
+
 ### restart-pricing-gaps — Restart windows, pricing cut-offs and S3 data latency
 status: open · since: 2026-11-11 · last: 2026-12-28
 State: 12-28 Isaac told GTC the staged weekend XAUUSD price went off market over Christmas because one liquidity source kept sending bad prices after gold closed for the holiday; that source is removed from the weekend price calculation and pricing has been in line since the Sunday open (likely the 12-21 XAUUSD_24_7 problem). 12-21 Stefanos reported XAUUSD_24_7 had problems over the weekend as well (Compass price-forensics link on CLIENT_PRICE_WKND_LDN, screenshot); Shyam said Mahi will check. Holiday closures: 12-18 Antreas sent GTC's December holiday schedule (UTC+2) and Isaac said Mahi will configure it; CHG-2612-0FAT (Christmas/New Year closures forced indicative, Sat 12-19 15:20-16:15Z) was approved by Liam 12-20. 12-14 Stefanos asked Mahi to look at weekend 24/7 XAU pricing ("seems off", Compass price-forensics link on CLIENT_PRICE_WKND_LDN); Daria said Mahi will review. 12-07 Stefanos showed 6 weekend gold gaps on MT5; Isaac explained: a one-second continuity-pricing issue 12-04 23:11 (protection improved live 12-07), OS patching rebooting one trading server 12-05 02:01-02:10, the Saturday FIX reset 15:01-15:59 UTC, and a central restart 12-06 03:00-03:13. A backup source for weekend gold pricing went live 12-07 so a primary feed restart should no longer gap. Restarts: Sat 10:05-10:40 NY (logoff 10:01-10:59), central source restart Sunday 01:00 UTC, patching one server at a time in the Fri 17:00-Sun 17:00 NY window; the 22:00 UTC EOD restart adds gateway capacity and pricer failovers can gap a single-sourced feed. 12-02 Swift said the 00:00-01:00 GMT+2 indicative pricing was unintended and fixed; a 24h gold feed is being built for GTC to test. 12-01 call: one connection was not on the weekend price (fixed), MWMS and BMSL removed from illiquid timezones, Isaac disabled LP benchmarking on the WKND price outside 23/5 hours and asked GTC to stop XAUUSD streams reaching Mahi over weekends unless sending a legitimate 24_7 price. 12-01/02 Stefanos asked why WKND XAUUSD went so wide at the 30 Nov close and reported XAU vs XAU247 rollover gaps; Kate to look. S3 MarketData lands in 15-minute batches. tXAUUSD went indicative over 14-15 Nov from an over-conservative safeguard (likely the Sanity Check node, Will's backtest to confirm); weekend gold settings still being tuned. 11-24 Stefanos asked what Client_Price_WKND_ldn does at a weekend cut-off (Isaac checking). The 11-25 XAUUSD price gap ~02:50-03:20 UTC was the MySQL disk fill (see infra-disk-alerting).
 Next: Stefanos to confirm the 12-28 weekend fix holds; Shyam/Mahi to answer Stefanos on the 12-19/20 weekend XAUUSD_24_7 problems (12-28 explanation covers the Christmas weekend), and Daria/Mahi to reply on the weekend 24/7 XAU pricing he flagged 12-14; Isaac to configure the holiday schedule closures; Stefanos to confirm the gaps are gone after the backup source; Kate to answer Stefanos on the 12-02 rollover XAU vs XAU247 gap; GTC to disable XAUUSD streams over weekends and roll; Mahi (Kate/Isaac) to explain the 30 Nov close-time wide spread and hiccups on CLIENT_PRICE_WKND_LDN; Isaac to answer the WKND cut-off question and report OZ-2 session health for 02:50-03:20 UTC; Isaac (out this week, back after) to fix the weekend gold safeguard settings; Will's backtest to confirm the Sanity Check node cause; check the 22-23 roll-hour pricing after the weekend restart applies the new HRP sessions.
 Refs: https://mahifx.slack.com/archives/C0AKRP8C049/p1794402600953049 https://mahifx.slack.com/archives/C0AKRP8C049/p1794907764858049 https://mahifx.slack.com/archives/C0AKRP8C049/p1797834663178859 https://mahifx.slack.com/archives/C0AKRP8C049/p1798447683437319
-
 
 ### pricing-skew-tuning — Skew, spread and last-look tuning
 status: open · since: 2026-08-19 · last: 2026-12-25
@@ -40,20 +45,11 @@ State: Skew tuned repeatedly (XAG ceilings, IFMS leg removed 10-07, arb protecti
 Next: William to revert the Christmas skew cut in the new year and look at the USDJPY flag; Isaac to check the 12-16 weekend reference price edit flag and decide on the CL1USD/CO1USD p95 spread widening after the 12-21 adjustmentSignalParameters edit; Mahi to answer Stefanos on spike filters and the XAUUSD feed list (no reply seen in channel), confirm the mid-formation changes are deployed and decide on the crossedFiltering engine fix; Daria to investigate the HRP_XTX feed and prevention of XAG spikes; Isaac to return with skew-improvement options incl. predictive spread modulation and give GTC before/after values; GTC to send tick data from both hubs for 23:55-00:15 their time so Isaac can confirm the OZ vs OZ-3 spread difference; Rory checking the 10-12 FX spike report; GTC to pick the XAG reference markets (Shyam will change and restart on request).
 Refs: https://mahifx.slack.com/archives/C0AKRP8C049/p1788911767407019 https://mahifx.slack.com/archives/C0AKAPLU78W/p1798181888157939
 
-
-### scope-b2b-feeds — Scope and B2Broker feeds, oil pricing from Mahi, CFD go-live next
-status: open · since: 2026-12-15 · last: 2026-12-21
-State: GTC added Scope (stream GTC_MAHI_SCOPE, suffix .s) and B2Broker (suffix .b) sessions; on 12-21 Isaac confirmed both subscribe and work. GTC's goal is to price WTI from Mahi and remove the B2Broker feed; Antreas first said Scope as underlying with B2Broker as benchmark, then (12-21) told Mahi to use Finalto pricing for WTI instead of Scope, and Finalto is the primary for Brent. Isaac has the WTI and Brent models set up pending a restart. Scope market data on XC548<->Q010 (.s) has stopped arriving this week (fine last week; only BRN.s came, never WTI.s); the session is logged on and heartbeating on Mahi's side but still no pricing at 12-21 15:59, and Antreas is checking. CFD go-live (CL1USD, CO1USD) from the 12-15 call is still to be scoped.
-Next: GTC (Antreas) to fix/explain the missing Scope .s market data; Isaac to restart to apply the WTI/Brent models and confirm B2Broker session; Isaac to get target spreads and quantity tiers for oil; CFD go-live to be scoped.
-Refs: https://mahifx.slack.com/archives/C0AKRP8C049/p1797330414305769 https://mahifx.slack.com/archives/C0AKRP8C049/p1797868843735289
-
-
 ### commercial-value — Pilot value case and billing
 status: open · since: 2026-08-19 · last: 2026-12-18
 State: November value-add is $6.17M on $550.36bn ($11.21/M; FI/skew $3.85M, LR $2.32M), up from $1.67M in October, $8.15M since go-live; Isaac signed off the November report 12-01 and sent it to GTC the same day (confirmed 12-18 when Will's overdue-report sweep flagged it; now logged) (fee multiple now ~61.7x against the $100k Fixed Fee); Sep-Nov averages $2.72M/month on pricing and LR, just under the $3M tier (September PSM $1.62M excluded, drop-copy bug). Isaac sent GTC the five standout gold hours ($406.5k); Stefanos will discuss it next Tuesday. Upsell is 24/7 XAUUSD. OZ's fee waiver (quiet) stands. 11-10/11-11: for 24/7 GTC is quoted hosting at cost (AWS), a $3k/month cluster-management fee, a 24/7 support fee and a new 250k/month tier above 5m value-add on the 3-month lookback (current: base 100k, 3m 150k, 4m 200k); needs a contract amendment. 11-16/17: GTC believes its bill is paid (24-hour rule); Bonnie is sending their reply to billing. 11-25 Isaac added a notional cap ladder raising LR on orders over 300k to $100/M (est. +163k/week, internal); 11-26 it was running ~$41,800/day. Andrew set out the contract reading: Aug-Oct were pilot months at $50k, November is the first at $100k (Schedule 1 cl. 2.2), and the step-ups to $150k at $3m/month and $200k at $4m/month use a three-month average of LR, PSM and skew revenue (cl. 2.3); Isaac's understanding is that pilot months count towards it.
 Next: Andrew/billing to confirm whether pilot months count towards the cl. 2.3 average; billing to reconcile GTC's payment claim with Bonnie's forwarded reply; Mahi to discuss value-add moments with GTC on Tuesday 12-08; Isaac to present the tier to GTC and send the quote once the Fabric answers, AWS figure and DR plan are in.
 Refs: https://mahifx.slack.com/archives/C0AKAPLU78W/p1788950931799769 https://mahifx.slack.com/archives/C0AKAPLU78W/p1794917700995739 https://mahifx.slack.com/archives/C0AKAPLU78W/p1796137973686069 https://mahifx.slack.com/archives/C0AKAPLU78W/p1797577693315449
-
 
 ### xau247-ha-hosting — 24/7 XAU extra servers, DR and weekend hosting
 status: open · since: 2026-11-10 · last: 2026-12-15
@@ -61,13 +57,11 @@ State: Plan (Isaac 11-11, Andrew agreed): hot/hot with a secondary set in AWS ($
 Next: Isaac to send the costing/on-charge doc and contract amendment, and chase GTC/OneZero on AWS dedicated connectivity; Isaac/Manglai call on hosting and 24/7 commercials; Liam/Dev to confirm the answer on GTC-owned hosting; GTC to confirm the switch to XAUUSD_24_7; GTC (Manglai) to answer the Fabric and MT-server questions; Isaac to finish the DR/release plan and send quote; Beeks (Martyna) to revert.
 Refs: https://mahifx.slack.com/archives/C0AKAPLU78W/p1794306401214489 https://mahifx.slack.com/archives/C0AKRP8C049/p1794309472636159 https://mahifx.slack.com/archives/C0AKAPLU78W/p1796724902186209 https://mahifx.slack.com/archives/C0AKAPLU78W/p1797330214712409
 
-
 ### mt-api-ip-whitelist — GTC IP whitelisting of MT Manager/Web API access
 status: open · since: 2026-12-14 · last: 2026-12-14
 State: On 12-14 Manglai asked for all public IPs Mahi uses to reach GTC's Manager API and Web API, as GTC will restrict access by IP whitelist. Isaac replied that Mahi connects to all MT4/MT5 servers (Live 1-5, MT5 Prime) manager accounts from a single IP (the AWS one), has no backup/failover IP and does not use the Web API, and asked GTC to say when whitelisting goes live. Rory had also agreed to send the requested details.
 Next: GTC (Manglai) to confirm when whitelisting goes live; Mahi to watch the MT manager connections when it is applied and warn GTC before any IP change.
 Refs: https://mahifx.slack.com/archives/C0AKRP8C049/p1797236910185299 https://mahifx.slack.com/archives/C0AKRP8C049/p1797242862360639
-
 
 ### infra-disk-alerting — Trading-server disk, replica and alert hygiene
 status: open · since: 2026-08-10 · last: 2026-12-07
@@ -78,13 +72,11 @@ On 12-07 the trading-1 MySQL disk hit 0% again (PagerDuty 13:11Z); Inald emptied
 Next: reconcile the ~1,161 cancelled orders; watch whether the weekend-TRUNCATE Archiver mode holds disk growth and Inald to close the CHG-2612-X9W3 verify checks; someone to answer the mysql_optimize_enable question.
 Refs: https://mahifx.slack.com/archives/C0AKAPLU78W/p1790734299323199 https://mahifx.slack.com/archives/C0AKAPLU78W/p1790870773608959 https://mahifx.slack.com/archives/C0AKAPLU78W/p1795587506259939 https://mahifx.slack.com/archives/C0AKAPLU78W/p1796662832032649
 
-
 ### compass-26-4-upgrade — Compass 26.4 release on GTC's environment
 status: open · since: 2026-12-04 · last: 2026-12-05
 State: Leonardo announced to GTC on 12-04 that the Compass environment upgrades to the latest version this weekend, monitored over the open. CHG-2612-FH05 (Compass 26.4, staged, live at the weekly reboot, 04 Dec 16:00Z to 06 Dec 04:30Z) was approved (Liam seen) and logged implemented at 12-05 04:05Z, with 8 of 8 verify checks pending.
 Next: Leonardo to complete the 8 verify checks by Thu 12-10; watch for post-upgrade issues over the open.
 Refs: https://mahifx.slack.com/archives/C0AKAPLU78W/p1796400240041299 https://mahifx.slack.com/archives/C0AKRP8C049/p1796400624656609 https://mahifx.slack.com/archives/C0AKAPLU78W/p1796443557410869
-
 
 ### nfp-gold-review — NFP result: LR, skew and PSM flat on gold
 status: open · since: 2026-11-06 · last: 2026-12-04
@@ -92,13 +84,11 @@ State: The 12-04 NFP repeated it on gold: in the 13:30-13:33 UTC release XAUUSD 
 Next: Isaac (named lead on the 12-04 post) to fold GTCFX into the release-time skew sizing replay; owner still needed for the 11-06 lr-health-check and psm-health-check follow-ups.
 Refs: https://mahifx.slack.com/archives/C0AKAPLU78W/p1793977971609499 https://mahifx.slack.com/archives/C0AKAPLU78W/p1796395284519859 https://mahifx.slack.com/archives/C0AKAPLU78W/p1796395698189999
 
-
 ### riskpath-stability — riskPath stalls, OOM crash-loops and yield-profile gaps
-status: open · since: 2026-09-02 · last: 2026-11-30
-State: On 11-30 riskPathBBook (trading-1) crashed four times (01:40, 07:19, 13:26 OOM; 15:20 JVM abort), each taking B-book pricing down 2-16 minutes. Cameron's heap histograms show no leak: it holds the 2h minimum retention of per-trade state (~2.37M trades at ~400 trades/s, ~11.5 KB each, ~33 GB) against a 32 GiB heap. Fix proposed in MfxCompassInfrastructure PR 1121 (Liam reviewing): move 12 GiB from riskPathMT (7-day peak 14 GB of 32) to riskPathBBook, needing a riskPathBBook restart and a short B-book gap, ideally after the London close. Earlier: unbounded-map OOM loop (fixed); yield profiles missed ~31% of XAU fills in Sep; classification off for A and drop-copy since 09-11 (ZD 23547). The stall/overflow-crash fix (CHG-2610-MBV3) was rescheduled to 10-15 with no completion message seen; stream-overflow crashes are tracked in signalprocess-crash.
+status: watching · since: 2026-09-02 · last: 2026-11-30
+State: Downgraded to watching 2026-12-31 (no Slack activity for 31d; PR 1121 outcome not seen in channel). On 11-30 riskPathBBook (trading-1) crashed four times (01:40, 07:19, 13:26 OOM; 15:20 JVM abort), each taking B-book pricing down 2-16 minutes. Cameron's heap histograms show no leak: it holds the 2h minimum retention of per-trade state (~2.37M trades at ~400 trades/s, ~11.5 KB each, ~33 GB) against a 32 GiB heap. Fix proposed in MfxCompassInfrastructure PR 1121 (Liam reviewing): move 12 GiB from riskPathMT (7-day peak 14 GB of 32) to riskPathBBook, needing a riskPathBBook restart and a short B-book gap, ideally after the London close. Earlier: unbounded-map OOM loop (fixed); yield profiles missed ~31% of XAU fills in Sep; classification off for A and drop-copy since 09-11 (ZD 23547). The stall/overflow-crash fix (CHG-2610-MBV3) was rescheduled to 10-15 with no completion message seen; stream-overflow crashes are tracked in signalprocess-crash.
 Next: Liam to review/merge PR 1121 and a restart window for riskPathBBook agreed; Isaac/Liam to confirm the 10-15 deploy landed; re-enable classification on A/drop copy once safe.
 Refs: https://mahifx.slack.com/archives/C0AKAPLU78W/p1788309377675289 https://mahifx.slack.com/archives/C0AKAPLU78W/p1792065637260039 https://mahifx.slack.com/archives/C0AKAPLU78W/p1796056666569069
-
 
 ### crypto-24x7 — Crypto onboarding and 24/7 sessions
 status: watching · since: 2026-09-15 · last: 2026-11-03
@@ -106,31 +96,20 @@ State: Downgraded to watching 2026-12-07 (no activity for 34d). Crypto is next a
 Next: GTC (Stefanos) to find the source of the spikes and explain the basis; Mahi to subscribe to the PXM XAUUSD_24_7 feed and the OZ-4 tXAUUSD stream; Mahi to roll 24/7 tXAUUSD to the other streams; crypto (deprioritised): get mc-apnortheast-1 consuming Binance and proxied to mahi-central-ln (Beeks egress ticket is the fallback); GTC to confirm session changes on PXM and Centroid.
 Refs: https://mahifx.slack.com/archives/C0AKRP8C049/p1791975353055319 https://mahifx.slack.com/archives/C0AKRP8C049/p1792053281436189 https://mahifx.slack.com/archives/C0AKRP8C049/p1792147010645739 https://mahifx.slack.com/archives/C0AKRP8C049/p1793702429610309
 
-
-### hedging-a-book — A Book go-live, STP rules and hedging structure
-status: closed · since: 2026-10-05 · last: 2026-10-27 · closed: 2026-12-28
-State: Closed 2026-12-28: no activity since 2026-10-27; assumed settled (watching since 2026-11-27). A Book live 2026-10-06 on one account, hedging via HRP markets only (Finalto/Swift still the two LPs in the hedger market, reason to be confirmed). 10-12: flow from one tag was internalised though GTC expected STP to HRP; Mahi closed 267oz and booked a 2100oz position adjustment, two more tags switched to STP. 10-14 hedge split ask (A 30% / B 70%): hybridHedgerSI1/arbHedgerSI1 exist. 10-27 Bruce's A Book group showed as B Book in Compass (only drop copies received, must route via GTC-A-Orders-*); Bruce then said disregard.
-Next: GTC (Bruce) to route that A Book group down A Book order sessions; the separate hedged book for the large VIP client (tag 56020001, 100 lots to start, Swift/CBCX) is being configured via the PXM stream (see pxm-xau-counterparty); GTC to give the test-account counterparty (asked 2026-10-15); agree the hedge-percentage setup with GTC; Swift to fix XCUUSD unit (Swift removed from reference markets 10-06, request logged on the wiki 10-12).
-Refs: https://mahifx.slack.com/archives/C0AKRP8C049/p1791202994256859 https://mahifx.slack.com/archives/C0AKRP8C049/p1793124148219949
-
-
 ### sltp-execution — Stop-loss/take-profit orders from OneZero without slippage
 status: closed · since: 2026-11-24 · last: 2026-11-24 · closed: 2026-12-25
 State: Closed: no activity since 2026-11-24; assumed resolved (OneZero 9249 trigger-type route never confirmed in channel).
 Refs: https://mahifx.slack.com/archives/C0AKAPLU78W/p1795518584012859 https://mahifx.slack.com/archives/C0AKAPLU78W/p1795530609096189
-
 
 ### mt-analytics-plugin — GTC MT server issue and Mahi analytics plugins
 status: closed · since: 2026-11-19 · last: 2026-11-23 · closed: 2026-12-25
 State: Closed: no activity since 2026-11-23; assumed resolved (whether analytics plugins stay off never confirmed).
 Refs: https://mahifx.slack.com/archives/C0AKRP8C049/p1795106224602519 https://mahifx.slack.com/archives/C0AKAPLU78W/p1795106769889399 https://mahifx.slack.com/archives/C0AKAPLU78W/p1795426069406989
 
-
 ### dist-gateway-capacity — Distribution gateway load from cent/small-ticket flow
 status: closed · since: 2026-09-09 · last: 2026-11-23 · closed: 2026-12-25
 State: Closed: no activity since 2026-11-23; assumed resolved. Cent-flow load work continued under infra-disk-alerting and riskpath-stability.
 Refs: https://mahifx.slack.com/archives/C0AKAPLU78W/p1790591684124349 https://mahifx.slack.com/archives/C0AKRP8C049/p1790567720885579 https://mahifx.slack.com/archives/C0AKRP8C049/p1794316873730009 https://mahifx.slack.com/archives/C0AKAPLU78W/p1795405562905789
-
 
 ### signalprocess-crash — Skew flatline and signalProcess1 crashing
 status: closed · since: 2026-11-06 · last: 2026-11-16 · closed: 2026-12-21
@@ -138,18 +117,21 @@ State: Closed: no activity since 2026-11-16; assumed resolved (PR 81 deploy deci
 Next: decide on deploying Compass PR 81 (https://github.com/MahiFX/Compass/pull/81) to riskReportingExtended; add a PagerDuty alert for signalProcess1.
 Refs: https://mahifx.slack.com/archives/C0AKAPLU78W/p1793978437571839 https://mahifx.slack.com/archives/C0AKAPLU78W/p1794797723158549
 
+### hedging-a-book — A Book go-live, STP rules and hedging structure
+status: closed · since: 2026-10-05 · last: 2026-10-27 · closed: 2026-12-28
+State: Closed 2026-12-28: no activity since 2026-10-27; assumed settled (watching since 2026-11-27). A Book live 2026-10-06 on one account, hedging via HRP markets only (Finalto/Swift still the two LPs in the hedger market, reason to be confirmed). 10-12: flow from one tag was internalised though GTC expected STP to HRP; Mahi closed 267oz and booked a 2100oz position adjustment, two more tags switched to STP. 10-14 hedge split ask (A 30% / B 70%): hybridHedgerSI1/arbHedgerSI1 exist. 10-27 Bruce's A Book group showed as B Book in Compass (only drop copies received, must route via GTC-A-Orders-*); Bruce then said disregard.
+Next: GTC (Bruce) to route that A Book group down A Book order sessions; the separate hedged book for the large VIP client (tag 56020001, 100 lots to start, Swift/CBCX) is being configured via the PXM stream (see pxm-xau-counterparty); GTC to give the test-account counterparty (asked 2026-10-15); agree the hedge-percentage setup with GTC; Swift to fix XCUUSD unit (Swift removed from reference markets 10-06, request logged on the wiki 10-12).
+Refs: https://mahifx.slack.com/archives/C0AKRP8C049/p1791202994256859 https://mahifx.slack.com/archives/C0AKRP8C049/p1793124148219949
 
 ### pxm-xau-counterparty — XAUUSD via PXM xcore sessions, counterparty tag
 status: closed · since: 2026-10-16 · last: 2026-10-20 · closed: 2026-12-21
 State: Closed: no activity since 2026-10-20; assumed resolved. PXM test trades arrived tagged ABOOK (bridge sends PartyRole 452=1 where Mahi reads 3); workaround in, large-client VIP tag 56020001 added to config 10-19; 10-20 retest looked right.
 Refs: https://mahifx.slack.com/archives/C0AKRP8C049/p1792140498426039 https://mahifx.slack.com/archives/C0AKRP8C049/p1792479999175029
 
-
 ### oz-hub-connectivity — OneZero hub sessions, disconnects and tags
 status: closed · since: 2026-08-17 · last: 2026-10-17 · closed: 2026-12-21
 State: Closed: no activity since 2026-10-17; assumed resolved. Seven OZ hubs; session problems largely fixed by 10-17 and OZ-6/OZ-7 connected (they carry cent flow, see dist-gateway-capacity).
 Refs: https://mahifx.slack.com/archives/C0AKRP8C049/p1786969418265589 https://mahifx.slack.com/archives/C0AKRP8C049/p1792228566542629
-
 
 ## Arc
 - 2026-07-14 - A Book first; B Book held pending OZ per-million fee
