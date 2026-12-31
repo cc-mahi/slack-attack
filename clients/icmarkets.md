@@ -21,7 +21,7 @@ contacts:
   - {name: "Kyriakos Hatzikyriakos", role: "IC; requested toxic account list and Compass/Echo access; on 24 Nov asked for monthly BTCUSD skew PnL Jan-Oct to brief IC management", confidence: low}
   - {name: "Vasilis", role: "IC; sat between Pavlos and Angus on commercial sign-off; left IC 2026-11-19 (per LinkedIn) to join Oanda and FTMO Group as CRO; surname not seen", confidence: low}
   - {name: "Joanna Theophanous", role: "IC ops/client-side contact", confidence: low}
-last_catchup: 2026-12-30T08:13:11Z
+last_catchup: 2026-12-31T08:11:36Z
 status: active
 ---
 
