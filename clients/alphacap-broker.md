@@ -12,7 +12,7 @@ channels:
 contacts:
   - {name: "Chris Demetriou", role: "ACG Markets CRO; joined shared channel 2026-12-18", confidence: low}
   - {name: "Gerard McConnell", role: "ACG Markets — sign-off / Prop side ops contact; queried abnormal rollover prints", confidence: low}
-last_catchup: 2026-12-30T08:12:10Z
+last_catchup: 2026-12-31T08:11:36Z
 status: active
 ---
 
