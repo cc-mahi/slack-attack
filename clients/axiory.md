@@ -14,22 +14,16 @@ contacts:
   - {name: "Roman", role: "Axiory main commercial/relationship contact (no surname confirmed)", confidence: low}
   - {name: "Magda", role: "Axiory, possibly attending Cyprus event alongside Roman", confidence: low}
   - {name: "Jan", role: "Axiory TY office, data/ops requests (surname unknown)", confidence: low}
-last_catchup: 2026-12-30T08:11:52Z
+last_catchup: 2026-12-31T08:11:48Z
 status: active
 ---
 
 ## Now
 Live Compass client (LDN + TKY, PXM books). Compass 26.4 release (CHG-2612-C6M3) went live at the 12-12/13 weekend restart and is in verification (due 12-16). cTrader Manager API login for Mahi reporting broke after that restart; new password received 12-14 and config updated; reporting recovery unconfirmed.
-Kate Stagg is actively tuning skew config from the weekly skew-health runs. CFD billing credit ($25k) was agreed internally in Aug; issuance not confirmed.
+Kate Stagg restored pre-Christmas skew values (35 rules, LDN+TKY) on 12-29; verified fine 12-30. CFD billing credit ($25k) was agreed internally in Aug; issuance not confirmed.
 Client channel was quiet until 11-26, when Axiory asked for XAUJPY to be added with skew; Kate accepted.
 
 ## Streams
-
-### skew-holiday-revert — Skew signal parameters saved for post-holiday revert
-status: open · since: 2026-12-24 · last: 2026-12-24
-State: Kate Stagg posted the current Axiory signal parameter config (file 2-axiory-skew-REVERT-to-24-Dec-values.json) in #internal-axiory so it can be re-imported once liquidity returns to normal after the holiday period. This implies skew settings were changed temporarily for thin liquidity; the changes themselves were not in the channel.
-Next: Kate to re-import the 24-Dec values when liquidity normalises.
-Refs: https://mahifx.slack.com/archives/C06KQT6EU3W/p1798107279752199 https://mahifx.slack.com/archives/C06KQT6EU3W/p1798107291089889
 
 ### ctrader-mgr-api-auth — Mahi reporting login rejected by Axiory cTrader server
 status: open · since: 2026-12-13 · last: 2026-12-14
@@ -49,10 +43,15 @@ State: Informational change notices land in the internal channel with Kate Stagg
 Refs: https://mahifx.slack.com/archives/C06KQT6EU3W/p1791494708657249 https://mahifx.slack.com/archives/C06KQT6EU3W/p1796291936685519
 
 ### xaujpy-setup — XAUJPY instrument add with skew
-status: open · since: 2026-11-26 · last: 2026-11-26
-State: Pauline Cajkova (Purple Technology, on Axiory's side) said they are adding XAUJPY to their offering and asked Mahi to set it up and apply skew to the pricing. Kate Stagg agreed to set it up. No timeline or config details posted yet.
+status: watching · since: 2026-11-26 · last: 2026-11-26
+State: Pauline Cajkova (Purple Technology, on Axiory's side) said they are adding XAUJPY to their offering and asked Mahi to set it up and apply skew to the pricing. Kate Stagg agreed to set it up. No timeline or config details posted yet; no activity since 11-26, downgraded to watching.
 Next: Kate to configure XAUJPY and skew; confirm back to client.
 Refs: https://mahifx.slack.com/archives/C06KHNQQYMR/p1795691597779439 https://mahifx.slack.com/archives/C06KHNQQYMR/p1795691626303149
+
+### skew-holiday-revert — Skew signal parameters saved for post-holiday revert
+status: closed · since: 2026-12-24 · last: 2026-12-30 · closed: 2026-12-31
+State: Kate Stagg re-imported the pre-24-Dec values on 12-29 (all 35 rules back in LDN and TKY, pricers restarted). The change-verification routine flagged higher price variation and skew PnL afterwards on 12-30; Kate confirmed it is the same Christmas skew reversal as other clients, variation is below the normal pre-Christmas range, and no further action.
+Refs: https://mahifx.slack.com/archives/C06KQT6EU3W/p1798107279752199 https://mahifx.slack.com/archives/C06KQT6EU3W/p1798629902113119
 
 ### value-add-report — Monthly value-add report and client email
 status: closed · since: 2026-12-01 · last: 2026-12-18 · closed: 2026-12-21
