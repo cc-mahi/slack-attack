@@ -16,7 +16,7 @@ contacts:
   - {name: "Lukas Sedlacek", role: "Fintokei/Purple Technology risk; suspicious-client reviews"}
   - {name: "Kristof Heger", role: "Fintokei/Purple Technology; order-fill queries"}
   - {name: "Roman Komurka", role: "Fintokei/Purple Technology; pricing/skew opinions", confidence: low}
-last_catchup: 2026-12-30T08:11:52Z
+last_catchup: 2026-12-31T08:14:00Z
 status: active
 ---
 
@@ -25,22 +25,21 @@ Reduced-spread LS model signed off; z symbols still showed old pricing 2026-11-1
 
 ## Streams
 
-### skew-signal-revert — skew signal params snapshot and revert file (internal)
-status: open · since: 2026-12-24 · last: 2026-12-24
-State: On 2026-12-24 Kate Stagg posted "current signal params" in #internal-fintokei with a file named fintokei-skew-REVERT-to-24-Dec-values.json, implying a skew/signal config change is planned or in flight with the 24 Dec values as the rollback point. No discussion or explanation in Slack; the content of the change is not visible.
-Next: unclear; check with Kate what change the revert file guards.
-Refs: https://mahifx.slack.com/archives/C08R694QVNX/p1798107367679089 https://mahifx.slack.com/archives/C08R694QVNX/p1798107378684039?thread_ts=1798107367.679089
+### skew-signal-revert — Christmas skew reduction reversed to 24 Dec values (internal)
+status: open · since: 2026-12-24 · last: 2026-12-30
+State: Kate Stagg posted the 24 Dec signal params with a REVERT-to-24-Dec-values file on 2026-12-24. On 2026-12-29 (11:26Z) she edited pricing.adjustmentSignalParameters, reversing the Christmas skew reduction: all 21 rules are back to their pre-24 Dec values and the pricers restarted straight after. Marcus Matthews' change-verification routine flagged on 2026-12-30 that whole-book published-price variation rose ($3.93/M to $4.96/M at 1d) and skew PnL at 1d rose ($1.92/M to $10.72/M, billing counter); Kate replied this is expected, since the before-window was the reduced skew.
+Refs: https://mahifx.slack.com/archives/C08R694QVNX/p1798107367679089 https://mahifx.slack.com/archives/C08R694QVNX/p1798635841781529?thread_ts=1798632604.913449
+
+### value-add-report — monthly value-add report to Fintokei
+status: open · since: 2026-12-18 · last: 2026-12-18
+State: Will Carter's routine flagged the November 2026 value-add report as unsent and overdue (due 7 Dec). Kate Stagg replied it was walked through with Roman on 4 Dec and sent to him on Slack, and recorded it in the ledger via /report-sent, which stops the reminders.
+Refs: https://mahifx.slack.com/archives/C08R694QVNX/p1797577690315289 https://mahifx.slack.com/archives/C08R694QVNX/p1797590163491439?thread_ts=1797577690.315289
 
 ### compass-26-4-upgrade — Compass 26.3 to 26.4 and related deploys
 status: open · since: 2026-10-08 · last: 2026-12-05
 State: 26.4 went live at the 2026-10-11 weekend restart; known pricing change: fintokei sets neither adjustmentSignalParametersForWidening nor ForTightening, so prices widen/tighten one increment on PSM-W/PSM-T signals (Liam let it go on). No post-upgrade issues were reported in Slack. A further Compass 26.4 release (CHG-2612-FH05, Leonardo Borsi responsible, Kate informed) was approved by Liam on 2026-12-04, staged for the 2026-12-04 to 12-06 window and applied at the weekend restart; Leonardo told Fintokei on 2026-12-04 and Mahi monitors the open. Status 2026-12-05 04:05Z: implemented, verifying, 8 of 8 checks pending.
 Next: Leonardo to complete verification by 2026-12-10; ask Kate whether Zendesk 23102 (BMSL timezone overrides, needs release/26.3+) is unblocked.
 Refs: https://mahifx.slack.com/archives/C08R694QVNX/p1791483333881419 https://mahifx.slack.com/archives/C08R694QVNX/p1796400239135909 https://mahifx.slack.com/archives/C08QWKFARDL/p1796400611757949 https://mahifx.slack.com/archives/C08R694QVNX/p1796443556759279?thread_ts=1796400239.135909
-
-### value-add-report — monthly value-add report to Fintokei
-status: open · since: 2026-12-18 · last: 2026-12-18
-State: Will Carter's routine flagged the November 2026 value-add report as unsent and overdue (due 7 Dec). Kate Stagg replied it was walked through with Roman on 4 Dec and sent to him on Slack, and recorded it in the ledger via /report-sent, which stops the reminders.
-Refs: https://mahifx.slack.com/archives/C08R694QVNX/p1797577690315289 https://mahifx.slack.com/archives/C08R694QVNX/p1797590163491439?thread_ts=1797577690.315289
 
 ### nfp-value-add-moment — NFP 2026-12-04 pricing value-add read (internal)
 status: open · since: 2026-12-04 · last: 2026-12-04
@@ -49,16 +48,22 @@ Next: Kate (named lead) to run the price-path/execution check, then hand to /cli
 Refs: https://mahifx.slack.com/archives/C08R694QVNX/p1796395245126059
 
 ### usdkrw-symbol — Fintokei adding USD/KRW
-status: open · since: 2026-11-25 · last: 2026-11-25
+status: watching · since: 2026-11-25 · last: 2026-11-25
 State: Pau said Fintokei is adding USD/KRW and asked whether Mahi supports it. Kate said it is straightforward; Pau is setting up LP pricing, expected after the 2026-11-25 EOD restart. Kate will request an EOD restart to send a market data request for USDKRW and continue setup on 2026-11-26 once pricing is flowing.
 Next: Pau to confirm when LP pricing is ready; Kate to finish setup.
 Refs: https://mahifx.slack.com/archives/C08QWKFARDL/p1795603512631169 https://mahifx.slack.com/archives/C08QWKFARDL/p1795603925525589
 
 ### account-requests — new trading account batches (Sep, Nov)
-status: open · since: 2026-09-24 · last: 2026-11-25
+status: watching · since: 2026-09-24 · last: 2026-11-25
 State: September batch: Cameron Hughes added 27 accounts (cTrader/MT4/MT5) plus FIX connections and execution rules on LDN on 2026-09-24; completion was never seen confirmed to Pau. On 2026-11-04 Pau sent a new spreadsheet of trading accounts (Nov 2026) and Kate Stagg agreed to set them up. An internal change, CHG-2611-6248, covers 63 new MT4R/MT5 accounts with a Synapse gateway restart on 2026-11-04 21:00-22:15Z, awaiting approval with NZ support to be named responsible. On 2026-11-25 Jan Becan sent another spreadsheet asking for new trading accounts in Compass; Isaac Dann agreed, later said the config is actioned and takes effect after the 22:00-22:05 UTC EOD restart of the MT4 and MT5 FIX gateways (one disconnect per session).
 Next: Mahi to create the accounts in the change window and confirm to Pau; Mahi to create the 2026-11-25 batch and confirm to Jan.
 Refs: https://mahifx.slack.com/archives/C08QWKFARDL/p1790244899556639 https://mahifx.slack.com/archives/C08QWKFARDL/p1793800767835639 https://mahifx.slack.com/archives/C08QWKFARDL/p1795612163728599 https://mahifx.slack.com/archives/C08QWKFARDL/p1795615890098669
+
+### skew-arb-defence — arbitrageurs exploiting skew flicker (GBPJPY, XBT)
+status: watching · since: 2026-09-30 · last: 2026-11-10
+State: XBT FI PnL drops on 2026-09-30 came from oversized skew (LSB $5 wide pushed to $17+); Shyam cut floor 500 to 10 and ceiling 2000 to 500 pips on IFMS and harmonic. Fintokei risk (Lukas) reported accounts 6103016 and 6104366 farming GBPJPYz flicker; William Denny confirmed an arber had influenced the neuron signal, switched GBPJPY neuron to harmonics (2026-10-01) and is reducing arber influence on signals. Arbers were auto-classified but stayed on the skewed internal price because executing them on the continuity pool adds slippage; Lukas first asked for both accounts to go to the pool, then he and Roman Komurka agreed (2026-10-02) to try the signal change plus monitoring first. The XBT arber got a fresh tag on each challenge stage (accounts 6094087, 6098579, 6099739; tags do not carry over), so Shyam whitelisted 6099739 as an arber for Funded LS Clients. Andrew Morgan says arb detection/defence should be per instrument; his follow-up fed this into /skew-health-check (adaptive switching over signals by recent skew PnL) and a research backlog item, with no live change or backtest launched. On 2026-11-10 William bounced the signal process and pricer1/2, pricerLS1/2 and pricerLSB1/2 to pick up arbClassificationMultiplier:0 on the FM signals, so arb-classified counterparties no longer influence skew.
+Next: William to monitor skew PnL and verify arbing is reduced (continuity-pool execution is the fallback if not); William asked for per-trade skew amount to be persisted to yield profiles (no answer seen).
+Refs: https://mahifx.slack.com/archives/C08R694QVNX/p1790733359556629 https://mahifx.slack.com/archives/C08QWKFARDL/p1790856065770089 https://mahifx.slack.com/archives/C08QWKFARDL/p1790941538452089?thread_ts=1790856065.770089 https://mahifx.slack.com/archives/C08R694QVNX/p1794321059393199
 
 ### mt4-server-clone — Fintokei new MT4 server needs copy of feeder and bridge
 status: closed · since: 2026-10-12 · last: 2026-11-11 · closed: 2026-12-21
@@ -78,23 +83,17 @@ State: The Mahi MT5 gateway service on Fintokei's main MT5 server stopped at 08:
 No activity since 2026-10-23; assumed resolved.
 Refs: https://mahifx.slack.com/archives/C08QWKFARDL/p1792746330157459 https://mahifx.slack.com/archives/C08R694QVNX/p1792771293748419?thread_ts=1792746534.345579
 
-### xau-fi-skew-perf — XAU FI performance drop, skew rule changes
-status: closed · since: 2026-10-15 · last: 2026-10-15 · closed: 2026-12-21
-State: Shyam flagged poor XAU FI this week; Kate found the price signal stopped performing from Monday 2026-10-12 (funded XAU skew ~$0.4/M vs $6.6/M the week before, both LS books negative). XAUUSD skew rule moved back to harmonics (as before 2026-10-06) and a new XAUUSD rule on the LSB model with a 5-pip ceiling (was 20). Backtests of price/harmonics/IFM/IFMS on main and LSB models are running.
-No activity since 2026-10-15; assumed resolved.
-Refs: https://mahifx.slack.com/archives/C08R694QVNX/p1792040613876479 https://mahifx.slack.com/archives/C08R694QVNX/p1792061221645329?thread_ts=1792040613.876479
-
 ### ld-network-incident — fleet-wide LD networking incident, 2026-10-16
 status: closed · since: 2026-10-16 · last: 2026-10-16 · closed: 2026-12-21
 State: Liam Cordelle announced a networking incident in the LD environment on 2026-10-16 (~09:31 UTC), advising clients with a failover to switch to it. Adam Foltyn asked which connections were affected and whether it was isolated to Fintokei; Liam said it is fleet-wide, all LD clients affected to some extent, with the hosting provider investigating. At ~10:46 UTC Liam reported signs of recovery. No all-clear, root cause or Fintokei-specific impact summary posted yet.
 No activity since 2026-10-16; assumed resolved.
 Refs: https://mahifx.slack.com/archives/C08QWKFARDL/p1792143076144139 https://mahifx.slack.com/archives/C08QWKFARDL/p1792147616452629
 
-### skew-arb-defence — arbitrageurs exploiting skew flicker (GBPJPY, XBT)
-status: watching · since: 2026-09-30 · last: 2026-11-10
-State: XBT FI PnL drops on 2026-09-30 came from oversized skew (LSB $5 wide pushed to $17+); Shyam cut floor 500 to 10 and ceiling 2000 to 500 pips on IFMS and harmonic. Fintokei risk (Lukas) reported accounts 6103016 and 6104366 farming GBPJPYz flicker; William Denny confirmed an arber had influenced the neuron signal, switched GBPJPY neuron to harmonics (2026-10-01) and is reducing arber influence on signals. Arbers were auto-classified but stayed on the skewed internal price because executing them on the continuity pool adds slippage; Lukas first asked for both accounts to go to the pool, then he and Roman Komurka agreed (2026-10-02) to try the signal change plus monitoring first. The XBT arber got a fresh tag on each challenge stage (accounts 6094087, 6098579, 6099739; tags do not carry over), so Shyam whitelisted 6099739 as an arber for Funded LS Clients. Andrew Morgan says arb detection/defence should be per instrument; his follow-up fed this into /skew-health-check (adaptive switching over signals by recent skew PnL) and a research backlog item, with no live change or backtest launched. On 2026-11-10 William bounced the signal process and pricer1/2, pricerLS1/2 and pricerLSB1/2 to pick up arbClassificationMultiplier:0 on the FM signals, so arb-classified counterparties no longer influence skew.
-Next: William to monitor skew PnL and verify arbing is reduced (continuity-pool execution is the fallback if not); William asked for per-trade skew amount to be persisted to yield profiles (no answer seen).
-Refs: https://mahifx.slack.com/archives/C08R694QVNX/p1790733359556629 https://mahifx.slack.com/archives/C08QWKFARDL/p1790856065770089 https://mahifx.slack.com/archives/C08QWKFARDL/p1790941538452089?thread_ts=1790856065.770089 https://mahifx.slack.com/archives/C08R694QVNX/p1794321059393199
+### xau-fi-skew-perf — XAU FI performance drop, skew rule changes
+status: closed · since: 2026-10-15 · last: 2026-10-15 · closed: 2026-12-21
+State: Shyam flagged poor XAU FI this week; Kate found the price signal stopped performing from Monday 2026-10-12 (funded XAU skew ~$0.4/M vs $6.6/M the week before, both LS books negative). XAUUSD skew rule moved back to harmonics (as before 2026-10-06) and a new XAUUSD rule on the LSB model with a 5-pip ceiling (was 20). Backtests of price/harmonics/IFM/IFMS on main and LSB models are running.
+No activity since 2026-10-15; assumed resolved.
+Refs: https://mahifx.slack.com/archives/C08R694QVNX/p1792040613876479 https://mahifx.slack.com/archives/C08R694QVNX/p1792061221645329?thread_ts=1792040613.876479
 
 ## Arc
 - 2025-07 — Beeks admin server NIC outages, NICs replaced; resolved mid-July
