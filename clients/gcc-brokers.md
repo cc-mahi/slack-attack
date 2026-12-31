@@ -15,7 +15,7 @@ contacts:
   - {name: Layan, role: "GCC ops; posts daily Finalto gold fills asking Compass adjustment", confidence: low}
   - {name: Carl Tannous, role: "GCC ops; closes positions, escalates Finalto unresponsiveness", confidence: low}
   - {name: Khalil, role: "senior GCC contact above Youssef; pushed $70k compensation demand after 2026-05-15 XAGUSD incident", confidence: low}
-last_catchup: 2026-12-30T08:13:10Z
+last_catchup: 2026-12-31T08:12:47Z
 status: active
 ---
 ## Now
@@ -31,29 +31,29 @@ State: 12-30 00:47 UTC Daria moved 2k oz XAU from Amana to LMAX at Youssef's req
 Next: none stated; watch whether the position split recurs (see lp-position-split, closed).
 Refs: https://mahifx.slack.com/archives/C09QS1NUA80/p1798591664970909 https://mahifx.slack.com/archives/C09QS1NUA80/p1798594682480039
 
+### amana-lp — Amana as hedging venue and taker
+status: open · since: 2026-09-14 · last: 2026-12-30
+State: 12-30 13:23 UTC Nael asked to raise the Amana NOP limit to 100m; Kate Stagg confirmed done at 13:28 UTC (was 80m, unchanged since 11-23; Nael had asked what limit applied on 12-22). Set up from 09-14; Rory confirmed with Youssef 11-06 that Amana joins the mix, funded 11-10 and first hedge trade (XAUUSD) went to Amana 11-10 13:03 UTC; added to pricers and arb/hybrid hedgers, and hybridHedgerManualAmana1 set up for position moving. NOP limit set to 40M USD 11-11, raised to 80M on 11-23 at Nael's ask (hedgers bounced). Mapping covers only XAUUSD, XAGUSD and EURUSD pending Youssef's symbol list. Amana tag solution shipped in the 11-14 upgrade. Will Carter 11-17: Amana sees GCC flow in its own Compass yield profiles and is struggling to read it; Mahi optimises each Compass treating LPs as an anonymous random panel. On 11-30 13:51 UTC Amana disconnected (Mahi logons rejected, END_OF_STREAM); GCC raised it with Amana and it reconnected by 13:56.
+Next: Rory to send Amana vs LMAX/Finalto performance numbers (11-13) and hand manual-hedger details to GCC; Youssef to supply Amana symbol list; Rory to map remaining instruments.
+Refs: https://mahifx.slack.com/archives/C09QS1NUA80/p1789388024317479 https://mahifx.slack.com/archives/C09PNC1MFAA/p1794504876996289 https://mahifx.slack.com/archives/C09QS1NUA80/p1795446740713619 https://mahifx.slack.com/archives/C09PNC1MFAA/p1798637038298839
+
+### layan-adjustments — Daily Finalto gold fill reports, Compass adjustment
+status: open · since: 2026-04-30 · last: 2026-12-30
+State: 12-30 PM fix (2,847 oz gold long, Finalto, Layan) confirmed done by Isaac Dann in about 40 min; 12-29 AM and PM fixes confirmed in 15 and 2 min. 12-23 and 12-24 fixes got only "will do" from Rory (done-confirmation not seen). Almost every weekday ~15:00 UTC (and AM fix) GCC ops (Layan, lately Nael) posts a gold fill on Finalto (from 11-20 also Amana) and asks Mahi to adjust Compass; Mahi ops (Rory, Isaac Dann, others) confirm, usually same day, sometimes 1-3 hours late or only "will do". GCC chased missing confirmations on 09-22, 10-07, 10-09, 10-13.
+Next: Rory/ops to confirm the 10-21 gold and silver adjustment and the 10-09 2,572 oz Finalto gold adjustment to Layan; confirm each adjustment in thread same day.
+Refs: https://mahifx.slack.com/archives/C09PNC1MFAA/p1786976522444999 https://mahifx.slack.com/archives/C09PNC1MFAA/p1796829913378039 https://mahifx.slack.com/archives/C09PNC1MFAA/p1797952178851539 https://mahifx.slack.com/archives/C09PNC1MFAA/p1798643241243529
+
 ### broker-only-1224 — GCC goes broker-only into the Christmas early close
 status: open · since: 2026-12-24 · last: 2026-12-27
 State: On 12-24 Rory reported Nael confirmed GCC are happy to go broker-only from about 3pm UTC into the early close; Rory enabled it by 15:30 UTC. Earlier (12:14 UTC) he posted a skew config file named as a revert to the 24-Dec values; reason not stated in channel. Internal only.
 Next: Rory to take GCC back from broker-only (not stated). 12-27 Daria posted only "Reverted the risk management changes" (unspecified; likely the holiday broker-only/risk changes).
 Refs: https://mahifx.slack.com/archives/C09QS1NUA80/p1798108011830299 https://mahifx.slack.com/archives/C09QS1NUA80/p1798126218595479 https://mahifx.slack.com/archives/C09QS1NUA80/p1798413035667069
 
-### layan-adjustments — Daily Finalto gold fill reports, Compass adjustment
-status: open · since: 2026-04-30 · last: 2026-12-29
-State: 12-29 AM fix (4,889 oz gold long, Finalto, Nael) confirmed done by Isaac Dann in about 15 min; 12-29 PM fix (704 oz, Layan) confirmed done in 2 min. 12-24 AM fix (3,679 oz gold long, Finalto) posted by Nael; Rory replied "will do" (done-confirmation not seen). 12-23 PM fix (2,143 oz gold long, Finalto) posted by Layan; Rory replied "will do". 12-22 PM fix (2,383 oz gold long, Finalto) posted by Nael; Rory confirmed done in about 1h40. 12-21 AM fix (4,862 oz gold long, Finalto) posted by Nael; Rory confirmed done in 8 minutes. Almost every weekday ~15:00 UTC (and AM fix) GCC ops (Layan, lately Nael) posts a gold fill on Finalto (from 11-20 also Amana) and asks Mahi to adjust Compass; Mahi ops (Rory, Isaac Dann, others) confirm, usually same day, sometimes 1-3 hours late or only "will do". GCC chased missing confirmations on 09-22, 10-07, 10-09, 10-13.
-Next: Rory/ops to confirm the 10-21 gold and silver adjustment and the 10-09 2,572 oz Finalto gold adjustment to Layan; confirm each adjustment in thread same day.
-Refs: https://mahifx.slack.com/archives/C09PNC1MFAA/p1786976522444999 https://mahifx.slack.com/archives/C09PNC1MFAA/p1796829913378039 https://mahifx.slack.com/archives/C09PNC1MFAA/p1797952178851539 https://mahifx.slack.com/archives/C09PNC1MFAA/p1798556922516949
-
 ### brokered-lr-1222 — Brokered LR switched off then back on
 status: open · since: 2026-12-22 · last: 2026-12-22
 State: 12-22 15:24 UTC Rory turned off distribution.liquidityThrottle.brokeredLiquidityReduction for the moment, citing a thread in another channel (not read). At 22:20 UTC Daria judged it worth reverting and re-enabled it. Internal only.
 Next: none stated; watch whether the underlying issue recurs.
 Refs: https://mahifx.slack.com/archives/C09QS1NUA80/p1797953053050559
-
-### amana-lp — Amana as hedging venue and taker
-status: open · since: 2026-09-14 · last: 2026-12-22
-State: 12-22 Nael asked what NOP limit applies on Amana; Daria checked and confirmed 80m (unchanged since 11-23). Set up from 09-14; Rory confirmed with Youssef 11-06 that Amana joins the mix, funded 11-10 and first hedge trade (XAUUSD) went to Amana 11-10 13:03 UTC; added to pricers and arb/hybrid hedgers, and hybridHedgerManualAmana1 set up for position moving. NOP limit set to 40M USD 11-11, raised to 80M on 11-23 at Nael's ask (hedgers bounced). Mapping covers only XAUUSD, XAGUSD and EURUSD pending Youssef's symbol list. Amana tag solution shipped in the 11-14 upgrade. Will Carter 11-17: Amana sees GCC flow in its own Compass yield profiles and is struggling to read it; Mahi optimises each Compass treating LPs as an anonymous random panel. On 11-30 13:51 UTC Amana disconnected (Mahi logons rejected, END_OF_STREAM); GCC raised it with Amana and it reconnected by 13:56.
-Next: Rory to send Amana vs LMAX/Finalto performance numbers (11-13) and hand manual-hedger details to GCC; Youssef to supply Amana symbol list; Rory to map remaining instruments.
-Refs: https://mahifx.slack.com/archives/C09QS1NUA80/p1789388024317479 https://mahifx.slack.com/archives/C09PNC1MFAA/p1794504876996289 https://mahifx.slack.com/archives/C09QS1NUA80/p1795446740713619 https://mahifx.slack.com/archives/C09PNC1MFAA/p1797973167032229
 
 ### finalto-execution — Finalto rejections, spikiness and hedger tuning
 status: open · since: 2026-07-29 · last: 2026-12-18
@@ -122,8 +122,8 @@ Next: Rory to rework and re-submit for sign-off; send to GCC senior contacts onl
 Refs: https://mahifx.slack.com/archives/C09QS1NUA80/p1796117439148599
 
 ### insto-pricing — Institutional pricing stream
-status: open · since: 2026-10-06 · last: 2026-11-30
-State: On the 11-27 call GCC named the first insto tags: broker tag 4004571 (on, ~1bn/mo expected to start, internalised for now) and 4004581 second; GCC is concatenating underlying client tags with FXCubic and signed up for CMC (possible LP). GCC connected via the new API connection (Inst A Book profile) on 11-25; first Inst book trades 11-26 (broker flow). On 11-30 Youssef saw 4004571 subtags duplicated in reporting (artifact, not trading) and asked for the subtags to be internalised; Nathan added an 'Inst Internalise (4004571 subtags)' profile above the dynamic counterparty rules, so all 4004571 subtags are internalised. TOB on the insto feed: XAUUSD set to 5,000 oz with deeper layers slightly better than main (Youssef agreed to try and tweak; per-LP TOB LMAX 10k, Finalto 5k, Amana 2.5k oz). 11-26 Daria suggested a stricter LR since the model is slightly tighter; Nael (07:23 UTC) said XAUUSD and XAGUSD TOB configs are good and wants tests before routing flow there. Rory bounced Inst pricers and hedgers 11-26 (not live).
+status: watching · since: 2026-10-06 · last: 2026-11-30
+State: Downgraded to watching: no activity since 11-30. On the 11-27 call GCC named the first insto tags: broker tag 4004571 (on, ~1bn/mo expected to start, internalised for now) and 4004581 second; GCC is concatenating underlying client tags with FXCubic and signed up for CMC (possible LP). GCC connected via the new API connection (Inst A Book profile) on 11-25; first Inst book trades 11-26 (broker flow). On 11-30 Youssef saw 4004571 subtags duplicated in reporting (artifact, not trading) and asked for the subtags to be internalised; Nathan added an 'Inst Internalise (4004571 subtags)' profile above the dynamic counterparty rules, so all 4004571 subtags are internalised. TOB on the insto feed: XAUUSD set to 5,000 oz with deeper layers slightly better than main (Youssef agreed to try and tweak; per-LP TOB LMAX 10k, Finalto 5k, Amana 2.5k oz). 11-26 Daria suggested a stricter LR since the model is slightly tighter; Nael (07:23 UTC) said XAUUSD and XAGUSD TOB configs are good and wants tests before routing flow there. Rory bounced Inst pricers and hedgers 11-26 (not live).
 Next: GCC to answer Daria on the stricter LR; Daria to apply LR change if agreed; Rory/Nathan to watch Inst book flow and treat 4004581 as 4004571 once confirmed; GCC to finish tag concatenation with FXCubic.
 Refs: https://mahifx.slack.com/archives/C09QS1NUA80/p1791287464442599 https://mahifx.slack.com/archives/C09QS1NUA80/p1795780920591389 https://mahifx.slack.com/archives/C09QS1NUA80/p1796003293031029
 
