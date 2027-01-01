@@ -21,28 +21,28 @@ contacts:
   - {name: "Jem", role: "Argamon exec (also 'Jeremy'); on weekly strategy calls with Elan, Daria and Shyam; surname unknown", confidence: low}
   - {name: "Joanna Theofanous", role: "Argamon ops; no activity seen in window", confidence: low}
   - {name: "Alexander Karnadi", role: "Argamon analytics/reconciliation; no activity seen in window", confidence: low}
-last_catchup: 2026-12-31T08:11:36Z
+last_catchup: 2027-01-01T08:14:22Z
 status: active
 ---
 
 ## Now
-Argamon is the NY retail tenant (Mahi) plus Toa-hosted LDN/CHI/APN1 boxes (insti, hedging, crypto). Skew is cut temporarily for Christmas (12-24), reverting in the new year. Weekly calls drive the agenda; on 12-15 they shelved higher leverage and agreed to widen XAU 1-2c in SNG.
+Argamon is the NY retail tenant (Mahi) plus Toa-hosted LDN/CHI/APN1 boxes (insti, hedging, crypto). Skew is cut temporarily for Christmas (12-24), reverting in the new year; a Thursday flatten and lower HybridHRP maxVARs (12-31) revert Mon 01-04. Weekly calls drive the agenda; on 12-15 they shelved higher leverage and agreed to widen XAU 1-2c in SNG.
 Argamon is moving connectivity from Centroid to PrimeXM; Cboe has been connected since 12-01 (passive XAU hedging rule paused 12-09 pending Cboe tag flagging). Compass 26.4 is on all boxes; NY went live 12-12/13 (CHG-2612-C6M3), close-out not seen.
 Open threads: USDCNH open WSS cap (12-28), brokered LR on reopen, Jane St rejects via Reactive, CHI hedger breaches, LDN insti pricer reference-market gap, EA 105153 arbing XAU skew but netting positive via LR.
 
 ## Streams
+
+### xmas-skew-reduction — Argamon skew cut for the Christmas period
+status: open · since: 2026-12-24 · last: 2026-12-31
+State: William Denny cut skew on Argamon at 14:01Z on 12-24, temporary until the new year (17 rules in pricing.adjustmentSignalParameters, pricers restarted): gold 0.3x to 0.1x LP spread with lower ceilings, RETAIL indices skew off, FX/silver/other skew off, PASSIVE and BENCHMARK reduced, floors zeroed; widening unchanged. Original values are in an attached file for revert. On 12-31 (18:38-18:41Z) Will Carter also bounced hybrid1, added Thursday to the Friday flatten rule for the holiday, and dropped the HybridHRP maxVARs; both need reverting on Monday 2027-01-04.
+Next: William/Daria to revert the skew cut in the new year; Will Carter to revert the Thursday flatten rule and HybridHRP maxVARs on Mon 01-04.
+Refs: https://mahifx.slack.com/archives/C06U76A7ZJR/p1798120909194879 https://mahifx.slack.com/archives/C06U76A7ZJR/p1798742461512639
 
 ### wss-usdcnh-open — Published price tighter than fill price under Wide Spread Suppression (USDCNH open)
 status: open · since: 2026-12-28 · last: 2026-12-28
 State: Tom asked why a USDCNH fill from the 12-27 Monday open (internalised at core 6.69319) showed a much tighter top of book in Centroid (6.68482/6.68837). Isaac explained Wide Spread Suppression on the A_CLIENTS distribution channel capped the published spread (USDCNH first-hour-of-open cap 35.5 pips vs 249.9 in other sessions), while "fill at WSS price" is off (changed with Jem in September after FOMC fills), so fills can be worse than the published price whenever the cap is active. Isaac offered to widen the open cap; Tom said he will come back if needed.
 Next: Tom to say whether he wants the USDCNH open WSS cap widened.
 Refs: https://mahifx.slack.com/archives/C06TW3D8NMV/p1798454929081619 https://mahifx.slack.com/archives/C06TW3D8NMV/p1798457118905729
-
-### xmas-skew-reduction — Argamon skew cut for the Christmas period
-status: open · since: 2026-12-24 · last: 2026-12-24
-State: William Denny cut skew on Argamon at 14:01Z on 12-24, temporary until the new year (17 rules in pricing.adjustmentSignalParameters, pricers restarted): gold 0.3x to 0.1x LP spread with lower ceilings, RETAIL indices skew off, FX/silver/other skew off, PASSIVE and BENCHMARK reduced, floors zeroed; widening unchanged. Original values are in an attached file for revert.
-Next: William/Daria to revert to the original settings in the new year.
-Refs: https://mahifx.slack.com/archives/C06U76A7ZJR/p1798120909194879
 
 ### platform-ops — Toa box housekeeping, config landmines, capacity
 status: open · since: 2026-08-17 · last: 2026-12-24
@@ -117,7 +117,7 @@ Refs: https://mahifx.slack.com/archives/C06U76A7ZJR/p1796959390440819
 
 ### jane-quote-not-found — Jane St GBPCHF rejects via Reactive ("quote not found")
 status: open · since: 2026-12-01 · last: 2026-12-10
-State: On 12-01 Levi reported Jane St (via Reactive, JANE_RCTV_HRP_1) rejecting GBPCHF orders with "cancelled retry #1: quote not found"; they eventually filled. Daria explained a fully consumed Jane quote stays up, Reactive cancels further orders at that price, and Compass keeps sending as the quote was never cancelled; Shyam asked Levi (12-02) to check with Jane via Reactive whether quotes can be pulled once filled. Recurred on LDN 12-09 (four USDJPY orders); Rory found Hidden Road, not Jane, cancelled each attempt, because its Jane feed kept showing 161.031 from 22:16:27Z to 22:19:04Z after the price stopped being tradeable, so a stale price on the Hidden Road Jane feed. Tom accepted; raising it with Hidden Road is the suggested next step.
+State: On 12-01 Levi reported Jane St (via Reactive, JANE_RCTV_HRP_1) rejecting GBPCHF orders ("quote not found"); they eventually filled. Daria explained a fully consumed Jane quote stays up, Reactive cancels further orders at that price, and Compass keeps sending as the quote was never cancelled; Shyam asked Levi (12-02) to check with Jane via Reactive whether quotes can be pulled once filled. Recurred on LDN 12-09 (four USDJPY orders); Rory found Hidden Road, not Jane, cancelled each attempt, because its Jane feed kept showing 161.031 from 22:16:27Z to 22:19:04Z after the price stopped being tradeable, so a stale price on the Hidden Road Jane feed. Tom accepted; raising it with Hidden Road is the suggested next step.
 Next: Levi to raise the consumed-quote behaviour with Reactive and report; Argamon to ask Hidden Road whether the stale Jane price came from Jane or their side; Shyam to ask dev about Mahi-side options.
 Refs: https://mahifx.slack.com/archives/C06TW3D8NMV/p1796163309036039 https://mahifx.slack.com/archives/C06TW3D8NMV/p1796190948199659 https://mahifx.slack.com/archives/C06TW3D8NMV/p1796901574259819
 
@@ -158,8 +158,8 @@ Next: Shyam to watch cancel volume.
 Refs: https://mahifx.slack.com/archives/C06U76A7ZJR/p1796264951401449 https://mahifx.slack.com/archives/C06U76A7ZJR/p1796275830857659?thread_ts=1796264951.401449
 
 ### pxm-hrp-dropcopy — PrimeXM drop copy legs vs ATFX aggregate at HRP
-status: open · since: 2026-11-24 · last: 2026-12-01
-State: On 12-01 a manual 1k EURUSD trade to CBOE_HRP_1 filled but HRP rejected the drop copy ('No forward route'); Levi found an HRP-side mapping issue, and a second test trade was accepted, pending his check with HRP and CBOE. Levi also found ARGAMAU trades via the PrimeXM drop copy split into legs while ATFX is aggregated (sums match). Nathan explained (11-24) PrimeXM sends each attempt with its own suffix and Compass treats each as an independent order and trade (trade ID = HRP Execution ID, order ID = HRP client order ID), so legs match many-to-one.
+status: watching · since: 2026-11-24 · last: 2026-12-01
+State: Downgraded to watching: no activity since 12-01 (31d), HRP/CBOE confirmation never seen. On 12-01 a manual 1k EURUSD trade to CBOE_HRP_1 filled but HRP rejected the drop copy ('No forward route'); Levi found an HRP-side mapping issue, and a second test trade was accepted, pending his check with HRP and CBOE. ARGAMAU PrimeXM drop-copy trades split into legs while ATFX is aggregated (sums match): per Nathan (11-24) PrimeXM sends each attempt with its own suffix and Compass treats each as an independent order and trade.
 Next: Levi to continue the PrimeXM leg investigation and confirm with HRP and CBOE that Cboe can be considered live.
 Refs: https://mahifx.slack.com/archives/C083GP5F1CL/p1795497703909559 https://mahifx.slack.com/archives/C083GP5F1CL/p1795503640247509?thread_ts=1795497703.909559 https://mahifx.slack.com/archives/C083GP5F1CL/p1796105384633839
 
@@ -189,27 +189,27 @@ Refs: https://mahifx.slack.com/archives/C06TW3D8NMV/p1792362870440649 https://ma
 
 ### b2prime-lr-slippage — B2Prime XAU slippage query: liquidity reduction at maximum
 status: closed · since: 2026-12-10 · last: 2026-12-11 · closed: 2026-12-23
-State: Slippage on LDN XAUUSD order 567543 was liquidity reduction alone at its maximum (four 35 oz market sells in 2.5s), not last look; Maitrya accepted, no further questions.
+State: Slippage on LDN XAUUSD order 567543 was LR at its maximum, not last look; Maitrya accepted.
 Refs: https://mahifx.slack.com/archives/C06TW3D8NMV/p1796946981393749 https://mahifx.slack.com/archives/C06TW3D8NMV/p1796950490068249
 
 ### jane-st-ny4 — Reactive Markets setup of Jane Street on NY4
 status: closed · since: 2026-11-23 · last: 2026-11-23 · closed: 2026-12-25
-State: On 11-23 Levi chased the Reactive Markets request to set up Jane Street on NY4; Rory King was to check. No activity since 11-23; assumed resolved, as Jane St is trading in NY via Reactive (JANE_RCTV_NWPB_1, see gts-hrp-nwm).
+State: No activity since 11-23; assumed resolved: Jane St trades in NY via Reactive (JANE_RCTV_NWPB_1, see gts-hrp-nwm).
 Refs: https://mahifx.slack.com/archives/C06TW3D8NMV/p1795423330035409 https://mahifx.slack.com/archives/C06TW3D8NMV/p1795425066327019
 
 ### ny-link-failover — NY link failover retest and flaky SSH
 status: closed · since: 2026-11-13 · last: 2026-11-16 · closed: 2026-12-21
-State: No activity since 2026-11-16; assumed resolved. CHG-2611-DHA8 failover retest verified/closed 11-14; Daria's intermittent SSH failures sit on Beeks ticket NOCINT-861819.
+State: No activity since 11-16; assumed resolved. CHG-2611-DHA8 retest closed 11-14; SSH flakiness sits on Beeks NOCINT-861819.
 Refs: https://mahifx.slack.com/archives/C06U76A7ZJR/p1794587467071369 https://mahifx.slack.com/archives/C06U76A7ZJR/p1794793297361489?thread_ts=1794587467.071369
 
 ### inst-toxic-flow — INST-1 large toxic flow in retail book
 status: closed · since: 2026-10-05 · last: 2026-10-27 · closed: 2026-12-29
-State: No activity since 10-27; assumed resolved. INST-1 traded large toxic volumes in the NY retail book, driving most PnL drops; added to the fast-hedge whitelist 10-05, no follow-up.
+State: No activity since 10-27; assumed resolved. INST-1 large toxic flow in NY retail; added to the fast-hedge whitelist 10-05.
 Refs: https://mahifx.slack.com/archives/C06U76A7ZJR/p1791171597533909 https://mahifx.slack.com/archives/C06U76A7ZJR/p1793068905149339
 
 ### ioc-timeouts-chi — XAUUSD IoC orders timed out with no LP response (CHI)
 status: closed · since: 2026-10-22 · last: 2026-10-22 · closed: 2026-12-21
-State: No activity since 10-22; assumed resolved. 8 XAUUSD AXI-OZOrders orders at Toa CHI timed out with no LP response.
+State: No activity since 10-22; assumed resolved. 8 XAUUSD AXI-OZ IoC orders timed out at Toa CHI.
 Refs: https://mahifx.slack.com/archives/C06TW3D8NMV/p1792644401138689 https://mahifx.slack.com/archives/C06TW3D8NMV/p1792646965509099
 
 ## Arc
