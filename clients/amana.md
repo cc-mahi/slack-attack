@@ -19,7 +19,7 @@ contacts:
   - {name: "Andreas Kleanthous / Mohamad Malkani / Rafik Mansour", role: "ops: futures notices", confidence: low}
   - {name: "Omar Maatouk", role: "ops: pricing / hedging config, LP NOP", confidence: low}
   - {name: "Ali Wehbe / Ahmad Hashem", role: "ops: energy futures specs, reject reports", confidence: low}
-last_catchup: 2026-12-31T08:11:48Z
+last_catchup: 2027-01-01T08:12:45Z
 status: active
 ---
 ## Now
@@ -32,16 +32,16 @@ Open: Beeks fix, NOP-utilisation alert, swapfree gold hedge cost, LR on 39001415
 
 ### crypto-hedger-cmc-stops — Crypto hedger rejects at CMC (IoC cancels, size limits)
 status: open · since: 2026-12-05 · last: 2026-12-31
-State: 12-31 06:22Z Rafik reported BTCUSD rejections; Daria: cancels all from CMC_CENTROID but fills let the risk clear. 12-14 many BTCUSD rejects at CMC; Nikos: only fix is more LPs, accepts longer internalisation. 12-13 DOGUSD IOC hedges of 100k+ rejected since 12-12 (likely CMC size limit; Amana's NOC asked CMC). 12-11 CMC blamed rapid small BTC clips; Rory offered a rate cap or larger minimum; Nikos declined a 2000ms retry gap. XBTUSD hedger rejects hit 72% (CMC '58=Execution').
+State: 12-31 Cameron Hughes closed the long-open ADAUSD limit-reject query: rejections came from CMC. 12-31 06:22Z Rafik reported BTCUSD rejections; Daria: cancels all from CMC_CENTROID but fills let the risk clear. 12-14 many BTCUSD rejects at CMC; Nikos: only fix is more LPs, accepts longer internalisation. 12-13 DOGUSD IOC hedges of 100k+ rejected since 12-12 (likely CMC size limit; Amana's NOC asked CMC). 12-11 CMC blamed rapid small BTC clips; Rory offered a rate cap or larger minimum; Nikos declined a 2000ms retry gap. XBTUSD hedger rejects hit 72% (CMC '58=Execution').
 Next: Amana to get CMC's answer on the DOGE size limit and 58=Execution reason; Nikos adding crypto liquidity; decide weekend breach-limit override; Cameron Hughes to delete GCEX-PRIMARY from reference.lists.instrument.custom after clean EOD restarts; B2C2 onboarding on request; Daria's ZD-23543 root cause.
 Refs: https://mahifx.slack.com/archives/C08SYSMP0EB/p1796961239145959 https://mahifx.slack.com/archives/C08SYSMP0EB/p1798698146909489
 
 
 ### skew-watch-edits — Automated skew-watch flags on recent pricing edits
-status: open · since: 2026-12-09 · last: 2026-12-30
-State: 12-30 day-7 flag on Rory's 12-23 XAGUSD reference-price edit: whole-book availability 60.7% to 49.3% (1d read 79.3% to 79.0%); Christmas in the after window, no control, so not shown to be the edit; nothing changed. 12-29 Cameron Hughes said the Xmas skew changes were reverted. 12-29 a new 7d flag on Rory's 12-22 reference.marketInstruments edit: whole-book availability 61.6% to 49.4%, but the after week includes the 25-28 Dec holiday closures with no control, so probably not the edit; Rory to say if expected. 12-24 a 7d flag on Isaac's 12-11 reference-market edit: whole-book published spread p50 $76/M to $227/M, p95 $352/M to $860/M, availability 65.1% to 63.1%; the routine says the 26.4 release at the weekend reboots may be the cause. Rory posted a skew-params revert file to 24-Dec values. 12-23 also flagged Rory's 16:11Z reference-mid edit (availability 81.2% to 80.0% at 1h; skew PnL flat). 12-15 a 7d skew-watch flag on Isaac's 12-08 reference.externalMarketsSelectors edit: skew counter $0.89/M to $0.83/M, variation $7.23/M to $9.83/M (+36%), no revert condition set. Also flagged: Daria's signal-parameter edit and Isaac's 12-09 XAUUSD benchmark edit (+54%). Replays await Jenkins.
+status: open · since: 2026-12-09 · last: 2026-12-31
+State: 12-31 Cameron Hughes read the 12-29 skew-edit 1d result (changed instruments $2.62/M to $6.74/M, control -$0.81/M to $0.77/M, billing counter, house perspective) as expected after reverting the Xmas skew changes; 7d read and NDXUSD/XAUUSD wider-spread verdict due 5 Jan. New 30 Dec benchmark-spread/external-markets edit (Isaac) and the 21 Dec USDMXN floor flag still awaiting reads. 12-30 day-7 flag on Rory's 12-23 XAGUSD reference-price edit: whole-book availability 60.7% to 49.3% (1d read 79.3% to 79.0%); Christmas in the after window, no control, so not shown to be the edit; nothing changed. 12-29 Cameron Hughes said the Xmas skew changes were reverted. 12-29 a new 7d flag on Rory's 12-22 reference.marketInstruments edit: whole-book availability 61.6% to 49.4%, but the after week includes the 25-28 Dec holiday closures with no control, so probably not the edit; Rory to say if expected. 12-24 a 7d flag on Isaac's 12-11 reference-market edit: whole-book published spread p50 $76/M to $227/M, p95 $352/M to $860/M, availability 65.1% to 63.1%; the routine says the 26.4 release at the weekend reboots may be the cause. Rory posted a skew-params revert file to 24-Dec values. 12-23 also flagged Rory's 16:11Z reference-mid edit (availability 81.2% to 80.0% at 1h; skew PnL flat). 12-15 a 7d skew-watch flag on Isaac's 12-08 reference.externalMarketsSelectors edit: skew counter $0.89/M to $0.83/M, variation $7.23/M to $9.83/M (+36%), no revert condition set. Also flagged: Daria's signal-parameter edit and Isaac's 12-09 XAUUSD benchmark edit (+54%). Replays await Jenkins.
 Next: Rory to say whether the 12-29 availability fall is expected; Isaac to say whether the wider spread is intended; Daria and Isaac to keep or revert the older edits.
-Refs: https://mahifx.slack.com/archives/C08T42TMKU3/p1796910950599769 https://mahifx.slack.com/archives/C08T42TMKU3/p1798649426948649
+Refs: https://mahifx.slack.com/archives/C08T42TMKU3/p1796910950599769 https://mahifx.slack.com/archives/C08T42TMKU3/p1798735038574499
 
 
 ### lr-asset-class — Asset-class-specific global LR (Crypto, maybe Indices)
