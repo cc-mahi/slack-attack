@@ -21,23 +21,23 @@ contacts:
   - {name: "Kyriakos Hatzikyriakos", role: "IC; requested toxic account list and Compass/Echo access; on 24 Nov asked for monthly BTCUSD skew PnL Jan-Oct to brief IC management", confidence: low}
   - {name: "Vasilis", role: "IC; sat between Pavlos and Angus on commercial sign-off; left IC 2026-11-19 (per LinkedIn) to join Oanda and FTMO Group as CRO; surname not seen", confidence: low}
   - {name: "Joanna Theophanous", role: "IC ops/client-side contact", confidence: low}
-last_catchup: 2026-12-31T08:11:36Z
+last_catchup: 2027-01-01T08:13:25Z
 status: active
 ---
 
 ## Now
-Christmas skew cut built 24 Dec (import unconfirmed); ADAUSD/DOTUSD availability fell after a 24 Dec edit (cause unproven); DOTUSD price variation also up after Isaac's 28 Dec edit.
+Christmas skew cut of 24 Dec was reverted in config 28 Dec, but Hong Kong pricers still run it until restarted (Rory away); the BTC skew retune keep-or-revert call is still open.
 IC's crypto (XBTUSD) B-book is Mahi's live product; renegotiation is tense (contract to 27 May, downgrade refused 9 Nov, Angus silent, Vasilis left IC 19 Nov), so every reply carries value-add. On 24 Nov Kyriakos asked for monthly BTC skew PnL Jan-Oct for IC management; Will sent a value-add page and Kyriakos called it very helpful.
 On 2 Dec Kyriakos asked for a monthly one-pager; November ($3.77M, $74.02/M, PSM held back) went to the shared channel. The Pepperstone-style XBTUSD skew retune went live on IC NYC 3 Dec (replay +40%); 1h and 6h reads are well ahead, verdict at day 7. Plan: admit the April skew-ceiling cut and step it back up with replays. Isaac Dann is primary quant lead.
 Also: ap-east-1 hazelcastNode heap (512 MB) crashed at the 4 Dec EOD restart, fix unscheduled. Open: weekend BTCUSD cancels RCA (skew hit -$110.9K), the 23 Nov cancel flurry (APN price drop), CNH secondary-hub restart unconfirmed, Toa retirement WAN cutover unconfirmed.
 
 ## Streams
 
-### xmas-skew-reduction — Christmas skew cut on IC crypto NYC and its availability side effect
-status: open · since: 2026-12-24 · last: 2026-12-29
-State: On 24 Dec Rory built a Christmas skew reduction for IC crypto: ETH and 11 other coins' spread-based skew cut from up to 0.3 to 0.1 and no price-move reaction; BTC price-move weights cut to an eighth (0.8 to 0.1 on the 250ms move) with max skew $20 to $5 (ETH $10 to $1); minimum pip skew cut to a tenth and news/volatility extra skew off; gold, silver and FX unchanged. It takes effect on pricer restart; Rory's message says built, not imported. The change-verification routine then flagged a 15:16Z 24 Dec `pricing.adjustmentSignalParameters` edit (not stated to be this one) after which published-price availability fell on ADAUSD (1h 72.9% to 44.5%) and DOTUSD (1h 99.6% to 96.8%); with no control instrument and Christmas Eve conditions the edit is not shown to be the cause. The 25 Dec recheck (24h after vs before, covering Christmas Day) still shows lower availability (ADAUSD 84.7% to 76.4%, DOTUSD 98.1% to 96.0%) and higher price variation on NYC (BCHUSD, DOGUSD, SOLUSD) and ap-east-1 (XBTUSD $12.36 to $18.09/M, XETUSD $13.81 to $18.93/M); still no unchanged control, so cause unproven. A further 16:27Z 28 Dec `pricing.adjustmentSignalParameters` edit by Isaac Dann drew a skew-watch flag: DOTUSD price variation up (1h $6.28/M to $8.59/M, 6h $8.45/M to $12.11/M), again with no control and not shown to be a fault; the call is Isaac's. A second flag on 29 Dec (17:06Z) on the same 28 Dec edit shows XBTUSD price variation up on NYC (6h $26.13/M to $33.99/M, 1d $24.65/M to $42.84/M), again with no control and not shown to be a fault.
-Next: Isaac to review the DOTUSD and XBTUSD flags; Rory to decide on the availability flag and confirm whether the skew import was applied; this undoes part of the xbtusd-skew-retune step-up, so revisit after the holidays.
-Refs: https://mahifx.slack.com/archives/C07TZ00FK1Q/p1798113216260819 https://mahifx.slack.com/archives/C07TZ00FK1Q/p1798563968999019
+### xmas-skew-reduction — Christmas skew cut on IC crypto (built 24 Dec, reverted 28 Dec)
+status: open · since: 2026-12-24 · last: 2026-12-31
+State: On 24 Dec Rory cut IC crypto's skew for Christmas (spread-based skew 0.3 to 0.1, BTC price-move weights to an eighth, max skew $20 to $5, minimum pip skew to a tenth, news/volatility skew off) via a 15:16Z `pricing.adjustmentSignalParameters` edit on ap-east-1 (13 instruments). Availability on ADAUSD/DOTUSD and price variation on XBTUSD/XETUSD/DOTUSD drifted the wrong way in the 24-29 Dec rechecks, never shown to be the cause (no control). Isaac reverted the config on 28 Dec 16:27Z (all 14 rules back to pre-24 Dec values); the earlier "28 Dec edit" flags on DOTUSD and XBTUSD price variation were that revert. The ap-east-1 (Hong Kong) pricers have not restarted since, so they still run the reduced settings; pricerBeta1 on NYC had also not been confirmed restarted. The 7d watch closed on 31 Dec 15:53Z as "reverted": XBTUSD+XETUSD skew -$0.00/M to -$0.06/M, price variation $15.63/M to $13.75/M, no control, no flags.
+Next: Rory (away) or cover to restart the Hong Kong pricers and confirm pricerBeta1 picked up the revert.
+Refs: https://mahifx.slack.com/archives/C07TZ00FK1Q/p1798113216260819 https://mahifx.slack.com/archives/C0A2K4TH090/p1798732417914649
 
 
 ### rate-limit-abuse-8176915 — Recurring order-rate-limit bursts from IC crypto cpty 8176915 (XBTUSD, B book)
@@ -90,10 +90,10 @@ Refs: https://mahifx.slack.com/archives/C07TZ00FK1Q/p1791453279474879 https://ma
 
 
 ### xbtusd-skew-retune — Retune IC XBTUSD skew sizing on the Pepperstone pattern
-status: open · since: 2026-12-01 · last: 2026-12-03
+status: open · since: 2026-12-01 · last: 2026-12-24
 State: Live on IC NYC since 3 Dec 09:09Z (pricer1/pricer2 XBTUSD only; base-spread lean 0.45 to 0, price-move weights doubled, cap $11 to $20, top-of-book limit $20 to $100). ap-east-1 does not price from it (Isaac), so NYC carries the verdict. Reads on the billing counter: 1h XBTUSD $8.34/M to $28.58/M, 6h $11.34/M to $21.00/M while control stayed flat; nothing near the revert condition (7d read below prior week with control holding, or a negative 1d read on normal volume). Rollback import ready. Pre-launch replay (16-20 Nov): $43/M to $60/M (+40%). Follows the plan to step the skew ceiling back up (btc-skew-value-add-page).
-Next: 1d read Fri 4 Dec 09:09Z, verdict at day 7 (10 Dec); revert if the condition trips.
-Refs: https://mahifx.slack.com/archives/C07TZ00FK1Q/p1796140614440689 https://mahifx.slack.com/archives/C07TZ00FK1Q/p1796312263577579
+Next: keep-or-revert decision still open; the watch closed inconclusive 24 Dec (behind at 7d, ahead at 1h, 6h and 1d) and the 31 Dec digests still list it unanswered. Isaac/Will to decide.
+Refs: https://mahifx.slack.com/archives/C07TZ00FK1Q/p1796140614440689 https://mahifx.slack.com/archives/C07TZ00FK1Q/p1798105460301379
 
 
 ### commercial-renegotiation — Renegotiation phase and decision-maker mapping
