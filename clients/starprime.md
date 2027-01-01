@@ -17,7 +17,7 @@ contacts:
   - {name: "Umar Bin Aziz", role: "client ops; execution/pricing incident reporting, needs execution-rule-editor write access", confidence: low}
   - {name: "Clarice Frost", role: "overnight ops (startrader.com)", confidence: low}
   - {name: "Allan Maira", role: "overnight ops (startrader.com)", confidence: low}
-last_catchup: 2026-12-31T08:13:21Z
+last_catchup: 2027-01-01T08:14:25Z
 status: active
 ---
 
@@ -28,6 +28,12 @@ Relationship still fragile after four September incidents (Andrew Morgan promise
 28 Dec: Samin is moving FX majors onto ARB/SI and reworking pricers; he asked to hold SI switch-on for USDCAD/USDJPY until more Mahi cover is available. Samin wants a redundant Compass instance (pricing owed) and is pitching Compass to the parent group.
 
 ## Streams
+
+### usdcad-spread-edit — USDCAD spread widened after Isaac Dann's 31 Dec edit
+status: open · since: 2026-12-31 · last: 2026-12-31
+State: Change-verification routine flagged USDCAD published spread wider since Isaac Dann's 09:06Z edit on 31 Dec (median $13.87/M to $20.79/M, 1h and 6h reads); the edit also added a USDCAD minimum-spread rule, so it may be intended.
+Next: Isaac Dann to confirm in the watch thread whether the wider spread is intended.
+Refs: https://mahifx.slack.com/archives/C0A2K4TH090/p1798710524906539 https://mahifx.slack.com/archives/C095MJHC68J/p1798732417454309
 
 ### si-box-health — Server load check after adding SI symbols
 status: open · since: 2026-12-31 · last: 2026-12-31
@@ -49,7 +55,7 @@ Refs: https://mahifx.slack.com/archives/C096422RPKK/p1787033520203829 https://ma
 
 ### rbf-finprime — RBF (FINPRIME/Vantage) B-book white-label via PrimeXM
 status: open · since: 2026-08-25 · last: 2026-12-30
-State: RBF is flowing again by 28-30 Dec (state of the 'off for now' from 3 Nov not confirmed in channel). On 30 Dec Shahid said the RBF hedger-to-PXM connection sends the wrong FIX tag 526 (EURUSD orders carry a numeric id, XAUUSD ok at RBF_5268_n/a; StarPrime wants RBF_Client_Underlying) and asked where the setting lives and which underlying client sent one order; Daria Horton said Mahi will review. Samin then queried EURUSD orders in the RBF book he could not trace, suggested it is the same over-hedging seen in SI/ARB, and at 07:38 asked for an adjustment to flatten EUR in the RBF Compass book as Daria was offline; Isaac Dann picked it up at 08:14. RBF clients come into StarPrime's PXM, reach Mahi via three maker connections (MFX-RBF-RETAIL1-3) and Mahi brokers 1:1 to FINPRIME (OneZero) through MFX-RBF-T1; go-live 6 Oct, first flow 9 Oct, running in broker mode (BROKER_FIRST, passthrough fills, no price improvement). Phase 2 timed 1-1 hedging needs dev; on 13 Oct Samin said he would try SI instead. Samin wants an unskewed FINPRIME price channel (Will Carter wants a neutral name). On 1 Nov Daria Horton reported Stream2 prices logons rejected (Compass sending the unsubstituted password placeholder in tag 554); Samin replied RBF is off for now (3 Nov: internal politics on StarPrime's side, parent group objects to how much is being made; no restart date). Daria asked twice (1, 8 Nov) for logon attempts to stop; no reply. On 4 Dec Samin asked why an RBF trade executed on 3 Dec; Nathan Burch traced it to HybridHedgerRBF1: a 1,000 EURUSD long left in the RBF hedging book since 16 Oct crossed a hedging-rule trigger lowered that morning and was sold to FINPRIME_RETAIL. Samin said a hanging EURUSD position remained and he could not see the orders in his Compass orders view (RBF_HOUSE filter). On 30 Dec 12:44Z Alison Koay asked to flatten a 1,000 EURUSD position showing in Compass with nothing open at the LP or client side; Isaac Dann replied "Done" a minute later (book not named).
+State: RBF is flowing again by 28-30 Dec (state of the 'off for now' from 3 Nov not confirmed in channel). On 30 Dec Shahid said the RBF hedger-to-PXM connection sends the wrong FIX tag 526 (EURUSD orders carry a numeric id, XAUUSD ok at RBF_5268_n/a; StarPrime wants RBF_Client_Underlying) and asked where the setting lives and which underlying client sent one order; Daria Horton said Mahi will review. Samin then suggested untraceable RBF EURUSD orders are the same SI/ARB over-hedging and asked at 07:38 for a EUR flatten in the RBF book; Isaac Dann picked it up at 08:14. RBF clients come into StarPrime's PXM, reach Mahi via three maker connections (MFX-RBF-RETAIL1-3) and Mahi brokers 1:1 to FINPRIME (OneZero) through MFX-RBF-T1; go-live 6 Oct, first flow 9 Oct, running in broker mode (BROKER_FIRST, passthrough fills, no price improvement). Phase 2 timed 1-1 hedging needs dev; on 13 Oct Samin said he would try SI instead. Samin wants an unskewed FINPRIME price channel (Will Carter wants a neutral name). On 1 Nov Daria Horton reported Stream2 prices logons rejected (Compass sending the unsubstituted password placeholder in tag 554); Samin replied RBF is off for now (3 Nov: internal politics on StarPrime's side, parent group objects to how much is being made; no restart date). Daria asked twice (1, 8 Nov) for logon attempts to stop; no reply. On 4 Dec Samin asked why an RBF trade executed on 3 Dec; Nathan Burch traced it to HybridHedgerRBF1: a 1,000 EURUSD long left in the RBF hedging book since 16 Oct crossed a hedging-rule trigger lowered that morning and was sold to FINPRIME_RETAIL. Samin said a hanging EURUSD position remained and he could not see the orders in his Compass orders view (RBF_HOUSE filter). On 30 Dec 12:44Z Alison Koay asked to flatten a 1,000 EURUSD position showing in Compass with nothing open at the LP or client side; Isaac Dann replied "Done" a minute later (book not named).
 Next: Isaac Dann to book the EUR flatten adjustment (30 Dec); Mahi to review the tag 526 setting per symbol and tell Shahid where to see it and the source of the 012dxk4blg flow; Nathan Burch to resolve Samin's missing-orders view and the leftover EURUSD position (4 Dec); Mahi to stop the logon attempts (asked 1 and 8 Nov); Samin to say when RBF returns; fix the password config before re-enabling; Samin to confirm whether a 1-1 hedger is still needed; Mahi to create the FINPRIME price channel; call Samin/Cameron Hughes/Liam Cordelle on the 1-1 design.
 Refs: https://mahifx.slack.com/archives/C096422RPKK/p1787639946529319 https://mahifx.slack.com/archives/C096422RPKK/p1796364124642639 https://mahifx.slack.com/archives/C096422RPKK/p1798616303298959 https://mahifx.slack.com/archives/C096422RPKK/p1798634749079929
 
@@ -113,12 +119,6 @@ State: The reference.marketSupport.tagList grows without bound and is slow to ed
 Next: Isaac Dann to re-check why numeric tags keep reaching ISPRIME after restarts (4 Dec); Shyam Hari to raise LP tag blacklist wildcards with dev (30 Nov); Isaac Dann to look into auto-blacklisting and whether the alert can reach Samin by email; Samin to blacklist SXR_5255_200291 and add the three SXR_5255 tags and individual SXR_5038 tags to each market's blacklist; Samin to adopt the shipped tag list editor.
 Refs: https://mahifx.slack.com/archives/C096422RPKK/p1785477517683469 https://mahifx.slack.com/archives/C096422RPKK/p1792383801728039 https://mahifx.slack.com/archives/C096422RPKK/p1796018707064589 https://mahifx.slack.com/archives/C096422RPKK/p1796382874282249
 
-### compass-redundancy — Redundant Compass instance for failover
-status: open · since: 2026-10-22 · last: 2026-10-22
-State: No Slack activity since 22 Oct; re-opened at 70d review because pricing is still owed to Samin. On a 22 Oct call Samin said the main thing StarPrime wants is a redundant Compass instance for failover; he wants Compass as StarPrime's trading engine long term and is keen to expand to NYC clients, so a NYC system may fit. Follows the September outages and the request to auto-route around Mahi failures (see stability-reviews).
-Next: Isaac Dann/Will Carter to send Samin pricing for a redundant Compass instance.
-Refs: https://mahifx.slack.com/archives/C095MJHC68J/p1792667868134029
-
 ### toxic-feed-channels — New toxic-flow channels and feed requested by Samin
 status: watching · since: 2026-11-23 · last: 2026-11-26
 State: No activity since 26 Nov; downgraded to watching. On 23 Nov Samin asked for a feed for toxic (TOX) business, brokering or hedging relative to signals and risk, with fast-moving toxic risk sent to a different set of LPs. Isaac Dann's call notes list the setup: A_TOX_TIER1_CLIENTS and A_TOX_TIER2_CLIENTS channels with new LR settings, a new liquidity pool, new pricing models, new API connections and distribution, and a new hedger. By 25 Nov the build had moved ahead: Isaac posted Tier1 and Tier2 FIX session details (market data and orders) on a new gateway address separate from the existing sessions, Shahid confirmed PrimeXM connectivity to both ports from the expected source IP, and on 26 Nov Samin named the StarPrime providers MFX-TOX-1 and MFX-TOX-2. Session credentials were posted in-channel in plain text.
@@ -149,14 +149,15 @@ State: No activity since 12 Nov; downgraded to watching, group meeting outcome n
 Next: Isaac Dann to report on Insti-optimised FI options; support Samin ahead of the group meeting.
 Refs: https://mahifx.slack.com/archives/C095MJHC68J/p1793280003814629 https://mahifx.slack.com/archives/C095MJHC68J/p1793280096631609 https://mahifx.slack.com/archives/C095MJHC68J/p1794477948268379
 
-### uk100-retail-filter — UK100 quotes on MFX-RETAIL filtered by StarPrime hub
-status: closed · since: 2026-11-16 · last: 2026-11-16 · closed: 2026-12-17
-State: Shahid removed the hub filter on 16 Nov and Samin kept Velocity pricing; no recurrence since.
-Refs: https://mahifx.slack.com/archives/C096422RPKK/p1794848501096789 https://mahifx.slack.com/archives/C096422RPKK/p1794856950292639
+### compass-redundancy — Redundant Compass instance for failover
+status: watching · since: 2026-10-22 · last: 2026-10-22
+State: No Slack activity since 22 Oct (71d); downgraded to watching because pricing is still owed to Samin but nothing is moving. On a 22 Oct call Samin said the main thing StarPrime wants is a redundant Compass instance for failover; he wants Compass as StarPrime's trading engine long term and is keen to expand to NYC clients, so a NYC system may fit. Follows the September outages and the request to auto-route around Mahi failures (see stability-reviews).
+Next: Isaac Dann/Will Carter to send Samin pricing for a redundant Compass instance.
+Refs: https://mahifx.slack.com/archives/C095MJHC68J/p1792667868134029
 
 ### xau-pricing-config — XAUUSD reference pricing and config-change process
 status: closed · since: 2026-08-19 · last: 2026-10-26 · closed: 2026-12-28
-State: No activity since 26 Oct; assumed resolved. 19 Aug config change spiked pricing and was reverted (changes now BETA first); 26 Oct wrong Insti gold base spreads after a restart fixed by Kate Stagg.
+State: No activity since 26 Oct; assumed resolved. Changes now go BETA first after the 19 Aug spike.
 Refs: https://mahifx.slack.com/archives/C096422RPKK/p1787126774501579 https://mahifx.slack.com/archives/C096422RPKK/p1792144153419059 https://mahifx.slack.com/archives/C096422RPKK/p1792145021644979 https://mahifx.slack.com/archives/C096422RPKK/p1793008562378559
 
 ## Arc
