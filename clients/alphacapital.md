@@ -12,7 +12,7 @@ channels:
 contacts:
   - {name: "Gerard McConnell", role: "Alpha Capital, routing / platform / prop-product contact", confidence: low}
   - {name: "Jade", role: "Alpha Capital (last name and role unknown; raised statement of account request 2026-05-22)", confidence: low}
-last_catchup: 2026-12-31T08:11:36Z
+last_catchup: 2027-01-01T08:12:46Z
 status: active
 ---
 
@@ -23,6 +23,12 @@ Open: CPI slippage query from Gerard traced to a 50-pip TOB price-improvement ca
 Perp platform buildout support discussed 2026-11-27. Billing: Alpha still 4 invoices behind (2026-10-29); Mahi is holding the DX direct connection until bills are settled, and Andrew Morgan is preparing a business review plus a tighter-spread proposal alongside the collections chase.
 
 ## Streams
+
+### pulse-stale-alerts — Stale Pulse yield-profile alerts; dev.error alerts suppressed
+status: open · since: 2027-01-01 · last: 2027-01-01
+State: Daria Horton suppressed PagerDuty `system.dev.error` alerts for Alpha on 2027-01-01 because of repeated "Pulse yield profiles are stale: newest Pulse trade is 149 minutes old" incidents. Suppression is a stopgap; the cause (Pulse trade feed lag vs. genuinely quiet flow over the holiday) is not stated in Slack.
+Next: Someone to establish whether Pulse ingestion is lagging and re-enable the alerts.
+Refs: https://mahifx.slack.com/archives/C06UHTDQ8JF/p1798763318249129
 
 ### stock-cfd-proposal — Alpha asks about adding individual stock CFDs
 status: open · since: 2026-12-29 · last: 2026-12-29
@@ -49,8 +55,8 @@ Next: Liam Cordelle to finish verification by 2026-12-15; Justin Young / on-call
 Refs: https://mahifx.slack.com/archives/C0540PPA5ND/p1796127073970159 https://mahifx.slack.com/archives/C06UHTDQ8JF/p1796999371057769
 
 ### ops-trial-plans — Alpha OPS limited-time trial plans on alpha cap prop
-status: open · since: 2026-11-30 · last: 2026-11-30
-State: George (Alpha) told Cameron Hughes on 2026-11-30 that Alpha is setting up limited-time evaluation trial plans, called OPS plans, on alpha cap prop; Cameron Hughes reads it as similar to BrightFunded's trials. No detail yet on flow, routing or config needs.
+status: watching · since: 2026-11-30 · last: 2026-11-30
+State: No activity since 2026-11-30; downgraded to watching. George (Alpha) told Cameron Hughes on 2026-11-30 that Alpha is setting up limited-time evaluation trial plans, called OPS plans, on alpha cap prop; Cameron Hughes reads it as similar to BrightFunded's trials. No detail yet on flow, routing or config needs.
 Next: Watch for routing / config asks for the OPS plans.
 Refs: https://mahifx.slack.com/archives/C06UHTDQ8JF/p1796058106036789
 
