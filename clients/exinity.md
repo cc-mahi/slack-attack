@@ -21,7 +21,7 @@ contacts:
   - {name: "Keshav Woottum", role: "ops — yield simulations, reporting", confidence: low}
   - {name: "George Moore", role: "ops — LP test-trade liaison, sim data", confidence: low}
   - {name: "Justin", role: "Exinity exec — CFD licence / commercial", confidence: low}
-last_catchup: 2026-12-31T08:11:49Z
+last_catchup: 2027-01-01T08:13:25Z
 status: active
 ---
 
@@ -51,13 +51,14 @@ Next: Matt to confirm the explanation is accepted.
 Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1798656396488219 https://mahifx.slack.com/archives/C0456LSHQQK/p1798662554378749
 
 ### xmas-skew-reduction — Temporary skew-size cut over Christmas close
-status: open · since: 2026-12-24 · last: 2026-12-30
-State: Kate told Exinity on 12-24 that Mahi wants skew sizes cut temporarily over the Christmas close, restoring them in the new year; Daniel/Corey applied it on their side. Most sizes were put back 12-29. 12-30 Kate asked whether the remaining reduced crypto and CFDs stay until the new year or go back now (no reply yet; 23 instruments still reduced). The change-verification routine flagged higher price variation on EURUSD, EURAUD and EURJPY after the 12-29 edit (1d, e.g. EURUSD $1.90/M to $2.61/M); Kate replied "Keep": the client reversing the Christmas cut, settings match pre-24 Dec, variation back within its 14-23 Dec range.
-Next: Exinity to say when the remaining 23 go back.
-Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1798105463882149 https://mahifx.slack.com/archives/C0456LSHQQK/p1798629068677059 https://mahifx.slack.com/archives/C040V9LNKT5/p1798629085931669
+status: open · since: 2026-12-24 · last: 2026-12-31
+State: Kate told Exinity on 12-24 that Mahi wants skew sizes cut temporarily over the Christmas close, restoring them in the new year; Daniel/Corey applied it on their side. Most sizes were put back 12-29; 23 instruments still reduced. 12-31 Corey wanted to bulk-edit adjustmentSignalParameters by JSON import but the Compass export returned "null" (a bug affecting client logins, per Kate internally); he is reducing them manually instead. Kate offered to build an import from the changes he names and asked whether this puts the remaining crypto/CFD skew back to pre-Christmas levels or reduces skew into the new year; no answer yet. Kate is wary of sending the format while Exinity builds its own tech. A 12-31 change-verification variation alert (EURUSD/USDCAD) was a false alarm (frozen metric over the close); no config action.
+Next: Exinity (Corey) to say what the skew edits are for and when the remaining 23 go back; Kate to build an import if asked.
+Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1798105463882149 https://mahifx.slack.com/archives/C0456LSHQQK/p1798725640352949 https://mahifx.slack.com/archives/C040V9LNKT5/p1798722676340169
+
 ### wagyu-ndx-fill-price — NDXUSD on WAGYU shown pool price, filled on own price
 status: open · since: 2026-12-21 · last: 2026-12-28
-State: Internal. The change-verification routine reports EXINITY_CONNECT_WAGYU is shown the LDN LP pool price for NDXUSD but fills on CLIENT_PRICE_LDN. 12-21: 44 fills, $1.4/M worse for the client than shown (client experience). Re-flagged 12-28 in #internal-exinity: 93 fills in 24h, $1.8/M worse; 13 other index instruments set the same way, untraded. No edit seen, so possibly always so. No human reply to either post.
+State: Internal. The change-verification routine reports EXINITY_CONNECT_WAGYU is shown the LDN LP pool price for NDXUSD but fills on CLIENT_PRICE_LDN. 12-21: 44 fills, $1.4/M worse for the client (client experience). Re-flagged 12-28: 93 fills in 24h, $1.8/M worse; 13 other index instruments set the same way, untraded. No edit seen, so possibly always so. No human reply.
 Next: Kate to say whether intended or fix the price setting.
 Refs: https://mahifx.slack.com/archives/C040V9LNKT5/p1797864412067509 https://mahifx.slack.com/archives/C040V9LNKT5/p1798486721840489
 
@@ -69,7 +70,7 @@ Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1798069369506339 https://ma
 
 ### xaufut-equiv-position — XAUFut shows spot-sized volume on Overview page
 status: open · since: 2026-12-23 · last: 2026-12-23
-State: Mukhammad asked why XAUFut positions show the same volume as spot XAU on the Overview page. Shyam explained the Equivalent Position table repeats the book's total gold exposure on every gold instrument, so it is one exposure, not real futures; B Clients is short about 9,000 oz, only 68 oz in XAUFUT-G. David Cooney: the real position is in the book hierarchy.
+State: Mukhammad asked why XAUFut shows spot-XAU volume on the Overview page. Shyam: the Equivalent Position table repeats the book's total gold exposure on every gold instrument, so it is one exposure, not real futures; B Clients is short ~9,000 oz, only 68 oz in XAUFUT-G. The real position is in the book hierarchy.
 Next: none unless Exinity follows up.
 Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1798004443836539 https://mahifx.slack.com/archives/C0456LSHQQK/p1798013419770379
 
@@ -99,8 +100,8 @@ Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1786976101361259 https://ma
 
 ### qbr-planning — Exinity QBR scheduling, value-add report and contract read
 status: open · since: 2026-11-25 · last: 2026-12-18
-State: Internal only. Kate's December review microsite went to Chafic and Nicholas on 12-17 with the November value-add (ledger updated by hand 12-18). Kate cites B-book skew PnL ~$11.5M YTD. The 12-21 call took place and Exinity then gave notice (see contract-notice).
-Next: 12-21 call held; Exinity then gave notice (see contract-notice); Kate to propose skew changes to Daniel; answer Andrew on monthly value-adds.
+State: Internal only. Kate's December review microsite went to Chafic and Nicholas on 12-17 with the November value-add (ledger updated by hand 12-18). Kate cites B-book skew PnL ~$11.5M YTD. The 12-21 call was held, then Exinity gave notice (see contract-notice).
+Next: Kate to propose skew changes to Daniel; answer Andrew on monthly value-adds.
 Refs: https://mahifx.slack.com/archives/C040V9LNKT5/p1795601758993329 https://mahifx.slack.com/archives/C040V9LNKT5/p1797501641099669 https://mahifx.slack.com/archives/C040V9LNKT5/p1797526166698719 https://mahifx.slack.com/archives/C040V9LNKT5/p1797587757400739
 
 ### xau-book-realignment — A-book XAU break: A House flat, Clients Net 1,128 oz
@@ -177,13 +178,13 @@ Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1794926506147159 https://ma
 
 ### tickstore-disk-full — trading-2 tickstore filled, tick data lost
 status: watching · since: 2026-11-20 · last: 2026-11-20
-State: [watching: no activity since 2026-11-20; deploy of the fix unconfirmed] Internal only. The trading-2 S3 tick uploader hung 2026-11-19 and the tickstore hit 100% at ~01:15Z on 2026-11-20, so tick data ~01:15-02:16Z is lost or truncated and some un-uploaded 2026-11-19 files were deleted. Lee restored space and crons by 04:32Z; ~260k files were still uploading. Fix (upload timeout, skip vanished files, cleaner lock) is merged in MfxCompassInfrastructure PR 1101 but not yet deployed to trading-2.
+State: [watching: no activity since 2026-11-20; deploy of the fix unconfirmed] Internal only. The trading-2 S3 tick uploader hung 2026-11-19 and the tickstore hit 100% ~01:15Z on 11-20, so tick data ~01:15-02:16Z is lost or truncated and some un-uploaded 11-19 files were deleted. Lee restored space and crons by 04:32Z; ~260k files still uploading. Fix (upload timeout, skip vanished files, cleaner lock) is merged in MfxCompassInfrastructure PR 1101 but not yet deployed to trading-2.
 Next: Infra-Deploy of PR 1101 to trading-2 with a change record; backlog upload to finish.
 Refs: https://mahifx.slack.com/archives/C040V9LNKT5/p1795142350003819 https://mahifx.slack.com/archives/C040V9LNKT5/p1795149262039629
 
 ### compass-config-questions — Config and UI how-it-works questions
 status: watching · since: 2026-09-09 · last: 2026-11-11
-State: On 2026-11-11 Matt asked how to view order books at a timestamp for a pricing stream; Rory pointed to Compass price forensics (better than Echo TOB; full depth needs Pulse), Matt found the trade-detail widget sufficient, and Rory confirmed price-forensics spreads are per unit (e.g. $60.80 x 900oz); Daniel's 2026-10-06 AEXEUR/HISKHKD/S30SGD enablement ask has no reply.
+State: On 2026-11-11 Matt asked how to view order books at a timestamp; Rory pointed to Compass price forensics (full depth needs Pulse), Matt found the trade-detail widget sufficient, and Rory confirmed price-forensics spreads are per unit; Daniel's 2026-10-06 AEXEUR/HISKHKD/S30SGD enablement ask has no reply.
 Next: Mahi to confirm AEXEUR/HISKHKD/S30SGD enablement.
 Refs: https://mahifx.slack.com/archives/C0456LSHQQK/p1790076650019729 https://mahifx.slack.com/archives/C0456LSHQQK/p1794394501162529
 
