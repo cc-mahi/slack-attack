@@ -16,7 +16,7 @@ contacts:
   - {name: "Tom McLean", role: "Argamon ops / daily trading monitoring", confidence: low}
   - {name: "Hafiz Mehmood", role: "Argamon back-office / analytics tables", confidence: low}
   - {name: "Maitrya Anupam", role: "Argamon ops (copied on bridge migration)", confidence: low}
-last_catchup: 2026-12-31T08:11:36Z
+last_catchup: 2027-01-01T08:12:45Z
 status: active
 ---
 
@@ -26,10 +26,10 @@ Argamon (Afterprime workspace) is growing beyond FX/XAUUSD into CFD indices via 
 ## Streams
 
 ### xmas-skew-reduction — Temporary skew cut for Christmas period
-status: open · since: 2026-12-24 · last: 2026-12-29
-State: William Denny reduced skew on Argamon for Christmas on 2026-12-24, temporary until the new year: gold 0.3x to 0.1x LP spread (ceiling 7 to 4 pips, RETAIL 6 to 2); RETAIL indices (NDX, SPX, DOW, G30) skew off with 5-pip ceilings; FX, silver and everything else skew off on main and RETAIL; PASSIVE 0.25x to 0.1x; BENCHMARK stays 0.01x with ceiling 0.1; floors zeroed, session overrides removed, widening unchanged. 17 rules changed in pricing.adjustmentSignalParameters and the pricer, pricerRetail, pricerBenchmark and pricerPassive processes restarted. Revert by importing the attached original-values file and restarting the same processes. This supersedes the CFD skew sizing and index skew settings in the streams below until reverted. Cameron Hughes made a further pricing.adjustmentSignalParameters edit on 2026-12-29 at 11:33Z; the skew-watch routine reports NYC whole-book published-price variation up ($4.18/M to $5.50/M at 1h, $3.75/M to $7.43/M at 6h; no unchanged control, so a market move could explain it) with skew PnL at 6h $1.04/M to $1.19/M (billing counter, house perspective).
-Next: William/Shyam to restore original skew settings in the new year; Cameron Hughes to say whether the 2026-12-29 variation rise is expected.
-Refs: https://mahifx.slack.com/archives/C06U76A7ZJR/p1798120909194879 https://mahifx.slack.com/archives/C06U76A7ZJR/p1798567109635139
+status: open · since: 2026-12-24 · last: 2026-12-31
+State: William Denny reduced skew on Argamon for Christmas on 2026-12-24, temporary until the new year: gold 0.3x to 0.1x LP spread (ceiling 7 to 4 pips, RETAIL 6 to 2); RETAIL indices (NDX, SPX, DOW, G30) skew off with 5-pip ceilings; FX, silver and everything else skew off on main and RETAIL; PASSIVE 0.25x to 0.1x; BENCHMARK stays 0.01x with ceiling 0.1; floors zeroed, session overrides removed, widening unchanged. 17 rules changed in pricing.adjustmentSignalParameters and the pricer, pricerRetail, pricerBenchmark and pricerPassive processes restarted. Revert by importing the attached original-values file and restarting the same processes. This supersedes the CFD skew sizing and index skew settings in the streams below until reverted. Cameron Hughes made a further pricing.adjustmentSignalParameters edit on 2026-12-29 at 11:33Z; the skew-watch routine reports NYC whole-book published-price variation up ($4.18/M to $5.50/M at 1h, $3.75/M to $7.43/M at 6h; no unchanged control, so a market move could explain it) with skew PnL at 6h $1.04/M to $1.19/M (billing counter, house perspective). On 2026-12-31 Will Carter bounced hybrid1, found a Friday flatten rule and added Thursday to it, and dropped the HybridHRP maxVARs too; the flatten-rule and maxVAR changes are temporary and need reverting on Monday 2027-01-04.
+Next: William/Shyam to restore original skew settings in the new year; Will to revert the Thursday flatten rule and HybridHRP maxVARs on Monday; Cameron Hughes to say whether the 2026-12-29 variation rise is expected.
+Refs: https://mahifx.slack.com/archives/C06U76A7ZJR/p1798120909194879 https://mahifx.slack.com/archives/C06U76A7ZJR/p1798567109635139 https://mahifx.slack.com/archives/C06U76A7ZJR/p1798742461512639
 
 ### brokered-lr-eurchf — Brokered LR gave worse client fill than LP fill
 status: open · since: 2026-12-22 · last: 2026-12-23
@@ -138,7 +138,7 @@ Refs: https://mahifx.slack.com/archives/C06U76A7ZJR/p1796223032153579 https://ma
 
 ### centroid-ny-to-pxm — Centroid bridge IP change and NY PXM migration
 status: closed · since: 2026-06-09 · last: 2026-11-16 · closed: 2026-12-21
-State: No activity since 2026-11-16; assumed resolved (Centroid's explanation for the 2026-11-13 stall and the new-IP route change were never confirmed in channel). Argamon NY moved its bridge from Centroid to PXM on the 2026-09-26/27 weekend (ZD 23532). Centroid's bridge IP changed to 192.229.22.160 (2026-10-21), outside the Beeks cross-connect range, so Centroid must advertise it (NOCINT-856420, ZD 23672); Tokyo link cutover 2026-10-31 (CHG-2610-HSJB) dropped Centroid FIX sessions up to 60 min. On 2026-11-13 the Centroid retail price session went quiet 16:01-16:11 UTC (retail MT4/MT5 down ~10 min; nothing restarted on Mahi's side) and Nevio was to ask Centroid why. On 2026-11-16 the Centroid UAT price session was dropping and reconnecting; live sessions fine, Levi checking.
+State: No activity since 2026-11-16; assumed resolved. Argamon NY moved its bridge from Centroid to PXM on the 2026-09-26/27 weekend (ZD 23532). Centroid's bridge IP change (2026-10-21) needed route advertising (NOCINT-856420, ZD 23672); a 2026-11-13 Centroid retail price session stall (~10 min) and 2026-11-16 UAT drops were never explained in channel.
 Refs: https://mahifx.slack.com/archives/C06TW3D8NMV/p1781000635571119 https://mahifx.slack.com/archives/C06U76A7ZJR/p1793206534345309 https://mahifx.slack.com/archives/C06TW3D8NMV/p1794589247435179 https://mahifx.slack.com/archives/C06TW3D8NMV/p1794794780957499
 
 ## Arc
